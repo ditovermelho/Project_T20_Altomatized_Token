@@ -1,0 +1,149 @@
+{
+  "folder": "Sifka5qxWbYSvC9P",
+  "name": "Cascos",
+  "type": "arma",
+  "img": "modules/t20-extras/img/Icones/Cascos.webp",
+  "system": {
+    "equipado2": {
+      "slot": 0,
+      "type": "hand"
+    },
+    "description": {
+      "value": "",
+      "unidentified": ""
+    },
+    "source": "",
+    "origin": "",
+    "tags": [],
+    "rolltags": [],
+    "automationtags": [],
+    "chatFlavor": "",
+    "chatGif": "",
+    "carregado": true,
+    "espacos": 0,
+    "peso": 0,
+    "qtd": 1,
+    "preco": 0,
+    "pv": {
+      "value": 0,
+      "max": 0
+    },
+    "rd": 0,
+    "ativacao": {
+      "custo": 0,
+      "condicao": "",
+      "execucao": "passive",
+      "qtd": "",
+      "special": ""
+    },
+    "consume": {
+      "amount": 0,
+      "mpMultiplier": false,
+      "target": "",
+      "type": ""
+    },
+    "alcance": "",
+    "upgrades": {
+      "itemType": [],
+      "improvement": [],
+      "material": [],
+      "enchantment": [],
+      "curse": [],
+      "innovation": [],
+      "melhoria1": "",
+      "melhoria2": "",
+      "melhoria3": "",
+      "melhoria4": "",
+      "materialEspecial1": "",
+      "encanto1": "",
+      "encanto2": "",
+      "encanto3": "",
+      "enableAutoUpgrades": true
+    },
+    "rolls": [
+      {
+        "name": "Ataque",
+        "key": "ataque0",
+        "type": "ataque",
+        "parts": [
+          [
+            "1d20",
+            "",
+            ""
+          ],
+          [
+            "luta",
+            "",
+            ""
+          ],
+          [
+            "",
+            "",
+            ""
+          ]
+        ],
+        "adaptavel": "",
+        "versatil": ""
+      },
+      {
+        "name": "Dano",
+        "key": "dano1",
+        "type": "dano",
+        "parts": [
+          [
+            "1d6",
+            "impacto",
+            ""
+          ],
+          [
+            "@for",
+            "",
+            ""
+          ]
+        ],
+        "adaptavel": "",
+        "versatil": ""
+      }
+    ],
+    "ataques": 0,
+    "equipado": 0,
+    "tipoUso": "sim",
+    "proficiencia": "natural",
+    "proposito": "corpo-a-corpo",
+    "empunhadura": "leve",
+    "criticoM": 20,
+    "criticoX": 2,
+    "propriedades": {
+      "ada": false,
+      "agi": false,
+      "alo": false,
+      "des": false,
+      "dup": false,
+      "ver": false,
+      "hib": false
+    },
+    "size": "normal"
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1796616528281,
+    "modifiedTime": 1796616528281,
+    "lastModifiedBy": "CGMPYloEt6UXIelD",
+    "compendiumSource": "Compendium.t20-extras.equipamentos-extras.Item.vAcoCcglJ0AxmzsZ",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "teste",
+      "uuid": "Item.vAcoCcglJ0AxmzsZ",
+      "coreVersion": "14.371",
+      "systemId": "tormenta20",
+      "systemVersion": "1.6.7"
+    }
+  }
+}

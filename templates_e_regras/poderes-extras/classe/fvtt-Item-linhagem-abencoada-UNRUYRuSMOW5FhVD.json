@@ -1,0 +1,69 @@
+{
+  "folder": "3NdcZG0xQOlJHYya",
+  "name": "Linhagem Abençoada",
+  "type": "poder",
+  "img": "modules/t20-extras/img/Icones/arcanista%20aben%C3%A7oado.webp",
+  "system": {
+    "description": {
+      "value": "<ul><li><p><strong>Básica</strong>. Escolha um deus maior. Uma vez feita, essa escolha não pode ser mudada. Você aprende uma magia divina de 1º círculo e pode aprender magias divinas de 1º círculo como magias de feiticeiro. No 2º nível, você recebe um poder concedido do deus escolhido, aprovado pelo mestre, sem precisar ser devoto dele (mas você ainda pode ser devoto desse ou de outro deus).</p></li><li><p><strong>Aprimorada</strong>. Suas magias divinas de círculo igual ou menor que sua Sabedoria custam –1 PM e você pode aprender magias divinas de 2º e 3º círculos como magias de feiticeiro.</p></li><li><p><strong>Superior</strong>. Você recebe +1 em Sabedoria e aprende uma magia divina de cada círculo a que tenha acesso, limitado por sua Sabedoria. A cada dia, após descansar, pode trocar essas magias por outras dos mesmos círculos. Por fim, pode aprender magias divinas de 4º e 5º círculos como magias de feiticeiro.</p></li></ul>",
+      "unidentified": ""
+    },
+    "source": "Deuses de Arton, p33",
+    "origin": "",
+    "tags": [],
+    "rolltags": [],
+    "automationtags": [],
+    "chatFlavor": "",
+    "chatGif": "",
+    "ativacao": {
+      "custo": 0,
+      "condicao": "",
+      "execucao": "passive",
+      "qtd": "",
+      "special": ""
+    },
+    "duracao": {
+      "units": "inst",
+      "value": 0,
+      "special": ""
+    },
+    "range": {
+      "units": "",
+      "value": 0
+    },
+    "alcance": "none",
+    "area": "",
+    "efeito": "",
+    "resistencia": {
+      "txt": "",
+      "pericia": "",
+      "atributo": "",
+      "bonus": 0
+    },
+    "rolls": [],
+    "tipo": "ability",
+    "subtipo": "Arcanista"
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": "Compendium.t20-extras.poderes-extras.Item.UNRUYRuSMOW5FhVD",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "teste",
+      "uuid": "Item.UNRUYRuSMOW5FhVD",
+      "coreVersion": "14.371",
+      "systemId": "tormenta20",
+      "systemVersion": "1.6.7"
+    },
+    "coreVersion": "14.371",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1796663163103,
+    "modifiedTime": 1796663163103,
+    "lastModifiedBy": "CGMPYloEt6UXIelD"
+  }
+}

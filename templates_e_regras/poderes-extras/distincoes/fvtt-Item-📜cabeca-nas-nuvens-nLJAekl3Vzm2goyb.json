@@ -1,0 +1,172 @@
+{
+  "folder": "0U2qulIZZKGfxsuW",
+  "name": "📜Cabeça nas Nuvens",
+  "type": "poder",
+  "img": "modules/t20-extras/img/Icones/Aeronauta%20Goblin.webp",
+  "system": {
+    "description": {
+      "value": "<p>Quando está pilotando uma aeronave, você recebe +1 em testes de perícia, rolagens de dano e na CD das suas habilidades e itens. Esse bônus aumenta em +1 para cada dois outros poderes da distinção que você possui. <strong>Pré-requisitos</strong>: Int 2, treinado em Ofício (artesão) e Pilotagem.</p>",
+      "unidentified": ""
+    },
+    "source": "Herois de Arton, p107",
+    "origin": "",
+    "tags": [],
+    "rolltags": [],
+    "automationtags": [],
+    "chatFlavor": "",
+    "chatGif": "",
+    "ativacao": {
+      "custo": 0,
+      "condicao": "",
+      "execucao": "passive",
+      "qtd": "",
+      "special": ""
+    },
+    "duracao": {
+      "units": "inst",
+      "value": 0,
+      "special": ""
+    },
+    "range": {
+      "units": "",
+      "value": 0
+    },
+    "alcance": "none",
+    "area": "",
+    "efeito": "",
+    "resistencia": {
+      "txt": "",
+      "pericia": "",
+      "atributo": "",
+      "bonus": 0
+    },
+    "rolls": [],
+    "tipo": "distincao",
+    "subtipo": "Aeronauta Goblin"
+  },
+  "effects": [
+    {
+      "name": "📜Cabeça nas Nuvens",
+      "img": "modules/t20-extras/img/Icones/Aeronauta%20Goblin.png",
+      "origin": "Compendium.t20-extras.poderes-extras.Item.nLJAekl3Vzm2goyb",
+      "tint": "#ffffff",
+      "flags": {
+        "tormenta20": {
+          "onuse": false,
+          "durationScene": false,
+          "self": false,
+          "attack": false,
+          "skill": false,
+          "ability": false,
+          "power": false,
+          "equipment": false,
+          "spell": false,
+          "consumable": false,
+          "items": "",
+          "aumenta": false,
+          "custo": ""
+        }
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "disabled": false,
+      "_id": "ZulgNcQ33FNG855F",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.modificadores.pericias.geral",
+            "value": 1,
+            "priority": null,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "system.attributes.cd",
+            "value": 1,
+            "priority": null,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "dano",
+            "value": 1,
+            "priority": null,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "cd",
+            "value": 1,
+            "priority": null,
+            "type": "add",
+            "phase": "initial"
+          }
+        ],
+        "identifier": "",
+        "targets": [],
+        "status": null,
+        "onuse": false,
+        "abilityUse": {
+          "description": "",
+          "automatic": false,
+          "aumenta": false,
+          "custo": null,
+          "names": [],
+          "types": []
+        },
+        "aura": {
+          "isAura": false,
+          "range": 0
+        },
+        "upgrade": {
+          "type": null,
+          "itemType": []
+        }
+      },
+      "description": "",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.371",
+        "systemId": "tormenta20",
+        "systemVersion": "1.6.7",
+        "createdTime": 1796663298521,
+        "modifiedTime": 1796663298521,
+        "lastModifiedBy": "CGMPYloEt6UXIelD"
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": "Compendium.t20-extras.poderes-extras.Item.nLJAekl3Vzm2goyb",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "teste",
+      "uuid": "Item.nLJAekl3Vzm2goyb",
+      "coreVersion": "14.371",
+      "systemId": "tormenta20",
+      "systemVersion": "1.6.7"
+    },
+    "coreVersion": "14.371",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1796663298521,
+    "modifiedTime": 1796663298521,
+    "lastModifiedBy": "CGMPYloEt6UXIelD"
+  }
+}

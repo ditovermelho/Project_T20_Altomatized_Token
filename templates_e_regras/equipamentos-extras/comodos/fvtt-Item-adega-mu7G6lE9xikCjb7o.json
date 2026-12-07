@@ -1,0 +1,43 @@
+{
+  "folder": "TBTN2g2vgTBH6fMk",
+  "name": "Adega",
+  "type": "comodo",
+  "img": "modules/t20-extras/img/Icones/Adega.webp",
+  "system": {
+    "description": {
+      "value": "<p>Um espaço subterrâneo repleto de barris e garrafas. Uma boa adega educa o paladar dos moradores, para que aproveitem melhor todos os tipos de bebidas. O efeito de qualquer preparado ou poção ingerido pelos residentes aumenta em +1 por dado.</p>",
+      "unidentified": ""
+    },
+    "source": "Herois de Arton, p246",
+    "origin": "",
+    "tags": [],
+    "rolltags": [],
+    "automationtags": [],
+    "chatFlavor": "",
+    "chatGif": "",
+    "preco": 1000,
+    "residentes": true
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": "Compendium.t20-extras.equipamentos-extras.Item.mu7G6lE9xikCjb7o",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "teste",
+      "uuid": "Item.mu7G6lE9xikCjb7o",
+      "coreVersion": "14.371",
+      "systemId": "tormenta20",
+      "systemVersion": "1.6.7"
+    },
+    "coreVersion": "14.371",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1796662162554,
+    "modifiedTime": 1796662162554,
+    "lastModifiedBy": "CGMPYloEt6UXIelD"
+  }
+}

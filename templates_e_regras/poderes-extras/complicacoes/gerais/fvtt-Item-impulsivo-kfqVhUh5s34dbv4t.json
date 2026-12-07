@@ -1,0 +1,156 @@
+{
+  "folder": "3f8ClSTATFecHrIM",
+  "name": "Impulsivo",
+  "type": "poder",
+  "img": "modules/t20-extras/img/Icones/Impulsivo.webp",
+  "system": {
+    "description": {
+      "value": "<p><span style=\"font-size:12.0pt;line-height:107%;font-family:Arial, sans-serif;mso-fareast-font-family:Aptos;mso-fareast-theme-font:minor-latin;mso-ansi-language:PT-BR;mso-fareast-language:EN-US;mso-bidi-language:AR-SA\">Você age primeiro e pensa depois (ou nunca). Você sofre –5 em Furtividade e Investigação, e não pode fazer as ações atrasar e preparar.</span></p>",
+      "unidentified": ""
+    },
+    "source": "Herois de Arton, p264",
+    "origin": "",
+    "tags": [],
+    "rolltags": [],
+    "automationtags": [],
+    "chatFlavor": "",
+    "chatGif": "",
+    "ativacao": {
+      "custo": 0,
+      "condicao": "",
+      "execucao": "passive",
+      "qtd": "",
+      "special": ""
+    },
+    "duracao": {
+      "units": "inst",
+      "value": 0,
+      "special": ""
+    },
+    "range": {
+      "units": "",
+      "value": 0
+    },
+    "alcance": "none",
+    "area": "",
+    "efeito": "",
+    "resistencia": {
+      "txt": "",
+      "pericia": "",
+      "atributo": "",
+      "bonus": 0
+    },
+    "rolls": [],
+    "tipo": "complicacao",
+    "subtipo": "Geral"
+  },
+  "effects": [
+    {
+      "name": "Impulsivo",
+      "img": "modules/t20-extras/img/Icones/Impulsivo.png",
+      "origin": "Compendium.t20-extras.poderes-extras.Item.kfqVhUh5s34dbv4t",
+      "tint": "#ffffff",
+      "flags": {
+        "tormenta20": {
+          "onuse": false,
+          "durationScene": false,
+          "self": false,
+          "attack": false,
+          "skill": false,
+          "ability": false,
+          "power": false,
+          "equipment": false,
+          "spell": false,
+          "consumable": false,
+          "items": "",
+          "aumenta": false,
+          "custo": ""
+        }
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "disabled": false,
+      "_id": "CTZUXBYXuXY6jNSy",
+      "type": "base",
+      "system": {
+        "changes": [
+          {
+            "key": "system.pericias.furt.bonus",
+            "value": -5,
+            "type": "add",
+            "phase": "initial"
+          },
+          {
+            "key": "system.pericias.inve.bonus",
+            "value": -5,
+            "type": "add",
+            "phase": "initial"
+          }
+        ],
+        "identifier": "",
+        "targets": [],
+        "status": null,
+        "onuse": false,
+        "abilityUse": {
+          "description": "",
+          "automatic": false,
+          "aumenta": false,
+          "custo": null,
+          "names": [],
+          "types": []
+        },
+        "aura": {
+          "isAura": false,
+          "range": 0
+        },
+        "upgrade": {
+          "type": null,
+          "itemType": []
+        }
+      },
+      "description": "",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.371",
+        "systemId": "tormenta20",
+        "systemVersion": "1.6.7",
+        "createdTime": 1796663240102,
+        "modifiedTime": 1796663240102,
+        "lastModifiedBy": "CGMPYloEt6UXIelD"
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": "Compendium.t20-extras.poderes-extras.Item.kfqVhUh5s34dbv4t",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "teste",
+      "uuid": "Item.kfqVhUh5s34dbv4t",
+      "coreVersion": "14.371",
+      "systemId": "tormenta20",
+      "systemVersion": "1.6.7"
+    },
+    "coreVersion": "14.371",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1796663240102,
+    "modifiedTime": 1796663240102,
+    "lastModifiedBy": "CGMPYloEt6UXIelD"
+  }
+}

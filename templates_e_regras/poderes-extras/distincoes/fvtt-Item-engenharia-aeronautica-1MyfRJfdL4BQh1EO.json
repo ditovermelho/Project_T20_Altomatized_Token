@@ -1,0 +1,69 @@
+{
+  "folder": "0U2qulIZZKGfxsuW",
+  "name": "Engenharia Aeronáutica",
+  "type": "poder",
+  "img": "modules/t20-extras/img/Icones/Aeronauta%20Goblin.webp",
+  "system": {
+    "description": {
+      "value": "<p>Você pode fabricar ornitópteros superiores (veja adiante) e acoplar até duas engenhocas neles, seguindo as regras normais de engenhocas. Elas não contam em seu limite de engenhocas e não precisam ser empunhadas ou vestidas, mas só podem ser ativadas se você estiver pilotando o ornitóptero. <strong>Pré-requisitos</strong>: Cabeça nas Nuvens, Engenhoqueiro.</p><h2><strong>Melhorias para ornitópteros</strong></h2><p>Se possuir o poder Engenharia Aeronáutica, você pode construir ornitópteros superiores (Tormenta20, p. 164) com uma ou mais melhorias da lista a seguir.</p><p><strong>Armado</strong>. Suporte para acoplar uma arma de fogo, que pode ser usada pelo piloto como se ele a estivesse empunhando. Inclui espaço para 20 munições. Acoplar ou remover a arma de fogo é uma ação completa.</p><p><strong>Blindado</strong>. +10 na Defesa.</p><p><strong>Bombardeiro</strong>. Compartimento para quatro preparados alquímicos ou poções. Você pode arremessar esses itens a partir do ornitóptero gastando as ações normais; se fizer isso, seu alcance aumenta em uma categoria (de curto para médio e de médio para longo) e você soma +2 na CD para resistir a eles. Recarregar o compartimento exige uma ação completa e os itens com os quais você quiser carregá-lo.</p><p><strong>Camuflado</strong>. Fornece +10 em Furtividade e, se estiver voando, você pode se esconder mesmo sem camuflagem ou cobertura disponível.</p><p><strong>Dobrável</strong>. O ornitóptero pode ser dobrado para virar um veículo Médio com deslocamento 12m que não pode voar. Você pode gastar uma ação completa para dobrar ou desdobrar o ornitóptero, mesmo dentro dele.</p><p><strong>Durável</strong>. Mecanismos redundantes e manutenção regular aumentam a durabilidade do ornitóptero. Ele passa a ter pontos de vida iguais aos do criador (em vez de metade).</p><p><strong>Espaçoso</strong>. Além do piloto, o ornitóptero pode transportar um passageiro Pequeno ou 10 espaços de carga adicionais.</p><p><strong>Estável</strong>. Cabos de seda e um manche mais preciso tornam o ornitóptero mais estável, fornecendo +5 nos testes de Pilotagem.</p><p><strong>Material Especial</strong>. Os materiais especiais que podem ser empregados em ornitópteros, bem como seu custo adicional, são descritos a seguir.</p><ul><li><p><strong>Aço-rubi</strong>. Fortificação 50%. +T$ 6.000.</p></li><li><p><strong>Adamante</strong>. RD 5, –2 em Pilotagem devido ao peso. +T$ 18.000.</p></li><li><p><strong>Casco de monstro</strong>*. +2 na Defesa. +T$ 6.000.</p></li><li><p><strong>Cristal de sol</strong>*. Redução de frio 10. Especial.</p></li><li><p><strong>Couro de bulette</strong>*. Redução de ácido 10. Especial.</p></li><li><p><strong>Couraça de kaiju</strong>*. RD 10/mágico. Especial.</p></li><li><p><strong>Gelo eterno</strong>. Redução de fogo 10. +T$ 3.000.</p></li><li><p><strong>Lanajuste</strong>*. Redução de corte 5. +T$ 3.000.</p></li><li><p><strong>Madeira Tollon</strong>. Resistência a magia +5. +T$ 3.000.</p></li><li><p><strong>Matéria vermelha</strong>. Camuflagem leve, –2 nas perícias baseadas em Carisma do piloto (exceto Intimidação). +T$ 18.000.</p></li><li><p><strong>Mitral</strong>. +2 em Pilotagem. +T$ 12.000.</p></li><li><p><strong>Prata</strong>*. Redução de trevas 10. +T$ 3.000.</p></li><li><p><strong>Pena de kraken</strong>*. Quando uma criatura erra um ataque contra o ornitóptero, perde 10 PV. Especial.</p></li></ul><p>*Materiais especiais descritos em Ameaças de Arton.</p><p><strong>Resistente</strong>. Reforços na fuselagem e doses extras de cola deixam o ornitóptero mais robusto. Aumenta a RD em +5.</p><p><strong>Veloz</strong>. Deslocamento de voo +6m.</p>",
+      "unidentified": ""
+    },
+    "source": "Herois de Arton, p107",
+    "origin": "",
+    "tags": [],
+    "rolltags": [],
+    "automationtags": [],
+    "chatFlavor": "",
+    "chatGif": "",
+    "ativacao": {
+      "custo": 0,
+      "condicao": "",
+      "execucao": "passive",
+      "qtd": "",
+      "special": ""
+    },
+    "duracao": {
+      "units": "inst",
+      "value": 0,
+      "special": ""
+    },
+    "range": {
+      "units": "",
+      "value": 0
+    },
+    "alcance": "none",
+    "area": "",
+    "efeito": "",
+    "resistencia": {
+      "txt": "",
+      "pericia": "",
+      "atributo": "",
+      "bonus": 0
+    },
+    "rolls": [],
+    "tipo": "distincao",
+    "subtipo": "Aeronauta Goblin"
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": "Compendium.t20-extras.poderes-extras.Item.1MyfRJfdL4BQh1EO",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "teste",
+      "uuid": "Item.1MyfRJfdL4BQh1EO",
+      "coreVersion": "14.371",
+      "systemId": "tormenta20",
+      "systemVersion": "1.6.7"
+    },
+    "coreVersion": "14.371",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1796663356606,
+    "modifiedTime": 1796663356606,
+    "lastModifiedBy": "CGMPYloEt6UXIelD"
+  }
+}

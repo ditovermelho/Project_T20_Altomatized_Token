@@ -1,0 +1,143 @@
+{
+  "folder": "y7dANAU1bP1yYvic",
+  "name": "Arremesso Devastador",
+  "type": "poder",
+  "img": "modules/t20-extras/img/Icones/poder%20de%20combate.webp",
+  "system": {
+    "description": {
+      "value": "<p>Quando faz um ataque à distância com uma arma de arremesso, você pode gastar 1 PM. Se fizer isso e acertar o ataque, além do dano você faz uma manobra derrubar ou empurrar contra o alvo, usando o resultado do ataque como o teste de manobra. <strong>Pré-requisito</strong>: Arremesso Potente.</p>",
+      "unidentified": ""
+    },
+    "source": "Herois de Arton, p78",
+    "origin": "",
+    "tags": [],
+    "rolltags": [],
+    "automationtags": [],
+    "chatFlavor": "",
+    "chatGif": "",
+    "ativacao": {
+      "custo": 0,
+      "condicao": "",
+      "execucao": "passive",
+      "qtd": "",
+      "special": ""
+    },
+    "duracao": {
+      "units": "inst",
+      "value": 0,
+      "special": ""
+    },
+    "range": {
+      "units": "",
+      "value": 0
+    },
+    "alcance": "none",
+    "area": "",
+    "efeito": "",
+    "resistencia": {
+      "txt": "",
+      "pericia": "",
+      "atributo": "",
+      "bonus": 0
+    },
+    "rolls": [],
+    "tipo": "geral",
+    "subtipo": "combate"
+  },
+  "effects": [
+    {
+      "name": "Quando faz um ataque à distância com uma arma de arremesso,  e acertar o ataque, além do dano você faz uma manobra derrubar ou empurrar contra o alvo, usando o resultado do ataque como o teste de manobra.",
+      "img": "icons/svg/upgrade.svg",
+      "origin": "Compendium.t20-extras.poderes-extras.Item.7WXTS4u4g92hcSpj",
+      "tint": "#ffffff",
+      "flags": {
+        "tormenta20": {
+          "onuse": true,
+          "durationScene": false,
+          "self": false,
+          "attack": true,
+          "skill": false,
+          "ability": false,
+          "power": false,
+          "equipment": false,
+          "spell": false,
+          "consumable": false,
+          "items": "",
+          "aumenta": false,
+          "custo": "1"
+        }
+      },
+      "duration": {
+        "value": null,
+        "units": "seconds",
+        "expiry": null,
+        "expired": false
+      },
+      "disabled": true,
+      "_id": "aIdsXmaPGEgEvlL8",
+      "type": "base",
+      "system": {
+        "changes": [],
+        "identifier": "",
+        "targets": [],
+        "status": null,
+        "onuse": false,
+        "abilityUse": {
+          "description": "",
+          "automatic": false,
+          "aumenta": false,
+          "custo": null,
+          "names": [],
+          "types": []
+        },
+        "aura": {
+          "isAura": false,
+          "range": 0
+        },
+        "upgrade": {
+          "type": null,
+          "itemType": []
+        }
+      },
+      "description": "",
+      "transfer": true,
+      "statuses": [],
+      "sort": 0,
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.371",
+        "systemId": "tormenta20",
+        "systemVersion": "1.6.7",
+        "createdTime": 1796663479242,
+        "modifiedTime": 1796663479242,
+        "lastModifiedBy": "CGMPYloEt6UXIelD"
+      },
+      "start": null,
+      "showIcon": 1,
+      "folder": null
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": "Compendium.t20-extras.poderes-extras.Item.7WXTS4u4g92hcSpj",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "teste",
+      "uuid": "Item.7WXTS4u4g92hcSpj",
+      "coreVersion": "14.371",
+      "systemId": "tormenta20",
+      "systemVersion": "1.6.7"
+    },
+    "coreVersion": "14.371",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1796663479242,
+    "modifiedTime": 1796663479242,
+    "lastModifiedBy": "CGMPYloEt6UXIelD"
+  }
+}

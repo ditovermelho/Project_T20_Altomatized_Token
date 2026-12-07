@@ -1,0 +1,406 @@
+{
+  "folder": "ql9u26cXGcYFpnVJ",
+  "name": "CONTROLAR AR",
+  "type": "magia",
+  "img": "modules/t20-extras/img/Icones/CONTROLAR%20AR.webp",
+  "system": {
+    "description": {
+      "value": "<p>Você pode controlar os movimentos e comportamentos de massas de ar. Ao lançar a magia, escolha um dos efeitos abaixo.</p><ul><li><p><strong>Ascender</strong>: cria uma corrente de ar ascendente capaz de erguer do chão uma criatura ou objeto Médio, fazendo o alvo ﬂutuar para cima e para baixo conforme sua vontade. Você pode gastar uma ação de movimento para subir ou descer o alvo até 6m por rodada, até um máximo de 30m de altura. Você não pode mover o alvo horizontalmente — mas o alvo pode, por exemplo, escalar uma colina ou se apoiar no teto para mover-se lateralmente (com metade de seu deslocamento normal). Uma criatura levitando fica vulnerável e sofre –2 em testes de ataque. Alvos involuntários têm direito a um teste de Fortitude no início de seu turno para evitar o efeito. Derrubar um alvo flutuando (simplesmente parando a corrente de ar) causa o dano normal de queda, mas um alvo que passe no teste pode “nadar” para o chão contra a corrente. Você pode usar essa opção para fazer uma manobra derrubar contra uma criatura voadora dentro do alcance, usando seu atributo-chave de magias no lugar de Força.</p></li><li><p><strong>Sopro</strong>: cria uma lufada de vento a partir de suas mãos, que empurra qualquer criatura Média ou menor em um cone de 4,5m — faça uma manobra empurrar usando seu atributo-chave ao invés de força, usando o mesmo resultado de sua rolagem para todos os alvos. A lufada de vento também faz qualquer coisa que um vento forte e súbito faria, como levantar pó, dispersar vapores, apagar chamas, espalhar papéis ou mover uma embarcação. Manter o sopro ativo exige uma ação padrão.</p></li><li><p><strong>Vento</strong>: cria uma área de vento forte (Tormenta20 Jogo do Ano, página 267) dentro do alcance da magia. Se lançada numa área que já esteja com algum efeito de vento, aumenta esse efeito em um passo. Manter o vento ativo requer uma ação de movimento. Você também pode usar essa opção para reduzir os efeitos de vento em uma área.</p></li></ul><p></p>",
+      "unidentified": ""
+    },
+    "source": "DRAGÃO BRASIL-233, p33",
+    "origin": "",
+    "tags": [],
+    "rolltags": [],
+    "automationtags": [],
+    "chatFlavor": "",
+    "chatGif": "",
+    "ativacao": {
+      "custo": 2,
+      "condicao": "",
+      "execucao": "action",
+      "qtd": "",
+      "special": ""
+    },
+    "consume": {
+      "amount": 0,
+      "mpMultiplier": false,
+      "target": "",
+      "type": ""
+    },
+    "duracao": {
+      "units": "scene",
+      "value": 0,
+      "special": ""
+    },
+    "range": {
+      "units": "",
+      "value": 0
+    },
+    "alcance": "medium",
+    "alvo": "",
+    "area": "veja texto",
+    "efeito": "",
+    "resistencia": {
+      "txt": "veja texto",
+      "pericia": "",
+      "atributo": "",
+      "bonus": 0
+    },
+    "rolls": [],
+    "circulo": 2,
+    "escola": "tra",
+    "tipo": "div",
+    "preparada": false,
+    "equipado2": {
+      "slot": 0,
+      "type": ""
+    }
+  },
+  "effects": [
+    {
+      "name": "Ascender",
+      "img": "modules/t20-extras/img/Icones/CONTROLAR%20AR.webp",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "system": {
+        "onuse": false,
+        "changes": [
+          {
+            "key": "system.pericias.luta.outros",
+            "type": "add",
+            "value": -2,
+            "phase": "initial",
+            "priority": null
+          },
+          {
+            "key": "system.pericias.pont.outros",
+            "type": "add",
+            "value": -2,
+            "phase": "initial",
+            "priority": null
+          }
+        ],
+        "identifier": "",
+        "targets": [],
+        "status": {
+          "category": "",
+          "ignoreImunity": false,
+          "upgrade": "",
+          "childEffect": []
+        },
+        "abilityUse": {
+          "description": "",
+          "automatic": false,
+          "aumenta": false,
+          "custo": null,
+          "names": [],
+          "types": []
+        },
+        "aura": {
+          "isAura": false,
+          "range": 0
+        },
+        "upgrade": {
+          "type": null,
+          "itemType": []
+        }
+      },
+      "duration": {
+        "units": "seconds",
+        "expiry": "sceneEnd",
+        "value": null,
+        "expired": false
+      },
+      "disabled": false,
+      "_id": "uNp4yYUW5AEgXYHN",
+      "type": "base",
+      "start": null,
+      "description": "",
+      "statuses": [
+        "vulneravel"
+      ],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "tormenta20",
+        "systemVersion": "1.6.7",
+        "createdTime": 1796616675544,
+        "modifiedTime": 1796616675544,
+        "lastModifiedBy": "CGMPYloEt6UXIelD",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "name": "aumenta",
+      "img": "icons/svg/upgrade.svg",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "system": {
+        "onuse": true,
+        "changes": [],
+        "identifier": "",
+        "targets": [],
+        "status": null,
+        "abilityUse": {
+          "description": "",
+          "automatic": false,
+          "aumenta": false,
+          "custo": 2,
+          "names": [],
+          "types": [
+            "self"
+          ]
+        },
+        "aura": {
+          "isAura": false,
+          "range": 0
+        },
+        "upgrade": {
+          "type": null,
+          "itemType": []
+        }
+      },
+      "duration": {
+        "units": "seconds",
+        "expiry": null,
+        "value": null,
+        "expired": false
+      },
+      "disabled": true,
+      "_id": "YuIVVGob9JxERGoW",
+      "type": "base",
+      "start": null,
+      "description": "<p>o limite de tamanho de criaturas e objetos afetados em um passo</p>",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "tormenta20",
+        "systemVersion": "1.6.7",
+        "createdTime": 1796616675544,
+        "modifiedTime": 1796616675544,
+        "lastModifiedBy": "CGMPYloEt6UXIelD",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "name": "Ascender",
+      "img": "icons/svg/upgrade.svg",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "system": {
+        "onuse": true,
+        "changes": [],
+        "identifier": "",
+        "targets": [],
+        "status": null,
+        "abilityUse": {
+          "description": "",
+          "automatic": false,
+          "aumenta": false,
+          "custo": 1,
+          "names": [],
+          "types": [
+            "self"
+          ]
+        },
+        "aura": {
+          "isAura": false,
+          "range": 0
+        },
+        "upgrade": {
+          "type": null,
+          "itemType": []
+        }
+      },
+      "duration": {
+        "units": "seconds",
+        "expiry": null,
+        "value": null,
+        "expired": false
+      },
+      "disabled": true,
+      "_id": "quTQDlQEudWzXrz7",
+      "type": "base",
+      "start": null,
+      "description": "<p>cria uma corrente de ar ascendente capaz de erguer do chão uma criatura ou objeto Médio, fazendo o alvo ﬂutuar para cima e para baixo conforme sua vontade. Você pode gastar uma ação de movimento para subir ou descer o alvo até 6m por rodada, até um máximo de 30m de altura. Você não pode mover o alvo horizontalmente — mas o alvo pode, por exemplo, escalar uma colina ou se apoiar no teto para mover-se lateralmente (com metade de seu deslocamento normal). Uma criatura levitando fica vulnerável e sofre –2 em testes de ataque. Alvos involuntários têm direito a um teste de Fortitude no início de seu turno para evitar o efeito. Derrubar um alvo flutuando (simplesmente parando a corrente de ar) causa o dano normal de queda, mas um alvo que passe no teste pode “nadar” para o chão contra a corrente. Você pode usar essa opção para fazer uma manobra derrubar contra uma criatura voadora dentro do alcance, usando seu atributo-chave de magias no lugar de Força.</p>",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "tormenta20",
+        "systemVersion": "1.6.7",
+        "createdTime": 1796616675544,
+        "modifiedTime": 1796616675544,
+        "lastModifiedBy": "CGMPYloEt6UXIelD",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "name": "Sopro",
+      "img": "icons/svg/upgrade.svg",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "system": {
+        "onuse": true,
+        "changes": [
+          {
+            "key": "area",
+            "type": "override",
+            "value": "cone de 4,5m",
+            "phase": "initial",
+            "priority": null
+          }
+        ],
+        "identifier": "",
+        "targets": [],
+        "status": null,
+        "abilityUse": {
+          "description": "",
+          "automatic": false,
+          "aumenta": false,
+          "custo": 1,
+          "names": [],
+          "types": [
+            "self"
+          ]
+        },
+        "aura": {
+          "isAura": false,
+          "range": 0
+        },
+        "upgrade": {
+          "type": null,
+          "itemType": []
+        }
+      },
+      "duration": {
+        "units": "seconds",
+        "expiry": null,
+        "value": null,
+        "expired": false
+      },
+      "disabled": true,
+      "_id": "FQoCAK7aeguDhxFh",
+      "type": "base",
+      "start": null,
+      "description": "<p>cria uma lufada de vento a partir de suas mãos, que empurra qualquer criatura Média ou menor em um cone de 4,5m — faça uma manobra empurrar usando seu atributo-chave ao invés de força, usando o mesmo resultado de sua rolagem para todos os alvos. A lufada de vento também faz qualquer coisa que um vento forte e súbito faria, como levantar pó, dispersar vapores, apagar chamas, espalhar papéis ou mover uma embarcação. Manter o sopro ativo exige uma ação padrão.</p><p></p>",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "tormenta20",
+        "systemVersion": "1.6.7",
+        "createdTime": 1796616675544,
+        "modifiedTime": 1796616675544,
+        "lastModifiedBy": "CGMPYloEt6UXIelD",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "name": "Vento",
+      "img": "icons/svg/upgrade.svg",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": false,
+      "system": {
+        "onuse": true,
+        "changes": [],
+        "identifier": "",
+        "targets": [],
+        "status": null,
+        "abilityUse": {
+          "description": "",
+          "automatic": false,
+          "aumenta": false,
+          "custo": 1,
+          "names": [],
+          "types": [
+            "self"
+          ]
+        },
+        "aura": {
+          "isAura": false,
+          "range": 0
+        },
+        "upgrade": {
+          "type": null,
+          "itemType": []
+        }
+      },
+      "duration": {
+        "units": "seconds",
+        "expiry": null,
+        "value": null,
+        "expired": false
+      },
+      "disabled": true,
+      "_id": "NmmhaELhVyBtOi3j",
+      "type": "base",
+      "start": null,
+      "description": "<p>cria uma área de vento forte (Tormenta20 Jogo do Ano, página 267) dentro do alcance da magia. Se lançada numa área que já esteja com algum efeito de vento, aumenta esse efeito em um passo. Manter o vento ativo requer uma ação de movimento. Você também pode usar essa opção para reduzir os efeitos de vento em uma área.</p>",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "tormenta20",
+        "systemVersion": "1.6.7",
+        "createdTime": 1796616675544,
+        "modifiedTime": 1796616675544,
+        "lastModifiedBy": "CGMPYloEt6UXIelD",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1796616675544,
+    "modifiedTime": 1796616675544,
+    "lastModifiedBy": "CGMPYloEt6UXIelD",
+    "compendiumSource": "Compendium.t20-extras.magias-extras.Item.nYHtixQbpAxjDKS9",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "teste",
+      "uuid": "Item.nYHtixQbpAxjDKS9",
+      "coreVersion": "14.371",
+      "systemId": "tormenta20",
+      "systemVersion": "1.6.7"
+    }
+  }
+}

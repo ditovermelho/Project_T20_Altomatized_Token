@@ -1,0 +1,89 @@
+{
+  "folder": "WalRLCawi3EmeFQP",
+  "name": "Escudo de Couro",
+  "type": "equipamento",
+  "img": "modules/t20-extras/img/Icones/Escudo%20de%20couro.webp",
+  "system": {
+    "description": {
+      "value": "<p>Por sua leveza, este escudo é popular entre velocis e ubaneri. É feito com uma armação de madeira esticando uma membrana de couro (ou outro material flexível) e amarrado ao braço, impedindo o uso dessa mão. Contra ataques à distância, o bônus na Defesa do escudo aumenta em +2. Entretanto, ele é muito leve para ser usado como arma.</p>",
+      "unidentified": ""
+    },
+    "source": "Ameacas de Arton, p395",
+    "origin": "",
+    "tags": [],
+    "rolltags": [],
+    "automationtags": [],
+    "chatFlavor": "",
+    "chatGif": "",
+    "carregado": true,
+    "espacos": 1,
+    "peso": 0,
+    "qtd": 1,
+    "preco": 3,
+    "pv": {
+      "value": 0,
+      "max": 0
+    },
+    "rd": 0,
+    "ativacao": {
+      "custo": 0,
+      "condicao": "",
+      "execucao": "passive",
+      "qtd": "",
+      "special": ""
+    },
+    "upgrades": {
+      "itemType": [
+        "shield"
+      ],
+      "improvement": [],
+      "material": [],
+      "enchantment": [],
+      "curse": [],
+      "innovation": [],
+      "melhoria1": "",
+      "melhoria2": "",
+      "melhoria3": "",
+      "melhoria4": "",
+      "materialEspecial1": "",
+      "encanto1": "",
+      "encanto2": "",
+      "encanto3": "",
+      "enableAutoUpgrades": true
+    },
+    "rolls": [],
+    "equipado": false,
+    "equipado2": {
+      "slot": 0,
+      "type": "hand"
+    },
+    "armadura": {
+      "maxAtr": 0,
+      "penalidade": -1,
+      "value": 1
+    },
+    "tipo": "escudo"
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1796616504366,
+    "modifiedTime": 1796616504366,
+    "lastModifiedBy": "CGMPYloEt6UXIelD",
+    "compendiumSource": "Compendium.t20-extras.equipamentos-extras.Item.Nydu6Gz4HzlTzip1",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "teste",
+      "uuid": "Item.Nydu6Gz4HzlTzip1",
+      "coreVersion": "14.371",
+      "systemId": "tormenta20",
+      "systemVersion": "1.6.7"
+    }
+  }
+}

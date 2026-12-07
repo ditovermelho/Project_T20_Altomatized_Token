@@ -1,0 +1,265 @@
+{
+  "folder": "s5g0it69A0WJ1Rit",
+  "name": "Besta de Carga",
+  "type": "poder",
+  "img": "modules/t20-extras/img/Icones/Parceiro.webp",
+  "system": {
+    "description": {
+      "value": "<p>Uma criatura capaz de carregar peso, como um boi, burro ou mula.</p><ul><li><p><strong>Iniciante</strong>: pode carregar 10 espaços de itens. </p></li><li><p><strong>Veterano</strong>: pode carregar 15 espaços. </p></li><li><p><strong>Mestre</strong>: pode carregar 20 espaços de itens.</p></li></ul>",
+      "unidentified": ""
+    },
+    "source": "Ameacas de Arton, p416",
+    "origin": "",
+    "tags": [],
+    "rolltags": [],
+    "automationtags": [],
+    "chatFlavor": "",
+    "chatGif": "",
+    "ativacao": {
+      "custo": 0,
+      "condicao": "",
+      "execucao": "passive",
+      "qtd": "",
+      "special": ""
+    },
+    "duracao": {
+      "units": "inst",
+      "value": 0,
+      "special": ""
+    },
+    "range": {
+      "units": "",
+      "value": 0
+    },
+    "alcance": "none",
+    "area": "",
+    "efeito": "",
+    "resistencia": {
+      "txt": "",
+      "pericia": "",
+      "atributo": "",
+      "bonus": 0
+    },
+    "rolls": [],
+    "tipo": "geral",
+    "subtipo": "Parceiros"
+  },
+  "effects": [
+    {
+      "name": "Besta de Carga Iniciante",
+      "img": "modules/t20-extras/img/Icones/Parceiro.webp",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "system": {
+        "onuse": false,
+        "changes": [
+          {
+            "key": "system.attributes.carga.bonus",
+            "type": "add",
+            "value": 10,
+            "phase": "initial",
+            "priority": null
+          }
+        ],
+        "identifier": "",
+        "targets": [],
+        "status": null,
+        "abilityUse": {
+          "description": "",
+          "automatic": false,
+          "aumenta": false,
+          "custo": null,
+          "names": [],
+          "types": []
+        },
+        "aura": {
+          "isAura": false,
+          "range": 0
+        },
+        "upgrade": {
+          "type": null,
+          "itemType": []
+        }
+      },
+      "duration": {
+        "units": "seconds",
+        "expiry": null,
+        "value": null,
+        "expired": false
+      },
+      "disabled": false,
+      "_id": "7wuRGESApvnxnAOi",
+      "type": "base",
+      "start": null,
+      "description": "",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "tormenta20",
+        "systemVersion": "1.6.7",
+        "createdTime": 1796662971620,
+        "modifiedTime": 1796662971620,
+        "lastModifiedBy": "CGMPYloEt6UXIelD",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "name": "Besta de Carga Veterano",
+      "img": "modules/t20-extras/img/Icones/Parceiro.webp",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "system": {
+        "onuse": false,
+        "changes": [
+          {
+            "key": "system.attributes.carga.bonus",
+            "type": "add",
+            "value": 5,
+            "phase": "initial",
+            "priority": null
+          }
+        ],
+        "identifier": "",
+        "targets": [],
+        "status": null,
+        "abilityUse": {
+          "description": "",
+          "automatic": false,
+          "aumenta": false,
+          "custo": null,
+          "names": [],
+          "types": []
+        },
+        "aura": {
+          "isAura": false,
+          "range": 0
+        },
+        "upgrade": {
+          "type": null,
+          "itemType": []
+        }
+      },
+      "duration": {
+        "units": "seconds",
+        "expiry": null,
+        "value": null,
+        "expired": false
+      },
+      "disabled": true,
+      "_id": "Sb23UQr3tBBb5zVl",
+      "type": "base",
+      "start": null,
+      "description": "",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "tormenta20",
+        "systemVersion": "1.6.7",
+        "createdTime": 1796662971620,
+        "modifiedTime": 1796662971620,
+        "lastModifiedBy": "CGMPYloEt6UXIelD",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "name": "Besta de Carga Mestre",
+      "img": "modules/t20-extras/img/Icones/Parceiro.webp",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "system": {
+        "onuse": false,
+        "changes": [
+          {
+            "key": "system.attributes.carga.bonus",
+            "type": "add",
+            "value": 5,
+            "phase": "initial",
+            "priority": null
+          }
+        ],
+        "identifier": "",
+        "targets": [],
+        "status": null,
+        "abilityUse": {
+          "description": "",
+          "automatic": false,
+          "aumenta": false,
+          "custo": null,
+          "names": [],
+          "types": []
+        },
+        "aura": {
+          "isAura": false,
+          "range": 0
+        },
+        "upgrade": {
+          "type": null,
+          "itemType": []
+        }
+      },
+      "duration": {
+        "units": "seconds",
+        "expiry": null,
+        "value": null,
+        "expired": false
+      },
+      "disabled": true,
+      "_id": "hQ42lMktaLyglnsg",
+      "type": "base",
+      "start": null,
+      "description": "",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "tormenta20",
+        "systemVersion": "1.6.7",
+        "createdTime": 1796662971620,
+        "modifiedTime": 1796662971620,
+        "lastModifiedBy": "CGMPYloEt6UXIelD",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1796662971620,
+    "modifiedTime": 1796662971620,
+    "lastModifiedBy": "CGMPYloEt6UXIelD",
+    "compendiumSource": "Compendium.t20-extras.parceiros-extras.Item.XXS8wAWpTlisCAwo",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "teste",
+      "uuid": "Item.XXS8wAWpTlisCAwo",
+      "coreVersion": "14.371",
+      "systemId": "tormenta20",
+      "systemVersion": "1.6.7"
+    }
+  }
+}

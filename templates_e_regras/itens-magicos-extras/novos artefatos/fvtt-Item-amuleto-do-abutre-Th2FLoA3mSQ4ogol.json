@@ -1,0 +1,220 @@
+{
+  "folder": "MGOMQJEzAEgxbQyv",
+  "name": "Amuleto do Abutre",
+  "type": "equipamento",
+  "img": "modules/t20-extras/img/Icones/Amuleto%20do%20Abutre.webp",
+  "system": {
+    "description": {
+      "value": "<p>Este pingente de ouro em formato de abutre é um poderoso amuleto arcano, cuja origem sombria é cercada de mistério. Sabe-se que ele surgiu na mesma época em que Ferren Asloth realizou seu famigerado ritual e que é um dos mais poderosos itens do Arquilich Ferren Asloth. Capaz de conceder habilidades arcanas incríveis fornece ao usuário +50 PM (somente após um dia de uso), aumenta em +5 a CD para resistir a suas magias arcanas e permite utilizar a habilidade Conhecimento Sequestrado (CD Int, veja Ameacas de Arton, p. 294).</p><p>Tamanho poder, entretanto, não passa de uma armadilha. Em sua obsessão pela vida eterna, Ferren aprisionou uma pequena parte de sua essência neste amuleto, fazendo com que ele funcione como um segundo filactério. No início de cada dia em que estiver usando o amuleto, o portador deve fazer um teste de Vontade (CD 20 + 1 por dia adicional). Se falhar, começa a ter pensamentos cruéis, que o incentivam a buscar mais poder a qualquer custo. Se falhar uma segunda vez, torna-se dependente do amuleto e não consegue mais removê-lo por vontade própria (e fica agressivo caso outra pessoa tente fazê-lo). Por fim, se falhar uma terceira vez, sua alma é destruída. Quando isso acontecer, se Ferren estiver destruído, o fragmento de sua alma armazenado no amuleto se apossa do corpo do portador, trazendo o Arquilich de volta à existência. O portador passa automaticamente no teste de Vontade sempre que tiver matado um conjurador arcano no dia anterior.</p>",
+      "unidentified": ""
+    },
+    "source": "Ameacas de Arton, p403",
+    "origin": "",
+    "tags": [],
+    "rolltags": [],
+    "automationtags": [],
+    "chatFlavor": "",
+    "chatGif": "",
+    "carregado": true,
+    "espacos": 1,
+    "peso": 0,
+    "qtd": 1,
+    "preco": 0,
+    "pv": {
+      "value": 0,
+      "max": 0
+    },
+    "rd": 0,
+    "ativacao": {
+      "custo": 0,
+      "condicao": "",
+      "execucao": "passive",
+      "qtd": "",
+      "special": ""
+    },
+    "upgrades": {
+      "itemType": [],
+      "improvement": [],
+      "material": [],
+      "enchantment": [],
+      "curse": [],
+      "innovation": [],
+      "melhoria1": "",
+      "melhoria2": "",
+      "melhoria3": "",
+      "melhoria4": "",
+      "materialEspecial1": "",
+      "encanto1": "",
+      "encanto2": "",
+      "encanto3": "",
+      "enableAutoUpgrades": true
+    },
+    "rolls": [],
+    "equipado": false,
+    "equipado2": {
+      "slot": 0,
+      "type": "body"
+    },
+    "armadura": {
+      "maxAtr": 0,
+      "penalidade": 0,
+      "value": 0
+    },
+    "tipo": "acessorio"
+  },
+  "effects": [
+    {
+      "name": "Amuleto do Abutre",
+      "img": "modules/t20-extras/img/Icones/Amuleto%20do%20Abutre.webp",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "system": {
+        "onuse": false,
+        "changes": [
+          {
+            "key": "system.attributes.pm.bonus.total",
+            "type": "add",
+            "value": 50,
+            "phase": "initial",
+            "priority": null
+          }
+        ],
+        "identifier": "",
+        "targets": [],
+        "status": null,
+        "abilityUse": {
+          "description": "",
+          "automatic": false,
+          "aumenta": false,
+          "custo": null,
+          "names": [],
+          "types": []
+        },
+        "aura": {
+          "isAura": false,
+          "range": 0
+        },
+        "upgrade": {
+          "type": null,
+          "itemType": []
+        }
+      },
+      "duration": {
+        "units": "seconds",
+        "expiry": null,
+        "value": null,
+        "expired": false
+      },
+      "disabled": false,
+      "_id": "4rhtGGcAfMyhY1Rh",
+      "type": "base",
+      "start": null,
+      "description": "",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "tormenta20",
+        "systemVersion": "1.6.7",
+        "createdTime": 1796616608127,
+        "modifiedTime": 1796616608127,
+        "lastModifiedBy": "CGMPYloEt6UXIelD",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "name": "Amuleto do Abutre",
+      "img": "icons/svg/upgrade.svg",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "system": {
+        "onuse": true,
+        "changes": [
+          {
+            "key": "cd",
+            "type": "add",
+            "value": 5,
+            "phase": "initial",
+            "priority": null
+          }
+        ],
+        "identifier": "",
+        "targets": [],
+        "status": null,
+        "abilityUse": {
+          "description": "",
+          "automatic": true,
+          "aumenta": false,
+          "custo": null,
+          "names": [],
+          "types": [
+            "spell"
+          ]
+        },
+        "aura": {
+          "isAura": false,
+          "range": 0
+        },
+        "upgrade": {
+          "type": null,
+          "itemType": []
+        }
+      },
+      "duration": {
+        "units": "seconds",
+        "expiry": null,
+        "value": null,
+        "expired": false
+      },
+      "disabled": true,
+      "_id": "rlO1BZGLiCusGApO",
+      "type": "base",
+      "start": null,
+      "description": "<p>aumenta em +5 a CD</p>",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "tormenta20",
+        "systemVersion": "1.6.7",
+        "createdTime": 1796616608127,
+        "modifiedTime": 1796616608127,
+        "lastModifiedBy": "CGMPYloEt6UXIelD",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1796616608127,
+    "modifiedTime": 1796616608127,
+    "lastModifiedBy": "CGMPYloEt6UXIelD",
+    "compendiumSource": "Compendium.t20-extras.itens-magicos-extras.Item.Th2FLoA3mSQ4ogol",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "teste",
+      "uuid": "Item.Th2FLoA3mSQ4ogol",
+      "coreVersion": "14.371",
+      "systemId": "tormenta20",
+      "systemVersion": "1.6.7"
+    }
+  }
+}

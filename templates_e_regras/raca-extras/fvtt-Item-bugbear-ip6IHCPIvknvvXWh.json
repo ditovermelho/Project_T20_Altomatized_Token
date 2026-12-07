@@ -1,0 +1,72 @@
+{
+  "folder": "XclVTa0u0Hj7ONTZ",
+  "name": "Bugbear",
+  "type": "race",
+  "img": "modules/t20-extras/img/Icones/Bugbear.webp",
+  "system": {
+    "description": {
+      "value": "",
+      "unidentified": ""
+    },
+    "source": "",
+    "origin": "",
+    "tags": [],
+    "rolltags": [],
+    "automationtags": [],
+    "chatFlavor": "",
+    "chatGif": "",
+    "grants": [
+      {
+        "title": "",
+        "desc": "",
+        "type": "multi",
+        "choices": [
+          {
+            "uuid": "Compendium.t20-extras.poderes-extras.Item.Zzj6NsVTcZ3n3DF2"
+          },
+          {
+            "uuid": "Compendium.t20-extras.poderes-extras.Item.LY1d5GQoKCWn0QsK"
+          },
+          {
+            "uuid": "Compendium.t20-extras.poderes-extras.Item.KkvRF1LU8GOYqZYW"
+          }
+        ]
+      }
+    ],
+    "skills": [],
+    "atributos": {
+      "for": 2,
+      "des": 1,
+      "con": 0,
+      "int": 0,
+      "sab": 0,
+      "car": -1
+    },
+    "atributosDinamicos": {
+      "value": [],
+      "description": "+1 em Três Atributos Diferentes"
+    }
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1796663705431,
+    "modifiedTime": 1796663705431,
+    "lastModifiedBy": "CGMPYloEt6UXIelD",
+    "compendiumSource": "Compendium.t20-extras.raca-extras.Item.ip6IHCPIvknvvXWh",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "teste",
+      "uuid": "Item.ip6IHCPIvknvvXWh",
+      "coreVersion": "14.371",
+      "systemId": "tormenta20",
+      "systemVersion": "1.6.7"
+    }
+  }
+}

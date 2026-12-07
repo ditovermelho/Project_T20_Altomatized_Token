@@ -1,0 +1,50 @@
+{
+  "name": "Frade",
+  "type": "classe",
+  "img": "modules/t20-extras/img/Icones/frade.webp",
+  "system": {
+    "description": {
+      "value": "",
+      "unidentified": ""
+    },
+    "source": "",
+    "origin": "",
+    "tags": [],
+    "rolltags": [],
+    "automationtags": [],
+    "chatFlavor": "",
+    "chatGif": "",
+    "rolls": [],
+    "pericias": {
+      "inatas": "Religião (Sab) e Vontade (Sab), mais 4 a sua escolha entre Adestramento (Car), Atuação (Car), Conhecimento (Int), Cura (Sab), Diplomacia (Car), Fortitude (Con), Guerra (Int), Iniciativa (Des), Intimidação (Car), Intuição (Sab), Investigação (Int), Misticismo (Int), Ofício (Int), Percepção (Sab) e Nobreza (Int).",
+      "numero": 4
+    },
+    "niveis": 1,
+    "pvPorNivel": 3,
+    "pmPorNivel": 6,
+    "inicial": false
+  },
+  "effects": [],
+  "folder": "32a0YEKZ7gqbBFQ3",
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": "Compendium.t20-extras.classe-extras.Item.tJDHiBWKSJ3z787m",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "teste",
+      "uuid": "Item.tJDHiBWKSJ3z787m",
+      "coreVersion": "14.371",
+      "systemId": "tormenta20",
+      "systemVersion": "1.6.7"
+    },
+    "coreVersion": "14.371",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1796616373606,
+    "modifiedTime": 1796616373606,
+    "lastModifiedBy": "CGMPYloEt6UXIelD"
+  }
+}

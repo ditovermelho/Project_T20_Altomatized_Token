@@ -1,0 +1,135 @@
+{
+  "folder": "SQtZLHjbU9FKdYfg",
+  "name": "Aquin’ne",
+  "type": "poder",
+  "img": "modules/t20-extras/img/Icones/Aquin%E2%80%99ne.webp",
+  "system": {
+    "description": {
+      "value": "<p>Um aquin’ne familiar concede deslocamento de natação 9m e permite lançar magias e respirar debaixo d’água.</p>",
+      "unidentified": ""
+    },
+    "source": "Ameacas de Arton, p89",
+    "origin": "",
+    "tags": [],
+    "rolltags": [],
+    "automationtags": [],
+    "chatFlavor": "",
+    "chatGif": "",
+    "ativacao": {
+      "custo": 0,
+      "condicao": "",
+      "execucao": "passive",
+      "qtd": "",
+      "special": ""
+    },
+    "duracao": {
+      "units": "inst",
+      "value": 0,
+      "special": ""
+    },
+    "range": {
+      "units": "",
+      "value": 0
+    },
+    "alcance": "none",
+    "area": "",
+    "efeito": "",
+    "resistencia": {
+      "txt": "",
+      "pericia": "",
+      "atributo": "",
+      "bonus": 0
+    },
+    "rolls": [],
+    "tipo": "geral",
+    "subtipo": "Familiar"
+  },
+  "effects": [
+    {
+      "name": "Aquin’ne",
+      "img": "modules/t20-extras/img/Icones/Aquin%E2%80%99ne.webp",
+      "origin": null,
+      "tint": "#ffffff",
+      "transfer": true,
+      "system": {
+        "onuse": false,
+        "changes": [
+          {
+            "key": "system.attributes.movement.swim.base",
+            "type": "add",
+            "value": 9,
+            "phase": "initial",
+            "priority": null
+          }
+        ],
+        "identifier": "",
+        "targets": [],
+        "status": null,
+        "abilityUse": {
+          "description": "",
+          "automatic": false,
+          "aumenta": false,
+          "custo": null,
+          "names": [],
+          "types": []
+        },
+        "aura": {
+          "isAura": false,
+          "range": 0
+        },
+        "upgrade": {
+          "type": null,
+          "itemType": []
+        }
+      },
+      "duration": {
+        "units": "seconds",
+        "expiry": null,
+        "value": null,
+        "expired": false
+      },
+      "disabled": false,
+      "_id": "wgiDLzastCTmF6nx",
+      "type": "base",
+      "start": null,
+      "description": "",
+      "statuses": [],
+      "showIcon": 1,
+      "folder": null,
+      "sort": 0,
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "tormenta20",
+        "systemVersion": "1.6.7",
+        "createdTime": 1796662980584,
+        "modifiedTime": 1796662980584,
+        "lastModifiedBy": "CGMPYloEt6UXIelD",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1796662980584,
+    "modifiedTime": 1796662980584,
+    "lastModifiedBy": "CGMPYloEt6UXIelD",
+    "compendiumSource": "Compendium.t20-extras.parceiros-extras.Item.usc1eM8FXLKU6JY1",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "teste",
+      "uuid": "Item.usc1eM8FXLKU6JY1",
+      "coreVersion": "14.371",
+      "systemId": "tormenta20",
+      "systemVersion": "1.6.7"
+    }
+  }
+}

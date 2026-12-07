@@ -1,0 +1,43 @@
+{
+  "folder": "EB1fy6GXbz8LahWz",
+  "name": "Armadura Decorativa",
+  "type": "mobilia",
+  "img": "modules/t20-extras/img/Icones/Armadura%20Decorativa.webp",
+  "system": {
+    "description": {
+      "value": "<p>Montada em um suporte, esta armadura é um lembrete dos perigos lá fora.</p><p>Os residentes recebem +1 na Defesa. </p>",
+      "unidentified": ""
+    },
+    "source": "Herois de Arton, p250",
+    "origin": "",
+    "tags": [],
+    "rolltags": [],
+    "automationtags": [],
+    "chatFlavor": "",
+    "chatGif": "",
+    "preco": 2000,
+    "residentes": true
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": "Compendium.t20-extras.equipamentos-extras.Item.OZjOnnjV3mHdanhe",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "teste",
+      "uuid": "Item.OZjOnnjV3mHdanhe",
+      "coreVersion": "14.371",
+      "systemId": "tormenta20",
+      "systemVersion": "1.6.7"
+    },
+    "coreVersion": "14.371",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1796662166975,
+    "modifiedTime": 1796662166975,
+    "lastModifiedBy": "CGMPYloEt6UXIelD"
+  }
+}

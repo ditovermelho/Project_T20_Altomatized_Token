@@ -1,0 +1,69 @@
+{
+  "folder": "Rtc0f9uosYGIkPQe",
+  "name": "Bando Duyshidakk",
+  "type": "poder",
+  "img": "modules/t20-extras/img/Icones/Bando%20Duyshidakk.webp",
+  "system": {
+    "description": {
+      "value": "<p>Um grupo de combatentes duyshidakk.</p><p><strong>Iniciante</strong>: cinco duyshidakk (deslocamento 9m, Defesa 15, dano 1d6+1 de corte cada). T$ 90.</p><p><strong>Veterano</strong>: o grupo aumenta para seis duyshidakk infantes. T$ 300.</p><p><strong>Mestre</strong>: o grupo aumenta para sete duyshidakk e o dano deles se torna 2d4+2.</p>",
+      "unidentified": ""
+    },
+    "source": "Herois de Arton, p241",
+    "origin": "",
+    "tags": [],
+    "rolltags": [],
+    "automationtags": [],
+    "chatFlavor": "",
+    "chatGif": "",
+    "ativacao": {
+      "custo": 0,
+      "condicao": "",
+      "execucao": "passive",
+      "qtd": "",
+      "special": ""
+    },
+    "duracao": {
+      "units": "inst",
+      "value": 0,
+      "special": ""
+    },
+    "range": {
+      "units": "",
+      "value": 0
+    },
+    "alcance": "none",
+    "area": "",
+    "efeito": "",
+    "resistencia": {
+      "txt": "",
+      "pericia": "",
+      "atributo": "",
+      "bonus": 0
+    },
+    "rolls": [],
+    "tipo": "geral",
+    "subtipo": "Capangas"
+  },
+  "effects": [],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": "Compendium.t20-extras.parceiros-extras.Item.wjTUsNJkEyNHfj9r",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "teste",
+      "uuid": "Item.wjTUsNJkEyNHfj9r",
+      "coreVersion": "14.371",
+      "systemId": "tormenta20",
+      "systemVersion": "1.6.7"
+    },
+    "coreVersion": "14.371",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1796663096664,
+    "modifiedTime": 1796663096664,
+    "lastModifiedBy": "CGMPYloEt6UXIelD"
+  }
+}

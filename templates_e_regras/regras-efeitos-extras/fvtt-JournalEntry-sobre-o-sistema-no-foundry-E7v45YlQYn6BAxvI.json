@@ -1,0 +1,74 @@
+{
+  "name": "Sobre O Sistema No Foundry",
+  "flags": {
+    "monks-enhanced-journal": {
+      "pagetype": "text",
+      "img": "modules/monks-enhanced-journal/assets/text.png"
+    }
+  },
+  "pages": [
+    {
+      "type": "text",
+      "name": "Sobre O Sistema No Foundry",
+      "_id": "FkPbtY6xCaT4u5cA",
+      "system": {},
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "image": {},
+      "text": {
+        "format": 1,
+        "content": "<p>Variaveis de ambiente para os status: @for @des @con @int @sab @car</p><p>Variaveis de ambiente para nivel: @nivel @nivel/2</p><p>Para fazer um habilicade colicar area &lt;valor&gt;m de raio</p><hr><p>system.modificadores.pericias.geral</p><p>system.modificadores.pericias.atr.for</p><p>system.modificadores.pericias.atr.des</p><p>system.modificadores.pericias.atr.con</p><p>system.modificadores.pericias.atr.int</p><p>system.modificadores.pericias.atr.sab</p><p>system.modificadores.pericias.atr.car</p><p></p><p>Para interagir com pericias use a forma que qual estão escritas abaixo:</p><p>Acrobacia; Adestramento; Atletismo; Atuação; Cavalgar; Cura; Conhecimento; Diplomacia; Enganação; Fortitude; Furtividade; Guerra; Iniciativa; Intimidação; Intuição; Investigação; Jogatina; Ladinagem; Luta; Misticismo; Nobreza; Ofício: Alfaiate; Ofício: Armeiro; Ofício: Artesão; Ofício: Alquimista; Ofício: Engenhoqueiro; Ofício Cozinheiro; Percepção; Pilotagem; Pontaria; Reflexos; Religião; Sobrevivência; Vontade;</p><hr><p>teste de resistência: Fortitude;Reflexos;Vontade;</p><p>system.modificadores.pericias.resistencia</p><hr><p>teste de perícia baseada em Força: Atletismo;Luta;</p><hr><p>teste de perícia baseada em Destreza: Acrobacia;Cavalgar;Furtividade;Iniciativa;Ladinagem;Pilotagem;Pontaria;Reflexos;</p><hr><p>teste de perícia baseada em Constituição: Fortitude;</p><hr><p>teste de perícia baseada em Inteligencia: Conhecimento;Guerra;Investigação;Misticismo;Nobreza;Ofício: Alfaiate;Ofício: Armeiro;Ofício: Artesão;Ofício: Alquimista;Ofício: Engenhoqueiro;Ofício Cozinheiro;</p><hr><p>teste de perícia baseada em Sabedoria: Cura;Intuição;Percepção;Religião;Sobrevivência;Vontade;</p><hr><p>teste de perícia baseada em Carisma: Adestramento;Atuação;Diplomacia;Enganação;Intimidação;Jogatina;</p><hr><p>Variaveis de ambiente para interagir:</p><p>ataque; dano; passos (custom; 1;2;3); criticoM; criticoX;</p><p>pericias; roll;</p><p>custo;</p><p>cd;</p><p><span style=\"color:rgb(239, 230, 216);font-family:Signika, 'Palatino Linotype', sans-serif;font-size:14px;font-style:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-weight:400;letter-spacing:normal;orphans:2;text-align:start;text-indent:0px;text-transform:none;widows:2;word-spacing:0px;-webkit-text-stroke-width:0px;white-space:normal;background-color:rgba(11, 10, 19, 0.9);text-decoration-thickness:initial;text-decoration-style:initial;text-decoration-color:initial;float:none;display:inline !important\">resistencia; </span>Fortitude evita; <span style=\"color:rgb(239, 230, 216);font-family:Signika, 'Palatino Linotype', sans-serif;font-size:14px;font-style:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-weight:400;letter-spacing:normal;orphans:2;text-align:start;text-indent:0px;text-transform:none;widows:2;word-spacing:0px;-webkit-text-stroke-width:0px;white-space:normal;background-color:rgba(11, 10, 19, 0.9);text-decoration-thickness:initial;text-decoration-style:initial;text-decoration-color:initial;float:none;display:inline !important\">Vontade evita; </span>Reflexos evita; Fortitudereduz à metade e evita a condição; <span style=\"color:rgb(239, 230, 216);font-family:Signika, 'Palatino Linotype', sans-serif;font-size:14px;font-style:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-weight:400;letter-spacing:normal;orphans:2;text-align:start;text-indent:0px;text-transform:none;widows:2;word-spacing:0px;-webkit-text-stroke-width:0px;white-space:normal;background-color:rgba(11, 10, 19, 0.9);text-decoration-thickness:initial;text-decoration-style:initial;text-decoration-color:initial;float:none;display:inline !important\">Vontade </span>reduz à metade e evita a condição; Reflexos reduz à metade e evita a condição;</p><p>alcance; toque; pessoal; curto; médio; longo;</p><p>execucao; livre; padrão; movimento; completa; reação;</p><p>alvo; 1 criatura; criaturas escolhidas;</p><p>area; círculo/esfera/cone/linha m de raio;</p><p><span style=\"color:rgb(239, 230, 216);font-family:Signika, 'Palatino Linotype', sans-serif;font-size:14px;font-style:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-weight:400;letter-spacing:normal;orphans:2;text-align:start;text-indent:0px;text-transform:none;widows:2;word-spacing:0px;-webkit-text-stroke-width:0px;white-space:normal;background-color:rgba(11, 10, 19, 0.9);text-decoration-thickness:initial;text-decoration-style:initial;text-decoration-color:initial;float:none;display:inline !important\">duracao; </span>1 rodada; cena;</p><p>tamanho; min; peq; med; gra; eno; col;</p><p>system.tracos.tamanho min; peq; med; gra; eno; col;</p><p>condicao;</p><p></p><p>system.attributes.pv.bonus.total</p><p>system.attributes.pv.bonus.nivel</p><p></p><p>system.attributes.pm.bonus.total</p><p>system.attributes.pm.bonus.nivel</p><p>system.attributes.pm.bonus.nivelImpar</p><p>system.attributes.pm.bonus.nivelPar</p><p></p><p>system.attributes.movement.walk.base</p><p><span style=\"color:rgb(239, 230, 216);font-family:Signika, ui-sans-serif, sans-serif;font-size:14px;font-style:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-weight:400;letter-spacing:normal;orphans:2;text-align:start;text-indent:0px;text-transform:none;widows:2;word-spacing:0px;-webkit-text-stroke-width:0px;white-space:normal;background-color:rgba(11, 10, 19, 0.9);text-decoration-thickness:initial;text-decoration-style:initial;text-decoration-color:initial;display:inline !important;float:none\">system.attributes.movement.fly.base</span></p><p>system.attributes.movement.swim.base</p><p>system.attributes.movement.climb.base</p><p>system.attributes.movement.burrow.base</p><p>system.attributes.movement.jump.base</p><p></p><p>system.modificadores.dano.cac; system.modificadores.dano.ad; system.modificadores.dano.mag</p><p>system.tracos.resistencias.fogo.bonus</p><p>system.tracos.resistencias.frio.bonus</p><p>system.tracos.resistencias.acido.bonus</p><p>system.tracos.resistencias.corte.bonus</p><p>system.tracos.resistencias.perfuracao.bonus</p><p>system.attributes.defesa.pda</p><p>system.attributes.sentidos.value; system.tracos.ic.value</p><p>system.attributes.carga.bonus</p><hr><p>Armas: Adaga;Azagaia;Clava;Funda;Lança;Machadinha;Tacape</p>"
+      },
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "category": null,
+      "sort": 0,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {
+        "monks-enhanced-journal": {
+          "appendix": false
+        }
+      },
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.371",
+        "systemId": "tormenta20",
+        "systemVersion": "1.6.7",
+        "createdTime": 1796663761489,
+        "modifiedTime": 1796663761489,
+        "lastModifiedBy": "CGMPYloEt6UXIelD"
+      }
+    }
+  ],
+  "folder": null,
+  "categories": [],
+  "ownership": {
+    "default": 0
+  },
+  "_stats": {
+    "compendiumSource": "Compendium.t20-extras.regras-efeitos-extras.JournalEntry.E7v45YlQYn6BAxvI",
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "teste",
+      "uuid": "JournalEntry.E7v45YlQYn6BAxvI",
+      "coreVersion": "14.371",
+      "systemId": "tormenta20",
+      "systemVersion": "1.6.7"
+    },
+    "coreVersion": "14.371",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1796663761489,
+    "modifiedTime": 1796663761489,
+    "lastModifiedBy": "CGMPYloEt6UXIelD"
+  }
+}
