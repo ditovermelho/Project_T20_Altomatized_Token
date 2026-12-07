@@ -1,0 +1,7134 @@
+{
+  "pasta_base": "D:\\Documents\\Project_T20_Altomatized_Token\\templates_e_regras\\templates",
+  "total_arquivos": 207,
+  "erros_leitura": [],
+  "tipos_de_item": {
+    "npc": 1,
+    "classe": 1,
+    "simple": 3,
+    "equipamento": 14,
+    "arma": 6,
+    "comodo": 1,
+    "consumivel": 4,
+    "tesouro": 1,
+    "mobilia": 1,
+    "magia": 3,
+    "base": 127,
+    "ActiveEffect": 27,
+    "poder": 17,
+    "race": 1
+  },
+  "keys_active_effects": {
+    "alvo": {
+      "ocorrencias": 1,
+      "exemplos": [
+        {
+          "item": "Discrição",
+          "type": "override",
+          "value": "1 criatura"
+        }
+      ]
+    },
+    "area": {
+      "ocorrencias": 2,
+      "exemplos": [
+        {
+          "item": "Escudo da Ira Vulcânica",
+          "type": "override",
+          "value": "Cone de 12m"
+        },
+        {
+          "item": "CONTROLAR AR",
+          "type": "override",
+          "value": "cone de 4,5m"
+        }
+      ]
+    },
+    "ataque": {
+      "ocorrencias": 2,
+      "exemplos": [
+        {
+          "item": "Adaga da Bruma",
+          "type": "add",
+          "value": 2
+        },
+        {
+          "item": "Chifre de Unicórnio",
+          "type": "add",
+          "value": 2
+        }
+      ]
+    },
+    "cd": {
+      "ocorrencias": 3,
+      "exemplos": [
+        {
+          "item": "Cajado das Marés",
+          "type": "add",
+          "value": 1
+        },
+        {
+          "item": "Amuleto do Abutre",
+          "type": "add",
+          "value": 5
+        },
+        {
+          "item": "📜Cabeça nas Nuvens",
+          "type": "add",
+          "value": 1
+        }
+      ]
+    },
+    "dano": {
+      "ocorrencias": 5,
+      "exemplos": [
+        {
+          "item": "Adaga da Bruma",
+          "type": "add",
+          "value": 2
+        },
+        {
+          "item": "Coroa de Flores",
+          "type": "add",
+          "value": 1
+        },
+        {
+          "item": "Chifre de Unicórnio",
+          "type": "add",
+          "value": 2
+        }
+      ]
+    },
+    "execucao": {
+      "ocorrencias": 3,
+      "exemplos": [
+        {
+          "item": "Escudo da Ira Vulcânica",
+          "type": "override",
+          "value": "movimento"
+        },
+        {
+          "item": "Cajado das Marés",
+          "type": "override",
+          "value": "movimento"
+        },
+        {
+          "item": "Açoite Flamejante",
+          "type": "override",
+          "value": "movimento"
+        }
+      ]
+    },
+    "pericias": {
+      "ocorrencias": 1,
+      "exemplos": [
+        {
+          "item": "Algravia",
+          "type": "add",
+          "value": 1
+        }
+      ]
+    },
+    "resistencia": {
+      "ocorrencias": 1,
+      "exemplos": [
+        {
+          "item": "Cajado das Marés",
+          "type": "override",
+          "value": "Reflexos evita"
+        }
+      ]
+    },
+    "system.atributos.sab.bonus": {
+      "ocorrencias": 1,
+      "exemplos": [
+        {
+          "item": "Coroa de Flores",
+          "type": "add",
+          "value": 1
+        }
+      ]
+    },
+    "system.attributes.carga.bonus": {
+      "ocorrencias": 5,
+      "exemplos": [
+        {
+          "item": "Besta de Carga",
+          "type": "add",
+          "value": 10
+        },
+        {
+          "item": "Besta de Carga",
+          "type": "add",
+          "value": 5
+        },
+        {
+          "item": "Besta de Carga",
+          "type": "add",
+          "value": 5
+        }
+      ]
+    },
+    "system.attributes.cd": {
+      "ocorrencias": 1,
+      "exemplos": [
+        {
+          "item": "📜Cabeça nas Nuvens",
+          "type": "add",
+          "value": 1
+        }
+      ]
+    },
+    "system.attributes.defesa.bonus": {
+      "ocorrencias": 4,
+      "exemplos": [
+        {
+          "item": "Armadura das Sombras Profundas",
+          "type": "add",
+          "value": 2
+        },
+        {
+          "item": "Escudo da Ira Vulcânica",
+          "type": "add",
+          "value": 2
+        },
+        {
+          "item": "Escudo da Ira Vulcânica",
+          "type": "add",
+          "value": 2
+        }
+      ]
+    },
+    "system.attributes.defesa.pda": {
+      "ocorrencias": 1,
+      "exemplos": [
+        {
+          "item": "Armadura das Sombras Profundas",
+          "type": "add",
+          "value": -2
+        }
+      ]
+    },
+    "system.attributes.movement.swim.base": {
+      "ocorrencias": 2,
+      "exemplos": [
+        {
+          "item": "Cajado das Marés",
+          "type": "add",
+          "value": 9
+        },
+        {
+          "item": "Aquin’ne",
+          "type": "add",
+          "value": 9
+        }
+      ]
+    },
+    "system.attributes.movement.walk.base": {
+      "ocorrencias": 2,
+      "exemplos": [
+        {
+          "item": "Tumarkhân",
+          "type": "override",
+          "value": 12
+        },
+        {
+          "item": "Tumarkhân",
+          "type": "override",
+          "value": 12
+        }
+      ]
+    },
+    "system.attributes.pm.bonus.total": {
+      "ocorrencias": 1,
+      "exemplos": [
+        {
+          "item": "Amuleto do Abutre",
+          "type": "add",
+          "value": 50
+        }
+      ]
+    },
+    "system.modificadores.pericias.geral": {
+      "ocorrencias": 1,
+      "exemplos": [
+        {
+          "item": "📜Cabeça nas Nuvens",
+          "type": "add",
+          "value": 1
+        }
+      ]
+    },
+    "system.pericias.furt.bonus": {
+      "ocorrencias": 1,
+      "exemplos": [
+        {
+          "item": "Impulsivo",
+          "type": "add",
+          "value": -5
+        }
+      ]
+    },
+    "system.pericias.inti.outros": {
+      "ocorrencias": 1,
+      "exemplos": [
+        {
+          "item": "Armadura de Ossos",
+          "type": "add",
+          "value": 1
+        }
+      ]
+    },
+    "system.pericias.inve.bonus": {
+      "ocorrencias": 1,
+      "exemplos": [
+        {
+          "item": "Impulsivo",
+          "type": "add",
+          "value": -5
+        }
+      ]
+    },
+    "system.pericias.luta.outros": {
+      "ocorrencias": 1,
+      "exemplos": [
+        {
+          "item": "CONTROLAR AR",
+          "type": "add",
+          "value": -2
+        }
+      ]
+    },
+    "system.pericias.pont.outros": {
+      "ocorrencias": 1,
+      "exemplos": [
+        {
+          "item": "CONTROLAR AR",
+          "type": "add",
+          "value": -2
+        }
+      ]
+    },
+    "system.tracos.resistencias.dano.bonus": {
+      "ocorrencias": 1,
+      "exemplos": [
+        {
+          "item": "Barcaça",
+          "type": "add",
+          "value": 5
+        }
+      ]
+    },
+    "system.tracos.resistencias.fogo.bonus": {
+      "ocorrencias": 1,
+      "exemplos": [
+        {
+          "item": "Escudo da Ira Vulcânica",
+          "type": "add",
+          "value": 10
+        }
+      ]
+    },
+    "system.tracos.resistencias.luz.bonus": {
+      "ocorrencias": 1,
+      "exemplos": [
+        {
+          "item": "Armadura das Sombras Profundas",
+          "type": "add",
+          "value": 10
+        }
+      ]
+    }
+  },
+  "imagens_referenciadas": [
+    {
+      "arquivo": "ameacas-extras\\fvtt-Actor-aucharai-OHDBzRGoYXmv4pvD.json",
+      "img": "modules/t20-extras/img/Tokens/Token%20-%20Aucharai.png"
+    },
+    {
+      "arquivo": "classe-extras\\fvtt-Item-frade-tJDHiBWKSJ3z787m.json",
+      "img": "modules/t20-extras/img/Icones/frade.webp"
+    },
+    {
+      "arquivo": "convocacoes-extras\\capangas\\fvtt-Actor-arqueiro-ZyxC7sMPNvKodqxj.json",
+      "img": "modules/t20-extras/img/Icones/token_Arqueiro.png"
+    },
+    {
+      "arquivo": "convocacoes-extras\\fvtt-Actor-espirito-balistico-CXGXkKAZncFkarD4.json",
+      "img": "modules/t20-extras/img/Icones/token_Esp%C3%ADrito%20Bal%C3%ADstico.png"
+    },
+    {
+      "arquivo": "convocacoes-extras\\veiculos\\fvtt-Actor-barcaca-9FLell9m12K4XoFj.json",
+      "img": "modules/t20-extras/img/Icones/Barca%C3%A7a.webp"
+    },
+    {
+      "arquivo": "equipamentos-extras\\armaduras e escudos\\armaduras leves\\fvtt-Item-armadura-de-ossos-S58dzdoozfhYT9K9.json",
+      "img": "modules/t20-extras/img/Icones/Armadura%20de%20ossos.webp"
+    },
+    {
+      "arquivo": "equipamentos-extras\\armaduras e escudos\\armaduras pesadas\\fvtt-Item-armadura-de-quitina-LPZD6Alwnnk8MEqy.json",
+      "img": "modules/t20-extras/img/Icones/Armadura%20de%20quitina.webp"
+    },
+    {
+      "arquivo": "equipamentos-extras\\armaduras e escudos\\escudos\\fvtt-Item-escudo-de-couro-Nydu6Gz4HzlTzip1.json",
+      "img": "modules/t20-extras/img/Icones/Escudo%20de%20couro.webp"
+    },
+    {
+      "arquivo": "equipamentos-extras\\armas\\de fogo\\fvtt-Item-arcabuz-EKG7CKcUSkRxLMBd.json",
+      "img": "modules/t20-extras/img/Icones/Arcabuz.webp"
+    },
+    {
+      "arquivo": "equipamentos-extras\\armas\\exoticas\\fvtt-Item-acoite-finntroll-U3FXQkSGPBTiWbld.json",
+      "img": "modules/t20-extras/img/Icones/A%C3%A7oite%20finntroll.webp"
+    },
+    {
+      "arquivo": "equipamentos-extras\\armas\\marciais\\fvtt-Item-gladio-84yQpZNy4FVuq37p.json",
+      "img": "modules/t20-extras/img/Icones/Gl%C3%A1dio.webp"
+    },
+    {
+      "arquivo": "equipamentos-extras\\armas\\naturais\\fvtt-Item-cascos-vAcoCcglJ0AxmzsZ.json",
+      "img": "modules/t20-extras/img/Icones/Cascos.webp"
+    },
+    {
+      "arquivo": "equipamentos-extras\\armas\\simples\\fvtt-Item-porrete-zSwT6QuW7S1XZWZQ.json",
+      "img": "modules/t20-extras/img/Icones/Porrete.webp"
+    },
+    {
+      "arquivo": "equipamentos-extras\\comodos\\fvtt-Item-adega-mu7G6lE9xikCjb7o.json",
+      "img": "modules/t20-extras/img/Icones/Adega.webp"
+    },
+    {
+      "arquivo": "equipamentos-extras\\itens gerais\\alimentacao\\fvtt-Item-algravia-MprLLQ27nLXV0JX2.json",
+      "img": "modules/t20-extras/img/Icones/Algravia.webp"
+    },
+    {
+      "arquivo": "equipamentos-extras\\itens gerais\\alquimicos catalisadores\\fvtt-Item-corrosivo-mineral-XTFbsvGWBKKWHk6P.json",
+      "img": "modules/t20-extras/img/Icones/Corrosivo%20Mineral.webp"
+    },
+    {
+      "arquivo": "equipamentos-extras\\itens gerais\\alquimicos preparados\\fvtt-Item-balsamo-de-drogadora-OdgenfpZetUNGebZ.json",
+      "img": "modules/t20-extras/img/Icones/B%C3%A1lsamo%20de%20Drogadora.webp"
+    },
+    {
+      "arquivo": "equipamentos-extras\\itens gerais\\alquimicos venenos\\fvtt-Item-esporos-de-cogumelo-yxeu4YdYVxChsw2b.json",
+      "img": "modules/t20-extras/img/Icones/Esporos%20de%20Cogumelo.webp"
+    },
+    {
+      "arquivo": "equipamentos-extras\\itens gerais\\animais\\fvtt-Item-bulette-PiBkGozCrUwqsuLx.json",
+      "img": "modules/t20-extras/img/Icones/Bulette.webp"
+    },
+    {
+      "arquivo": "equipamentos-extras\\itens gerais\\equipamento de aventura\\fvtt-Item-caixa-de-voz-83JWthkNWQ7razzE.json",
+      "img": "modules/t20-extras/img/Icones/Caixa%20de%20Voz.webp"
+    },
+    {
+      "arquivo": "equipamentos-extras\\itens gerais\\esotericos\\fvtt-Item-ankh-solar-L23Q8xOw2kroSrsW.json",
+      "img": "modules/t20-extras/img/Icones/Ankh%20Solar.webp"
+    },
+    {
+      "arquivo": "equipamentos-extras\\itens gerais\\vestuario\\fvtt-Item-garra-feroz-QwdRHbhtFoSMKpwJ.json",
+      "img": "modules/t20-extras/img/Icones/Garra%20Feroz.webp"
+    },
+    {
+      "arquivo": "equipamentos-extras\\itens gerais\\vestuario\\fvtt-Item-manto-do-mantor-5GQQ0QFBWC9sdKdX.json",
+      "img": "modules/t20-extras/img/Icones/Manto%20do%20Mantor.webp"
+    },
+    {
+      "arquivo": "equipamentos-extras\\mobilias\\fvtt-Item-armadura-decorativa-OZjOnnjV3mHdanhe.json",
+      "img": "modules/t20-extras/img/Icones/Armadura%20Decorativa.webp"
+    },
+    {
+      "arquivo": "itens-magicos-extras\\acessorios especificas\\fvtt-Item-algibeira-mordedora-RZc1oMunnv9SgYRG.json",
+      "img": "modules/t20-extras/img/Icones/Algibeira%20Mordedora.webp"
+    },
+    {
+      "arquivo": "itens-magicos-extras\\armaduras especificas\\fvtt-Item-armadura-das-sombras-profundas-h1YKHDgj8lnV4oRp.json",
+      "img": "modules/t20-extras/img/Icones/Armadura%20das%20Sombras%20Profundas.webp"
+    },
+    {
+      "arquivo": "itens-magicos-extras\\armas especificas\\fvtt-Item-adaga-da-bruma-99CCYqUTKjtVLLDx.json",
+      "img": "modules/t20-extras/img/Icones/Adaga%20da%20bruma.webp"
+    },
+    {
+      "arquivo": "itens-magicos-extras\\escudos especificos\\fvtt-Item-escudo-da-ira-vulcanica-4LO1JvBhb26lJqcq.json",
+      "img": "modules/t20-extras/img/Icones/Escudo%20da%20Ira%20Vulc%C3%A2nica.webp"
+    },
+    {
+      "arquivo": "itens-magicos-extras\\esotericos especificos\\fvtt-Item-cajado-das-mares-OmRodN28SbcgOVod.json",
+      "img": "modules/t20-extras/img/Icones/Cajado%20das%20Mar%C3%A9s.webp"
+    },
+    {
+      "arquivo": "itens-magicos-extras\\itens liturgicos\\fvtt-Item-coroa-de-flores-ecrOI1rRlx86Dduh.json",
+      "img": "modules/t20-extras/img/Icones/Coroa%20de%20Flores.webp"
+    },
+    {
+      "arquivo": "itens-magicos-extras\\novos artefatos\\fvtt-Item-amuleto-do-abutre-Th2FLoA3mSQ4ogol.json",
+      "img": "modules/t20-extras/img/Icones/Amuleto%20do%20Abutre.webp"
+    },
+    {
+      "arquivo": "itens-magicos-extras\\novos itens mágicos\\fvtt-Item-chifre-de-unicornio-opXPI2SMCEAX3Oxn.json",
+      "img": "modules/t20-extras/img/Icones/Chifre%20de%20Unic%C3%B3rnio.webp"
+    },
+    {
+      "arquivo": "magias-extras\\arcanas\\1 Círculo\\fvtt-Item-acoite-flamejante-luMGiI8kfExLEy21.json",
+      "img": "modules/t20-extras/img/Icones/A%C3%A7oite%20Flamejante.webp"
+    },
+    {
+      "arquivo": "magias-extras\\divinas\\2 Círculo\\fvtt-Item-controlar-ar-nYHtixQbpAxjDKS9.json",
+      "img": "modules/t20-extras/img/Icones/CONTROLAR%20AR.webp"
+    },
+    {
+      "arquivo": "magias-extras\\universal\\1 Círculo\\fvtt-Item-discricao-k0jImsCgXgTxC2tF.json",
+      "img": "modules/t20-extras/img/Icones/Discri%C3%A7%C3%A3o.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-abafador-Pop7VPlPry79xLCb.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-abissal-8tSh01uRopPcXy1D.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-aconchegante-VPgSoulRMReibpQc.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-ajudante-maLGqWuDvi5nwXFo.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-alvorada-KsPC1S6GAcfvB4ON.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-anatema-CJFVfhghv8s77uTV.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-ancorada-kZx4aDE5XN1Wz5m2.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-anulador-va8QePCZLsC7SeQQ.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-arboreo-dyVPufh6m8pyuflC.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-astuto-UsXz8QfQisK0cxcE.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-autoritario-4ARVYyO95UulzMrP.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-balistico-6NZAdNa2Xv8RUeNl.json",
+      "img": "modules/t20-extras/img/Icones/Bal%C3%ADstico.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-belico-qVD2gTuPGFzINdlL.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-brasonado-HBS4zyrcU2ce6opE.json",
+      "img": "modules/t20-extras/img/Icones/Brasonado.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-brumosa-LLWoqfUN1DLIeDeT.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-cantante-kv4lqXkU9Cl1x8fg.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-caridoso-wlKq0YDV2A5Zb26q.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-casco-de-monstro-47aj6ouLexsGjgUI.json",
+      "img": "modules/t20-extras/img/Icones/Casco%20de%20Monstro.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-casco-de-monstro-gUe70p28k3IYGUeC.json",
+      "img": "modules/t20-extras/img/Icones/Casco%20de%20Monstro.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-casco-de-monstro-hZG8KxMcZcJlFLj4.json",
+      "img": "modules/t20-extras/img/Icones/Casco%20de%20Monstro.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-casco-de-monstro-VEqZFSm3r8OmseTG.json",
+      "img": "modules/t20-extras/img/Icones/Casco%20de%20Monstro.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-chocante-L96np2l4LxrntnYC.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-ciclonica-HzTWqsKSFWbRuwHT.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-clemente-Dm1Kwjdb6UNmUlOI.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-compacto-iu3KYlmUwwTEQ0vO.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-contido-u0ajHuzaTxusfKpN.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-couraca-de-kaiju-f0VCXQvylOij4MZV.json",
+      "img": "modules/t20-extras/img/Icones/Coura%C3%A7a%20de%20Kaiju.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-couraca-de-kaiju-Kqrqgq1zFc8xKP9B.json",
+      "img": "modules/t20-extras/img/Icones/Coura%C3%A7a%20de%20Kaiju.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-couraca-de-kaiju-OU7P05T1pJ9CAWDX.json",
+      "img": "modules/t20-extras/img/Icones/Coura%C3%A7a%20de%20Kaiju.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-couraca-de-kaiju-passo-1BodPK0C02Wen5Ri.json",
+      "img": "modules/t20-extras/img/Icones/Coura%C3%A7a%20de%20Kaiju.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-couraca-de-kaiju-qPUyWwIz7G3kIpdj.json",
+      "img": "modules/t20-extras/img/Icones/Coura%C3%A7a%20de%20Kaiju.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-couro-de-bulette-BJapOT52hiKNxW8r.json",
+      "img": "modules/t20-extras/img/Icones/Couro%20de%20Bulette.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-couro-de-bulette-FoejoZaUePJZnZa1.json",
+      "img": "modules/t20-extras/img/Icones/Couro%20de%20Bulette.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-couro-de-bulette-xEMfOrZ1ZVVpEWYJ.json",
+      "img": "modules/t20-extras/img/Icones/Couro%20de%20Bulette.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-crescente-ZYGmkUejTw8nY0Z7.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-cristal-de-sol-bwicox4r5ydDbuil.json",
+      "img": "modules/t20-extras/img/Icones/Cristal%20de%20Sol.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-cristal-de-sol-jFZVP2HCNf5VqvpD.json",
+      "img": "modules/t20-extras/img/Icones/Cristal%20de%20Sol.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-cristal-de-sol-kUhy5jCS7VayMGO0.json",
+      "img": "modules/t20-extras/img/Icones/Cristal%20de%20Sol.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-cristal-de-sol-Q0S56ApXrbHYyQwN.json",
+      "img": "modules/t20-extras/img/Icones/Cristal%20de%20Sol.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-cristalina-ZFu5lkTkH9ihuRpM.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-cronal-mkO0CyHAJPKWQtth.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-cuidadora-2EBTiihivNv0iT42.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-densa-AoiqkejSsu3MfXzj.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-deslumbrante-uoAtOiCqTDDD3Ia9.json",
+      "img": "modules/t20-extras/img/Icones/Deslumbrante.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-egide-3cJtty6pciMwywpj.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-embusteiro-unMR30ZRcNdeiZZV.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-emergencial-alg0uCgFuaUI4OMl.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-encadeado-0GMsMKgRrWbSzgTk.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-enraizada-h07HeJgpxkvcLuMQ.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-escultor-rCMMjIeE7tc9DIrv.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-esmerico-MN7NeFuIJs2D2fSn.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-espreitadora-Rta7c1WHZ3hJOWv0.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-estigio-FDBjWZPJ4iCL1bOr.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-etereo-YsIw8kqfXW3H1oBa.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-farpada-13RK7DJVAzYs5raF.json",
+      "img": "modules/t20-extras/img/Icones/Farpada.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-fosforo-gxy8zA7dkrBSxvOg.json",
+      "img": "modules/t20-extras/img/Icones/F%C3%B3sforo.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-frenetica-gGP8i9myaDyVImAD.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-frugal-LGHICDSW2EWCrRmt.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-gargula-gnQzAamlxu9fzFPf.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-geomantico-e806wKOIK5uJoO9i.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-glacial-Vt5F2AmHS49wA06B.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-guarda-YZsV16BejY7ohSay.json",
+      "img": "modules/t20-extras/img/Icones/Guarda.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-horrenda-BQLeK4T8EL3ifWtB.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-imaculado-5SjEwsRJmvnQauJT.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-imperioso-JRQaE2qGvGOT9IAa.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-implacavel-lqEWcfYH7RbC7p6v.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-incendiaria-WZQB1V4r5JNtTYhQ.json",
+      "img": "modules/t20-extras/img/Icones/Incendi%C3%A1ria.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-incriminador-4Uk7LGYjapdI6SK1.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-indignada-GB5cQXAQ1GBZTuAk.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-infestada-kMlxJQVUvOoAZTY9.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-inflamavel-yuLvseRjZ2lJsKtl.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-injetora-oqymPYW7z8Ucp06t.json",
+      "img": "modules/t20-extras/img/Icones/Injetora.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-inquisidor-2HsTSRcoQk5Mh5kw.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-insinuante-e7MfXQyT87uKnJOA.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-insistente-hayyrBxn9Xs2eO2h.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-khalmyrita-e5S5HSgniWgLa0jl.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-lanajuste-H3J8qXzofXtdgb7V.json",
+      "img": "modules/t20-extras/img/Icones/Lanajuste.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-lanajuste-hJ9xZqZOOS8UchLf.json",
+      "img": "modules/t20-extras/img/Icones/Lanajuste.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-lanajuste-qjXKbOCbRQZW0rHf.json",
+      "img": "modules/t20-extras/img/Icones/Lanajuste.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-lanajuste-xxPfYHrxi14ewIxp.json",
+      "img": "modules/t20-extras/img/Icones/Lanajuste.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-ligeira-gj9AYSbye0SVlypv.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-ligeiro-JZHXSGnAve2hAT8T.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-luminescente-9iiSYFVfet9Z8CQn.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-majestoso-1FGOgDKi2ExaQYZd.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-manafaga-gKgQmeVn5BfpWQyg.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-multifuncional-ZGCLjOCNG3gBccRY.json",
+      "img": "modules/t20-extras/img/Icones/Melhoria.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-nimbico-e75V2YYYsIRJt8x3.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-ocultavel-NXg1NiiQXpPTZeQZ.json",
+      "img": "icons/svg/aura.svg"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-osso-entalhado-3C9vqLl6vOfTBLW2.json",
+      "img": "modules/t20-extras/img/Icones/Osso%20Entalhado.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-osso-entalhado-66pjDwsuhxpd0TBK.json",
+      "img": "modules/t20-extras/img/Icones/Osso%20Entalhado.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-osso-entalhado-Lqe8SW3e4zYmnNI7.json",
+      "img": "modules/t20-extras/img/Icones/Osso%20Entalhado.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-pena-de-kraken-89PyhAppRG5lo8pm.json",
+      "img": "modules/t20-extras/img/Icones/Pena%20de%20Kraken.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-pena-de-kraken-b2uIvqH6vYkteBQl.json",
+      "img": "modules/t20-extras/img/Icones/Pena%20de%20Kraken.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-pena-de-kraken-HXs6lArZAMikItdJ.json",
+      "img": "modules/t20-extras/img/Icones/Pena%20de%20Kraken.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-pena-de-kraken-JhKlKwvC0XsNpE2r.json",
+      "img": "modules/t20-extras/img/Icones/Pena%20de%20Kraken.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-penetrante-gvg9LfiVNKnkQMje.json",
+      "img": "modules/t20-extras/img/Icones/Melhoria.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-potencializador-V06PNOjFaDC1nEzB.json",
+      "img": "modules/t20-extras/img/Icones/Potencializador.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-prata-J6LzddpnJE6vgqAa.json",
+      "img": "modules/t20-extras/img/Icones/Prata.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-prata-TgZP0hPPGSW3s3od.json",
+      "img": "modules/t20-extras/img/Icones/Prata.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-prata-YMWlnPm3IzKQNUtm.json",
+      "img": "modules/t20-extras/img/Icones/Prata.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-prata-z7JOYKgQdokCv5yz.json",
+      "img": "modules/t20-extras/img/Icones/Prata.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-pressurizada-XAWwzc0z1G704Hrn.json",
+      "img": "modules/t20-extras/img/Icones/Pressurizada.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-pristino-NYVTOx6AixbrHBbj.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-prontidao-La0m0LuENG1VMrPg.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-prudente-0yg5fwg3vLA9Ks8I.json",
+      "img": "modules/t20-extras/img/Icones/Prudente.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-pulverizante-Fh1JIUIgYEtbkKfO.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-purificador-dqiPSpv9RYOP1xj0.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-quitina-razza-FdjBMHKHE2W6IJGH.json",
+      "img": "icons/svg/aura.svg"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-quitina-razza-JrsjmPLs8AyqzV5L.json",
+      "img": "modules/t20-extras/img/Icones/Quitina%20Razza.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-quitina-razza-OBhAZgu5MeoEeSa7.json",
+      "img": "modules/t20-extras/img/Icones/Quitina%20Razza.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-quitina-razza-VlHCyPywirJEwfzm.json",
+      "img": "modules/t20-extras/img/Icones/Quitina%20Razza.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-reanimador-ezbLKpYXoxTiZUQf.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-rebote-Dtq4ypppUfg6l6zK.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-reflexiva-4EY0HkJ2xGvx50WG.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-replicante-cx53tTTUhnuV8s9x.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-resiliente-wHyBk2BaPPbeQkJ3.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-ressonante-yc05tWbyUwTpmrZF.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-retaliador-Q9e6hJduSu6xHCo7.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-sanguessuga-Z2ES2lRPJsAXQM9a.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-sepulcral-t3qlQVsmNirnJ8x9.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-sombria-PtgQKFSPdp02Rxie.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-surpreendente-6g8z7VSnTBwkj2hT.json",
+      "img": "icons/svg/aura.svg"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-traicoeiro-xvJ1UXX4eTakw7IX.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-usado-2QJgcBjjqqHL26nN.json",
+      "img": "modules/t20-extras/img/Icones/Usado.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-vampirica-j7GSei9XNeVYjqnC.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-verdugo-7yJDqSzfvDFyhdLL.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-vortice-JYI73PyZFYsV5yJq.json",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp"
+    },
+    {
+      "arquivo": "parceiros-extras\\capangas\\fvtt-Item-bando-duyshidakk-wjTUsNJkEyNHfj9r.json",
+      "img": "modules/t20-extras/img/Icones/Bando%20Duyshidakk.webp"
+    },
+    {
+      "arquivo": "parceiros-extras\\familiar\\fvtt-Item-aquin'ne-usc1eM8FXLKU6JY1.json",
+      "img": "modules/t20-extras/img/Icones/Aquin%E2%80%99ne.webp"
+    },
+    {
+      "arquivo": "parceiros-extras\\fvtt-Item-besta-de-carga-XXS8wAWpTlisCAwo.json",
+      "img": "modules/t20-extras/img/Icones/Parceiro.webp"
+    },
+    {
+      "arquivo": "parceiros-extras\\montarias\\fvtt-Item-tumarkhan-gzKqphhUOz3eFmOH.json",
+      "img": "modules/t20-extras/img/Icones/tumarkh%C3%A2n.webp"
+    },
+    {
+      "arquivo": "poderes-extras\\classe\\fvtt-Item-linhagem-abencoada-UNRUYRuSMOW5FhVD.json",
+      "img": "modules/t20-extras/img/Icones/arcanista%20aben%C3%A7oado.webp"
+    },
+    {
+      "arquivo": "poderes-extras\\complicacoes\\gerais\\fvtt-Item-impulsivo-kfqVhUh5s34dbv4t.json",
+      "img": "modules/t20-extras/img/Icones/Impulsivo.webp"
+    },
+    {
+      "arquivo": "poderes-extras\\distincoes\\fvtt-Item-engenharia-aeronautica-1MyfRJfdL4BQh1EO.json",
+      "img": "modules/t20-extras/img/Icones/Aeronauta%20Goblin.webp"
+    },
+    {
+      "arquivo": "poderes-extras\\distincoes\\fvtt-Item-📜cabeca-nas-nuvens-nLJAekl3Vzm2goyb.json",
+      "img": "modules/t20-extras/img/Icones/Aeronauta%20Goblin.webp"
+    },
+    {
+      "arquivo": "poderes-extras\\distincoes\\fvtt-Item-🔖combate-aereo-kkkD51JeTOCfJrDf.json",
+      "img": "modules/t20-extras/img/Icones/Aeronauta%20Goblin.webp"
+    },
+    {
+      "arquivo": "poderes-extras\\geral\\combate\\fvtt-Item-arremesso-devastador-7WXTS4u4g92hcSpj.json",
+      "img": "modules/t20-extras/img/Icones/poder%20de%20combate.webp"
+    },
+    {
+      "arquivo": "poderes-extras\\geral\\destino\\fvtt-Item-alma-livre-FOJ2gUd3K7Yv4c9l.json",
+      "img": "modules/t20-extras/img/Icones/poder%20geral.webp"
+    },
+    {
+      "arquivo": "poderes-extras\\geral\\grupo\\fvtt-Item-abrir-a-guarda-Ip0bqp8O1jHb6J0m.json",
+      "img": "modules/t20-extras/img/Icones/poder%20de%20grupo.webp"
+    },
+    {
+      "arquivo": "poderes-extras\\geral\\magia\\fvtt-Item-barreira-mistica-bPVTJeCg3dHQHL6R.json",
+      "img": "modules/t20-extras/img/Icones/poder%20magico.webp"
+    },
+    {
+      "arquivo": "poderes-extras\\geral\\raca\\fvtt-Item-ajudante-nato-cuwARUip8N9bKypZ.json",
+      "img": "modules/t20-extras/img/Icones/poder%20de%20ra%C3%A7a.webp"
+    },
+    {
+      "arquivo": "poderes-extras\\geral\\tormenta\\fvtt-Item-bolsoes-insanos-ibzKs1Zp1SdM5guB.json",
+      "img": "modules/t20-extras/img/Icones/poder%20da%20tormenta.webp"
+    },
+    {
+      "arquivo": "poderes-extras\\origem\\fvtt-Item-bacharel-pJ0FqaKUKJxZ2A9d.json",
+      "img": "modules/t20-extras/img/Icones/Bacharel.webp"
+    },
+    {
+      "arquivo": "poderes-extras\\racial\\fvtt-Item-empunhadura-poderosa-Zzj6NsVTcZ3n3DF2.json",
+      "img": "modules/t20-extras/img/Icones/Bugbear.webp"
+    },
+    {
+      "arquivo": "raca-extras\\fvtt-Item-bugbear-ip6IHCPIvknvvXWh.json",
+      "img": "modules/t20-extras/img/Icones/Bugbear.webp"
+    }
+  ],
+  "itens": [
+    {
+      "arquivo": "ameacas-extras\\fvtt-Actor-aucharai-OHDBzRGoYXmv4pvD.json",
+      "nome": "Aucharai",
+      "type": "npc",
+      "img": "modules/t20-extras/img/Tokens/Token%20-%20Aucharai.png",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "atributos",
+        "attributes",
+        "detalhes",
+        "dinheiro",
+        "modificadores",
+        "pericias",
+        "resources",
+        "tracos"
+      ]
+    },
+    {
+      "arquivo": "classe-extras\\fvtt-Item-frade-tJDHiBWKSJ3z787m.json",
+      "nome": "Frade",
+      "type": "classe",
+      "img": "modules/t20-extras/img/Icones/frade.webp",
+      "fonte_info": {
+        "source": "",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "automationtags",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "inicial",
+        "niveis",
+        "origin",
+        "pericias",
+        "pmPorNivel",
+        "pvPorNivel",
+        "rolls",
+        "rolltags",
+        "source",
+        "tags"
+      ]
+    },
+    {
+      "arquivo": "convocacoes-extras\\capangas\\fvtt-Actor-arqueiro-ZyxC7sMPNvKodqxj.json",
+      "nome": "Arqueiro",
+      "type": "simple",
+      "img": "modules/t20-extras/img/Icones/token_Arqueiro.png",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "atributos",
+        "attributes",
+        "detalhes",
+        "dinheiro",
+        "modificadores",
+        "pericias",
+        "resources",
+        "tracos"
+      ]
+    },
+    {
+      "arquivo": "convocacoes-extras\\fvtt-Actor-espirito-balistico-CXGXkKAZncFkarD4.json",
+      "nome": "Espírito Balístico",
+      "type": "simple",
+      "img": "modules/t20-extras/img/Icones/token_Esp%C3%ADrito%20Bal%C3%ADstico.png",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "atributos",
+        "attributes",
+        "detalhes",
+        "dinheiro",
+        "modificadores",
+        "pericias",
+        "resources",
+        "tracos"
+      ]
+    },
+    {
+      "arquivo": "convocacoes-extras\\veiculos\\fvtt-Actor-barcaca-9FLell9m12K4XoFj.json",
+      "nome": "Barcaça",
+      "type": "simple",
+      "img": "modules/t20-extras/img/Icones/Barca%C3%A7a.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 1,
+      "effects": [
+        {
+          "name": "Novo Efeito",
+          "disabled": false,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": [
+            {
+              "key": "system.tracos.resistencias.dano.bonus",
+              "type": "add",
+              "value": 5,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        }
+      ],
+      "chaves_system": [
+        "atributos",
+        "attributes",
+        "detalhes",
+        "dinheiro",
+        "modificadores",
+        "pericias",
+        "resources",
+        "tracos"
+      ]
+    },
+    {
+      "arquivo": "equipamentos-extras\\armaduras e escudos\\armaduras leves\\fvtt-Item-armadura-de-ossos-S58dzdoozfhYT9K9.json",
+      "nome": "Armadura de Ossos",
+      "type": "equipamento",
+      "img": "modules/t20-extras/img/Icones/Armadura%20de%20ossos.webp",
+      "fonte_info": {
+        "source": "Ameacas de Arton, p395",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 1,
+      "effects": [
+        {
+          "name": "Armadura de ossos",
+          "disabled": false,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": [
+            {
+              "key": "system.pericias.inti.outros",
+              "type": "add",
+              "value": 1,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        }
+      ],
+      "chaves_system": [
+        "armadura",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "equipado",
+        "equipado2",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "pv",
+        "qtd",
+        "rd",
+        "rolls",
+        "rolltags",
+        "source",
+        "tags",
+        "tipo",
+        "upgrades"
+      ]
+    },
+    {
+      "arquivo": "equipamentos-extras\\armaduras e escudos\\armaduras pesadas\\fvtt-Item-armadura-de-quitina-LPZD6Alwnnk8MEqy.json",
+      "nome": "Armadura de Quitina",
+      "type": "equipamento",
+      "img": "modules/t20-extras/img/Icones/Armadura%20de%20quitina.webp",
+      "fonte_info": {
+        "source": "Ameacas de Arton, p395",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "armadura",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "equipado",
+        "equipado2",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "pv",
+        "qtd",
+        "rd",
+        "rolls",
+        "rolltags",
+        "source",
+        "tags",
+        "tipo",
+        "upgrades"
+      ]
+    },
+    {
+      "arquivo": "equipamentos-extras\\armaduras e escudos\\escudos\\fvtt-Item-escudo-de-couro-Nydu6Gz4HzlTzip1.json",
+      "nome": "Escudo de Couro",
+      "type": "equipamento",
+      "img": "modules/t20-extras/img/Icones/Escudo%20de%20couro.webp",
+      "fonte_info": {
+        "source": "Ameacas de Arton, p395",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "armadura",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "equipado",
+        "equipado2",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "pv",
+        "qtd",
+        "rd",
+        "rolls",
+        "rolltags",
+        "source",
+        "tags",
+        "tipo",
+        "upgrades"
+      ]
+    },
+    {
+      "arquivo": "equipamentos-extras\\armas\\de fogo\\fvtt-Item-arcabuz-EKG7CKcUSkRxLMBd.json",
+      "nome": "Arcabuz",
+      "type": "arma",
+      "img": "modules/t20-extras/img/Icones/Arcabuz.webp",
+      "fonte_info": {
+        "source": "Ameacas de Arton, p392",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "alcance",
+        "ataques",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "consume",
+        "criticoM",
+        "criticoX",
+        "description",
+        "empunhadura",
+        "equipado",
+        "equipado2",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "proficiencia",
+        "proposito",
+        "propriedades",
+        "pv",
+        "qtd",
+        "rd",
+        "rolls",
+        "rolltags",
+        "size",
+        "source",
+        "tags",
+        "tipoUso",
+        "upgrades"
+      ]
+    },
+    {
+      "arquivo": "equipamentos-extras\\armas\\exoticas\\fvtt-Item-acoite-finntroll-U3FXQkSGPBTiWbld.json",
+      "nome": "Açoite Finntroll",
+      "type": "arma",
+      "img": "modules/t20-extras/img/Icones/A%C3%A7oite%20finntroll.webp",
+      "fonte_info": {
+        "source": "Ameacas de Arton, p392",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "alcance",
+        "ataques",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "consume",
+        "criticoM",
+        "criticoX",
+        "description",
+        "empunhadura",
+        "equipado",
+        "equipado2",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "proficiencia",
+        "proposito",
+        "propriedades",
+        "pv",
+        "qtd",
+        "rd",
+        "rolls",
+        "rolltags",
+        "size",
+        "source",
+        "tags",
+        "tipoUso",
+        "upgrades"
+      ]
+    },
+    {
+      "arquivo": "equipamentos-extras\\armas\\marciais\\fvtt-Item-gladio-84yQpZNy4FVuq37p.json",
+      "nome": "Gládio",
+      "type": "arma",
+      "img": "modules/t20-extras/img/Icones/Gl%C3%A1dio.webp",
+      "fonte_info": {
+        "source": "Ameacas de Arton, p392",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "alcance",
+        "ataques",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "consume",
+        "criticoM",
+        "criticoX",
+        "description",
+        "empunhadura",
+        "equipado",
+        "equipado2",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "proficiencia",
+        "proposito",
+        "propriedades",
+        "pv",
+        "qtd",
+        "rd",
+        "rolls",
+        "rolltags",
+        "size",
+        "source",
+        "tags",
+        "tipoUso",
+        "upgrades"
+      ]
+    },
+    {
+      "arquivo": "equipamentos-extras\\armas\\naturais\\fvtt-Item-cascos-vAcoCcglJ0AxmzsZ.json",
+      "nome": "Cascos",
+      "type": "arma",
+      "img": "modules/t20-extras/img/Icones/Cascos.webp",
+      "fonte_info": {
+        "source": "",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "alcance",
+        "ataques",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "consume",
+        "criticoM",
+        "criticoX",
+        "description",
+        "empunhadura",
+        "equipado",
+        "equipado2",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "proficiencia",
+        "proposito",
+        "propriedades",
+        "pv",
+        "qtd",
+        "rd",
+        "rolls",
+        "rolltags",
+        "size",
+        "source",
+        "tags",
+        "tipoUso",
+        "upgrades"
+      ]
+    },
+    {
+      "arquivo": "equipamentos-extras\\armas\\simples\\fvtt-Item-porrete-zSwT6QuW7S1XZWZQ.json",
+      "nome": "Porrete",
+      "type": "arma",
+      "img": "modules/t20-extras/img/Icones/Porrete.webp",
+      "fonte_info": {
+        "source": "Ameacas de Arton, p393",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "alcance",
+        "ataques",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "consume",
+        "criticoM",
+        "criticoX",
+        "description",
+        "empunhadura",
+        "equipado",
+        "equipado2",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "proficiencia",
+        "proposito",
+        "propriedades",
+        "pv",
+        "qtd",
+        "rd",
+        "rolls",
+        "rolltags",
+        "size",
+        "source",
+        "tags",
+        "tipoUso",
+        "upgrades"
+      ]
+    },
+    {
+      "arquivo": "equipamentos-extras\\comodos\\fvtt-Item-adega-mu7G6lE9xikCjb7o.json",
+      "nome": "Adega",
+      "type": "comodo",
+      "img": "modules/t20-extras/img/Icones/Adega.webp",
+      "fonte_info": {
+        "source": "Herois de Arton, p246",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "automationtags",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "origin",
+        "preco",
+        "residentes",
+        "rolltags",
+        "source",
+        "tags"
+      ]
+    },
+    {
+      "arquivo": "equipamentos-extras\\itens gerais\\alimentacao\\fvtt-Item-algravia-MprLLQ27nLXV0JX2.json",
+      "nome": "Algravia",
+      "type": "consumivel",
+      "img": "modules/t20-extras/img/Icones/Algravia.webp",
+      "fonte_info": {
+        "source": "Ameacas de Arton, p397",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 1,
+      "effects": [
+        {
+          "name": "Algravia",
+          "disabled": false,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": [
+            {
+              "key": "pericias",
+              "type": "add",
+              "value": 1,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        }
+      ],
+      "chaves_system": [
+        "alcance",
+        "alvo",
+        "area",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "consume",
+        "description",
+        "duracao",
+        "efeito",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "pv",
+        "qtd",
+        "range",
+        "rd",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "subtipo",
+        "tags",
+        "tipo",
+        "upgrades"
+      ]
+    },
+    {
+      "arquivo": "equipamentos-extras\\itens gerais\\alquimicos catalisadores\\fvtt-Item-corrosivo-mineral-XTFbsvGWBKKWHk6P.json",
+      "nome": "Corrosivo Mineral",
+      "type": "consumivel",
+      "img": "modules/t20-extras/img/Icones/Corrosivo%20Mineral.webp",
+      "fonte_info": {
+        "source": "Ameacas de Arton, p397",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "alcance",
+        "alvo",
+        "area",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "consume",
+        "description",
+        "duracao",
+        "efeito",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "pv",
+        "qtd",
+        "range",
+        "rd",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "subtipo",
+        "tags",
+        "tipo",
+        "upgrades"
+      ]
+    },
+    {
+      "arquivo": "equipamentos-extras\\itens gerais\\alquimicos preparados\\fvtt-Item-balsamo-de-drogadora-OdgenfpZetUNGebZ.json",
+      "nome": "Bálsamo de Drogadora",
+      "type": "consumivel",
+      "img": "modules/t20-extras/img/Icones/B%C3%A1lsamo%20de%20Drogadora.webp",
+      "fonte_info": {
+        "source": "Ameacas de Arton, p396",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "alcance",
+        "alvo",
+        "area",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "consume",
+        "description",
+        "duracao",
+        "efeito",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "pv",
+        "qtd",
+        "range",
+        "rd",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "subtipo",
+        "tags",
+        "tipo",
+        "upgrades"
+      ]
+    },
+    {
+      "arquivo": "equipamentos-extras\\itens gerais\\alquimicos venenos\\fvtt-Item-esporos-de-cogumelo-yxeu4YdYVxChsw2b.json",
+      "nome": "Esporos de Cogumelo",
+      "type": "consumivel",
+      "img": "modules/t20-extras/img/Icones/Esporos%20de%20Cogumelo.webp",
+      "fonte_info": {
+        "source": "Ameacas de Arton, p397",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "alcance",
+        "alvo",
+        "area",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "consume",
+        "description",
+        "duracao",
+        "efeito",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "pv",
+        "qtd",
+        "range",
+        "rd",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "subtipo",
+        "tags",
+        "tipo",
+        "upgrades"
+      ]
+    },
+    {
+      "arquivo": "equipamentos-extras\\itens gerais\\animais\\fvtt-Item-bulette-PiBkGozCrUwqsuLx.json",
+      "nome": "Bulette",
+      "type": "tesouro",
+      "img": "modules/t20-extras/img/Icones/Bulette.webp",
+      "fonte_info": {
+        "source": "Ameacas de Arton, p399",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "alcance",
+        "alvo",
+        "area",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "consume",
+        "container",
+        "description",
+        "duracao",
+        "efeito",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "pv",
+        "qtd",
+        "range",
+        "rd",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "tags"
+      ]
+    },
+    {
+      "arquivo": "equipamentos-extras\\itens gerais\\equipamento de aventura\\fvtt-Item-caixa-de-voz-83JWthkNWQ7razzE.json",
+      "nome": "Caixa de Voz",
+      "type": "equipamento",
+      "img": "modules/t20-extras/img/Icones/Caixa%20de%20Voz.webp",
+      "fonte_info": {
+        "source": "Ameacas de Arton, p396",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "armadura",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "equipado",
+        "equipado2",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "pv",
+        "qtd",
+        "rd",
+        "rolls",
+        "rolltags",
+        "source",
+        "tags",
+        "tipo",
+        "upgrades"
+      ]
+    },
+    {
+      "arquivo": "equipamentos-extras\\itens gerais\\esotericos\\fvtt-Item-ankh-solar-L23Q8xOw2kroSrsW.json",
+      "nome": "Ankh Solar",
+      "type": "equipamento",
+      "img": "modules/t20-extras/img/Icones/Ankh%20Solar.webp",
+      "fonte_info": {
+        "source": "Ameacas de Arton, p396",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 1,
+      "effects": [
+        {
+          "name": "Além do normal, criaturas que falham na resistência não podem recuperar PV por 1 rodada",
+          "disabled": true,
+          "onuse": true,
+          "abilityUse": {
+            "description": "",
+            "automatic": false,
+            "aumenta": false,
+            "custo": 2,
+            "names": [],
+            "types": [
+              "spell"
+            ]
+          },
+          "changes": []
+        }
+      ],
+      "chaves_system": [
+        "armadura",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "equipado",
+        "equipado2",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "pv",
+        "qtd",
+        "rd",
+        "rolls",
+        "rolltags",
+        "source",
+        "tags",
+        "tipo",
+        "upgrades"
+      ]
+    },
+    {
+      "arquivo": "equipamentos-extras\\itens gerais\\vestuario\\fvtt-Item-garra-feroz-QwdRHbhtFoSMKpwJ.json",
+      "nome": "Garra Feroz",
+      "type": "equipamento",
+      "img": "modules/t20-extras/img/Icones/Garra%20Feroz.webp",
+      "fonte_info": {
+        "source": "Ameacas de Arton, p306",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "armadura",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "equipado",
+        "equipado2",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "pv",
+        "qtd",
+        "rd",
+        "rolls",
+        "rolltags",
+        "source",
+        "tags",
+        "tipo",
+        "upgrades"
+      ]
+    },
+    {
+      "arquivo": "equipamentos-extras\\itens gerais\\vestuario\\fvtt-Item-manto-do-mantor-5GQQ0QFBWC9sdKdX.json",
+      "nome": "Manto do Mantor",
+      "type": "equipamento",
+      "img": "modules/t20-extras/img/Icones/Manto%20do%20Mantor.webp",
+      "fonte_info": {
+        "source": "",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "armadura",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "equipado",
+        "equipado2",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "pv",
+        "qtd",
+        "rd",
+        "rolls",
+        "rolltags",
+        "source",
+        "tags",
+        "tipo",
+        "upgrades"
+      ]
+    },
+    {
+      "arquivo": "equipamentos-extras\\mobilias\\fvtt-Item-armadura-decorativa-OZjOnnjV3mHdanhe.json",
+      "nome": "Armadura Decorativa",
+      "type": "mobilia",
+      "img": "modules/t20-extras/img/Icones/Armadura%20Decorativa.webp",
+      "fonte_info": {
+        "source": "Herois de Arton, p250",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "automationtags",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "origin",
+        "preco",
+        "residentes",
+        "rolltags",
+        "source",
+        "tags"
+      ]
+    },
+    {
+      "arquivo": "itens-magicos-extras\\acessorios especificas\\fvtt-Item-algibeira-mordedora-RZc1oMunnv9SgYRG.json",
+      "nome": "Algibeira Mordedora",
+      "type": "equipamento",
+      "img": "modules/t20-extras/img/Icones/Algibeira%20Mordedora.webp",
+      "fonte_info": {
+        "source": "Herois de Arton, p263",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "armadura",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "equipado",
+        "equipado2",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "pv",
+        "qtd",
+        "rd",
+        "rolls",
+        "rolltags",
+        "source",
+        "tags",
+        "tipo",
+        "upgrades"
+      ]
+    },
+    {
+      "arquivo": "itens-magicos-extras\\armaduras especificas\\fvtt-Item-armadura-das-sombras-profundas-h1YKHDgj8lnV4oRp.json",
+      "nome": "Armadura das Sombras Profundas",
+      "type": "equipamento",
+      "img": "modules/t20-extras/img/Icones/Armadura%20das%20Sombras%20Profundas.webp",
+      "fonte_info": {
+        "source": "Herois de Arton, p259",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 4,
+      "effects": [
+        {
+          "name": "Armadura das Sombras Profundas",
+          "disabled": false,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": [
+            {
+              "key": "system.tracos.resistencias.luz.bonus",
+              "type": "add",
+              "value": 10,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        {
+          "name": "Sob Medida",
+          "disabled": false,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": [
+            {
+              "key": "system.attributes.defesa.pda",
+              "type": "add",
+              "value": -2,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        {
+          "name": "Defensor",
+          "disabled": false,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": [
+            {
+              "key": "system.attributes.defesa.bonus",
+              "type": "add",
+              "value": 2,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        {
+          "name": "Caso",
+          "disabled": true,
+          "onuse": true,
+          "abilityUse": {
+            "description": "",
+            "automatic": false,
+            "aumenta": false,
+            "custo": -1,
+            "names": [
+              "Invisibilidade"
+            ],
+            "types": [
+              "spell"
+            ]
+          },
+          "changes": []
+        }
+      ],
+      "chaves_system": [
+        "armadura",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "equipado",
+        "equipado2",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "pv",
+        "qtd",
+        "rd",
+        "rolls",
+        "rolltags",
+        "source",
+        "tags",
+        "tipo",
+        "upgrades"
+      ]
+    },
+    {
+      "arquivo": "itens-magicos-extras\\armas especificas\\fvtt-Item-adaga-da-bruma-99CCYqUTKjtVLLDx.json",
+      "nome": "Adaga da Bruma",
+      "type": "arma",
+      "img": "modules/t20-extras/img/Icones/Adaga%20da%20bruma.webp",
+      "fonte_info": {
+        "source": "Herois de Arton, p257",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 2,
+      "effects": [
+        {
+          "name": "Se acertar um ataque com esta arma, você pode se tornar invisível por 1 rodada.",
+          "disabled": true,
+          "onuse": true,
+          "abilityUse": {
+            "custo": 2,
+            "types": [
+              "self"
+            ],
+            "description": "",
+            "automatic": false,
+            "aumenta": false,
+            "names": []
+          },
+          "changes": []
+        },
+        {
+          "name": "Formidável",
+          "disabled": false,
+          "onuse": true,
+          "abilityUse": {
+            "description": "",
+            "automatic": true,
+            "aumenta": false,
+            "custo": null,
+            "names": [],
+            "types": [
+              "self"
+            ]
+          },
+          "changes": [
+            {
+              "key": "ataque",
+              "type": "add",
+              "value": 2,
+              "phase": "initial",
+              "priority": null
+            },
+            {
+              "key": "dano",
+              "type": "add",
+              "value": 2,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        }
+      ],
+      "chaves_system": [
+        "alcance",
+        "ataques",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "consume",
+        "criticoM",
+        "criticoX",
+        "description",
+        "empunhadura",
+        "equipado",
+        "equipado2",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "proficiencia",
+        "proposito",
+        "propriedades",
+        "pv",
+        "qtd",
+        "rd",
+        "rolls",
+        "rolltags",
+        "size",
+        "source",
+        "tags",
+        "tipoUso",
+        "upgrades"
+      ]
+    },
+    {
+      "arquivo": "itens-magicos-extras\\escudos especificos\\fvtt-Item-escudo-da-ira-vulcanica-4LO1JvBhb26lJqcq.json",
+      "nome": "Escudo da Ira Vulcânica",
+      "type": "equipamento",
+      "img": "modules/t20-extras/img/Icones/Escudo%20da%20Ira%20Vulc%C3%A2nica.webp",
+      "fonte_info": {
+        "source": "Herois de Arton, p260",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 5,
+      "effects": [
+        {
+          "name": "Guardião",
+          "disabled": false,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": [
+            {
+              "key": "system.attributes.defesa.bonus",
+              "type": "add",
+              "value": 2,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        {
+          "name": "Defensor",
+          "disabled": false,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": [
+            {
+              "key": "system.attributes.defesa.bonus",
+              "type": "add",
+              "value": 2,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        {
+          "name": "Escudo da Ira Vulcânica",
+          "disabled": false,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": [
+            {
+              "key": "system.tracos.resistencias.fogo.bonus",
+              "type": "add",
+              "value": 10,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        {
+          "name": "Permite lançar",
+          "disabled": true,
+          "onuse": true,
+          "abilityUse": {
+            "description": "",
+            "automatic": false,
+            "aumenta": false,
+            "custo": null,
+            "names": [],
+            "types": [
+              "spell"
+            ]
+          },
+          "changes": [
+            {
+              "key": "execucao",
+              "type": "override",
+              "value": "movimento",
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        {
+          "name": "Se",
+          "disabled": true,
+          "onuse": true,
+          "abilityUse": {
+            "description": "",
+            "automatic": false,
+            "aumenta": false,
+            "custo": null,
+            "names": [
+              "Explosão de Chamas"
+            ],
+            "types": [
+              "spell"
+            ]
+          },
+          "changes": [
+            {
+              "key": "area",
+              "type": "override",
+              "value": "Cone de 12m",
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        }
+      ],
+      "chaves_system": [
+        "armadura",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "equipado",
+        "equipado2",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "pv",
+        "qtd",
+        "rd",
+        "rolls",
+        "rolltags",
+        "source",
+        "tags",
+        "tipo",
+        "upgrades"
+      ]
+    },
+    {
+      "arquivo": "itens-magicos-extras\\esotericos especificos\\fvtt-Item-cajado-das-mares-OmRodN28SbcgOVod.json",
+      "nome": "Cajado das Marés",
+      "type": "equipamento",
+      "img": "modules/t20-extras/img/Icones/Cajado%20das%20Mar%C3%A9s.webp",
+      "fonte_info": {
+        "source": "Herois de Arton, p262",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 4,
+      "effects": [
+        {
+          "name": "Cajado das Marés",
+          "disabled": false,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": [
+            {
+              "key": "system.attributes.movement.swim.base",
+              "type": "add",
+              "value": 9,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        {
+          "name": "você",
+          "disabled": true,
+          "onuse": true,
+          "abilityUse": {
+            "description": "",
+            "automatic": false,
+            "aumenta": false,
+            "custo": 2,
+            "names": [],
+            "types": [
+              "self"
+            ]
+          },
+          "changes": [
+            {
+              "key": "execucao",
+              "type": "override",
+              "value": "movimento",
+              "phase": "initial",
+              "priority": null
+            },
+            {
+              "key": "resistencia",
+              "type": "override",
+              "value": "Reflexos evita",
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        {
+          "name": "O",
+          "disabled": true,
+          "onuse": true,
+          "abilityUse": {
+            "description": "",
+            "automatic": true,
+            "aumenta": false,
+            "custo": -1,
+            "names": [],
+            "types": [
+              "spell"
+            ]
+          },
+          "changes": [
+            {
+              "key": "cd",
+              "type": "add",
+              "value": 1,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        {
+          "name": "Glacial",
+          "disabled": false,
+          "onuse": true,
+          "abilityUse": {
+            "description": "",
+            "automatic": true,
+            "aumenta": false,
+            "custo": null,
+            "names": [],
+            "types": [
+              "spell"
+            ]
+          },
+          "changes": []
+        }
+      ],
+      "chaves_system": [
+        "armadura",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "equipado",
+        "equipado2",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "pv",
+        "qtd",
+        "rd",
+        "rolls",
+        "rolltags",
+        "source",
+        "tags",
+        "tipo",
+        "upgrades"
+      ]
+    },
+    {
+      "arquivo": "itens-magicos-extras\\itens liturgicos\\fvtt-Item-coroa-de-flores-ecrOI1rRlx86Dduh.json",
+      "nome": "Coroa de Flores",
+      "type": "equipamento",
+      "img": "modules/t20-extras/img/Icones/Coroa%20de%20Flores.webp",
+      "fonte_info": {
+        "source": "Deuses de Arton, p55",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 2,
+      "effects": [
+        {
+          "name": "Coroa de Flores",
+          "disabled": false,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": [
+            {
+              "key": "system.atributos.sab.bonus",
+              "type": "add",
+              "value": 1,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        {
+          "name": "Coroa de Flores: Suas magias com efeitos numéricos variáveis recebem um bônus de +1 por dado",
+          "disabled": true,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": [
+            {
+              "key": "dano",
+              "type": "add",
+              "value": 1,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        }
+      ],
+      "chaves_system": [
+        "armadura",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "equipado",
+        "equipado2",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "pv",
+        "qtd",
+        "rd",
+        "rolls",
+        "rolltags",
+        "source",
+        "tags",
+        "tipo",
+        "upgrades"
+      ]
+    },
+    {
+      "arquivo": "itens-magicos-extras\\novos artefatos\\fvtt-Item-amuleto-do-abutre-Th2FLoA3mSQ4ogol.json",
+      "nome": "Amuleto do Abutre",
+      "type": "equipamento",
+      "img": "modules/t20-extras/img/Icones/Amuleto%20do%20Abutre.webp",
+      "fonte_info": {
+        "source": "Ameacas de Arton, p403",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 2,
+      "effects": [
+        {
+          "name": "Amuleto do Abutre",
+          "disabled": false,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": [
+            {
+              "key": "system.attributes.pm.bonus.total",
+              "type": "add",
+              "value": 50,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        {
+          "name": "Amuleto do Abutre",
+          "disabled": true,
+          "onuse": true,
+          "abilityUse": {
+            "description": "",
+            "automatic": true,
+            "aumenta": false,
+            "custo": null,
+            "names": [],
+            "types": [
+              "spell"
+            ]
+          },
+          "changes": [
+            {
+              "key": "cd",
+              "type": "add",
+              "value": 5,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        }
+      ],
+      "chaves_system": [
+        "armadura",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "equipado",
+        "equipado2",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "pv",
+        "qtd",
+        "rd",
+        "rolls",
+        "rolltags",
+        "source",
+        "tags",
+        "tipo",
+        "upgrades"
+      ]
+    },
+    {
+      "arquivo": "itens-magicos-extras\\novos itens mágicos\\fvtt-Item-chifre-de-unicornio-opXPI2SMCEAX3Oxn.json",
+      "nome": "Chifre de Unicórnio",
+      "type": "equipamento",
+      "img": "modules/t20-extras/img/Icones/Chifre%20de%20Unic%C3%B3rnio.webp",
+      "fonte_info": {
+        "source": "Ameacas de Arton, p402",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 1,
+      "effects": [
+        {
+          "name": "Formidável",
+          "disabled": false,
+          "onuse": true,
+          "abilityUse": {
+            "description": "",
+            "automatic": true,
+            "aumenta": false,
+            "custo": null,
+            "names": [],
+            "types": [
+              "self"
+            ]
+          },
+          "changes": [
+            {
+              "key": "ataque",
+              "type": "add",
+              "value": 2,
+              "phase": "initial",
+              "priority": null
+            },
+            {
+              "key": "dano",
+              "type": "add",
+              "value": 2,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        }
+      ],
+      "chaves_system": [
+        "armadura",
+        "ativacao",
+        "automationtags",
+        "carregado",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "equipado",
+        "equipado2",
+        "espacos",
+        "origin",
+        "peso",
+        "preco",
+        "pv",
+        "qtd",
+        "rd",
+        "rolls",
+        "rolltags",
+        "source",
+        "tags",
+        "tipo",
+        "upgrades"
+      ]
+    },
+    {
+      "arquivo": "magias-extras\\arcanas\\1 Círculo\\fvtt-Item-acoite-flamejante-luMGiI8kfExLEy21.json",
+      "nome": "Açoite Flamejante",
+      "type": "magia",
+      "img": "modules/t20-extras/img/Icones/A%C3%A7oite%20Flamejante.webp",
+      "fonte_info": {
+        "source": "Ameacas de Arton, p404",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 3,
+      "effects": [
+        {
+          "name": "muda a execução",
+          "disabled": true,
+          "onuse": true,
+          "abilityUse": {
+            "description": "",
+            "automatic": false,
+            "aumenta": false,
+            "custo": 2,
+            "names": [],
+            "types": [
+              "self"
+            ]
+          },
+          "changes": [
+            {
+              "key": "execucao",
+              "type": "override",
+              "value": "movimento",
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        {
+          "name": "muda o dano",
+          "disabled": true,
+          "onuse": true,
+          "abilityUse": {
+            "description": "",
+            "automatic": false,
+            "aumenta": false,
+            "custo": 2,
+            "names": [],
+            "types": [
+              "self"
+            ]
+          },
+          "changes": []
+        },
+        {
+          "name": "muda o dano",
+          "disabled": true,
+          "onuse": true,
+          "abilityUse": {
+            "description": "",
+            "automatic": false,
+            "aumenta": false,
+            "custo": 5,
+            "names": [],
+            "types": [
+              "self"
+            ]
+          },
+          "changes": []
+        }
+      ],
+      "chaves_system": [
+        "alcance",
+        "alvo",
+        "area",
+        "ativacao",
+        "automationtags",
+        "chatFlavor",
+        "chatGif",
+        "circulo",
+        "consume",
+        "description",
+        "duracao",
+        "efeito",
+        "equipado2",
+        "escola",
+        "origin",
+        "preparada",
+        "range",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "tags",
+        "tipo"
+      ]
+    },
+    {
+      "arquivo": "magias-extras\\divinas\\2 Círculo\\fvtt-Item-controlar-ar-nYHtixQbpAxjDKS9.json",
+      "nome": "CONTROLAR AR",
+      "type": "magia",
+      "img": "modules/t20-extras/img/Icones/CONTROLAR%20AR.webp",
+      "fonte_info": {
+        "source": "DRAGÃO BRASIL-233, p33",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 5,
+      "effects": [
+        {
+          "name": "Ascender",
+          "disabled": false,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": [
+            {
+              "key": "system.pericias.luta.outros",
+              "type": "add",
+              "value": -2,
+              "phase": "initial",
+              "priority": null
+            },
+            {
+              "key": "system.pericias.pont.outros",
+              "type": "add",
+              "value": -2,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        {
+          "name": "aumenta",
+          "disabled": true,
+          "onuse": true,
+          "abilityUse": {
+            "description": "",
+            "automatic": false,
+            "aumenta": false,
+            "custo": 2,
+            "names": [],
+            "types": [
+              "self"
+            ]
+          },
+          "changes": []
+        },
+        {
+          "name": "Ascender",
+          "disabled": true,
+          "onuse": true,
+          "abilityUse": {
+            "description": "",
+            "automatic": false,
+            "aumenta": false,
+            "custo": 1,
+            "names": [],
+            "types": [
+              "self"
+            ]
+          },
+          "changes": []
+        },
+        {
+          "name": "Sopro",
+          "disabled": true,
+          "onuse": true,
+          "abilityUse": {
+            "description": "",
+            "automatic": false,
+            "aumenta": false,
+            "custo": 1,
+            "names": [],
+            "types": [
+              "self"
+            ]
+          },
+          "changes": [
+            {
+              "key": "area",
+              "type": "override",
+              "value": "cone de 4,5m",
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        {
+          "name": "Vento",
+          "disabled": true,
+          "onuse": true,
+          "abilityUse": {
+            "description": "",
+            "automatic": false,
+            "aumenta": false,
+            "custo": 1,
+            "names": [],
+            "types": [
+              "self"
+            ]
+          },
+          "changes": []
+        }
+      ],
+      "chaves_system": [
+        "alcance",
+        "alvo",
+        "area",
+        "ativacao",
+        "automationtags",
+        "chatFlavor",
+        "chatGif",
+        "circulo",
+        "consume",
+        "description",
+        "duracao",
+        "efeito",
+        "equipado2",
+        "escola",
+        "origin",
+        "preparada",
+        "range",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "tags",
+        "tipo"
+      ]
+    },
+    {
+      "arquivo": "magias-extras\\universal\\1 Círculo\\fvtt-Item-discricao-k0jImsCgXgTxC2tF.json",
+      "nome": "Discrição",
+      "type": "magia",
+      "img": "modules/t20-extras/img/Icones/Discri%C3%A7%C3%A3o.webp",
+      "fonte_info": {
+        "source": "Herois de Arton, p253",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 3,
+      "effects": [
+        {
+          "name": "muda o alvo para 1 criatura. Requer 2º círculo.",
+          "disabled": true,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": [
+            {
+              "key": "alvo",
+              "type": "override",
+              "value": "1 criatura",
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        {
+          "name": "aumenta a penalidade em testes para –15. Requer 2º círculo.",
+          "disabled": true,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": []
+        },
+        {
+          "name": "além do normal, o alvo não pode ser detectado por magias de adivinhação. Requer 4° círculo.",
+          "disabled": true,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": []
+        }
+      ],
+      "chaves_system": [
+        "alcance",
+        "alvo",
+        "area",
+        "ativacao",
+        "automationtags",
+        "chatFlavor",
+        "chatGif",
+        "circulo",
+        "consume",
+        "description",
+        "duracao",
+        "efeito",
+        "equipado2",
+        "escola",
+        "origin",
+        "preparada",
+        "range",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "tags",
+        "tipo"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-abafador-Pop7VPlPry79xLCb.json",
+      "nome": "Abafador",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-abissal-8tSh01uRopPcXy1D.json",
+      "nome": "Abissal",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-acessorios-0vTc83OnVw7H9ijS.json",
+      "nome": "Acessórios",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-aconchegante-VPgSoulRMReibpQc.json",
+      "nome": "Aconchegante",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-ajudante-maLGqWuDvi5nwXFo.json",
+      "nome": "Ajudante",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-alvorada-KsPC1S6GAcfvB4ON.json",
+      "nome": "Alvorada",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-ameacas-de-arton-vvInqrflrBtbGzt9.json",
+      "nome": "Ameacas de Arton",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-anatema-CJFVfhghv8s77uTV.json",
+      "nome": "Anátema",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-ancorada-kZx4aDE5XN1Wz5m2.json",
+      "nome": "Ancorada",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-anulador-va8QePCZLsC7SeQQ.json",
+      "nome": "Anulador",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-arboreo-dyVPufh6m8pyuflC.json",
+      "nome": "Arbóreo",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-armaduras-e-escudo-V3Cp9wQj0IhHreFp.json",
+      "nome": "Armaduras  e Escudo",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-armaduras-e-escudos-VZo0qOuaQIqVHUyC.json",
+      "nome": "Armaduras e Escudos",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-armaduras-escudos-9gp7N5raIJeBEHJM.json",
+      "nome": "Armaduras & Escudos",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-armaduras-leves-e-escudo-qL1Iy9GRg5O7th0O.json",
+      "nome": "Armaduras Leves e Escudo",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-armaduras-pesadas-SPEvoVR84asRvD9r.json",
+      "nome": "Armaduras Pesadas",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-armas-DdORWADhgEZN9GyP.json",
+      "nome": "Armas",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-armas-JKRDsE1gFJICtmA0.json",
+      "nome": "Armas",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-armas-mLJd1fPxpxAJKP27.json",
+      "nome": "Armas",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-armas-q8aYmMqg47rHcyEy.json",
+      "nome": "Armas",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-armas-sPlJkE2pAYaFFn0L.json",
+      "nome": "Armas",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-astuto-UsXz8QfQisK0cxcE.json",
+      "nome": "Astuto",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-autoritario-4ARVYyO95UulzMrP.json",
+      "nome": "Autoritário",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-balistico-6NZAdNa2Xv8RUeNl.json",
+      "nome": "Balístico",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Bal%C3%ADstico.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-belico-qVD2gTuPGFzINdlL.json",
+      "nome": "Bélico",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-bestiario-de-arton-sUQaYmbnUeEiNaVn.json",
+      "nome": "Bestiario de Arton",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-brasonado-HBS4zyrcU2ce6opE.json",
+      "nome": "Brasonado",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Brasonado.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-brumosa-LLWoqfUN1DLIeDeT.json",
+      "nome": "Brumosa",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-cantante-kv4lqXkU9Cl1x8fg.json",
+      "nome": "Cantante",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-caridoso-wlKq0YDV2A5Zb26q.json",
+      "nome": "Caridoso",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-casco-de-monstro-47aj6ouLexsGjgUI.json",
+      "nome": "Casco de Monstro",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Casco%20de%20Monstro.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-casco-de-monstro-gUe70p28k3IYGUeC.json",
+      "nome": "Casco de Monstro",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Casco%20de%20Monstro.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-casco-de-monstro-hZG8KxMcZcJlFLj4.json",
+      "nome": "Casco de Monstro",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Casco%20de%20Monstro.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-casco-de-monstro-VEqZFSm3r8OmseTG.json",
+      "nome": "Casco de Monstro",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Casco%20de%20Monstro.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-chocante-L96np2l4LxrntnYC.json",
+      "nome": "Chocante",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-ciclonica-HzTWqsKSFWbRuwHT.json",
+      "nome": "Ciclônica",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-clemente-Dm1Kwjdb6UNmUlOI.json",
+      "nome": "Clemente",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-compacto-iu3KYlmUwwTEQ0vO.json",
+      "nome": "Compacto",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-contido-u0ajHuzaTxusfKpN.json",
+      "nome": "Contido",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-couraca-de-kaiju-f0VCXQvylOij4MZV.json",
+      "nome": "Couraça de Kaiju",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Coura%C3%A7a%20de%20Kaiju.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-couraca-de-kaiju-Kqrqgq1zFc8xKP9B.json",
+      "nome": "Couraça de Kaiju",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Coura%C3%A7a%20de%20Kaiju.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-couraca-de-kaiju-OU7P05T1pJ9CAWDX.json",
+      "nome": "Couraça de Kaiju",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Coura%C3%A7a%20de%20Kaiju.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-couraca-de-kaiju-passo-1BodPK0C02Wen5Ri.json",
+      "nome": "Couraça de Kaiju (passo)",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Coura%C3%A7a%20de%20Kaiju.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-couraca-de-kaiju-qPUyWwIz7G3kIpdj.json",
+      "nome": "Couraça de Kaiju",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Coura%C3%A7a%20de%20Kaiju.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-couro-de-bulette-BJapOT52hiKNxW8r.json",
+      "nome": "Couro de Bulette",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Couro%20de%20Bulette.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-couro-de-bulette-FoejoZaUePJZnZa1.json",
+      "nome": "Couro de Bulette",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Couro%20de%20Bulette.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-couro-de-bulette-xEMfOrZ1ZVVpEWYJ.json",
+      "nome": "Couro de Bulette",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Couro%20de%20Bulette.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-crescente-ZYGmkUejTw8nY0Z7.json",
+      "nome": "Crescente",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-cristal-de-sol-bwicox4r5ydDbuil.json",
+      "nome": "Cristal de Sol",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Cristal%20de%20Sol.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-cristal-de-sol-jFZVP2HCNf5VqvpD.json",
+      "nome": "Cristal de Sol",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Cristal%20de%20Sol.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-cristal-de-sol-kUhy5jCS7VayMGO0.json",
+      "nome": "Cristal de Sol",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Cristal%20de%20Sol.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-cristal-de-sol-Q0S56ApXrbHYyQwN.json",
+      "nome": "Cristal de Sol",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Cristal%20de%20Sol.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-cristalina-ZFu5lkTkH9ihuRpM.json",
+      "nome": "Cristalina",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-cronal-mkO0CyHAJPKWQtth.json",
+      "nome": "Cronal",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-cuidadora-2EBTiihivNv0iT42.json",
+      "nome": "Cuidadora",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-densa-AoiqkejSsu3MfXzj.json",
+      "nome": "Densa",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-deslumbrante-uoAtOiCqTDDD3Ia9.json",
+      "nome": "Deslumbrante",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Deslumbrante.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-egide-3cJtty6pciMwywpj.json",
+      "nome": "Égide",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-embusteiro-unMR30ZRcNdeiZZV.json",
+      "nome": "Embusteiro",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-emergencial-alg0uCgFuaUI4OMl.json",
+      "nome": "Emergencial",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-encadeado-0GMsMKgRrWbSzgTk.json",
+      "nome": "Encadeado",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-encantos-dxBy4b4CIlJiMo2t.json",
+      "nome": "Encantos",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-enraizada-h07HeJgpxkvcLuMQ.json",
+      "nome": "Enraizada",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-escultor-rCMMjIeE7tc9DIrv.json",
+      "nome": "Escultor",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-esmerico-MN7NeFuIJs2D2fSn.json",
+      "nome": "Esmérico",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-esotericos-8hU0UZlJM0lAPjG9.json",
+      "nome": "Esotéricos",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-esotericos-DeO4l1kGGoSIpIXH.json",
+      "nome": "Esotéricos",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-esotericos-EbW7UwJwFphs2ALn.json",
+      "nome": "Esotéricos",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-esotericos-UCdcQ5h9RNa1gwbv.json",
+      "nome": "Esotéricos",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-espreitadora-Rta7c1WHZ3hJOWv0.json",
+      "nome": "Espreitadora",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-estigio-FDBjWZPJ4iCL1bOr.json",
+      "nome": "Estígio",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-etereo-YsIw8kqfXW3H1oBa.json",
+      "nome": "Etéreo",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-farpada-13RK7DJVAzYs5raF.json",
+      "nome": "Farpada",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Farpada.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-ferramentas-e-vestuario-auMpbVjzfWM6ULnZ.json",
+      "nome": "Ferramentas e Vestuário",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-ferramentas-e-vestuario-IfmN8uh57MoA2Pov.json",
+      "nome": "Ferramentas e Vestuário",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-fosforo-gxy8zA7dkrBSxvOg.json",
+      "nome": "Fósforo",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/F%C3%B3sforo.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-frenetica-gGP8i9myaDyVImAD.json",
+      "nome": "Frenética",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-frugal-LGHICDSW2EWCrRmt.json",
+      "nome": "Frugal",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-gargula-gnQzAamlxu9fzFPf.json",
+      "nome": "Gárgula",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-geomantico-e806wKOIK5uJoO9i.json",
+      "nome": "Geomântico",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-glacial-Vt5F2AmHS49wA06B.json",
+      "nome": "Glacial",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-guarda-YZsV16BejY7ohSay.json",
+      "nome": "Guarda",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Guarda.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-herois-de-arton-bhRryUYOKg2KPRaf.json",
+      "nome": "Herois de Arton",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-horrenda-BQLeK4T8EL3ifWtB.json",
+      "nome": "Horrenda",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-imaculado-5SjEwsRJmvnQauJT.json",
+      "nome": "Imaculado",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-imperioso-JRQaE2qGvGOT9IAa.json",
+      "nome": "Imperioso",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-implacavel-lqEWcfYH7RbC7p6v.json",
+      "nome": "Implacável",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-incendiaria-WZQB1V4r5JNtTYhQ.json",
+      "nome": "Incendiária",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Incendi%C3%A1ria.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-incriminador-4Uk7LGYjapdI6SK1.json",
+      "nome": "Incriminador",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-indignada-GB5cQXAQ1GBZTuAk.json",
+      "nome": "Indignada",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-infestada-kMlxJQVUvOoAZTY9.json",
+      "nome": "Infestada",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-inflamavel-yuLvseRjZ2lJsKtl.json",
+      "nome": "Inflamável",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-injetora-oqymPYW7z8Ucp06t.json",
+      "nome": "Injetora",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Injetora.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-inquisidor-2HsTSRcoQk5Mh5kw.json",
+      "nome": "Inquisidor",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-insinuante-e7MfXQyT87uKnJOA.json",
+      "nome": "Insinuante",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-insistente-hayyrBxn9Xs2eO2h.json",
+      "nome": "Insistente",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-khalmyrita-e5S5HSgniWgLa0jl.json",
+      "nome": "Khalmyrita",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-lanajuste-H3J8qXzofXtdgb7V.json",
+      "nome": "Lanajuste",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Lanajuste.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-lanajuste-hJ9xZqZOOS8UchLf.json",
+      "nome": "Lanajuste",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Lanajuste.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-lanajuste-qjXKbOCbRQZW0rHf.json",
+      "nome": "Lanajuste",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Lanajuste.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-lanajuste-xxPfYHrxi14ewIxp.json",
+      "nome": "Lanajuste",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Lanajuste.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-ligeira-gj9AYSbye0SVlypv.json",
+      "nome": "Ligeira",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-ligeiro-JZHXSGnAve2hAT8T.json",
+      "nome": "Ligeiro",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-luminescente-9iiSYFVfet9Z8CQn.json",
+      "nome": "Luminescente",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-majestoso-1FGOgDKi2ExaQYZd.json",
+      "nome": "Majestoso",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-manafaga-gKgQmeVn5BfpWQyg.json",
+      "nome": "Manáfaga",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-material-especial-ONo9oAneny5BhTqf.json",
+      "nome": "Material Especial",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-material-especial-X1n3H53O0CeFWhPb.json",
+      "nome": "Material Especial",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-melhorias-superiores-0pfGQEl0qxXbMTbh.json",
+      "nome": "Melhorias Superiores",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-melhorias-superiores-5UlJmDPqdyFvXpb4.json",
+      "nome": "Melhorias Superiores",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-multifuncional-ZGCLjOCNG3gBccRY.json",
+      "nome": "Multifuncional",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Melhoria.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-nimbico-e75V2YYYsIRJt8x3.json",
+      "nome": "Nímbico",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-novas-habilidades-de-armas-xkANace8uGPInuGB.json",
+      "nome": "Novas Habilidades de Armas",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-ocultavel-NXg1NiiQXpPTZeQZ.json",
+      "nome": "Ocultável",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-osso-entalhado-3C9vqLl6vOfTBLW2.json",
+      "nome": "Osso Entalhado",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Osso%20Entalhado.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-osso-entalhado-66pjDwsuhxpd0TBK.json",
+      "nome": "Osso Entalhado",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Osso%20Entalhado.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-osso-entalhado-Lqe8SW3e4zYmnNI7.json",
+      "nome": "Osso Entalhado",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Osso%20Entalhado.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-pena-de-kraken-89PyhAppRG5lo8pm.json",
+      "nome": "Pena de Kraken",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Pena%20de%20Kraken.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-pena-de-kraken-b2uIvqH6vYkteBQl.json",
+      "nome": "Pena de Kraken",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Pena%20de%20Kraken.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-pena-de-kraken-HXs6lArZAMikItdJ.json",
+      "nome": "Pena de Kraken",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Pena%20de%20Kraken.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-pena-de-kraken-JhKlKwvC0XsNpE2r.json",
+      "nome": "Pena de Kraken",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Pena%20de%20Kraken.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-penetrante-gvg9LfiVNKnkQMje.json",
+      "nome": "Penetrante",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Melhoria.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-potencializador-V06PNOjFaDC1nEzB.json",
+      "nome": "Potencializador",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Potencializador.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-prata-J6LzddpnJE6vgqAa.json",
+      "nome": "Prata",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Prata.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-prata-TgZP0hPPGSW3s3od.json",
+      "nome": "Prata",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Prata.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-prata-YMWlnPm3IzKQNUtm.json",
+      "nome": "Prata",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Prata.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-prata-z7JOYKgQdokCv5yz.json",
+      "nome": "Prata",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Prata.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-pressurizada-XAWwzc0z1G704Hrn.json",
+      "nome": "Pressurizada",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Pressurizada.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-pristino-NYVTOx6AixbrHBbj.json",
+      "nome": "Prístino",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-prontidao-La0m0LuENG1VMrPg.json",
+      "nome": "Prontidão",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-prudente-0yg5fwg3vLA9Ks8I.json",
+      "nome": "Prudente",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Prudente.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-pulverizante-Fh1JIUIgYEtbkKfO.json",
+      "nome": "Pulverizante",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-purificador-dqiPSpv9RYOP1xj0.json",
+      "nome": "Purificador",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-qualquer-yXexlwmbilR60wCM.json",
+      "nome": "Qualquer",
+      "type": "ActiveEffect",
+      "img": null,
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": []
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-quitina-razza-FdjBMHKHE2W6IJGH.json",
+      "nome": "Quitina Razza",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-quitina-razza-JrsjmPLs8AyqzV5L.json",
+      "nome": "Quitina Razza",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Quitina%20Razza.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-quitina-razza-OBhAZgu5MeoEeSa7.json",
+      "nome": "Quitina Razza",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Quitina%20Razza.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-quitina-razza-VlHCyPywirJEwfzm.json",
+      "nome": "Quitina Razza",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Quitina%20Razza.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-reanimador-ezbLKpYXoxTiZUQf.json",
+      "nome": "Reanimador",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-rebote-Dtq4ypppUfg6l6zK.json",
+      "nome": "Rebote",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-reflexiva-4EY0HkJ2xGvx50WG.json",
+      "nome": "Reflexiva",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-replicante-cx53tTTUhnuV8s9x.json",
+      "nome": "Replicante",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-resiliente-wHyBk2BaPPbeQkJ3.json",
+      "nome": "Resiliente",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-ressonante-yc05tWbyUwTpmrZF.json",
+      "nome": "Ressonante",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-retaliador-Q9e6hJduSu6xHCo7.json",
+      "nome": "Retaliador",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-sanguessuga-Z2ES2lRPJsAXQM9a.json",
+      "nome": "Sanguessuga",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-sepulcral-t3qlQVsmNirnJ8x9.json",
+      "nome": "Sepulcral",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-sombria-PtgQKFSPdp02Rxie.json",
+      "nome": "Sombria",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-surpreendente-6g8z7VSnTBwkj2hT.json",
+      "nome": "Surpreendente",
+      "type": "base",
+      "img": "icons/svg/aura.svg",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-traicoeiro-xvJ1UXX4eTakw7IX.json",
+      "nome": "Traiçoeiro",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-usado-2QJgcBjjqqHL26nN.json",
+      "nome": "Usado",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Usado.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-vampirica-j7GSei9XNeVYjqnC.json",
+      "nome": "Vampírica",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-verdugo-7yJDqSzfvDFyhdLL.json",
+      "nome": "Verdugo",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "melhorias-encantos-extras\\fvtt-ActiveEffect-vortice-JYI73PyZFYsV5yJq.json",
+      "nome": "Vórtice",
+      "type": "base",
+      "img": "modules/t20-extras/img/Icones/Encanto.webp",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "abilityUse",
+        "aura",
+        "changes",
+        "identifier",
+        "onuse",
+        "status",
+        "targets",
+        "upgrade"
+      ]
+    },
+    {
+      "arquivo": "parceiros-extras\\capangas\\fvtt-Item-bando-duyshidakk-wjTUsNJkEyNHfj9r.json",
+      "nome": "Bando Duyshidakk",
+      "type": "poder",
+      "img": "modules/t20-extras/img/Icones/Bando%20Duyshidakk.webp",
+      "fonte_info": {
+        "source": "Herois de Arton, p241",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "alcance",
+        "area",
+        "ativacao",
+        "automationtags",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "duracao",
+        "efeito",
+        "origin",
+        "range",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "subtipo",
+        "tags",
+        "tipo"
+      ]
+    },
+    {
+      "arquivo": "parceiros-extras\\familiar\\fvtt-Item-aquin'ne-usc1eM8FXLKU6JY1.json",
+      "nome": "Aquin’ne",
+      "type": "poder",
+      "img": "modules/t20-extras/img/Icones/Aquin%E2%80%99ne.webp",
+      "fonte_info": {
+        "source": "Ameacas de Arton, p89",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 1,
+      "effects": [
+        {
+          "name": "Aquin’ne",
+          "disabled": false,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": [
+            {
+              "key": "system.attributes.movement.swim.base",
+              "type": "add",
+              "value": 9,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        }
+      ],
+      "chaves_system": [
+        "alcance",
+        "area",
+        "ativacao",
+        "automationtags",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "duracao",
+        "efeito",
+        "origin",
+        "range",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "subtipo",
+        "tags",
+        "tipo"
+      ]
+    },
+    {
+      "arquivo": "parceiros-extras\\fvtt-Item-besta-de-carga-XXS8wAWpTlisCAwo.json",
+      "nome": "Besta de Carga",
+      "type": "poder",
+      "img": "modules/t20-extras/img/Icones/Parceiro.webp",
+      "fonte_info": {
+        "source": "Ameacas de Arton, p416",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 3,
+      "effects": [
+        {
+          "name": "Besta de Carga Iniciante",
+          "disabled": false,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": [
+            {
+              "key": "system.attributes.carga.bonus",
+              "type": "add",
+              "value": 10,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        {
+          "name": "Besta de Carga Veterano",
+          "disabled": true,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": [
+            {
+              "key": "system.attributes.carga.bonus",
+              "type": "add",
+              "value": 5,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        {
+          "name": "Besta de Carga Mestre",
+          "disabled": true,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": [
+            {
+              "key": "system.attributes.carga.bonus",
+              "type": "add",
+              "value": 5,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        }
+      ],
+      "chaves_system": [
+        "alcance",
+        "area",
+        "ativacao",
+        "automationtags",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "duracao",
+        "efeito",
+        "origin",
+        "range",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "subtipo",
+        "tags",
+        "tipo"
+      ]
+    },
+    {
+      "arquivo": "parceiros-extras\\montarias\\fvtt-Item-tumarkhan-gzKqphhUOz3eFmOH.json",
+      "nome": "Tumarkhân",
+      "type": "poder",
+      "img": "modules/t20-extras/img/Icones/tumarkh%C3%A2n.webp",
+      "fonte_info": {
+        "source": "Ameacas de Arton, p222",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 4,
+      "effects": [
+        {
+          "name": "Tumarkhân Iniciante",
+          "disabled": false,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": [
+            {
+              "key": "system.attributes.movement.walk.base",
+              "type": "override",
+              "value": 12,
+              "phase": "initial",
+              "priority": null
+            },
+            {
+              "key": "system.attributes.carga.bonus",
+              "type": "add",
+              "value": 5,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        {
+          "name": "Tumarkhân Veterano",
+          "disabled": true,
+          "onuse": true,
+          "abilityUse": {
+            "description": "",
+            "automatic": false,
+            "aumenta": false,
+            "custo": null,
+            "names": [],
+            "types": [
+              "attack"
+            ]
+          },
+          "changes": [
+            {
+              "key": "dano",
+              "type": "add",
+              "value": "1d8",
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        {
+          "name": "Tumarkhân Mestre",
+          "disabled": false,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": [
+            {
+              "key": "system.attributes.movement.walk.base",
+              "type": "override",
+              "value": 12,
+              "phase": "initial",
+              "priority": null
+            },
+            {
+              "key": "system.attributes.carga.bonus",
+              "type": "add",
+              "value": 10,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        },
+        {
+          "name": "Mestre",
+          "disabled": true,
+          "onuse": true,
+          "abilityUse": {
+            "description": "",
+            "automatic": false,
+            "aumenta": false,
+            "custo": 2,
+            "names": [
+              "Força",
+              "Atletismo",
+              "Luta"
+            ],
+            "types": [
+              "skill"
+            ]
+          },
+          "changes": []
+        }
+      ],
+      "chaves_system": [
+        "alcance",
+        "area",
+        "ativacao",
+        "automationtags",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "duracao",
+        "efeito",
+        "origin",
+        "range",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "subtipo",
+        "tags",
+        "tipo"
+      ]
+    },
+    {
+      "arquivo": "poderes-extras\\classe\\fvtt-Item-linhagem-abencoada-UNRUYRuSMOW5FhVD.json",
+      "nome": "Linhagem Abençoada",
+      "type": "poder",
+      "img": "modules/t20-extras/img/Icones/arcanista%20aben%C3%A7oado.webp",
+      "fonte_info": {
+        "source": "Deuses de Arton, p33",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "alcance",
+        "area",
+        "ativacao",
+        "automationtags",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "duracao",
+        "efeito",
+        "origin",
+        "range",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "subtipo",
+        "tags",
+        "tipo"
+      ]
+    },
+    {
+      "arquivo": "poderes-extras\\complicacoes\\gerais\\fvtt-Item-impulsivo-kfqVhUh5s34dbv4t.json",
+      "nome": "Impulsivo",
+      "type": "poder",
+      "img": "modules/t20-extras/img/Icones/Impulsivo.webp",
+      "fonte_info": {
+        "source": "Herois de Arton, p264",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 1,
+      "effects": [
+        {
+          "name": "Impulsivo",
+          "disabled": false,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": [
+            {
+              "key": "system.pericias.furt.bonus",
+              "type": "add",
+              "value": -5,
+              "phase": "initial",
+              "priority": null
+            },
+            {
+              "key": "system.pericias.inve.bonus",
+              "type": "add",
+              "value": -5,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        }
+      ],
+      "chaves_system": [
+        "alcance",
+        "area",
+        "ativacao",
+        "automationtags",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "duracao",
+        "efeito",
+        "origin",
+        "range",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "subtipo",
+        "tags",
+        "tipo"
+      ]
+    },
+    {
+      "arquivo": "poderes-extras\\distincoes\\fvtt-Item-engenharia-aeronautica-1MyfRJfdL4BQh1EO.json",
+      "nome": "Engenharia Aeronáutica",
+      "type": "poder",
+      "img": "modules/t20-extras/img/Icones/Aeronauta%20Goblin.webp",
+      "fonte_info": {
+        "source": "Herois de Arton, p107",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "alcance",
+        "area",
+        "ativacao",
+        "automationtags",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "duracao",
+        "efeito",
+        "origin",
+        "range",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "subtipo",
+        "tags",
+        "tipo"
+      ]
+    },
+    {
+      "arquivo": "poderes-extras\\distincoes\\fvtt-Item-📜cabeca-nas-nuvens-nLJAekl3Vzm2goyb.json",
+      "nome": "📜Cabeça nas Nuvens",
+      "type": "poder",
+      "img": "modules/t20-extras/img/Icones/Aeronauta%20Goblin.webp",
+      "fonte_info": {
+        "source": "Herois de Arton, p107",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 1,
+      "effects": [
+        {
+          "name": "📜Cabeça nas Nuvens",
+          "disabled": false,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": [
+            {
+              "key": "system.modificadores.pericias.geral",
+              "type": "add",
+              "value": 1,
+              "phase": "initial",
+              "priority": null
+            },
+            {
+              "key": "system.attributes.cd",
+              "type": "add",
+              "value": 1,
+              "phase": "initial",
+              "priority": null
+            },
+            {
+              "key": "dano",
+              "type": "add",
+              "value": 1,
+              "phase": "initial",
+              "priority": null
+            },
+            {
+              "key": "cd",
+              "type": "add",
+              "value": 1,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        }
+      ],
+      "chaves_system": [
+        "alcance",
+        "area",
+        "ativacao",
+        "automationtags",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "duracao",
+        "efeito",
+        "origin",
+        "range",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "subtipo",
+        "tags",
+        "tipo"
+      ]
+    },
+    {
+      "arquivo": "poderes-extras\\distincoes\\fvtt-Item-🔖combate-aereo-kkkD51JeTOCfJrDf.json",
+      "nome": "🔖Combate Aéreo",
+      "type": "poder",
+      "img": "modules/t20-extras/img/Icones/Aeronauta%20Goblin.webp",
+      "fonte_info": {
+        "source": "Herois de Arton, p107",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "alcance",
+        "area",
+        "ativacao",
+        "automationtags",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "duracao",
+        "efeito",
+        "origin",
+        "range",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "subtipo",
+        "tags",
+        "tipo"
+      ]
+    },
+    {
+      "arquivo": "poderes-extras\\geral\\combate\\fvtt-Item-arremesso-devastador-7WXTS4u4g92hcSpj.json",
+      "nome": "Arremesso Devastador",
+      "type": "poder",
+      "img": "modules/t20-extras/img/Icones/poder%20de%20combate.webp",
+      "fonte_info": {
+        "source": "Herois de Arton, p78",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 1,
+      "effects": [
+        {
+          "name": "Quando faz um ataque à distância com uma arma de arremesso,  e acertar o ataque, além do dano você faz uma manobra derrubar ou empurrar contra o alvo, usando o resultado do ataque como o teste de manobra.",
+          "disabled": true,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": []
+        }
+      ],
+      "chaves_system": [
+        "alcance",
+        "area",
+        "ativacao",
+        "automationtags",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "duracao",
+        "efeito",
+        "origin",
+        "range",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "subtipo",
+        "tags",
+        "tipo"
+      ]
+    },
+    {
+      "arquivo": "poderes-extras\\geral\\destino\\fvtt-Item-alma-livre-FOJ2gUd3K7Yv4c9l.json",
+      "nome": "Alma Livre",
+      "type": "poder",
+      "img": "modules/t20-extras/img/Icones/poder%20geral.webp",
+      "fonte_info": {
+        "source": "Herois de Arton, p80",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "alcance",
+        "area",
+        "ativacao",
+        "automationtags",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "duracao",
+        "efeito",
+        "origin",
+        "range",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "subtipo",
+        "tags",
+        "tipo"
+      ]
+    },
+    {
+      "arquivo": "poderes-extras\\geral\\grupo\\fvtt-Item-abrir-a-guarda-Ip0bqp8O1jHb6J0m.json",
+      "nome": "Abrir a Guarda",
+      "type": "poder",
+      "img": "modules/t20-extras/img/Icones/poder%20de%20grupo.webp",
+      "fonte_info": {
+        "source": "Herois de Arton, p92",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "alcance",
+        "area",
+        "ativacao",
+        "automationtags",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "duracao",
+        "efeito",
+        "origin",
+        "range",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "subtipo",
+        "tags",
+        "tipo"
+      ]
+    },
+    {
+      "arquivo": "poderes-extras\\geral\\magia\\fvtt-Item-barreira-mistica-bPVTJeCg3dHQHL6R.json",
+      "nome": "Barreira Mística",
+      "type": "poder",
+      "img": "modules/t20-extras/img/Icones/poder%20magico.webp",
+      "fonte_info": {
+        "source": "Herois de Arton, p82",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 1,
+      "effects": [
+        {
+          "name": "Barreira Mística",
+          "disabled": false,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": [
+            {
+              "key": "system.attributes.defesa.bonus",
+              "type": "add",
+              "value": 4,
+              "phase": "initial",
+              "priority": null
+            }
+          ]
+        }
+      ],
+      "chaves_system": [
+        "alcance",
+        "area",
+        "ativacao",
+        "automationtags",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "duracao",
+        "efeito",
+        "origin",
+        "range",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "subtipo",
+        "tags",
+        "tipo"
+      ]
+    },
+    {
+      "arquivo": "poderes-extras\\geral\\raca\\fvtt-Item-ajudante-nato-cuwARUip8N9bKypZ.json",
+      "nome": "Ajudante Nato",
+      "type": "poder",
+      "img": "modules/t20-extras/img/Icones/poder%20de%20ra%C3%A7a.webp",
+      "fonte_info": {
+        "source": "Herois de Arton, p84",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "alcance",
+        "area",
+        "ativacao",
+        "automationtags",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "duracao",
+        "efeito",
+        "origin",
+        "range",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "subtipo",
+        "tags",
+        "tipo"
+      ]
+    },
+    {
+      "arquivo": "poderes-extras\\geral\\tormenta\\fvtt-Item-bolsoes-insanos-ibzKs1Zp1SdM5guB.json",
+      "nome": "Bolsões Insanos",
+      "type": "poder",
+      "img": "modules/t20-extras/img/Icones/poder%20da%20tormenta.webp",
+      "fonte_info": {
+        "source": "Herois de Arton, p83",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 1,
+      "effects": [
+        {
+          "name": "+5 em testes de Ladinagem para ocultar itens nesses espaços.",
+          "disabled": true,
+          "onuse": false,
+          "abilityUse": null,
+          "changes": []
+        }
+      ],
+      "chaves_system": [
+        "alcance",
+        "area",
+        "ativacao",
+        "automationtags",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "duracao",
+        "efeito",
+        "origin",
+        "range",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "subtipo",
+        "tags",
+        "tipo"
+      ]
+    },
+    {
+      "arquivo": "poderes-extras\\origem\\fvtt-Item-bacharel-pJ0FqaKUKJxZ2A9d.json",
+      "nome": "Bacharel",
+      "type": "poder",
+      "img": "modules/t20-extras/img/Icones/Bacharel.webp",
+      "fonte_info": {
+        "source": "Herois de Arton, p46",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "alcance",
+        "area",
+        "ativacao",
+        "automationtags",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "duracao",
+        "efeito",
+        "origin",
+        "range",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "subtipo",
+        "tags",
+        "tipo"
+      ]
+    },
+    {
+      "arquivo": "poderes-extras\\racial\\fvtt-Item-empunhadura-poderosa-Zzj6NsVTcZ3n3DF2.json",
+      "nome": "Empunhadura Poderosa",
+      "type": "poder",
+      "img": "modules/t20-extras/img/Icones/Bugbear.webp",
+      "fonte_info": {
+        "source": "Ameacas de Arton, p79",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "alcance",
+        "area",
+        "ativacao",
+        "automationtags",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "duracao",
+        "efeito",
+        "origin",
+        "range",
+        "resistencia",
+        "rolls",
+        "rolltags",
+        "source",
+        "subtipo",
+        "tags",
+        "tipo"
+      ]
+    },
+    {
+      "arquivo": "raca-extras\\fvtt-Item-bugbear-ip6IHCPIvknvvXWh.json",
+      "nome": "Bugbear",
+      "type": "race",
+      "img": "modules/t20-extras/img/Icones/Bugbear.webp",
+      "fonte_info": {
+        "source": "",
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "atributos",
+        "atributosDinamicos",
+        "automationtags",
+        "chatFlavor",
+        "chatGif",
+        "description",
+        "grants",
+        "origin",
+        "rolltags",
+        "skills",
+        "source",
+        "tags"
+      ]
+    }
+  ]
+}

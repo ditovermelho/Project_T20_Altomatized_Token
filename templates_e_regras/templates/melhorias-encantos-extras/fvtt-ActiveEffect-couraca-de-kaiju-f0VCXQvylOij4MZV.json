@@ -1,0 +1,67 @@
+{
+  "folder": "SPEvoVR84asRvD9r",
+  "name": "Couraça de Kaiju",
+  "_id": "f0VCXQvylOij4MZV",
+  "img": "modules/t20-extras/img/Icones/Coura%C3%A7a%20de%20Kaiju.webp",
+  "type": "base",
+  "system": {
+    "changes": [
+      {
+        "key": "system.tracos.resistencias.dano.value",
+        "type": "add",
+        "value": 20,
+        "phase": "initial",
+        "priority": null
+      }
+    ],
+    "identifier": "",
+    "targets": [],
+    "status": null,
+    "onuse": false,
+    "abilityUse": {
+      "description": "",
+      "automatic": false,
+      "aumenta": false,
+      "custo": null,
+      "names": [],
+      "types": []
+    },
+    "aura": {
+      "isAura": false,
+      "range": 0
+    },
+    "upgrade": {
+      "type": "material",
+      "itemType": [
+        "armor"
+      ]
+    }
+  },
+  "disabled": false,
+  "start": null,
+  "duration": {
+    "value": null,
+    "units": "seconds",
+    "expiry": null,
+    "expired": false
+  },
+  "description": "<p><span style=\"color:rgb(239, 230, 216);font-family:Signika, ui-sans-serif, sans-serif;font-size:14px;font-style:normal;font-variant-ligatures:normal;font-variant-caps:normal;font-weight:400;letter-spacing:normal;orphans:2;text-align:start;text-indent:0px;text-transform:none;widows:2;word-spacing:0px;-webkit-text-stroke-width:0px;white-space:normal;background-color:rgba(11, 10, 19, 0.9);text-decoration-thickness:initial;text-decoration-style:initial;text-decoration-color:initial;display:inline !important;float:none\">RD 20/mágico</span></p>",
+  "origin": null,
+  "tint": "#ffffff",
+  "transfer": true,
+  "statuses": [],
+  "showIcon": 1,
+  "sort": 0,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1795373786842,
+    "modifiedTime": 1795452607608,
+    "lastModifiedBy": "CGMPYloEt6UXIelD",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

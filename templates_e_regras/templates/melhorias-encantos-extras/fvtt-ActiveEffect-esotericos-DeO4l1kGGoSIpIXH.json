@@ -1,0 +1,22 @@
+{
+  "type": "ActiveEffect",
+  "folder": "ONo9oAneny5BhTqf",
+  "name": "Esotéricos",
+  "color": null,
+  "sorting": "a",
+  "_id": "DeO4l1kGGoSIpIXH",
+  "description": "",
+  "sort": 0,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1795452310214,
+    "modifiedTime": 1795452310214,
+    "lastModifiedBy": "CGMPYloEt6UXIelD",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

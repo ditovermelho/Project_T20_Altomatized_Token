@@ -1,0 +1,22 @@
+{
+  "type": "ActiveEffect",
+  "folder": "ONo9oAneny5BhTqf",
+  "name": "Armaduras Pesadas",
+  "color": null,
+  "sorting": "a",
+  "_id": "SPEvoVR84asRvD9r",
+  "description": "",
+  "sort": 0,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1795452018937,
+    "modifiedTime": 1795452018937,
+    "lastModifiedBy": "CGMPYloEt6UXIelD",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "ActiveEffect",
+  "folder": "ONo9oAneny5BhTqf",
+  "name": "Armas",
+  "color": null,
+  "sorting": "a",
+  "_id": "mLJd1fPxpxAJKP27",
+  "description": "",
+  "sort": 0,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1795452301796,
+    "modifiedTime": 1795452301796,
+    "lastModifiedBy": "CGMPYloEt6UXIelD",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

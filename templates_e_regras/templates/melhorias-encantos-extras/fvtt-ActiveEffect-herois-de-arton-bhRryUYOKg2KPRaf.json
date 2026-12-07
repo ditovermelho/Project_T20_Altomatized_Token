@@ -1,0 +1,22 @@
+{
+  "type": "ActiveEffect",
+  "folder": null,
+  "name": "Herois de Arton",
+  "color": null,
+  "sorting": "a",
+  "_id": "bhRryUYOKg2KPRaf",
+  "description": "",
+  "sort": 0,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1796341730899,
+    "modifiedTime": 1796341730899,
+    "lastModifiedBy": "CGMPYloEt6UXIelD",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "ActiveEffect",
+  "folder": "X1n3H53O0CeFWhPb",
+  "name": "Armaduras  e Escudo",
+  "color": null,
+  "sorting": "a",
+  "_id": "V3Cp9wQj0IhHreFp",
+  "description": "",
+  "sort": 0,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1796339841815,
+    "modifiedTime": 1796339867260,
+    "lastModifiedBy": "CGMPYloEt6UXIelD",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "ActiveEffect",
+  "folder": "vvInqrflrBtbGzt9",
+  "name": "Melhorias Superiores",
+  "color": null,
+  "sorting": "a",
+  "_id": "0pfGQEl0qxXbMTbh",
+  "description": "",
+  "sort": 0,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1795452714781,
+    "modifiedTime": 1795452714781,
+    "lastModifiedBy": "CGMPYloEt6UXIelD",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "ActiveEffect",
+  "folder": "bhRryUYOKg2KPRaf",
+  "name": "Novas Habilidades de Armas",
+  "color": null,
+  "sorting": "a",
+  "_id": "xkANace8uGPInuGB",
+  "description": "",
+  "sort": 0,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1796491090544,
+    "modifiedTime": 1796491090544,
+    "lastModifiedBy": "CGMPYloEt6UXIelD",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}

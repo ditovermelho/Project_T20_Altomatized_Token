@@ -1,0 +1,22 @@
+{
+  "type": "ActiveEffect",
+  "folder": "dxBy4b4CIlJiMo2t",
+  "name": "Acessórios",
+  "color": null,
+  "sorting": "a",
+  "_id": "0vTc83OnVw7H9ijS",
+  "description": "",
+  "sort": 0,
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.370",
+    "systemId": "tormenta20",
+    "systemVersion": "1.6.7",
+    "createdTime": 1796490518417,
+    "modifiedTime": 1796490518417,
+    "lastModifiedBy": "CGMPYloEt6UXIelD",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  }
+}
