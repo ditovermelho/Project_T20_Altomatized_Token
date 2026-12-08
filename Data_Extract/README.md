@@ -39,8 +39,9 @@ Extrair o conteúdo dos PDFs sem consumir VRAM da GPU, separando corretamente co
 ## Configuração Inicial do Ambiente (`venv`)
 
 1. Criar o ambiente virtual na raiz do repositório:
-```powershell
+```javascript
 python -m venv venv
+```
 
 2. Ativar a venv:
 ```javascript
@@ -53,25 +54,31 @@ python -m pip install --upgrade pip
 pip install PyMuPDF
 ```
 4. Como Executar exmplos
-```powershell
+```javascript
 python .\Data_Extract\pdf_extractor.py --inicio  --fim  --categoria ""
+```
 
 Extração com deslocamento (--offset) e recorte por título (--primeiro / --ultimo)
-```powershell
+```javascript
 python .\Data_Extract\pdf_extractor.py --inicio  --fim  --offset 2 --categoria "" --primeiro "" --ultimo ""
+```
 
 Extração direta por intervalo e categoria
-```powershell
+```javascript
 python .\Data_Extract\pdf_extractor.py --inicio 271 --fim 272 --offset 2 --categoria "Maldições de Armas" --primeiro "Acalentadora" --ultimo "Vaidosa"
+```
 
 Extração de regras e tabelas estruturadas de Itens Inteligentes:
-```powershell
+```javascript
 python .\Data_Extract\pdf_extractor.py --inicio 269  --fim 269  --offset 2 --categoria "Itens-Inteligentes" --titulos "Itens Inteligentes" "Criando um Item Mágico Inteligente" "Ego"
+```
 
 Extração focada nas tabelas de Itens Inteligentes:
-```powershell 
+```javascript 
 python .\Data_Extract\pdf_extractor.py --inicio 270 --fim 270 --offset 2 --categoria "Itens Inteligentes Tabelas" --manter-tabelas --titulos "Tabela 3-13: Capacidades de Itens Mágicos Inteligentes" "Tabela 3-14: Poderes de Itens Mágicos Inteligentes" "Tabela 3-15: Ego"
+```
 
 Extração de Artefatos por intervalo de títulos:
-```powershell
+```javascript
 python .\Data_Extract\pdf_extractor.py --inicio 274 --fim 277 --offset 2 --categoria "Artefatos" --modo-titulos --primeiro "A Armadura de Crânio Negro" --ultimo "Wakizashi da Morte"
+```
