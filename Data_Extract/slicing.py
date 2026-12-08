@@ -28,12 +28,16 @@ REGEX_LINHA_ISOLADA = re.compile(
     r"(?:^|\n\n)([A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9][^\n]{1,85}?)[ \t]*(?=\n\n|$)"
 )
 
-REGEX_TITULO_PROPRIO_MEIO = re.compile(
-    r"(?:[.!?\"”]\s+|\n\n)([A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+(?:\s+(?:da|de|do|das|dos|e|o|a|os|as)?\s*[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+){1,4})(?=\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇa-záéíóúâêôãõç])"
-)
-
 REGEX_TITULO_ARTEFATO = re.compile(
     r"(?:^|\n\n|[.!?\"”]\s+)([A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+(?:\s+(?:da|de|do|das|dos|e|o|a|os|as)?\s*[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+){1,4})(?=\s+(?:[A-ZÁÉÍÓÚÂÊÔÃÕÇ]|os\s+|as\s+|um\s+|uma\s+|este\s+|esta\s+|esse\s+|essa\s+|no\s+|na\s+|nos\s+|nas\s+|em\s+)|\n\n|$)"
+)
+
+REGEX_TITULO_APOS_PONTUACAO = re.compile(
+    r"(?:[.!?\"”]\s+)([“”\"]?[A-ZÁÉÍÓÚÂÊÔÃÕÇ][^\n.!?]{0,60}?[”\"]?)(?=\s+(?:Você|Seu|Sua|Seus|Suas|A|As|O|Os|Um|Uma|Quando|Sempre|Em|No|Na|Nos|Nas|Ao|Aos)\b)"
+)
+
+REGEX_TITULO_ASPAS = re.compile(
+    r"(?:^|\n\n|[.!?\"”]\s+)([“\"][A-ZÁÉÍÓÚÂÊÔÃÕÇ][^“”\"\n]{1,65}(?:…|\.{3})?[”\"](?:…|\.{3})?)(?=\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇa-záéíóúâêôãõç])"
 )
 
 def _parece_frase_narrativa(titulo: str) -> bool:
@@ -189,16 +193,23 @@ def _encontrar_marcadores(corpo: str, modo_titulos: bool) -> list[tuple[int, int
     encontrados: list[tuple[int, int, str]] = []
 
     if modo_titulos:
-        for regex in (REGEX_TITULO_LINHA, REGEX_TITULO_ARTEFATO):
+        for regex in (REGEX_TITULO_LINHA, REGEX_LINHA_ISOLADA, REGEX_TITULO_APOS_PONTUACAO, REGEX_TITULO_ASPAS):
             for m in regex.finditer(corpo):
-                titulo = m.group(1).strip()
-                if "\n" in titulo:
-                    titulo = titulo.split("\n", 1)[0].strip()
-                if eh_titulo_secao_valido(titulo) and not _parece_frase_narrativa(titulo):
-                    offset = m.group(0).lower().find(titulo.lower())
+                bruto = m.group(1).strip()
+                if "\n" in bruto:
+                    bruto = bruto.split("\n", 1)[0].strip()
+                titulo_limpo = bruto.strip("“”\"'")
+                titulo_sem_reticencias = titulo_limpo.rstrip(".…").strip()
+                eh_aspas = bruto.startswith(("“", '"')) and ("”" in bruto or '"' in bruto)
+                if (
+                    (eh_titulo_secao_valido(titulo_sem_reticencias) or eh_aspas)
+                    and not _parece_frase_narrativa(titulo_sem_reticencias)
+                    and len(titulo_sem_reticencias.split()) <= 7
+                ):
+                    offset = m.group(0).lower().find(bruto.lower())
                     pos_ini = m.start() + max(0, offset)
-                    pos_fim = pos_ini + len(titulo)
-                    _adicionar_se_unico(encontrados, pos_ini, pos_fim, titulo)
+                    pos_fim = pos_ini + len(bruto)
+                    _adicionar_se_unico(encontrados, pos_ini, pos_fim, bruto)
     else:
         for m in REGEX_ENTRADA_PONTO.finditer(corpo):
             titulo = m.group(1).strip()
@@ -292,6 +303,12 @@ def _anexar_tabelas_por_pagina(registros: list[dict], tabelas_geral: list[dict])
 
     return registros
 
+def _limpar_simbolo_adaga(texto: str) -> str:
+    limpo = re.sub(r"\s*†\s*", " ", texto)
+    limpo = re.sub(r"[ \t]+", " ", limpo)
+    limpo = re.sub(r" *\n\n *", "\n\n", limpo)
+    return limpo.strip()
+
 
 def _fatiar_titulos_especificos(
     corpo: str,
@@ -382,6 +399,7 @@ def fatiar_entradas(
             cursor += len(p["texto"]) + 2
 
     corpo = "\n\n".join(partes)
+    corpo = _limpar_simbolo_adaga(corpo)
 
     if titulos:
         registros = _fatiar_titulos_especificos(
@@ -444,7 +462,15 @@ def fatiar_entradas(
                 if i + 1 < len(matches):
                     corte_exato_ultimo = matches[i + 1][0]
                 else:
-                    corte_exato_ultimo = len(corpo)
+                    apos_item = matches[i][1]
+                    candidatos = []
+                    m_lin = REGEX_TITULO_LINHA.search(corpo, pos=apos_item)
+                    if m_lin:
+                        candidatos.append(m_lin.start())
+                    m_pt = REGEX_ENTRADA_PONTO.search(corpo, pos=apos_item)
+                    if m_pt:
+                        candidatos.append(m_pt.start())
+                    corte_exato_ultimo = min(candidatos) if candidatos else len(corpo)
                 break
 
     selecionados = matches[idx_inicio : idx_fim + 1]
