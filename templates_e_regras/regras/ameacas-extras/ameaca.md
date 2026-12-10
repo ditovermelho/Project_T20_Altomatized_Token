@@ -1,0 +1,5 @@
+# Caso: Ameaças Extras (`ameacas-extras`)
+- Use `"type": "npc"` e preserve fielmente os atributos base (`for`, `des`, `con`, `int`, `sab`, `car`), `system.attributes` (`pv`, `pm`, `defesa`, `nd`, `cd`, `movement`, `sentidos`), `system.detalhes` (`raca`, `tipo`, `role`, `tesouro`, `ataquescac`, `ataquesad`), `system.tracos` (`tamanho`, `resistencias`, `ic`, `idiomas`) e `system.pericias`.
+- Não altere valores numéricos, ND, CDs, resistências, imunidades/vulnerabilidades ou habilidades em `items` (como ataques, magias ou poderes da ameaça).
+- Em `efeitos_sugeridos`, use `"modo": "manual"` para habilidades passivas/ativas, condições ou regras especiais descritas.
+- Em `descricao_visual`, escreva SEMPRE em português natural (nunca em inglês) descrevendo apenas a criatura/ameaça isolada (forma, anatomia, cores, armas ou marcas visuais), sem texto e sem cenário complexo.

@@ -1,0 +1,5 @@
+# Caso: Convocações — Outras Convocações (`convocacoes-extras/outras convocacoes`)
+- Aplique este caso para convocações, espíritos, construtos ou entidades invocadas que não sejam capangas comuns nem veículos (como *Espírito Balístico*).
+- Use `"type": "simple"` e preserve `system.attributes` (PV, PM, Defesa, deslocamentos, sentidos), `system.tracos.tamanho`, `prototypeToken` e `items` (como ataques base e elementais) sem alterar números ou dados.
+- Em `efeitos_sugeridos`, use `"modo": "manual"` para danos elementais, vínculos com o invocador, duração ou habilidades especiais da convocação.
+- Em `descricao_visual`, escreva SEMPRE em português natural (nunca em inglês) descrevendo apenas a entidade/espírito convocado isolado (forma, aura/energia, materiais/cores e detalhes), sem texto e sem cenário.

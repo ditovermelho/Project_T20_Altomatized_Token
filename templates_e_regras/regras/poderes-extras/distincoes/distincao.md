@@ -1,0 +1,5 @@
+# Caso: Distinções e Marcas da Distinção (`poderes-extras/distincoes`)
+- Use `"type": "poder"` e `"system.tipo": "distincao"`, preenchendo `system.subtipo` com o nome da distinção (ex.: `"Aeronauta Goblin"`) ou `"Marca da Distinção"` quando aplicável.
+- Preserve pré-requisitos, tabelas/listas de melhorias ou materiais especiais e seus custos/bônus, progressões por outros poderes da distinção, ações extras e eliminações de penalidades sem alterar números.
+- Em `efeitos_sugeridos`, use `"modo": "manual"` para progressões vinculadas a outros poderes da distinção, ações extras restritas, melhorias/materiais especiais ou condições de pilotagem.
+- Em `descricao_visual`, escreva SEMPRE em português natural (nunca em inglês) descrevendo apenas um emblema/insígnia ou objeto ligado à distinção isolado, sem texto e sem cenário.

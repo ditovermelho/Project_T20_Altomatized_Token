@@ -1,0 +1,6 @@
+# Caso: Magias Divinas (`magias-extras/divinas`)
+- Use `"type": "magia"` e `"system.tipo": "div"`.
+- Defina `system.circulo` de `1` a `5` (conforme a subpasta `1 Círculo` a `5 Círculo`) e respeite a referência de custo por círculo (1º: `1 PM`, 2º: `3 PM`, 3º: `6 PM`, 4º: `10 PM`, 5º: `15 PM`) ou o custo base indicado no texto/template.
+- Preserve `system.escola`, `system.ativacao.execucao`, `system.duracao`, `system.alcance`, `system.alvo`, `system.area`, `system.efeito`, `system.resistencia` e opções/aprimoramentos da magia (como modos de efeito, manobras com atributo-chave, penalidades, condições ou sustentação) sem alterar números.
+- Em `efeitos_sugeridos`, use `"modo": "manual"` para opções da magia, aprimoramentos com PM, condições (como vulnerável) ou modificadores condicionais.
+- Em `descricao_visual`, escreva SEMPRE em português natural (nunca em inglês) descrevendo apenas um ícone/efeito divino ou elemental isolado (correntes de ar, luz, símbolos ou energia), sem texto e sem cenário.

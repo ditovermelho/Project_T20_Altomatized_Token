@@ -1,0 +1,5 @@
+# Caso: Convocações — Capangas (`convocacoes-extras/capangas`)
+- Use `"type": "simple"` e preserve `system.attributes` (`pv`, `pm`, `defesa`, `movement`, `sentidos`), `system.atributos`, `system.tracos.tamanho` e `prototypeToken` (dimensões, textura e flags).
+- Quando houver variantes de dano ou progressão (como dano base, dano mestre ou dano elemental), preserve as entradas correspondentes em `items` (ex.: `type: "arma"` com `system.rolls`) e seus valores de dado/tipo de dano sem alterar números.
+- Em `efeitos_sugeridos`, use `"modo": "manual"` para regras de convocação, escalonamento ou efeitos situacionais.
+- Em `descricao_visual`, escreva SEMPRE em português natural (nunca em inglês) descrevendo apenas o capanga/conjurado isolado (aparência, equipamento, cores e detalhes), sem texto e sem cenário.

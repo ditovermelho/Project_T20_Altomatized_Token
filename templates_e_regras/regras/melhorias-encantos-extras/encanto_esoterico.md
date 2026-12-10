@@ -1,0 +1,5 @@
+# Caso: Encantos de Armas e Itens (`melhorias-encantos-extras/armas e itens`)
+- Estruture como `ActiveEffect` (`"type": "base"`, `"transfer": true`) preservando `name`, `img`, `description`, `system.changes`, `system.onuse` e `system.abilityUse` (incluindo `custo` em PM quando houver) sem alterar números.
+- Preserve reduções de dano/resistências (ex.: redução de ácido e fogo `10`), aumentos de tamanho/passo de dano/alcance até o fim do turno, dano extra contra tipos específicos (ex.: `+1d8` de luz contra mortos-vivos/sensíveis a luz), condições (como cegar) e limites por rodada/cena.
+- Em `efeitos_sugeridos`, use `"modo": "manual"` para efeitos ativados com gasto de PM, aumentos temporários de tamanho/alcance, condições com CD ou limites por rodada/cena.
+- Em `descricao_visual`, escreva SEMPRE em português natural (nunca em inglês) descrevendo apenas um ícone/emblema de encanto ou efeito visual isolado (chamas, runas, luz ou energia), sem texto e sem cenário.

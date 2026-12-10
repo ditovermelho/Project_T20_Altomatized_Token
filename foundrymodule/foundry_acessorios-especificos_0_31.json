@@ -1,0 +1,2767 @@
+[
+  {
+    "folder": null,
+    "name": "Algibeira Mordedora",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/algibeira_mordedora.webp",
+    "system": {
+      "description": {
+        "value": "<p>Esta bolsa transforma sua abertura em uma bocarra de dentes atrozes, travando mandíbulas poderosas na mão do infeliz que tenta acessar seu conteúdo sem permissão. Quando uma criatura faz um teste de Ladinagem para punga contra você, sofre 6d6 pontos de dano de corte e fica agarrada pela algibeira. Para se soltar, a criatura precisa gastar uma ação padrão e passar em um teste de Acrobacia (CD do item) — você pode liberar a criatura proferindo uma palavra de comando (uma ação livre).</p>",
+        "unidentified": "",
+        "chat": "Bônus: -6d6 de dano de corte. Penalidades: -1d6 de dano de corte por ser agarrada pela algibeira. Para se soltar, a criatura precisa passar em um teste de Acrobacia (CD do item)."
+      },
+      "source": "Herois de Arton, p263",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 263
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "6d6",
+            "modo": "manual"
+          },
+          {
+            "chave": "system.attributes.ataque.outros",
+            "valor": "6d6",
+            "modo": "manual"
+          },
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "1d6",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Algibeira Provedora",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/algibeira_provedora.webp",
+    "system": {
+      "description": {
+        "value": "<p>Esta bolsa de couro parece normal à primeira vista, mas tem uma conexão planar com o Reino de Nimb. Você pode gastar uma ação completa para enfiar sua mão na algibeira e procurar por um item mundano não superior que ocupe até 1 espaço. Role 1d20. Se rolar 6 ou mais, você encontra o item. Ele dura até se afastar a mais de 9m de você ou até você procurar outro item. Se rolar 5 ou menos, você sai de mãos vazias e a algibeira perde seus poderes por 1 dia. Se rolar 1 natural, a algibeira cria dentes, lhe dá uma mordida (causando 4d6 pontos de dano de corte) e desaparece em uma nuvem de purpurina!</p>",
+        "unidentified": "",
+        "chat": "Bônus: +2 nas ações de busca. Penalidade: -2 nas ações de busca. Duração: 1 dia por cada 1d20 rolado 5 ou menos. Efeitos: Se rolar 1 natural, a algibeira cria dentes e causa 4d6 pontos de dano de corte."
+      },
+      "source": "Herois de Arton, p263",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 263
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.search",
+            "valor": "2",
+            "modo": "add"
+          },
+          {
+            "chave": "system.attributes.search",
+            "valor": "-2",
+            "modo": "override"
+          },
+          {
+            "chave": "system.attributes.search",
+            "valor": "1d20",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Ampulheta da Harmonia Temporal",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/ampulheta_da_harmonia_temporal.webp",
+    "system": {
+      "description": {
+        "value": "<p>Ampulheta da Harmonia Temporal é uma dourada ampulheta com areia prateada que flutua em ciclos irregulares. Quando invertida, permite manipular levemente o fluxo do tempo ao redor, desacelerando ou acelerando pequenos eventos. Uma vez por dia, você pode realizar uma tarefa que normalmente consome de 1 minuto a 1 hora como uma ação completa.</p>",
+        "unidentified": "",
+        "chat": "Bônus: +2 em manipulação do tempo. Penalidade: -1 em ações que exigem rapidez ou precisão. Efeito diário: uma tarefa normalmente consumindo de 1 minuto a 1 hora pode ser realizada como uma ação completa."
+      },
+      "source": "Herois de Arton, p263",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 263
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.manipulacao_do_tempo",
+            "valor": "2",
+            "modo": "add"
+          },
+          {
+            "chave": "system.attributes.rapidez_ou_precisao",
+            "valor": "1",
+            "modo": "override"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "poderes-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Amuleto da Visão Etérea",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/amuleto_da_visao_eterea.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este amuleto de cristal translúcido é preso a uma corrente de prata e brilha quando exposto à luz. Você recebe resistência a ilusões +5 e pode lançar Visão Mística. Caso já conheça essa magia, pode lançá-la como uma ação livre.</p>",
+        "unidentified": "",
+        "chat": "Resistência a ilusões +5 e pode lançar Visão Mística como ação livre."
+      },
+      "source": "Herois de Arton, p263",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 263
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.inteligencia",
+            "valor": "3",
+            "modo": "add"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Amuleto do Amparo",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/amuleto_do_amparo.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este medalhão forjado em prata traz a figura de uma mão aberta. Quando você faz um teste para ajudar, o bônus que fornece aumenta em <strong>+2</strong>.</p>",
+        "unidentified": "",
+        "chat": "O amuleto aumenta o bônus de ajuda em +2."
+      },
+      "source": "Herois de Arton, p263",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 263
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.compartilhamento",
+            "valor": "2",
+            "modo": "add"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Anel da Beleza Ilusória",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/anel_da_beleza_ilusoria.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este anel de ouro contém uma gema que reflete a luz de maneira incomum. Enquanto estiver vestindo este anel, você aparenta ser mais belo — não apenas conforme os padrões estéticos de seu povo ou raça, mas também de acordo com as preferências de cada observador. Você recebe +5 em testes de perícias baseadas em Carisma, exceto Intimidação, e pode lançar Enfeitiçar. Se já puder lançar essa magia, seu custo diminui em –1 PM.</p>",
+        "unidentified": "",
+        "chat": "Você recebe +5 em testes de perícias baseadas em Carisma, exceto Intimidação, e pode lançar Enfeitiçar. Se já puder lançar essa magia, seu custo diminui em –1 PM."
+      },
+      "source": "Herois de Arton, p263",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 263
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.carisma.bonus",
+            "valor": "5",
+            "modo": "add"
+          },
+          {
+            "chave": "system.spells.enfeitiçar.cost",
+            "valor": "-1",
+            "modo": "override"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Anel da Chama Dançante",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/anel_da_chama_dancante.webp",
+    "system": {
+      "description": {
+        "value": "<p>Um anel de ouro com uma pequena chama mágica viva que nunca se apaga. A chama mágica — na verdade um pequeno elemental — atua como um parceiro vigilante veterano e permite que você lance Controlar Fogo (se já puder lançar essa magia, seu custo diminui em –1 PM).</p>",
+        "unidentified": "",
+        "chat": "Bônus: +1 PM para lançar Controlar Fogo. Efeito: permite lançar Controlar Fogo com custo de PM reduzido em –1 PM."
+      },
+      "source": "Herois de Arton, p263",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 263
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "–1 PM",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "poderes-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Anel da Proteção Mental",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/anel_da_protecao_mental.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este anel de platina contém uma pequena pedra lunar que brilha suavemente. Você recebe resistência a efeitos mentais <strong>+5</strong>.</p>",
+        "unidentified": "",
+        "chat": "Resistência a efeitos mentais +5."
+      },
+      "source": "Herois de Arton, p263",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 263
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.resistencia.efeitos-mentais",
+            "valor": "5",
+            "modo": "override"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Anel do Pacto Oneroso",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/anel_do_pacto_oneroso.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este anel de platina contém inscrições sobre um acordo com uma entidade poderosa — talvez um espírito ancestral, um Dragão-Real ou mesmo um deus do Panteão. O anel permite lançar uma magia divina de até 4o círculo a sua escolha, sem custo em PM. Contudo, para cada utilização, você deve realizar uma penitência ou busca determinada pelo mestre. Você não pode lançar uma nova magia até que a penitência pela magia anterior tenha sido cumprida.</p>",
+        "unidentified": "",
+        "chat": "Você pode lançar uma magia divina de até 4o círculo a sua escolha, sem custo em PM. Para cada utilização, deve-se realizar uma penitência ou busca pelo mestre. Não pode lançar uma nova magia até que a penitência pela magia anterior tenha sido cumprida."
+      },
+      "source": "Herois de Arton, p263",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 263
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "manual",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "poderes-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Bastão da Grande Harmonia",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/bastao_da_grande_harmonia.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este bastão de madeira de carvalho é gravado com símbolos antigos e irregulares que irradiam uma energia suave. Você pode gastar uma ação padrão e 3 PM para gerar um pulso de energia tranquilizante em um raio de 9m. Outras criaturas nessa área devem fazer um teste de Vontade (CD Sab); aquelas que falharem largam quaisquer armas que estejam empunhando e ficam pasmas por 1 rodada (apenas uma vez por cena). Além disso, você pode lançar Guardião Divino. Se já puder lançar essa magia, seu custo diminui em –1 PM.</p>",
+        "unidentified": "",
+        "chat": "Gera um pulso de energia tranquilizante em um raio de 9m, fazendo criaturas empunharem armas largarem-as e ficarem pasmas por 1 rodada. Se já puder lançar Guardião Divino, seu custo diminui em –1 PM."
+      },
+      "source": "Herois de Arton, p263",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 263
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "–1 PM",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "poderes-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Bastão do Sonhador",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/bastao_do_sonhador.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este bastão longo e esquelético possui uma gema cintilante na ponta e permite que você entre nos sonhos de uma pessoa adormecida. Em termos de jogo, você pode lançar Sonho. Se já puder lançar essa magia, uma vez por mês pode entregar um item para a pessoa ou roubar um item de posse dela. No primeiro caso, quando a pessoa acordar, estará com o item na vida real. No segundo, você precisa fazer um teste de Vontade oposto contra a pessoa. Se você vencer, quando sair do sonho estará com o item dela.</p>",
+        "unidentified": "",
+        "chat": "Bônus de +2 em Sonho. Quando já puder lançar Sonho, pode entregar um item ou roubar um item de posse da pessoa adormecida. Se vencer o teste de Vontade, pode levar o item dela."
+      },
+      "source": "Herois de Arton, p263",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 263
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.inteligencia",
+            "valor": "2",
+            "modo": "add"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "poderes-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Berço das Fadas",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/berco_das_fadas.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este saco de dormir mágico é feito de tecido macio e aveludado, em um tom de azul profundo que lembra o céu noturno. Mesmo ao relento e sem um acampamento, oferece condição de descanso confortável. Além disso, enquanto está no saco de dormir, você é considerado sob efeito da magia Suporte Ambiental.</p>",
+        "unidentified": "",
+        "chat": "Bônus de condição de descanso confortável. Quando usado, você é considerado sob efeito da magia Suporte Ambiental."
+      },
+      "source": "Herois de Arton, p263",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 263
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.fortaleza",
+            "valor": "2",
+            "modo": "add"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Botas do Andarilho das Sombras",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/botas_do_andarilho_das_sombras.webp",
+    "system": {
+      "description": {
+        "value": "<p>Estas botas de couro escuro são incrivelmente silenciosas, permitindo ao usuário se mover sem emitir sons. Você recebe +5 em testes de Furtividade realizados em ambientes urbanos ou escuros. Além disso, uma vez por dia, você pode lançar Salto Dimensional — mas apenas se existir no destino uma sombra de tamanho suficiente para sua passagem.</p>",
+        "unidentified": "",
+        "chat": "Bônus de +5 em testes de Furtividade em ambientes urbanos ou escuros. Salto Dimensional uma vez por dia, dependendo da existência de uma sombra suficiente."
+      },
+      "source": "Herois de Arton, p263",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 263
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.furtividade.bonus",
+            "valor": "+5",
+            "modo": "add"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Braçadeiras da Força do Colosso",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/bracadeiras_da_forca_do_colosso.webp",
+    "system": {
+      "description": {
+        "value": "<p>Estas braçadeiras de ferro negro são incrivelmente pesadas, mas fornecem um aumento massivo na força física do portador. Você recebe +4 em Força (somente após um dia de uso). Além disso, uma vez por cena, pode gastar 5 PM para aumentar esse bônus para +8 por 1 rodada.</p>",
+        "unidentified": "",
+        "chat": "Bônus de Força +4 após um dia de uso. Bônus de Força +8 por 1 rodada, gastando 5 PM."
+      },
+      "source": "Herois de Arton, p264",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 264
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.forca.bonus",
+            "valor": "+4",
+            "modo": "override"
+          },
+          {
+            "chave": "system.attributes.forca.bonus",
+            "valor": "+8",
+            "modo": "add"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Bracelete do Coração Vivaz",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/bracelete_do_coracao_vivaz.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este bracelete de ouro adornado com um coração fornece +10 PV (somente após um dia de uso). Além disso, quando você é reduzido a 0 PV ou menos, pode gastar 2 PM para curar 2d8+2 PV por luz.</p>",
+        "unidentified": "",
+        "chat": "Bônus de vida +10 após um dia de uso. Quando reduzido a 0 PV ou menos, pode gastar 2 PM para curar 2d8+2 PV por luz."
+      },
+      "source": "Herois de Arton, p264",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 264
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.vida.minimo",
+            "valor": "2d8+2",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Braceletes da Amizade Intensa",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/braceletes_da_amizade_intensa.webp",
+    "system": {
+      "description": {
+        "value": "<p>Estes dois braceletes de prata são gravados com símbolos antigos de união e lealdade. Quando colocados (cada um numa pessoa diferente), estabelecem uma ligação poderosa entre seus usuários. Em alcance médio, ambos podem se comunicar por telepatia — podendo ver, ouvir e sentir tudo que o outro vê, ouve e sente. Também podem sempre sentir em que direção e distância o outro está. Por fim, quando um usuário recebe cura mágica ou outro efeito mágico benéfico, o outro também é afetado se estiver em alcance curto.</p>",
+        "unidentified": "",
+        "chat": "Bônus de telepatia em alcance médio, comunicação direta, e cura mútua em alcance curto. Não há penalidades."
+      },
+      "source": "Herois de Arton, p264",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 264
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.inteligencia.modificador",
+            "valor": "2",
+            "modo": "add"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Caixa dos Ecos Perdidos",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/caixa_dos_ecos_perdidos.webp",
+    "system": {
+      "description": {
+        "value": "<p>Esta caixa de madeira pequena e simples não aparenta nada especial, sem adereços ou ornamentos. No entanto, quando é aberta, liberta ecos do passado: seus muitos compartimentos contêm partes de memórias antigas, diálogos e fatos históricos. Você pode gastar 3 PM para receber um bônus de +10 em um teste de perícia baseada em Inteligência que, a critério do mestre, se relacione a um evento passado.</p>",
+        "unidentified": "",
+        "chat": "Bônus de +10 em um teste de perícia baseada em Inteligência relacionado a um evento passado, a critério do mestre."
+      },
+      "source": "Herois de Arton, p264",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 264
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.inteligencia.bonus",
+            "valor": "10",
+            "modo": "add"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Cálice das Marés",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/calice_das_mares.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este cálice de prata oferece ao portador o poder de comandar as águas. Você pode lançar Controlar Água (se já puder lançar essa magia, seu custo diminui em –1 PM).</p>",
+        "unidentified": "",
+        "chat": "Bônus: +1 PM para lançar Controlar Água. Penalidade: –1 PM para lançar Controlar Água se já puder lançar a magia."
+      },
+      "source": "Herois de Arton, p264",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 264
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "–1",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Capa Nebulosa",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/capa_nebulosa.webp",
+    "system": {
+      "description": {
+        "value": "<p>Feita com finos fios de névoa mágica, esta capa permite ao usuário desaparecer em nevoeiros ou escuridão, como se fizesse parte da névoa ou das trevas. Sempre que você estiver sob camuflagem leve por escuridão ou neblina, essa camuflagem se torna total.</p>",
+        "unidentified": "",
+        "chat": "Bônus de camuflagem leve em escuridão ou neblina. Não há penalidades."
+      },
+      "source": "Herois de Arton, p264",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 264
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.resistencia.ao-ataque",
+            "valor": "0",
+            "modo": "override"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Chapéu dos Truques Infinitos",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/chapeu_dos_truques_infinitos.webp",
+    "system": {
+      "description": {
+        "value": "<p>Esta cartola ornamentada com estrelas e luas permite conjurar uma variedade de efeitos mágicos menores. Você pode lançar livremente qualquer versão truque de qualquer magia de 1o círculo que ofereça esse aprimoramento, mesmo que não a conheça.</p>",
+        "unidentified": "",
+        "chat": "Você pode lançar livremente qualquer versão truque de qualquer magia de 1o círculo que ofereça esse aprimoramento, mesmo que não a conheça."
+      },
+      "source": "Herois de Arton, p264",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 264
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "manual",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "poderes-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Chapéu Pensador",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/chapeu_pensador.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este estranhíssimo ‘chapéu’ na verdade tem o formato triangular de um telhado, com uma chaminé no topo, onde está alojado um ninho de pássaros ruidosos — que dizem ser raros animais planares sagrados de Tanna-Toh. Você recebe a habilidade Engenhosidade (Tormenta20, p. 68); caso já possua essa habilidade, o bônus fornecido por ela aumenta em +2.</p>",
+        "unidentified": "",
+        "chat": "Resumo curto em português das penalidades, bônus, custos em PM ou condições."
+      },
+      "source": "Herois de Arton, p264",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 264
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.inteligencia.bonus",
+            "valor": "+2",
+            "modo": "override"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "poderes-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Chave dos Planos",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/chave_dos_planos.webp",
+    "system": {
+      "description": {
+        "value": "<p>Esta pequena chave de metal parece comum à primeira vista, mas é capaz de abrir portas para lugares distantes. Inserida na fechadura de uma porta comum, permite que você lance Teletransporte ou Viagem Planar, sem necessidade de componente material, desde que também exista uma porta de qualquer tipo no local de chegada.</p>",
+        "unidentified": "",
+        "chat": "Bônus de 10 no teste de Feitiço para usar Teletransporte ou Viagem Planar sem componente material. Condição: A porta de chegada deve existir."
+      },
+      "source": "Herois de Arton, p264",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 264
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.effects.teleporte",
+            "valor": "10",
+            "modo": "add"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "poderes-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Cinto da Desmaterialização",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/cinto_da_desmaterializacao.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este cinto feito de couro e metal possui um fecho especial que permite ao usuário desmaterializar seu corpo por um curto período. Você pode lançar Forma Etérea, mas apenas em você mesmo.</p>",
+        "unidentified": "",
+        "chat": "Bônus de 1d4 em qualquer teste de resistência para desmaterializar o próprio corpo por um curto período. Não pode ser usado para outros corpos."
+      },
+      "source": "Herois de Arton, p264",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 264
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.resistencia",
+            "valor": "1d4",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Cinto da Flecha Veloz",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/cinto_da_flecha_veloz.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este cinto de couro ajustável permite ao usuário acelerar seus movimentos com arcos e bestas. Você recebe a habilidade <a href='https://tormenta20.foundryvtt.com/actions/ataque-extra'>Ataque Extra</a> (Tormenta20, p. 66), mas só pode usá-la com armas de disparo. Se já a possui, em vez disso o custo para usá-la com armas de disparo diminui em –1 PM.</p>",
+        "unidentified": "",
+        "chat": "A habilidade Ataque Extra (Tormenta20, p. 66) é adquirida. Se já possui, o custo para usar com armas de disparo é reduzido em -1 PM."
+      },
+      "source": "Herois de Arton, p264",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 264
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "–1 PM",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Cinto da Leveza Graciosa",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/cinto_da_leveza_graciosa.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este cinto mágico reduz o peso do usuário, tornando-o mais ágil e permitindo saltos mais altos e movimentos mais suaves. Você recebe +5 em Acrobacia e está sempre sob o efeito básico de Queda Suave.</p>",
+        "unidentified": "",
+        "chat": "Resumo curto em português das penalidades, bônus, custos em PM ou condições."
+      },
+      "source": "Herois de Arton, p264",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 264
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.acrobacia.bonus",
+            "valor": "5",
+            "modo": "add"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Cinto dos Caminhos Cruzados",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/cinto_dos_caminhos_cruzados.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este cinto de couro possui fivelas de metal intrincadas que brilham com energia mágica. Uma vez por cena, você pode gastar uma ação de movimento e 3 PM para trocar de lugar com um aliado em alcance curto — vocês dois se teletransportam para onde o outro está.</p>",
+        "unidentified": "",
+        "chat": "Bônus de 1d6 para Teletransporte. Gasta 3 PM e uma ação de movimento por uso."
+      },
+      "source": "Herois de Arton, p264",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 264
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "1d6",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Cinturão do Trobo",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/cinturao_do_trobo.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este cinto de couro resistente aumenta a força do usuário, permitindo que ele ergua mais peso. Ele também aumenta a capacidade de carga em 5 espaços.</p>",
+        "unidentified": "",
+        "chat": "Bônus de +5 em testes de Atletismo para erguer peso. Capacidade de carga aumentada em 5 espaços."
+      },
+      "source": "Herois de Arton, p264",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 264
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.forca",
+            "valor": "5",
+            "modo": "add"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Colar da Fúria Monstruosa",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/colar_da_furia_monstruosa.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este colar rústico, feito com ossos e presas de monstros variados, invoca a fúria primeva de Megalokk. Você adquire a habilidade Fúria do bárbaro; caso já possua essa habilidade, seus bônus em testes de ataque e rolagens de dano aumentam em +1.</p>",
+        "unidentified": "",
+        "chat": "Adquire a habilidade Fúria do bárbaro. Se já possui, bônus em testes de ataque e rolagens de dano aumentam em +1."
+      },
+      "source": "Herois de Arton, p264",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 264
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.ataque.bonus",
+            "valor": "+1",
+            "modo": "override"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Colar da Perseverança",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/colar_da_perseveranca.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este colar de âmbar proporciona ao usuário um aumento considerável em sua determinação. Você recebe +5 em Vontade e +2 em todos os testes estendidos.</p>",
+        "unidentified": "",
+        "chat": "Bônus de Vontade +5 e +2 em todos os testes estendidos."
+      },
+      "source": "Herois de Arton, p264",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 264
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.vontade.valor",
+            "valor": "+5",
+            "modo": "override"
+          },
+          {
+            "chave": "system.attributes.testes_estendidos.valor",
+            "valor": "+2",
+            "modo": "override"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Colar do Tirano",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/colar_do_tirano.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este item cruel é fabricado por abissais e usado por escravagistas. Cada colar tem conexão planar com uma ou mais coleiras (tipicamente 1d8) destinadas a prisioneiados escravizados. Uma vez por rodada, o usuário do colar do tirano pode causar <strong>2d8+2 pontos de dano de eletricidade</strong> a um escravo encoleirado. Tentativas mundanas de remover a coleira causam o mesmo dano — apenas efeitos como <strong>Dissipar Magia</strong> permitem destrancá-las. Além disso, qualquer dano ou efeito nocivo causado ao usuário do colar também afeta todos os escravos encoleirados.</p>",
+        "unidentified": "",
+        "chat": "Bônus de eletricidade de 2d8+2 por rodada. Efeitos nocivos causados ao usuário também afetam os escravos encoleirados. Dano causado por Dissipar Magia para remover a coleira."
+      },
+      "source": "Herois de Arton, p264",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 264
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "2d8+2",
+            "modo": "manual"
+          },
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "Dissipar Magia",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Colar das Bolas de Fogo",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/colar_das_bolas_de_fogo.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este colar de ouro possui cinco pequenos rubis incrustados. Você recebe redução de fogo 10 e pode lançar Bola de Fogo (CD Int ou Car; se já puder lançar essa magia, você recebe 2 PM para gastar em aprimoramentos dela). Quando lança Bola de Fogo, você pode gastar uma ação de movimento para arrancar e quebrar um dos rubis. Se fizer isso, aumenta a CD para resistir a magia em +2 e todos os dados de dano dela em um passo (ambos os efeitos são cumulativos com bônus de outros itens). Se quebrar todos os rubis, o colar perde seus poderes.</p>",
+        "unidentified": "",
+        "chat": "Redução de fogo 10 e pode lançar Bola de Fogo (CD Int ou Car; se já puder lançar essa magia, você recebe 2 PM para gastar em aprimoramentos dela). Quando lança Bola de Fogo, pode arrancar e quebrar um rubi para aumentar CD resistência a magia em +2 e aumentar todos os dados de dano em um passo (ambos os efeitos são cumulativos com bônus de outros itens). Se quebrar todos os rubis, o colar perde seus poderes."
+      },
+      "source": "Herois de Arton, p266",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 266
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "2",
+            "modo": "override"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Coração do Inverno",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/coracao_do_inverno.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este cristal azul claro é muito frio ao toque, parecendo emitir uma aura gélida. Se estiver empunhando o cristal, você pode lançar <strong>Raio Polar</strong> (CD Int ou Car; se já puder lançar essa magia, seus dados de dano aumentam em um passo). Deixado em um aposento fechado e pequeno (equivalente a no máximo uma área de 9m de raio), faz com que seu interior se torne muito frio (<strong>abaixo de –10oC</strong>).</p>",
+        "unidentified": "",
+        "chat": "Quando empunhado, aumenta em um passo o dano de <strong>Raio Polar</strong>. Em um aposento pequeno, faz com que o interior fique muito frio (<strong>abaixo de –10oC</strong>)."
+      },
+      "source": "Herois de Arton, p266",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 266
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "1",
+            "modo": "override"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  }
+]

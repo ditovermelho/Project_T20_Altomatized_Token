@@ -1,0 +1,11 @@
+# Caso: Magias Arcanas (`magias-extras/arcanas`)
+- Use `"type": "magia"` e `"system.tipo": "arc"`.
+- Defina `system.circulo` de `1` a `5` (conforme a subpasta `1 Círculo` a `5 Círculo`) e alinhe o custo base em `system.ativacao.custo` à tabela de círculo quando não houver custo diferente explícito:
+  - 1º círculo: `1 PM`
+  - 2º círculo: `3 PM`
+  - 3º círculo: `6 PM`
+  - 4º círculo: `10 PM`
+  - 5º círculo: `15 PM`
+- Preserve `system.escola`, `system.ativacao.execucao`, `system.duracao`, `system.alcance`, `system.alvo`, `system.area`, `system.efeito`, `system.resistencia` e aprimoramentos/condições (como dano, chamas ou condições aplicadas) sem alterar números.
+- Em `efeitos_sugeridos`, use `"modo": "manual"` para aprimoramentos com custo extra de PM, requisitos de círculo superior, condições aplicadas ou alterações de execução/dano.
+- Em `descricao_visual`, escreva SEMPRE em português natural (nunca em inglês) descrevendo apenas um elemento visual/efeito arcano isolado (chicote de fogo, orbe, runas, energia ou objeto mágico), sem texto e sem cenário.

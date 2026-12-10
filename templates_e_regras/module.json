@@ -1,0 +1,170 @@
+{
+  "id": "t20-extras",
+  "title": "T20-Extras",
+  "version": "1.0.0",
+  "compatibility": {
+    "minimum": "12",
+    "verified": "13"
+  },
+  "flags": {
+    "canUpload": true
+  },
+  "packs": [
+    {
+      "name": "classe-extras",
+      "label": "Classe-Extras",
+      "path": "packs/classe-extras",
+      "type": "Item",
+      "system": "tormenta20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "magias-extras",
+      "label": "Magias-Extras",
+      "path": "packs/magias-extras",
+      "type": "Item",
+      "system": "tormenta20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "poderes-extras",
+      "label": "Poderes-Extras",
+      "path": "packs/poderes-extras",
+      "type": "Item",
+      "system": "tormenta20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "raca-extras",
+      "label": "Raças-Extras",
+      "path": "packs/raca-extras",
+      "type": "Item",
+      "system": "tormenta20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "regras-efeitos-extras",
+      "label": "Regras-Efeitos-Extras",
+      "path": "packs/regras-efeitos-extras",
+      "type": "JournalEntry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "equipamentos-extras",
+      "label": "Equipamentos-Extras",
+      "path": "packs/equipamentos-extras",
+      "type": "Item",
+      "system": "tormenta20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "convocacoes-extras",
+      "label": "Convocacoes-Extras",
+      "path": "packs/convocacoes-extras",
+      "type": "Actor",
+      "system": "tormenta20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "itens-magicos-extras",
+      "label": "Itens-Magicos-Extras",
+      "path": "packs/itens-magicos-extras",
+      "type": "Item",
+      "system": "tormenta20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "parceiros-extras",
+      "label": "Parceiros-Extras",
+      "path": "packs/parceiros-extras",
+      "type": "Item",
+      "system": "tormenta20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "melhorias-encantos-extras",
+      "label": "Melhorias-Encantos-Extras",
+      "path": "packs/melhorias-encantos-extras",
+      "type": "ActiveEffect",
+      "system": "tormenta20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "songs-extras",
+      "label": "Songs-Extras",
+      "path": "packs/songs-extras",
+      "type": "Playlist",
+      "system": "tormenta20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "macros-extras",
+      "label": "Macros-Extras",
+      "path": "packs/macros-extras",
+      "type": "Macro",
+      "system": "tormenta20",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "ameacas-extras",
+      "label": "Ameacas-Extras",
+      "path": "packs/ameacas-extras",
+      "type": "Actor",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "system": "tormenta20",
+      "flags": {}
+    }
+  ],
+  "description": ""
+}

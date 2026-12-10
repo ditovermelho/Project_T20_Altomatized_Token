@@ -1,0 +1,162 @@
+[
+  {
+    "nome": "Algibeira Mordedora",
+    "descricao_visual": "Bolsa de algibeira com dentes afiados e fechada, brilhando com um tom de metal escuro.",
+    "arquivo_saida": "algibeira_mordedora.webp"
+  },
+  {
+    "nome": "Algibeira Provedora",
+    "descricao_visual": "Bolsa de couro com detalhes de purpurina, com dentes emergentes na parte superior.",
+    "arquivo_saida": "algibeira_provedora.webp"
+  },
+  {
+    "nome": "Ampulheta da Harmonia Temporal",
+    "descricao_visual": "Ampulheta dourada com areia prateada flutuando em ciclos irregulares, com detalhes de metal e cristais.",
+    "arquivo_saida": "ampulheta_da_harmonia_temporal.webp"
+  },
+  {
+    "nome": "Amuleto da Visão Etérea",
+    "descricao_visual": "Amuleto de cristal translúcido preso a uma corrente de prata, brilhando quando exposto à luz.",
+    "arquivo_saida": "amuleto_da_visao_eterea.webp"
+  },
+  {
+    "nome": "Amuleto do Amparo",
+    "descricao_visual": "Medalhão de prata com figura de mão aberta",
+    "arquivo_saida": "amuleto_do_amparo.webp"
+  },
+  {
+    "nome": "Anel da Beleza Ilusória",
+    "descricao_visual": "Anel de ouro com uma gema que reflete a luz de maneira incomum, iluminando a face do dono.",
+    "arquivo_saida": "anel_da_beleza_ilusoria.webp"
+  },
+  {
+    "nome": "Anel da Chama Dançante",
+    "descricao_visual": "Aurora de chama dançante sobre um anel de ouro, brilhando com cores de fogo e luz",
+    "arquivo_saida": "anel_da_chama_dancante.webp"
+  },
+  {
+    "nome": "Anel da Proteção Mental",
+    "descricao_visual": "Anel de platina com pedra lunar brilhante",
+    "arquivo_saida": "anel_da_protecao_mental.webp"
+  },
+  {
+    "nome": "Anel do Pacto Oneroso",
+    "descricao_visual": "Anel de platina com inscrições antigas e brilhante, pendurado em uma corrente de ouro.",
+    "arquivo_saida": "anel_do_pacto_oneroso.webp"
+  },
+  {
+    "nome": "Bastão da Grande Harmonia",
+    "descricao_visual": "Bastão de madeira de carvalho gravado com símbolos antigos e irregulares, irradiando uma energia suave.",
+    "arquivo_saida": "bastao_da_grande_harmonia.webp"
+  },
+  {
+    "nome": "Bastão do Sonhador",
+    "descricao_visual": "Bastão longo e esquelético com gema cintilante na ponta, brilhando em tons de azul e verde.",
+    "arquivo_saida": "bastao_do_sonhador.webp"
+  },
+  {
+    "nome": "Berço das Fadas",
+    "descricao_visual": "Saco de dormir mágico em tecido macio e aveludado, com um tom de azul profundo que lembra o céu noturno.",
+    "arquivo_saida": "berco_das_fadas.webp"
+  },
+  {
+    "nome": "Botas do Andarilho das Sombras",
+    "descricao_visual": "Botas de couro escuro e silenciosas, com detalhes de metal nas costas.",
+    "arquivo_saida": "botas_do_andarilho_das_sombras.webp"
+  },
+  {
+    "nome": "Braçadeiras da Força do Colosso",
+    "descricao_visual": "Braçadeiras de ferro negro pesadas e pesadas, com detalhes de forro e cintas de couro.",
+    "arquivo_saida": "bracadeiras_da_forca_do_colosso.webp"
+  },
+  {
+    "nome": "Bracelete do Coração Vivaz",
+    "descricao_visual": "Bracelete de ouro com um coração em ouro, brilhante e delicado.",
+    "arquivo_saida": "bracelete_do_coracao_vivaz.webp"
+  },
+  {
+    "nome": "Braceletes da Amizade Intensa",
+    "descricao_visual": "Braceletes de prata gravados com símbolos antigos, emitindo um brilho suave e misterioso.",
+    "arquivo_saida": "braceletes_da_amizade_intensa.webp"
+  },
+  {
+    "nome": "Caixa dos Ecos Perdidos",
+    "descricao_visual": "Caixa de madeira pequena e simples, com compartimentos contendo memórias antigas e diálogos históricos.",
+    "arquivo_saida": "caixa_dos_ecos_perdidos.webp"
+  },
+  {
+    "nome": "Cálice das Marés",
+    "descricao_visual": "Cálice de prata com detalhes ondulados e cristais incrustados.",
+    "arquivo_saida": "calice_das_mares.webp"
+  },
+  {
+    "nome": "Capa Nebulosa",
+    "descricao_visual": "Capa de névoa mágica que se desvanece em nevoeiros e escuridão.",
+    "arquivo_saida": "capa_nebulosa.webp"
+  },
+  {
+    "nome": "Chapéu dos Truques Infinitos",
+    "descricao_visual": "Cartola de couro ornamental com estrelas e luas, brilhante e elegante.",
+    "arquivo_saida": "chapeu_dos_truques_infinitos.webp"
+  },
+  {
+    "nome": "Chapéu Pensador",
+    "descricao_visual": "Chapéu triangular com chaminé e ninho de pássaros sagrados, cores neutras",
+    "arquivo_saida": "chapeu_pensador.webp"
+  },
+  {
+    "nome": "Chave dos Planos",
+    "descricao_visual": "Chave de metal com detalhes geométricos e brilho metálico",
+    "arquivo_saida": "chave_dos_planos.webp"
+  },
+  {
+    "nome": "Cinto da Desmaterialização",
+    "descricao_visual": "Cinto de couro e metal com fecho especial, desmaterializando o usuário por um curto período.",
+    "arquivo_saida": "cinto_da_desmaterializacao.webp"
+  },
+  {
+    "nome": "Cinto da Flecha Veloz",
+    "descricao_visual": "Cinto de couro ajustável com detalhes de metal, brilhante e flexível.",
+    "arquivo_saida": "cinto_da_flecha_veloz.webp"
+  },
+  {
+    "nome": "Cinto da Leveza Graciosa",
+    "descricao_visual": "Cinto mágico de couro e metal, com detalhes de ouro e cristais, que pesa apenas um quarto do seu peso normal.",
+    "arquivo_saida": "cinto_da_leveza_graciosa.webp"
+  },
+  {
+    "nome": "Cinto dos Caminhos Cruzados",
+    "descricao_visual": "Cinto de couro com fivelas de metal brilhante, intrincadas e mágicas.",
+    "arquivo_saida": "cinto_dos_caminhos_cruzados.webp"
+  },
+  {
+    "nome": "Cinturão do Trobo",
+    "descricao_visual": "Cinto de couro resistente com detalhes de metal, brilhante e resistente.",
+    "arquivo_saida": "cinturao_do_trobo.webp"
+  },
+  {
+    "nome": "Colar da Fúria Monstruosa",
+    "descricao_visual": "Colar de ossos e presas de monstros, com detalhes de fúria primordial.",
+    "arquivo_saida": "colar_da_furia_monstruosa.webp"
+  },
+  {
+    "nome": "Colar da Perseverança",
+    "descricao_visual": "Colar de âmbar com detalhes trabalhados, brilhante e de cor amarela, pendurado em uma corrente de metal.",
+    "arquivo_saida": "colar_da_perseveranca.webp"
+  },
+  {
+    "nome": "Colar do Tirano",
+    "descricao_visual": "Colar de eletricidade com feitiço de controle de escravos, feito de metal escuro e cristais luminosos.",
+    "arquivo_saida": "colar_do_tirano.webp"
+  },
+  {
+    "nome": "Colar das Bolas de Fogo",
+    "descricao_visual": "Colar de ouro com cinco rubis incrustados, detalhados em ouro e rubi.",
+    "arquivo_saida": "colar_das_bolas_de_fogo.webp"
+  },
+  {
+    "nome": "Coração do Inverno",
+    "descricao_visual": "Cristal azul claro, frio ao toque, com uma aura gélida ao redor.",
+    "arquivo_saida": "coracao_do_inverno.webp"
+  }
+]

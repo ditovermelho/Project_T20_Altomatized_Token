@@ -1,0 +1,162 @@
+[
+  {
+    "nome": "Corda da Resignação",
+    "descricao_visual": "Corda mágica amarrada, com fibras resistentes e brilhantes",
+    "arquivo_saida": "corda_da_resignacao.webp"
+  },
+  {
+    "nome": "Coroa da Floresta Sussurrante",
+    "descricao_visual": "Tiara feita de galhos e folhas sempre verdes, com pequenas flores que se abrem ao toque, em tons de verde e branco.",
+    "arquivo_saida": "coroa_da_floresta_sussurrante.webp"
+  },
+  {
+    "nome": "Coroa da Majestade Distorcida",
+    "descricao_visual": "Coroa de prata escura com pedras de obsidiana, brilhando sob a luz",
+    "arquivo_saida": "coroa_da_majestade_distorcida.webp"
+  },
+  {
+    "nome": "Cristal da Voz Silenciosa",
+    "descricao_visual": "Pingente de cristal com uma pequena abertura na superfície, brilhante e de cores claras, com uma luz suave emanando de dentro.",
+    "arquivo_saida": "cristal_da_voz_silenciosa.webp"
+  },
+  {
+    "nome": "Cristal do Tempo Célere",
+    "descricao_visual": "Cristal azulado com pequenas manchas de gás mágico",
+    "arquivo_saida": "cristal_do_tempo_celere.webp"
+  },
+  {
+    "nome": "Elixir da Eternidade",
+    "descricao_visual": "elixir da eternidade",
+    "arquivo_saida": "elixir_da_eternidade.webp"
+  },
+  {
+    "nome": "Elixir da Mente Dividida",
+    "descricao_visual": "Elixir de cor verde esmeralda, pequeno e delicado, com uma pitada de corrente dourada em sua base.",
+    "arquivo_saida": "elixir_da_mente_dividida.webp"
+  },
+  {
+    "nome": "Espelho da Verdade",
+    "descricao_visual": "Um grande espelho emoldurado em ferro com figuras celestiais de combate, revelando formas verdadeiras de criaturas e objetos.",
+    "arquivo_saida": "espelho_da_verdade.webp"
+  },
+  {
+    "nome": "Espelho do Outro Lado",
+    "descricao_visual": "Pequeno espelho de bronze polido, com reflexos iridescentes e detalhes trabalhados.",
+    "arquivo_saida": "espelho_do_outro_lado.webp"
+  },
+  {
+    "nome": "Frigideira do Chef Anão",
+    "descricao_visual": "Frigideira de adamante gravada com runas dos anões, com forma retangular e cores douradas e preto, com detalhes em forma de anões e runas.",
+    "arquivo_saida": "frigideira_do_chef_anao.webp"
+  },
+  {
+    "nome": "Gaiola dos Arcanos",
+    "descricao_visual": "Gaiola de prata com cristal pulsante, brilhando em tons de prata e azul, com detalhes geométricos e finos",
+    "arquivo_saida": "gaiola_dos_arcanos.webp"
+  },
+  {
+    "nome": "Gema da Profanação",
+    "descricao_visual": "Gema de cor escura e brilhante, com um brilho sombrio e manchas negras em sua superfície.",
+    "arquivo_saida": "gema_da_profanacao.webp"
+  },
+  {
+    "nome": "Gema da Purificação",
+    "descricao_visual": "Gema de cor esmeralda reluzente, envolta em um halo de luz pálida.",
+    "arquivo_saida": "gema_da_purificacao.webp"
+  },
+  {
+    "nome": "Gema da Santificação",
+    "descricao_visual": "Gema de cor esmeralda reluzente, com brilho que se espalha em pequenas faixas de luz azulada.",
+    "arquivo_saida": "gema_da_santificacao.webp"
+  },
+  {
+    "nome": "Instrumentos da Celeridade",
+    "descricao_visual": "Ferramenta mágica de aço com inscrições luminosas",
+    "arquivo_saida": "instrumentos_da_celeridade.webp"
+  },
+  {
+    "nome": "Lâmpada da Ilusão Impecável",
+    "descricao_visual": "Lâmpada de cristal dourado com uma chama perpétua, projetando ilusões perfeitamente detalhadas.",
+    "arquivo_saida": "lampada_da_ilusao_impecavel.webp"
+  },
+  {
+    "nome": "Máscara da Raposa",
+    "descricao_visual": "Máscara de marfim com linhas em vermelho vivo, iluminada de maneira que suas cores se refletem em seu rosto.",
+    "arquivo_saida": "mascara_da_raposa.webp"
+  },
+  {
+    "nome": "Máscara do Predador",
+    "descricao_visual": "Máscara metálica rústica com detalhes de metal e pintura, brilhando sob a luz.",
+    "arquivo_saida": "mascara_do_predador.webp"
+  },
+  {
+    "nome": "Monóculo da Franqueza",
+    "descricao_visual": "Lente de prata com uma lente central escura, revelando intenções ocultas.",
+    "arquivo_saida": "monoculo_da_franqueza.webp"
+  },
+  {
+    "nome": "Ocarina da Melodia Distante",
+    "descricao_visual": "Instrumento musical de porcelana com detalhes delicados e cores claras.",
+    "arquivo_saida": "ocarina_da_melodia_distante.webp"
+  },
+  {
+    "nome": "Óculos da Revelação",
+    "descricao_visual": "Óculos de cor preta com lentes de vidro escuro e detalhes dourados",
+    "arquivo_saida": "oculos_da_revelacao.webp"
+  },
+  {
+    "nome": "Olhos do Corvo",
+    "descricao_visual": "Tira de tecido com desenhos de olhos de ave, amarrada sobre os olhos",
+    "arquivo_saida": "olhos_do_corvo.webp"
+  },
+  {
+    "nome": "Papiro das Estrelas",
+    "descricao_visual": "papiro das estrelas",
+    "arquivo_saida": "papiro_das_estrelas.webp"
+  },
+  {
+    "nome": "Pedra da Passagem",
+    "descricao_visual": "Pequena pedra dourada com luz suave, em formato de pedra de tamanho médio",
+    "arquivo_saida": "pedra_da_passagem.webp"
+  },
+  {
+    "nome": "Pena da Criação",
+    "descricao_visual": "Pena de cor roxo escuro, brilhante e com detalhes de ouro e rubi.",
+    "arquivo_saida": "pena_da_criacao.webp"
+  },
+  {
+    "nome": "Pergaminho da Verdade Cósmica",
+    "descricao_visual": "Pergaminho antigo e desgastado, com letras entrelaçadas e símbolos divinos entrelaçados, em tons de preto e branco.",
+    "arquivo_saida": "pergaminho_da_verdade_cosmica.webp"
+  },
+  {
+    "nome": "Pérola da Nulificação Mágica",
+    "descricao_visual": "Pequena pérola multicolorida com toque acinzentado, brilhando com reflexos de cores vibrantes.",
+    "arquivo_saida": "perola_da_nulificacao_magica.webp"
+  },
+  {
+    "nome": "Pingente da Dor Partilhada",
+    "descricao_visual": "Joia delicada de prata escurecida com rubi em formato de lágrima, pulsando suavemente.",
+    "arquivo_saida": "pingente_da_dor_partilhada.webp"
+  },
+  {
+    "nome": "Saco dos Ventos Silenciosos",
+    "descricao_visual": "Saco de algodão cru com detalhes de tecido e brilho de luz ao vento",
+    "arquivo_saida": "saco_dos_ventos_silenciosos.webp"
+  },
+  {
+    "nome": "Sandálias de Valkaria",
+    "descricao_visual": "Sandálias leves e flexíveis, com detalhes de couro e metal, brilhando sob a luz.",
+    "arquivo_saida": "sandalias_de_valkaria.webp"
+  },
+  {
+    "nome": "Tomo da Técnica Definitiva",
+    "descricao_visual": "Livro de couro escuro com capa dourada, contendo gráficos e ilustrações de técnicas de combate.",
+    "arquivo_saida": "tomo_da_tecnica_definitiva.webp"
+  },
+  {
+    "nome": "Tomo dos Companheiros",
+    "descricao_visual": "Livro volumoso com capa dourada e páginas de couro escuro, iluminado por luzes de feitiço",
+    "arquivo_saida": "tomo_dos_companheiros.webp"
+  }
+]

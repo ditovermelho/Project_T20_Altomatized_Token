@@ -1,0 +1,2768 @@
+[
+  {
+    "folder": null,
+    "name": "Corda da Resignação",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/corda_da_resignacao.webp",
+    "system": {
+      "description": {
+        "value": "<p>Esta corda feita de fibras mágicas possui um feitiço de aprisionamento. Quando é usada para amarrar alguém, a CD do teste de Acrobacia para escapar aumenta em <strong>+20</strong>. Além disso, uma vítima amarrada tem sua força de vontade drenada, e fica alquebrada e esmorecida.</p>",
+        "unidentified": "",
+        "chat": "Aumenta em +20 a CD do teste de Acrobacia para escapar. Uma vítima amarrada tem sua força de vontade drenada, ficando alquebrada e esmorecida."
+      },
+      "source": "Herois de Arton, p266",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 266
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.acrobacia.teste",
+            "valor": "+20",
+            "modo": "override"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Coroa da Floresta Sussurrante",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/coroa_da_floresta_sussurrante.webp",
+    "system": {
+      "description": {
+        "value": "<p>A tiara feita de galhos e folhas sempre verdes tem pequenas flores que se abrem ao toque. Ao vesti-la, você é considerado sob efeito da magia <strong>Voz Divina</strong> e pode lançar <strong>Acalmar Animal</strong> e <strong>Controlar Plantas</strong> (CD Sab; se já puder lançar uma dessas magias, pode lançá-la como uma ação de movimento).</p>",
+        "unidentified": "",
+        "chat": "Ao vestir a tiara, você é considerado sob efeito da magia Voz Divina e pode lançar Acalmar Animal e Controlar Plantas (CD Sab; se já puder lançar uma dessas magias, pode lançá-la como uma ação de movimento)."
+      },
+      "source": "Herois de Arton, p266",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 266
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "manual",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Coroa da Majestade Distorcida",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/coroa_da_majestade_distorcida.webp",
+    "system": {
+      "description": {
+        "value": "<p>A coroa de prata escura é adornada com pedras de obsidiana. Ela permite ao portador exercer uma aura de autoridade inquestionável, recebendo +1 de Carisma (apenas após um dia de uso). Além disso, o portador pode lançar Comando (CD Car) como uma ação de movimento, com um bônus de +2 na CD. Contudo, aqueles que passarem em seu teste de resistência uma única vez não podem mais ser afetados por sua aura de autoridade.</p>",
+        "unidentified": "",
+        "chat": "O portador recebe +1 de Carisma (apenas após um dia de uso) e pode lançar Comando (CD Car) como uma ação de movimento, com um bônus de +2 na CD. Quem passar em seu teste de resistência uma única vez não pode mais ser afetado por sua aura de autoridade."
+      },
+      "source": "Herois de Arton, p266",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 266
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.carisma.valor",
+            "valor": "+1",
+            "modo": "add"
+          },
+          {
+            "chave": "powers.comando.custo",
+            "valor": "1",
+            "modo": "override"
+          },
+          {
+            "chave": "powers.comando.bonus_cd",
+            "valor": "+2",
+            "modo": "add"
+          },
+          {
+            "chave": "powers.comando.resistencia",
+            "valor": "1",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "poderes-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Cristal da Voz Silenciosa",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/cristal_da_voz_silenciosa.webp",
+    "system": {
+      "description": {
+        "value": "<p>Usado como pingente junto à garganta, este cristal permite ao usuário falar com uma voz mágica, audível apenas para as pessoas que ele selecionar, em alcance curto. Além de muito útil para comunicações secretas, o cristal também permite lançar magias sem necessidade de falar.</p>",
+        "unidentified": "",
+        "chat": "Bônus de voz mágica para alcance curto, permite lançar magias sem falar."
+      },
+      "source": "Herois de Arton, p266",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 266
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.comunicação",
+            "valor": "10",
+            "modo": "override"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Cristal do Tempo Célere",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/cristal_do_tempo_celere.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este cristal azulado contém em seu interior uma pequena porção de gás mágico que afeta a passagem do tempo. Quando o cristal é quebrado, pode acelerar o tempo dentro de um aposento. Em termos de jogo, gastar o cristal permite um intervalo entre aventuras no tempo de 1 dia.</p>",
+        "unidentified": "",
+        "chat": "Bônus: +2 em Testes de Reflexão para acelerar o tempo. Penalidade: -1 em Testes de Reflexão para desacelerar o tempo. Efeito: acelera o tempo dentro de um aposento por 1 dia."
+      },
+      "source": "Herois de Arton, p266",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 266
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.reflexao.valor",
+            "valor": "override",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Elixir da Eternidade",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/elixir_da_eternidade.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este elixir dourado, guardado em uma ampola de vidro de alta qualidade, é capaz de preservar a vitalidade de uma criatura viva por um longo período. Quando ingerido, evita que o usuário envelheça. Até o fim da aventura, você recebe resistência a trevas +5, torna-se imune a efeitos mágicos de envelhecimento e, se estiver usando a regra opcional de idades variadas (p. 288), ignora todas as suas complicações de idade.</p>",
+        "unidentified": "",
+        "chat": "Resiste a Trevas +5, imune a efeitos mágicos de envelhecimento e ignora todas as suas complicações de idade (se estiver usando a regra opcional de idades variadas)."
+      },
+      "source": "Herois de Arton, p266",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 266
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.idades-variadas.complicacoes-idade",
+            "valor": "true",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Elixir da Mente Dividida",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/elixir_da_mente_dividida.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este elixir de cor verde esmeralda permite ao usuário dividir sua consciência em duas partes. Quando ingerido, permite executar uma ação de movimento e uma ação padrão adicionais por rodada (esse efeito não se acumula com outros efeitos que concedem ações adicionais) até o fim da cena. Contudo, enquanto sua mente está dividida, você perde a capacidade de se focar plenamente em qualquer tarefa: sofre uma penalidade de <strong>-5</strong> em testes de perícia (exceto testes feitos como reação) e é considerado em condição ruim para lançar magias (Tormenta20, p. 170). Além disso, quando o efeito acaba, você fica fatigado por 1 dia.</p>",
+        "unidentified": "",
+        "chat": "Permite 2 ações adicionais por rodada até o fim da cena. Penalidade de –5 em testes de perícia (exceto reações) e condição ruim para lançar magias. Fadiga por 1 dia ao fim do efeito."
+      },
+      "source": "Herois de Arton, p266",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 266
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.percepcao.valor",
+            "valor": "manual",
+            "modo": "manual"
+          },
+          {
+            "chave": "system.attributes.fortaleza.valor",
+            "valor": "manual",
+            "modo": "manual"
+          },
+          {
+            "chave": "system.attributes.constituicao.valor",
+            "valor": "manual",
+            "modo": "manual"
+          },
+          {
+            "chave": "system.attributes.inteligencia.valor",
+            "valor": "manual",
+            "modo": "manual"
+          },
+          {
+            "chave": "system.attributes.sabedoria.valor",
+            "valor": "manual",
+            "modo": "manual"
+          },
+          {
+            "chave": "system.attributes.carisma.valor",
+            "valor": "manual",
+            "modo": "manual"
+          },
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "8",
+            "modo": "override"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Espelho da Verdade",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/espelho_da_verdade.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este grande espelho é emoldurado em ferro e adornado com figuras de celestiais combatendo abissais. A imagem de qualquer criatura ou objeto refletida no espelho revela sua forma verdadeira, como a magia Visão da Verdade — sendo assim um item muitas vezes encontrado em locais de alta segurança. O espelho também pode ser utilizado por um conjurador como a superfície reflexiva para lançar Vidência, aumentando a CD dessa magia em +5 e estendendo seu efeito de Visão da Verdade ao alvo observado.</p>",
+        "unidentified": "",
+        "chat": "Revela a forma verdadeira de qualquer criatura ou objeto refletido. Quando usado por um conjurador, aumenta a CD de Vidência em +5 e estende o efeito de Visão da Verdade ao alvo observado."
+      },
+      "source": "Herois de Arton, p266",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 266
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "manual",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Espelho do Outro Lado",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/espelho_do_outro_lado.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este pequeno espelho de bronze polido reflete não apenas a imagem física, mas a alma do indivíduo que o encara. Uma vez por aventura, você pode encarar o espelho para conversar por alguns minutos com sua contraparte espiritual. O resultado da interação é imprevisível, pois o reflexo pode se manifestar como um aliado solícito que oferece conselhos ou como um crítico severo que diminui sua autoconfiança. Em termos de regras, role 1d10–3. Se você rolar um número positivo, recebe esse número em d6 de auxílio — até o fim da aventura, quando faz um teste de perícia, pode gastar até 2d6 e adicionar o resultado como bônus no teste (cumulativo com bônus de outros itens). Se você rolar um número negativo, o mestre recebe esse número em d6. Até o fim da aventura, quando você faz um teste de perícia, o mestre pode gastar qualquer quantidade desses dados e impor o resultado como uma penalidade no teste, representando inseguranças incutidas em você por sua própria alma!</p>",
+        "unidentified": "",
+        "chat": "Regra de regras: Role 1d10–3. Se positivo, recebe auxílio em d6 (cumulativo com outros itens). Se negativo, mestre recebe penalidade em d6. Até o fim da aventura, pode usar até 2d6 de auxílio e o mestre pode usar qualquer quantidade de penalidades."
+      },
+      "source": "Herois de Arton, p266",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 266
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.inteligencia",
+            "valor": "manual",
+            "modo": "manual"
+          },
+          {
+            "chave": "system.attributes.fortaleza",
+            "valor": "manual",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Frigideira do Chef Anão",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/frigideira_do_chef_anao.webp",
+    "system": {
+      "description": {
+        "value": "<p>Esta enorme frigideira de adamante, gravada com runas dos anões, é amplamente utilizada pelos maiores chefs de Doherimm. É um instrumento de Ofício (cozinheiro) que fornece +5 nessa perícia. Também pode ser usada como uma maça maciça formidável de adamante ou, em situações de emergência, como um escudo pesado defensor de adamante que, por não ter suportes próprios, exige as duas mãos.</p>",
+        "unidentified": "",
+        "chat": "Fornece +5 no Ofício (cozinheiro). Também pode ser usada como uma maça maciça de adamante ou, em situações de emergência, como um escudo pesado de adamante que exige as duas mãos."
+      },
+      "source": "Herois de Arton, p267",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 267
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "manual",
+            "modo": "manual"
+          },
+          {
+            "chave": "system.attributes.oficio.cozinheiro",
+            "valor": "5",
+            "modo": "add"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Gaiola dos Arcanos",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/gaiola_dos_arcanos.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este item é uma gaiola de prata pequena e robusta, com um pequeno cristal pulsante em seu interior. Quando uma criatura usa uma habilidade mágica em um raio de 9m da gaiola, o cristal suga 1 PM por círculo da magia lançada, ou 2 PM no caso de outras habilidades mágicas, dessa criatura. Os efeitos de várias gaiolas no mesmo aposento são cumulativos.</p>",
+        "unidentified": "",
+        "chat": "A gaiola de prata suga 1 PM por círculo da magia lançada ou 2 PM no caso de outras habilidades mágicas, por cada círculo de cristal pulsante. Efeitos de várias gaiolas no mesmo aposento são cumulativos."
+      },
+      "source": "Herois de Arton, p267",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 267
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "manual",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Gema da Profanação",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/gema_da_profanacao.webp",
+    "system": {
+      "description": {
+        "value": "<p>Esta gema preciosa foi abençoada por uma ou mais divindades malignas do Panteão, tipicamente Aharadak, Arsenal, Kallyadranoch e outras que canalizam energia negativa. O custo de suas habilidades mágicas que causam dano de trevas diminui em <strong>–2 PM</strong>.</p>",
+        "unidentified": "",
+        "chat": "Penalidade de <strong>–2 PM</strong> nos custos de habilidades mágicas que causam dano de trevas."
+      },
+      "source": "Herois de Arton, p267",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 267
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "–2 PM",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Gema da Purificação",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/gema_da_purificacao.webp",
+    "system": {
+      "description": {
+        "value": "<p>Esta gema preciosa foi abençoada por Lena, Marah, Thyatis ou outra divindade piedosa. Você pode lançar a magia Purificação. Caso seja devoto de uma divindade que canaliza energia positiva e/ou já conheça essa magia, seu custo diminui em <strong>–1 PM</strong> (essas reduções são cumulativas entre si).</p>",
+        "unidentified": "",
+        "chat": "Resumo curto em português das penalidades, bônus, custos em PM ou condições: –1 PM se for devoto de uma divindade que canaliza energia positiva e/ou já conhece a magia Purificação."
+      },
+      "source": "Herois de Arton, p267",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 267
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "–1 PM",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Gema da Santificação",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/gema_da_santificacao.webp",
+    "system": {
+      "description": {
+        "value": "<p>Esta gema preciosa foi abençoada por uma ou mais divindades benignas do Panteão, tipicamente Azgher, Khalmyr, Lena e outras que canalizam energia positiva. Toda a área em alcance curto da gema é considerada sob efeito da magia Consagrar. Se for devoto de uma dessas divindades, você pode também pagar PM para ativar seus aprimoramentos por uma cena.</p>",
+        "unidentified": "",
+        "chat": "Se for devoto de uma dessas divindades, você pode pagar PM para ativar seus aprimoramentos por uma cena."
+      },
+      "source": "Herois de Arton, p267",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 267
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "manual",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Instrumentos da Celeridade",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/instrumentos_da_celeridade.webp",
+    "system": {
+      "description": {
+        "value": "<p>Existe uma versão destas ferramentas mágicas para cada perícia de Ofício. Conta como instrumentos do Ofício em questão aprimorado e permite fabricar um item adicional da mesma categoria e que tenha o mesmo tempo de fabricação ao mesmo tempo. Você precisa pagar o custo e fazer o teste de cada item.</p>",
+        "unidentified": "",
+        "chat": "Permite fabricar um item adicional da mesma categoria e com o mesmo tempo de fabricação, pagando o custo de cada item."
+      },
+      "source": "Herois de Arton, p267",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 267
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.oficio",
+            "valor": "8",
+            "modo": "override"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Lâmpada da Ilusão Impecável",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/lampada_da_ilusao_impecavel.webp",
+    "system": {
+      "description": {
+        "value": "<p>Esta lâmpada de cristal contém uma chama dourada que nunca apaga. Quando sua cobertura é removida, ela projeta ilusões perfeitamente detalhadas de qualquer coisa que o usuário deseje — você pode lançar a magia Criar Ilusão, mas apenas para efeitos visuais (CD Int; se já puder lançar essa magia, recebe 2 PM para gastar em aprimoramentos dela). Contudo, a perfeição absoluta das imagens aumenta a CD para resistir à magia em +5.</p>",
+        "unidentified": "",
+        "chat": "A lâmpada projeta ilusões perfeitamente detalhadas, aumentando o CD de resistência à magia em +5. Se o usuário já puder lançar a magia Criar Ilusão, recebe 2 PM para gastar em aprimoramentos dela."
+      },
+      "source": "Herois de Arton, p267",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 267
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.inteligencia.criar_ilusao.cd",
+            "valor": "+5",
+            "modo": "override"
+          },
+          {
+            "chave": "system.attributes.inteligencia.criar_ilusao.pm",
+            "valor": "2",
+            "modo": "add"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Máscara da Raposa",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/mascara_da_raposa.webp",
+    "system": {
+      "description": {
+        "value": "<p>Esta máscara de marfim ornada com linhas em vermelho vivo é muitas vezes vista em representações recentes de Hyninn. Usando-a, você parece estar em vários lugares, e em nenhum. Você pode lançar Imagem Espelhada (se já puder lançar essa magia, pode-la como uma ação de movimento e seu custo diminui em –1 PM).</p>",
+        "unidentified": "",
+        "chat": "Penalidade de -1 PM ao lançar Imagem Espelhada."
+      },
+      "source": "Herois de Arton, p267",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 267
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "manual",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Máscara do Predador",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/mascara_do_predador.webp",
+    "system": {
+      "description": {
+        "value": "<p>A máscara metálica rústica amplifica os sentidos do caçador, facilitando o rastreio de sua presa. Você recebe +5 em testes de Investigação para procurar e em testes de Sobrevivência para rastrear. Você também recebe a habilidade Marca da Presa do caçador. Se já a possui, o custo para usá-la diminui em –1 PM (essa redução não conta para suas habilidades baseadas no total de PM gastos em Marca da Presa).</p>",
+        "unidentified": "",
+        "chat": "Habilita +5 em Investigação e Sobrevivência para rastrear. Se já possui Marca da Presa, reduz custo em -1 PM."
+      },
+      "source": "Herois de Arton, p267",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 267
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.sobrevivencia.bonus",
+            "valor": "+5",
+            "modo": "add"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Monóculo da Franqueza",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/monoculo_da_franqueza.webp",
+    "system": {
+      "description": {
+        "value": "<p>Esta lente emoldurada em prata revela intenções e pensamentos ocultos. Observando alguém em alcance curto através do monóculo, o usuário recebe uma leitura superficial de sua mente, discernindo mentiras ou intenções escusas. Você recebe +10 em testes de Intuição para perceber mentiras.</p>",
+        "unidentified": "",
+        "chat": "Bônus de Intuição +10 para perceber mentiras."
+      },
+      "source": "Herois de Arton, p267",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 267
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.intuicao.bonus",
+            "valor": "10",
+            "modo": "add"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "poderes-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Ocarina da Melodia Distante",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/ocarina_da_melodia_distante.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este instrumento musical feito de porcelana fornece +2 em Atuação. Contudo, seu verdadeiro potencial só é revelado quando é tocado por um bardo — o bônus em Atuação aumenta para +5 e o alcance de suas Músicas de bardo aumenta em um passo (de curto para médio e de médio para longo).</p>",
+        "unidentified": "",
+        "chat": "Bônus de Atuação +5 quando tocado por um bardo. Alcance de Músicas de bardo aumenta em um passo."
+      },
+      "source": "Herois de Arton, p267",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 267
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.atk.bonus",
+            "valor": "5",
+            "modo": "override"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "poderes-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Óculos da Revelação",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/oculos_da_revelacao.webp",
+    "system": {
+      "description": {
+        "value": "<p>Quando invoca o poder destas lentes, você pode lançar a magia <a href='#Lendas e Histórias'>Lendas e Histórias</a>.</p>",
+        "unidentified": "",
+        "chat": "Bônus de 1 CD para lançar a magia <a href='#Lendas e Histórias'>Lendas e Histórias</a>."
+      },
+      "source": "Herois de Arton, p267",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 267
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.inteligencia",
+            "valor": "1",
+            "modo": "add"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "poderes-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Olhos do Corvo",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/olhos_do_corvo.webp",
+    "system": {
+      "description": {
+        "value": "<p>Esta tira de tecido deve ser amarrada sobre os olhos como uma venda, cobrindo-os com desenhos que imitam olhos de ave. Enquanto usa o item, você fica cego em ambientes iluminados, mas em ambientes escuros (escuridão leve ou total, mundana ou mágica) enxerga normalmente e fica imune às condições cego e ofuscado.</p>",
+        "unidentified": "",
+        "chat": "Quando usado, faz com que o usuário fique cego em ambientes iluminados, mas enxergue normalmente em ambientes escuros (escuridão leve ou total, mundana ou mágica). Fica imune às condições cego e ofuscado."
+      },
+      "source": "Herois de Arton, p267",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 267
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.vista",
+            "valor": "negativa",
+            "modo": "manual"
+          },
+          {
+            "chave": "system.attributes.vista",
+            "valor": "neutral",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Papiro das Estrelas",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/papiro_das_estrelas.webp",
+    "system": {
+      "description": {
+        "value": "<p>Um pergaminho preto que parece conter constelações em sua superfície. Desenrolado, projeta um mapa celeste mágico que revela localizações ocultas, caminhos seguros ou perigos iminentes. Fornece +5 em testes de Sobrevivência para orientar-se e rastrear, e em testes de Percepção para evitar ser surpreendido por inimigos nos ermos.</p>",
+        "unidentified": "",
+        "chat": "Fornece +5 em testes de Sobrevivência para orientar-se e rastrear, e em testes de Percepção para evitar ser surpreendido por inimigos nos ermos."
+      },
+      "source": "Herois de Arton, p268",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 268
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.percepcao.bonus",
+            "valor": "5",
+            "modo": "add"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Pedra da Passagem",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/pedra_da_passagem.webp",
+    "system": {
+      "description": {
+        "value": "<p>A pequena pedra dourada emite uma leve pulsação de luz. Você pode gastar uma ação padrão e 3 PM para segurá-la contra uma superfície sólida e produzir uma abertura de tamanho Médio. Afeta apenas superfícies não mágicas com RD 8 ou menos. Não abre buracos em seres vivos. Não abre buracos em golens ou osteon. Não abre buracos em armadilhas ou evita perigos complexos, mesmo que você ache as palavras “porta” ou “parede” em algum lugar da descrição. Não abre buracos em nada exceto portas e paredes. Francamente...!</p>",
+        "unidentified": "",
+        "chat": "Bônus de 3 PM para abrir buracos em superfícies não mágicas com RD 8 ou menos. Não abre buracos em seres vivos, golens, osteon, armadilhas ou perigos complexos."
+      },
+      "source": "Herois de Arton, p268",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 268
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "3",
+            "modo": "add"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Pena da Criação",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/pena_da_criacao.webp",
+    "system": {
+      "description": {
+        "value": "<p>Esta pena, que brilha em tom roxo escuro, pertencia a um malafex — tipo de corvo mágico sagrado de Nimb. Conta como instrumentos de Ofício (escriba) aprimorado. Uma vez por cena, você pode gastar uma ação completa para desenhar um monstro em um pergaminho ou outra superfície que aceite tinta. Faça um teste de Ofício (escriba) com CD 10. Se passar, você lança o efeito básico de Conjurar Monstro sem gastar PM. Para cada 5 pontos pelos quais o resultado do teste exceder a CD, você recebe +1 PM para gastar em aprimoramentos. Você pode usar esse efeito mesmo sem ser treinado no Ofício apropriado (mas talvez o monstro invocado seja um pouco... esquisito).</p>",
+        "unidentified": "",
+        "chat": "Um efeito de Ofício (escriba) aprimorado. Para cada 5 pontos pelo qual o teste de Ofício (escriba) excede a CD 10, ganha +1 PM para gastar em aprimoramentos. Sempre pode ser usado mesmo sem ser treinado no Ofício apropriado."
+      },
+      "source": "Herois de Arton, p268",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 268
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.oficio.escriba",
+            "valor": "10",
+            "modo": "override"
+          },
+          {
+            "chave": "system.attributes.oficio.escriba.aumento",
+            "valor": "+1",
+            "modo": "add"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "poderes-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Pergaminho da Verdade Cósmica",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/pergaminho_da_verdade_cosmica.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este perigoso pergaminho contém uma revelação divina tão poderosa e terrível que pode destruir a mente do leitor. Abrir e olhar o pergaminho exige fazer um teste de Vontade (CD 40). Nenhum tipo de habilidade ou efeito que conceda sucessos automáticos ou permita escolher 10 funciona para esse teste. Em caso de falha, o leitor sofre o efeito debilidade de Rogar Maldição, em sua versão permanente. Em caso de sucesso, o leitor pode imediatamente lançar Intervenção Divina, para qualquer divindade que deseje, sem precisar gastar ou sacrificar PM, independente do efeito que peça. Uma vez utilizado, o pergaminho se desfaz em cinzas; a verdade revelada também se desvanece, impossível uma mente mortal contê-la.</p>",
+        "unidentified": "",
+        "chat": "Depende de Vontade (CD 40). Falha: debilidade de Rogar Maldição permanente. Sucesso: pode lançar Intervenção Divina sem custo, sem precisar gastar PM. Depois de usar, o pergaminho e a verdade se desvanecem."
+      },
+      "source": "Herois de Arton, p268",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 268
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.vontade.cd",
+            "valor": "40",
+            "modo": "override"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "poderes-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Pérola da Nulificação Mágica",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/perola_da_nulificacao_magica.webp",
+    "system": {
+      "description": {
+        "value": "<p>Quando é ativada (uma ação de movimento), esta pequena pérola multicolorida produz o efeito básico da magia Campo Antimagia ao redaror de seu portador, com duração de cena (em vez de sustentada). Contudo, o item tem apenas uma utilização; quando o efeito termina, a pérola adquire tom acinzentado, perdendo seu poder.</p>",
+        "unidentified": "",
+        "chat": "Bônus: +2 em defesa contra magias. Penalidade: -1 em defesa contra magias quando a pérola está acinzentada."
+      },
+      "source": "Herois de Arton, p268",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 268
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "1",
+            "modo": "override"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Pingente da Dor Partilhada",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/pingente_da_dor_partilhada.webp",
+    "system": {
+      "description": {
+        "value": "<p>Esta joia delicada, feita de prata escurecida, é ornamentada com um pequeno rubi em formato de lágrima, pulsando suavemente no ritmo do coração de seu portador. Quando um aliado em alcance curto se fere, você pode gastar 2 PM. Se fizer isso, o aliado não sofre o dano, mas você perde PV em quantidade igual ao dano que ele teria sofrido (após quaisquer efeitos que reduzam dano que seu aliado possua ou use, como RD ou Durão).</p>",
+        "unidentified": "",
+        "chat": "Quando um aliado em alcance curto se fere, você pode gastar 2 PM para que o aliado não sofra o dano, mas você perde PV em quantidade igual ao dano que ele teria sofrido (após quaisquer efeitos que reduzam dano que seu aliado possua ou use, como RD ou Durão)."
+      },
+      "source": "Herois de Arton, p268",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 268
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.vitalidade.ppv",
+            "valor": "2",
+            "modo": "override"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Saco dos Ventos Silenciosos",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/saco_dos_ventos_silenciosos.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este saco de algodão cru parece conter uma brisa constante. Quando aberto, libera um vento silencioso que pode ser usado para purificar ambientes, suavizar quedas ou aliviar calor extremo. Você pode lançar Criar Elementos (apenas ar), Queda Suave e Suporte Ambiental (apenas contra calor). Se já puder lançar qualquer dessas magias, seu custo diminui em –1 PM.</p>",
+        "unidentified": "",
+        "chat": "Bônus de –1 PM para lançar Criar Elementos (apenas ar), Queda Suave e Suporte Ambiental (apenas contra calor)."
+      },
+      "source": "Herois de Arton, p268",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 268
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "–1 PM",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Sandálias de Valkaria",
+    "type": "equipamento",
+    "img": "modules/t20-extras/img/Icones/sandalias_de_valkaria.webp",
+    "system": {
+      "description": {
+        "value": "<p>Estas sandálias leves permitem andar sobre qualquer superfície, incluindo água e neve. Você ignora terrenos difíceis, pode caminhar sobre líquidos (como o aprimoramento da magia Libertação) e recebe +5 em testes de Acrobacia para atrevessar terreno escorregadio e em testes Atletismo para escalar.</p>",
+        "unidentified": "",
+        "chat": "Ignora terrenos difíceis, +5 em testes de Acrobacia e Atletismo para terrenos escorregadios e escalar. Não há penalidades."
+      },
+      "source": "Herois de Arton, p268",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 2,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 120,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "upgrades": {
+        "itemType": [
+          "armor"
+        ],
+        "improvement": [],
+        "material": [],
+        "enchantment": [],
+        "curse": [],
+        "innovation": [],
+        "melhoria1": "",
+        "melhoria2": "",
+        "melhoria3": "",
+        "melhoria4": "",
+        "materialEspecial1": "",
+        "encanto1": "",
+        "encanto2": "",
+        "encanto3": "",
+        "enableAutoUpgrades": true
+      },
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
+      },
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": -2,
+        "value": 3
+      },
+      "tipo": "leve",
+      "categoria": "acessorios-especificos",
+      "pagina": 268
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.acrobacia.bonus",
+            "valor": "5",
+            "modo": "add"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "itens-magicos-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Tomo da Técnica Definitiva",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/tomo_da_tecnica_definitiva.webp",
+    "system": {
+      "description": {
+        "value": "<p>Este tomo permite aprimorar ainda mais o Golpe Pessoal de guerreiros que desenvolveram seu próprio Golpe Pessoal. Estudar o tomo exige uma ação entre aventuras. Após estudar, o Golpe Pessoal recebe novos efeitos num total de até 2 PM, que não contam no limite para construí-lo e que não aumentam seu custo em PM. Quando sobe de nível e reconstrói seu golpe, você pode alterá-los. Se você possuir mais de um Golpe Pessoal, esse efeito se aplica apenas a um deles.</p>",
+        "unidentified": "",
+        "chat": "Bônus de até 2 PM no Golpe Pessoal, que não contam no limite para construí-lo e não aumentam seu custo em PM. Quando sobe de nível e reconstrói seu golpe, pode alterá-los. Se possuir mais de um Golpe Pessoal, esse efeito se aplica apenas a um deles."
+      },
+      "source": "Herois de Arton, p268",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 268
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "2",
+            "modo": "add"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "poderes-extras"
+      }
+    }
+  },
+  {
+    "folder": null,
+    "name": "Tomo dos Companheiros",
+    "type": "tesouro",
+    "img": "modules/t20-extras/img/Icones/tomo_dos_companheiros.webp",
+    "system": {
+      "description": {
+        "value": "<p>Diz-se que este livro volumoso veio da própria Biblioteca de Tanna-Toh, em seu reino divino. De tão poderosas suas histórias, os personagens às vezes escapam para a vida real. Você pode gastar uma ação completa e 3 PM para ler um trecho do livro e convocar um parceiro veterano de um tipo a sua escolha, que surge em um espaço desocupado adjacente. O parceiro dura até o fim do dia ou até você conjurar outro parceiro com o tomo.</p>",
+        "unidentified": "",
+        "chat": "Gasta uma ação completa e 3 PM para convocar um parceiro veterano de um tipo a sua escolha, que dura até o fim do dia ou até você conjurar outro parceiro com o tomo. O parceiro pode ser de qualquer tipo (guerreiro, mago, curandeiro, etc.)."
+      },
+      "source": "Herois de Arton, p268",
+      "origin": "",
+      "tags": [],
+      "rolltags": [],
+      "automationtags": [],
+      "chatFlavor": "",
+      "chatGif": "",
+      "carregado": true,
+      "espacos": 0,
+      "peso": 0,
+      "qtd": 1,
+      "preco": 500,
+      "pv": {
+        "value": 0,
+        "max": 0
+      },
+      "rd": 0,
+      "ativacao": {
+        "custo": 0,
+        "condicao": "",
+        "execucao": "passive",
+        "qtd": "",
+        "special": ""
+      },
+      "consume": {
+        "amount": 0,
+        "mpMultiplier": false,
+        "target": "",
+        "type": ""
+      },
+      "duracao": {
+        "units": "inst",
+        "value": 0,
+        "special": ""
+      },
+      "range": {
+        "units": "",
+        "value": 0
+      },
+      "alcance": "",
+      "alvo": "",
+      "area": "",
+      "efeito": "",
+      "resistencia": {
+        "txt": "",
+        "pericia": "",
+        "atributo": "",
+        "bonus": 0
+      },
+      "rolls": [],
+      "container": false,
+      "categoria": "acessorios-especificos",
+      "pagina": 268
+    },
+    "effects": [],
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "t20-automatized": {
+        "efeitos_sugeridos": [
+          {
+            "chave": "system.attributes.defesa.outros",
+            "valor": "manual",
+            "modo": "manual"
+          }
+        ],
+        "tabelas": [],
+        "pack_sugerido": "parceiros-extras"
+      }
+    }
+  }
+]

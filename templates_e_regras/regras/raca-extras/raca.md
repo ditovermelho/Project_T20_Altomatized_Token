@@ -1,0 +1,5 @@
+# Caso: Raça (`raca-extras`)
+- Use `"type": "race"` e preserve os modificadores de `system.atributos` (`for`, `des`, `con`, `int`, `sab`, `car`), `system.atributosDinamicos` (`value` e `description`), `system.grants` e `system.skills` sem alterar números.
+- Em `descricao_html` e `resumo_mecanico`, preserve bônus fixos, atributos dinâmicos (como `+1 em Três Atributos Diferentes`), habilidades raciais, sentidos, deslocamentos e limitações do texto original.
+- Em `efeitos_sugeridos`, use `"modo": "manual"` para escolhas de atributos dinâmicos, habilidades raciais ou efeitos condicionais.
+- Em `descricao_visual`, escreva SEMPRE em português natural (nunca em inglês) descrevendo apenas um ícone/emblema ou traço visual representativo da raça isolado (cores, materiais ou detalhes), sem texto e sem cenário.

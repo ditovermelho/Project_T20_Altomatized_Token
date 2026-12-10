@@ -1,0 +1,5 @@
+# Caso: Materiais Especiais (`melhorias-encantos-extras/materiais especiais`)
+- Estruture como `ActiveEffect` (`"type": "base"`, `"transfer": true`) preservando `name`, `img`, `description`, `system.changes`, `system.onuse`, `system.abilityUse` e `system.upgrade` (`type: "material"`, `itemType` quando aplicável, como `["armor"]`) sem alterar números.
+- Mantenha resistências (ex.: redução de ácido com valor `10`), rerrolagens (ex.: rolar novamente resultado `1` em dano de magia de ácido), testes de resistência com vantagem e exigências de peças/tipo de item fiéis ao texto original.
+- Em `efeitos_sugeridos`, use `"modo": "manual"` para rerrolagens, vantagem em testes de resistência ou exigências de tipo/quantidade de peças.
+- Em `descricao_visual`, escreva SEMPRE em português natural (nunca em inglês) descrevendo apenas o material especial ou fragmento/brilho isolado (cor, textura, veios ou brilho), sem texto e sem cenário.

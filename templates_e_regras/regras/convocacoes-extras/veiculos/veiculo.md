@@ -1,0 +1,5 @@
+# Caso: Convocações — Veículos (`convocacoes-extras/veiculos`)
+- Use `"type": "simple"` e preserve `system.attributes` (`pv`, `pm`, `defesa`, `movement` como `walk`/`swim`/`fly`), `system.tracos.tamanho` (ex.: `"eno"`), `effects` (como redução de dano) e `prototypeToken` (incluindo dimensões `width`/`height`/`depth` e flags de transporte/montaria como `Rideable` quando presentes).
+- Não altere valores de PV, deslocamento, redução de dano ou capacidade do texto original.
+- Em `efeitos_sugeridos`, use `"modo": "manual"` para regras de pilotagem, transporte de passageiros ou efeitos de terreno/água.
+- Em `descricao_visual`, escreva SEMPRE em português natural (nunca em inglês) descrevendo apenas o veículo/embarcação isolado (estrutura, materiais, velas/casco/rodas e cores), sem texto e sem cenário complexo.

@@ -1,0 +1,6 @@
+# Caso: Armaduras Específicas e Variações (`armadura.md`)
+- Use `"type": "equipamento"`, `"system.equipado2.type": "body"` e `"system.upgrades.itemType": ["armor"]`.
+- Defina `system.tipo` conforme a variedade da armadura (ex.: `"leve"` para armaduras leves como couraças/armaduras de ossos ou `"pesada"` para armaduras pesadas como cotas de malha/quitina/completas), preservando `system.armadura` (`maxAtr`, `penalidade`, `value`) e `system.espacos`/`system.preco` sem alterar valores do texto.
+- Se a descrição indicar que a armadura conta como outra categoria ou não reduz o deslocamento, registre isso no `resumo_mecanico` e em `efeitos_sugeridos` com `"modo": "manual"`.
+- Para reduções/resistências numéricas diretas (ex.: redução de luz ou dano), use `"modo": "add"` quando aplicável; para efeitos condicionais, testes de resistência ou encantos/melhorias, use `"modo": "manual"`.
+- Em `descricao_visual`, escreva SEMPRE em português natural (nunca em inglês) descrevendo apenas a armadura isolada (forma, materiais, cores, runas ou detalhes), sem texto e sem cenário.

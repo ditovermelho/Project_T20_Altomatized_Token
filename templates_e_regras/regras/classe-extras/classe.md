@@ -1,0 +1,5 @@
+# Caso: Classe (`classe-extras`)
+- Use `"type": "classe"` e preserve fielmente `system.pvPorNivel`, `system.pmPorNivel`, `system.niveis`, `system.inicial` e `system.pericias` (`inatas` e `numero`) sem alterar valores do texto original.
+- Formate a descrição da classe, proficiências e habilidades iniciais em HTML limpo em `descricao_html`, e resuma PV/PM por nível, perícias iniciais e restrições/habilidades principais no `resumo_mecanico`.
+- Em `efeitos_sugeridos`, use `"modo": "manual"` para progressões, escolhas de perícias/habilidades ou regras descritivas; use valores numéricos diretos apenas quando houver bônus fixo claro.
+- Em `descricao_visual`, escreva SEMPRE em português natural (nunca em inglês) descrevendo apenas um emblema ou objeto/símbolo representativo da classe isolado (cores, materiais e detalhes), sem texto e sem cenário.
