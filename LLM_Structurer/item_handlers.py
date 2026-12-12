@@ -1,0 +1,488 @@
+import copy
+import json
+import re
+from pathlib import Path
+from typing import Any, Callable
+
+from config import (
+    DEFAULT_CASE,
+    DEFAULT_FOUNDRY_TYPE,
+    DEFAULT_PACK,
+    MODULE_JSON_PATH,
+    REGRAS_DIR,
+    REGRA_BASE_PATH,
+    REGRA_PADRAO_PATH,
+    TEMPLATES_PACKS_DIR,
+)
+
+TIPOS_ATOR_FOUNDRY = {"npc", "simple", "character", "vehicle"}
+
+
+def _ler_texto_seguro(caminho: Path) -> str:
+    if caminho.exists() and caminho.is_file():
+        return caminho.read_text(encoding="utf-8").strip()
+    return ""
+
+
+def carregar_packs_do_modulo(module_path: Path = MODULE_JSON_PATH) -> list[dict[str, Any]]:
+    if not module_path.exists():
+        return []
+    try:
+        dados = json.loads(module_path.read_text(encoding="utf-8"))
+        packs = dados.get("packs", [])
+        return [p for p in packs if isinstance(p, dict) and p.get("name")]
+    except Exception:
+        return []
+
+
+def _tokenizar_caminho(caminho_rel: str) -> set[str]:
+    normalizado = re.sub(r"[^a-z0-9/]+", " ", caminho_rel.lower())
+    return {tok for tok in re.split(r"[\s/]+", normalizado) if tok}
+
+
+def carregar_regras_caso(caso: str | None = None, regras_dir: Path = REGRAS_DIR) -> str:
+    """Combina _base.md e as regras específicas do caso (ou _padrao.md para JournalEntry)."""
+    partes: list[str] = []
+
+    base_txt = _ler_texto_seguro(REGRA_BASE_PATH)
+    if base_txt:
+        partes.append(base_txt)
+
+    if caso and caso.strip().lower() != DEFAULT_CASE.lower():
+        tokens_caso = _tokenizar_caminho(caso.strip().strip("/\\"))
+        arquivos_pontuados: list[tuple[int, Path]] = []
+
+        for arq_md in sorted(regras_dir.rglob("*.md")):
+            if arq_md.name.startswith("_"):
+                continue
+            rel_str = str(arq_md.relative_to(regras_dir)).replace("\\", "/")
+            tokens_arq = _tokenizar_caminho(rel_str)
+            score = len(tokens_caso & tokens_arq)
+            if score > 0:
+                arquivos_pontuados.append((score, arq_md))
+
+        arquivos_pontuados.sort(key=lambda par: (-par[0], str(par[1])))
+        for _, arq_md in arquivos_pontuados:
+            conteudo = _ler_texto_seguro(arq_md)
+            if conteudo:
+                partes.append(conteudo)
+    else:
+        padrao_txt = _ler_texto_seguro(REGRA_PADRAO_PATH)
+        if padrao_txt:
+            partes.append(padrao_txt)
+
+    return "\n\n---\n\n".join(partes)
+
+
+def indexar_templates(packs_dir: Path = TEMPLATES_PACKS_DIR) -> dict[tuple[str, str], dict[str, Any]]:
+    """Indexa templates JSON por (type_normalizado, subtipo_normalizado)."""
+    indice: dict[tuple[str, str], dict[str, Any]] = {}
+    if not packs_dir.exists():
+        return indice
+
+    for arq_json in sorted(packs_dir.rglob("*.json")):
+        try:
+            dados = json.loads(arq_json.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+
+        for doc in (dados if isinstance(dados, list) else [dados]):
+            if not isinstance(doc, dict):
+                continue
+            tipo = str(doc.get("type", "")).strip().lower()
+            if not tipo:
+                continue
+            system = doc.get("system") if isinstance(doc.get("system"), dict) else {}
+            subtipo = str(system.get("tipo") or system.get("subtipo") or "").strip().lower()
+            indice.setdefault((tipo, subtipo), copy.deepcopy(doc))
+            indice.setdefault((tipo, ""), copy.deepcopy(doc))
+
+    return indice
+
+
+def selecionar_template(
+    indice_templates: dict[tuple[str, str], dict[str, Any]],
+    tipo_foundry: str,
+    subtipo: str = "",
+) -> dict[str, Any]:
+    tipo_limpo = tipo_foundry.strip().lower()
+    sub_limpo = subtipo.strip().lower()
+    if (tipo_limpo, sub_limpo) in indice_templates:
+        return copy.deepcopy(indice_templates[(tipo_limpo, sub_limpo)])
+    if (tipo_limpo, "") in indice_templates:
+        return copy.deepcopy(indice_templates[(tipo_limpo, "")])
+    for (t, _), doc in indice_templates.items():
+        if t == tipo_limpo:
+            return copy.deepcopy(doc)
+    return {"name": "", "type": tipo_foundry, "system": {}, "effects": [], "flags": {}}
+
+
+def normalizar_nome_registro(nome_raw: Any) -> str:
+    """Remove duplicação exata imediata de título/nome (ex.: 'X X' -> 'X')."""
+    texto = re.sub(r"\s+", " ", str(nome_raw or "")).strip()
+    if not texto:
+        return ""
+    metade = len(texto) // 2
+    if len(texto) % 2 == 1 and metade > 0 and texto[metade] == " ":
+        esq = texto[:metade].strip()
+        dir_ = texto[metade + 1 :].strip()
+        if esq.lower() == dir_.lower():
+            return esq
+    m = re.match(r"^(.+?)\s+\1$", texto, flags=re.IGNORECASE)
+    if m:
+        return m.group(1).strip()
+    return texto
+
+
+def _set_caminho_aninhado(alvo: dict[str, Any], caminho: str, valor: Any) -> None:
+    partes = [p for p in caminho.split(".") if p]
+    if not partes:
+        return
+    atual = alvo
+    for parte in partes[:-1]:
+        if parte not in atual or not isinstance(atual[parte], dict):
+            atual[parte] = {}
+        atual = atual[parte]
+    atual[partes[-1]] = valor
+
+
+def _buscar_valor_chave(chave: str, valores_ia: dict[str, Any]) -> tuple[bool, Any]:
+    if chave in valores_ia:
+        return True, valores_ia[chave]
+
+    for recipiente in ("system_updates", "system", "campos", "chaves"):
+        sub = valores_ia.get(recipiente)
+        if isinstance(sub, dict):
+            if chave in sub:
+                return True, sub[chave]
+            if chave.startswith("system."):
+                sem_prefixo = chave[len("system.") :]
+                if sem_prefixo in sub:
+                    return True, sub[sem_prefixo]
+
+    if chave.startswith("system."):
+        sem_prefixo = chave[len("system.") :]
+        if sem_prefixo in valores_ia:
+            return True, valores_ia[sem_prefixo]
+
+    return False, None
+
+
+def aplicar_chaves_informadas(doc: dict[str, Any], chaves: list[str], valores_ia: dict[str, Any]) -> None:
+    """Aplica apenas as chaves solicitadas via --chaves quando a IA fornecer valor válido."""
+    for chave in chaves:
+        chave_limpa = chave.strip()
+        if not chave_limpa:
+            continue
+        encontrado, valor = _buscar_valor_chave(chave_limpa, valores_ia)
+        if encontrado and valor not in (None, ""):
+            _set_caminho_aninhado(doc, chave_limpa, valor)
+
+
+def _normalizar_assinatura_efeito(chave: str, valor: str, modo: str) -> tuple[str, str, str]:
+    chave_norm = re.sub(r"\s+", " ", chave.strip().lower())
+    valor_norm = re.sub(r"\s+", " ", valor.strip().lower().replace("–", "-").replace("—", "-"))
+    return (chave_norm, valor_norm, modo)
+
+
+def sanear_efeitos_sugeridos(efeitos_raw: Any) -> list[dict[str, str]]:
+    """Saneia modo e deduplica efeitos sugeridos sem alterar valores nem invenções."""
+    if not isinstance(efeitos_raw, list):
+        return []
+
+    resultado: list[dict[str, str]] = []
+    vistos: set[tuple[str, str, str]] = set()
+
+    for ef in efeitos_raw:
+        if not isinstance(ef, dict):
+            continue
+        chave = str(ef.get("chave", "")).strip()
+        valor = str(ef.get("valor", "")).strip()
+        modo = str(ef.get("modo", "manual")).strip().lower()
+        if not chave and not valor:
+            continue
+
+        if modo not in {"add", "override", "manual"}:
+            modo = "manual"
+
+        valor_limpo_num = valor.replace("–", "-").replace("—", "-").strip()
+        eh_numero_curto = len(valor_limpo_num) <= 12 and bool(
+            re.fullmatch(r"[+-]?\d+(?:[.,]\d+)?", valor_limpo_num)
+        )
+
+        chave_lower = chave.lower()
+        if modo == "override":
+            if not eh_numero_curto or "reduz" in chave_lower:
+                modo = "manual"
+        elif modo == "add" and not eh_numero_curto:
+            modo = "manual"
+
+        assinatura = _normalizar_assinatura_efeito(chave or "regra_manual", valor, modo)
+        if assinatura in vistos:
+            continue
+        vistos.add(assinatura)
+
+        resultado.append({"chave": chave or "regra_manual", "valor": valor, "modo": modo})
+
+    return resultado
+
+
+def _formatar_resumo_legivel(resumo_raw: Any) -> str:
+    """Garante que o resumo mecânico seja texto legível em português, sem JSON bruto ou eco do prompt."""
+    if resumo_raw is None:
+        return ""
+    if isinstance(resumo_raw, (dict, list)):
+        return json.dumps(resumo_raw, ensure_ascii=False)
+
+    texto = str(resumo_raw).strip()
+    if not texto:
+        return ""
+
+    texto = re.sub(r"\s*Efeitos Sugeridos:\s*\{.*?\}\s*$", "", texto, flags=re.IGNORECASE).strip()
+
+    eco_padrao = "resumo objetivo em português de bônus, penalidades, custos em pm, cds ou condições."
+    if texto.lower().rstrip(".") == eco_padrao.rstrip("."):
+        return ""
+
+    if texto.startswith("{") or texto.startswith("["):
+        try:
+            parsed = json.loads(texto)
+            if isinstance(parsed, dict):
+                partes: list[str] = []
+                for k, v in parsed.items():
+                    if isinstance(v, dict):
+                        detalhes = ", ".join(f"{sub_k}: {sub_v}" for sub_k, sub_v in v.items())
+                        partes.append(f"{k} ({detalhes})")
+                    elif isinstance(v, list):
+                        partes.append(f"{k}: {', '.join(str(x) for x in v)}")
+                    else:
+                        partes.append(f"{k}: {v}")
+                return "; ".join(partes)
+            if isinstance(parsed, list):
+                return "; ".join(str(item) for item in parsed)
+        except json.JSONDecodeError:
+            pass
+
+    return texto
+
+
+def _preencher_descricao_item(doc: dict[str, Any], entrada: dict[str, Any], ia: dict[str, Any]) -> None:
+    system = doc.setdefault("system", {})
+    desc = system.setdefault("description", {})
+    desc["value"] = ia.get("descricao_html", f"<p>{entrada.get('texto_limpo', '')}</p>")
+    desc["chat"] = _formatar_resumo_legivel(ia.get("resumo_mecanico", ""))
+    desc.setdefault("unidentified", "")
+    if entrada.get("source_sugerido"):
+        system["source"] = entrada["source_sugerido"]
+
+
+def handle_journal_entry(
+    doc: dict[str, Any],
+    entrada: dict[str, Any],
+    ia: dict[str, Any],
+    icone_relativo: str,
+    pack_valido: str,
+) -> dict[str, Any]:
+    """JournalEntry é documento textual/de consulta: sem efeitos mecânicos e sem ícone."""
+    doc["type"] = "JournalEntry"
+    doc["name"] = normalizar_nome_registro(entrada.get("nome", doc.get("name", "")))
+    conteudo_html = ia.get("descricao_html", f"<p>{entrada.get('texto_limpo', '')}</p>")
+    paginas = doc.get("pages")
+    if isinstance(paginas, list) and paginas and isinstance(paginas[0], dict):
+        paginas[0]["name"] = doc["name"]
+        paginas[0].setdefault("type", "text")
+        paginas[0].setdefault("title", {"show": True, "level": 1})
+        paginas[0]["text"] = {"format": 1, "content": conteudo_html}
+    else:
+        doc["pages"] = [
+            {
+                "name": doc["name"],
+                "type": "text",
+                "title": {"show": True, "level": 1},
+                "text": {"format": 1, "content": conteudo_html},
+            }
+        ]
+    doc.setdefault("flags", {})["t20-automatized"] = {
+        "resumo_mecanico": _formatar_resumo_legivel(ia.get("resumo_mecanico", "")),
+        "efeitos_sugeridos": [],
+        "icone_sugerido": "",
+        "pack_sugerido": pack_valido,
+    }
+    return doc
+
+
+def _montar_item_padrao(
+    doc: dict[str, Any],
+    entrada: dict[str, Any],
+    ia: dict[str, Any],
+    icone_relativo: str,
+    pack_valido: str,
+    limpar_effects: bool = True,
+) -> dict[str, Any]:
+    doc["img"] = icone_relativo
+    if limpar_effects:
+        doc["effects"] = []
+    _preencher_descricao_item(doc, entrada, ia)
+    doc.setdefault("flags", {})["t20-automatized"] = {
+        "efeitos_sugeridos": sanear_efeitos_sugeridos(ia.get("efeitos_sugeridos", [])),
+        "tabelas": entrada.get("tabelas", []),
+        "pack_sugerido": pack_valido,
+    }
+    return doc
+
+
+def handle_equipamento(
+    doc: dict[str, Any],
+    entrada: dict[str, Any],
+    ia: dict[str, Any],
+    icone_relativo: str,
+    pack_valido: str,
+) -> dict[str, Any]:
+    doc["type"] = "equipamento"
+    _montar_item_padrao(doc, entrada, ia, icone_relativo, pack_valido, limpar_effects=True)
+    system = doc.setdefault("system", {})
+    if not system.get("tipo"):
+        system["tipo"] = "acessorio"
+    if isinstance(system.get("equipado2"), dict) and not system["equipado2"].get("type"):
+        system["equipado2"]["type"] = "hand" if system["tipo"] in {"escudo", "esoterico"} else "body"
+    return doc
+
+
+def handle_consumivel(
+    doc: dict[str, Any],
+    entrada: dict[str, Any],
+    ia: dict[str, Any],
+    icone_relativo: str,
+    pack_valido: str,
+) -> dict[str, Any]:
+    doc["type"] = "consumivel"
+    _montar_item_padrao(doc, entrada, ia, icone_relativo, pack_valido, limpar_effects=True)
+    doc.setdefault("system", {}).setdefault("tipo", "alchemy")
+    return doc
+
+
+def handle_arma(
+    doc: dict[str, Any],
+    entrada: dict[str, Any],
+    ia: dict[str, Any],
+    icone_relativo: str,
+    pack_valido: str,
+) -> dict[str, Any]:
+    doc["type"] = "arma"
+    _montar_item_padrao(doc, entrada, ia, icone_relativo, pack_valido, limpar_effects=True)
+    system = doc.setdefault("system", {})
+    if isinstance(system.get("equipado2"), dict):
+        system["equipado2"]["type"] = "hand"
+    return doc
+
+
+def handle_poder(
+    doc: dict[str, Any],
+    entrada: dict[str, Any],
+    ia: dict[str, Any],
+    icone_relativo: str,
+    pack_valido: str,
+) -> dict[str, Any]:
+    doc["type"] = "poder"
+    _montar_item_padrao(doc, entrada, ia, icone_relativo, pack_valido, limpar_effects=True)
+    system = doc.setdefault("system", {})
+    system.setdefault("tipo", "geral")
+    system.setdefault("subtipo", "")
+    return doc
+
+
+def handle_magia(
+    doc: dict[str, Any],
+    entrada: dict[str, Any],
+    ia: dict[str, Any],
+    icone_relativo: str,
+    pack_valido: str,
+) -> dict[str, Any]:
+    doc["type"] = "magia"
+    _montar_item_padrao(doc, entrada, ia, icone_relativo, pack_valido, limpar_effects=False)
+    system = doc.setdefault("system", {})
+    system.setdefault("circulo", 1)
+    system.setdefault("tipo", "uni")
+    return doc
+
+
+def handle_classe_ou_raca(
+    doc: dict[str, Any],
+    entrada: dict[str, Any],
+    ia: dict[str, Any],
+    icone_relativo: str,
+    pack_valido: str,
+) -> dict[str, Any]:
+    return _montar_item_padrao(doc, entrada, ia, icone_relativo, pack_valido, limpar_effects=False)
+
+
+def handle_ator(
+    doc: dict[str, Any],
+    entrada: dict[str, Any],
+    ia: dict[str, Any],
+    icone_relativo: str,
+    pack_valido: str,
+) -> dict[str, Any]:
+    doc["img"] = icone_relativo
+    system = doc.setdefault("system", {})
+    detalhes = system.setdefault("detalhes", {})
+    bio = detalhes.setdefault("biography", {})
+    bio["value"] = ia.get("descricao_html", f"<p>{entrada.get('texto_limpo', '')}</p>")
+    doc.setdefault("flags", {})["t20-automatized"] = {
+        "resumo_mecanico": _formatar_resumo_legivel(ia.get("resumo_mecanico", "")),
+        "efeitos_sugeridos": sanear_efeitos_sugeridos(ia.get("efeitos_sugeridos", [])),
+        "pack_sugerido": pack_valido,
+    }
+    return doc
+
+
+HandlerFn = Callable[[dict[str, Any], dict[str, Any], dict[str, Any], str, str], dict[str, Any]]
+
+HANDLERS_POR_TIPO: dict[str, HandlerFn] = {
+    "journalentry": handle_journal_entry,
+    "equipamento": handle_equipamento,
+    "consumivel": handle_consumivel,
+    "arma": handle_arma,
+    "poder": handle_poder,
+    "magia": handle_magia,
+    "classe": handle_classe_ou_raca,
+    "race": handle_classe_ou_raca,
+    "raca": handle_classe_ou_raca,
+    "npc": handle_ator,
+    "simple": handle_ator,
+}
+
+
+def montar_documento_foundry(
+    entrada: dict[str, Any],
+    ia: dict[str, Any],
+    icone_relativo: str,
+    indice_templates: dict[tuple[str, str], dict[str, Any]],
+    tipo_padrao: str = DEFAULT_FOUNDRY_TYPE,
+    pack_padrao: str = DEFAULT_PACK,
+    subtipo_caso: str = "",
+    chaves_cli: list[str] | None = None,
+) -> dict[str, Any]:
+    tipo_padrao_limpo = str(tipo_padrao or DEFAULT_FOUNDRY_TYPE).strip()
+    tipo_ia = str(ia.get("tipo_foundry") or "").strip()
+
+    if tipo_padrao_limpo.lower() != "journalentry":
+        tipo_escolhido = tipo_padrao_limpo
+    else:
+        tipo_escolhido = tipo_ia if tipo_ia else tipo_padrao_limpo
+
+    pack_valido = str(ia.get("pack_sugerido") or pack_padrao or DEFAULT_PACK).strip()
+
+    doc = selecionar_template(indice_templates, tipo_escolhido, subtipo=subtipo_caso)
+    doc.pop("_id", None)
+    doc.pop("_stats", None)
+    doc["folder"] = None
+    doc["name"] = normalizar_nome_registro(entrada.get("nome", doc.get("name", "")))
+
+    handler = HANDLERS_POR_TIPO.get(tipo_escolhido.lower(), handle_journal_entry)
+    doc = handler(doc, entrada, ia, icone_relativo, pack_valido)
+
+    if chaves_cli:
+        aplicar_chaves_informadas(doc, chaves_cli, ia)
+
+    return doc

@@ -1,42 +1,42 @@
 [
   {
     "nome": "A Armadura de Crânio Negro",
-    "descricao_visual": "Armadura escura e macabra, com placas de caveira que deslizam para proteger o usuário, lembrando a alcunha de Crânio Negro.",
+    "descricao_visual": "Armadura de Crânio Negro escura e macabra, com placas que deslizam para proteger o usuário.",
     "arquivo_saida": "a_armadura_de_cranio_negro.webp"
   },
   {
     "nome": "O Escudo Impérvio",
-    "descricao_visual": "Um escudo pesado e imponente, com uma carranca monstruosa e resistente a qualquer tipo de dano.",
+    "descricao_visual": "Escudo pesado e imponente, com uma carranca monstruosa e resistência incrível.",
     "arquivo_saida": "o_escudo_impervio.webp"
   },
   {
     "nome": "O Kailash",
-    "descricao_visual": "Arma mágica de arremesso flamejante com aspecto quase inofensivo, com cordão de suporte e espigões transformáveis.",
+    "descricao_visual": "Artefato mágico pequeno e quase inofensivo, com aspecto de esfera metálica com cravos e cordão de suporte para arremesso.",
     "arquivo_saida": "o_kailash.webp"
   },
   {
     "nome": "Lorde Enxame",
-    "descricao_visual": "Espada longa antinatura, feita de praga compacta, com voz zumbidora",
+    "descricao_visual": "Espada longa com forma de humanoide formada por insetos, em um cofre metálico",
     "arquivo_saida": "lorde_enxame.webp"
   },
   {
     "nome": "O Monóculo da Verdade",
-    "descricao_visual": "Monóculo de prata com lente escura, brilhando em arcos coloridos",
+    "descricao_visual": "Monóculo de prata com lente escura, brilhando em arcos coloridos.",
     "arquivo_saida": "o_monoculo_da_verdade.webp"
   },
   {
     "nome": "Slash Calliber",
-    "descricao_visual": "Espada longa elétrica eletizante eletrocutante",
+    "descricao_visual": "Espada longa elétrica e formidável, com detalhes de metal e cristais",
     "arquivo_saida": "slash_calliber.webp"
   },
   {
     "nome": "A Vingança de Khinlanas",
-    "descricao_visual": "Arco longo atroz preciso magnífico, feito de madeira verde-oliva e banhado em séculos de magia.",
+    "descricao_visual": "Arco longo atroz preciso pungente magnífico, feito de madeira verde-oliva e banhado em séculos de magia.",
     "arquivo_saida": "a_vinganca_de_khinlanas.webp"
   },
   {
     "nome": "Wakizashi da Morte",
-    "descricao_visual": "Espada curta e afiada, brilhante como o luar, com símbolos de morte ao lado no cabo",
+    "descricao_visual": "Espada curta e afiada de aparência agourenta, com símbolos escritos no metal ao longo da lâmina.",
     "arquivo_saida": "wakizashi_da_morte.webp"
   }
 ]

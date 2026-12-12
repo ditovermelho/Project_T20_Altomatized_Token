@@ -41,7 +41,12 @@ def normalizar_bloco_bruto(texto: str, manter_tabelas: bool = False) -> str:
         linhas = [ln for ln in texto.split("\n") if not eh_linha_de_tabela(ln)]
         texto = "\n".join(linhas)
 
-    texto = re.sub(r"(\w+)-\s*\n+\s*(\w+)", r"\1\2", texto)
+    # Junta letra capitular isolada no início do bloco (ex.: "C\n\nom esta regra" -> "Com esta regra")
+    texto = re.sub(r"(?m)^([A-ZÁÉÍÓÚÂÊÔÃÕÇ])\n+\s*([a-záéíóúâêôãõç])", r"\1\2", texto)
+
+    # Junta hifenização em quebras de linha (incluindo hífen duplicado como "afastá- -lo")
+    texto = re.sub(r"(\w+)-\s*-?\s*\n+\s*(\w+)", r"\1\2", texto)
+    texto = re.sub(r"(\w+)-\s+-\s*(\w+)", r"\1-\2", texto)
     texto = re.sub(r"(?<!\n)\n(?!\n)", " ", texto)
 
     linhas_par = [p.strip() for p in re.split(r"\n\n+", texto) if p.strip()]

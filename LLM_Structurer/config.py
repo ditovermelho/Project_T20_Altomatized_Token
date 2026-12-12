@@ -28,12 +28,3 @@ DEFAULT_CASE = "JournalEntry"
 DEFAULT_FOUNDRY_TYPE = "JournalEntry"
 DEFAULT_PACK = "regras-efeitos-extras"
 DEFAULT_ICONS_PATH = "modules/t20-extras/img/Icones"
-
-# Custo base por círculo de magia (quando não houver custo explícito diferente)
-CUSTO_POR_CIRCULO = {
-    1: 1,
-    2: 3,
-    3: 6,
-    4: 10,
-    5: 15,
-}

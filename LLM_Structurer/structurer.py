@@ -1,5 +1,4 @@
 import argparse
-import copy
 import json
 import re
 import time
@@ -8,81 +7,25 @@ from pathlib import Path
 from typing import Any
 
 from config import (
-    DATABASE_DIR,
+    DEFAULT_CASE,
+    DEFAULT_FOUNDRY_TYPE,
+    DEFAULT_ICONS_PATH,
     DEFAULT_MODEL,
+    DEFAULT_PACK,
     IMAGE_QUEUE_DIR,
     OLLAMA_BASE_URL,
     OUTPUT_FOUNDRY_DIR,
-    RESUMO_TEMPLATES_PATH,
-    ROOT_DIR,
-    TEMPLATES_DIR,
+    REGRAS_DIR,
     TEMPLATES_PACKS_DIR,
 )
-from ollama_client import OllamaClient
-
-TIPOS_ITEM_VALIDOS_T20 = [
-    "arma",
-    "armadura",
-    "escudo",
-    "equipamento",
-    "consumivel",
-    "tesouro",
-    "poder",
-    "magia",
-    "classe",
-    "raca",
-]
-
-# Pastas de templates que representam Atores (não Itens) e devem ser ignoradas na estruturação de itens
-PASTAS_ATORES = {"ameacas-extras", "convocacoes-extras"}
-
-PALAVRAS_ACESSORIO_OU_OBJETO = (
-    "algibeira",
-    "ampulheta",
-    "amuleto",
-    "anel",
-    "bastão",
-    "berço",
-    "bota",
-    "botas",
-    "braçadeira",
-    "braçadeiras",
-    "bracelete",
-    "braceletes",
-    "caixa",
-    "cálice",
-    "capa",
-    "chapéu",
-    "chave",
-    "cinto",
-    "cinturão",
-    "colar",
-    "corda",
-    "coroa",
-    "cristal",
-    "elixir",
-    "espelho",
-    "frigideira",
-    "gaiola",
-    "gema",
-    "instrumentos",
-    "lâmpada",
-    "máscara",
-    "monóculo",
-    "ocarina",
-    "óculos",
-    "papiro",
-    "pedra",
-    "pena",
-    "pergaminho",
-    "pérola",
-    "pingente",
-    "saco",
-    "sandália",
-    "sandálias",
-    "tiara",
-    "tomo",
+from item_handlers import (
+    carregar_packs_do_modulo,
+    carregar_regras_caso,
+    indexar_templates,
+    montar_documento_foundry,
+    normalizar_nome_registro,
 )
+from ollama_client import OllamaClient
 
 
 def slugify(texto: str) -> str:
@@ -101,347 +44,62 @@ def carregar_jsonl(caminho: Path) -> list[dict[str, Any]]:
     return registros
 
 
-def carregar_packs_do_modulo() -> list[str]:
-    """Lê os nomes oficiais dos packs de tipo Item a partir do module.json, se disponível."""
-    candidatos = [
-        ROOT_DIR / "module.json",
-        ROOT_DIR / "templates_e_regras" / "module.json",
-        OUTPUT_FOUNDRY_DIR / "module.json",
-    ]
-    for caminho in candidatos:
-        if caminho.exists():
-            try:
-                dados = json.loads(caminho.read_text(encoding="utf-8"))
-                packs = dados.get("packs", [])
-                return [
-                    p["name"]
-                    for p in packs
-                    if isinstance(p, dict) and p.get("type") == "Item" and p.get("name")
-                ]
-            except Exception:
-                pass
-    return []
+def construir_system_prompt(
+    regras_caso: str,
+    packs_nomes: list[str],
+    tipo_padrao: str,
+    pack_padrao: str,
+    chaves_cli: list[str],
+) -> str:
+    packs_str = ", ".join(packs_nomes) if packs_nomes else pack_padrao
+    chaves_bloco = ""
+    if chaves_cli:
+        chaves_str = ", ".join(chaves_cli)
+        chaves_bloco = (
+            f"\nChaves solicitadas via comando (--chaves): [{chaves_str}]. "
+            f"Inclua os valores correspondentes no JSON quando aplicável ao registro."
+        )
 
-
-def carregar_referencia_templates(
-    resumo_path: Path = RESUMO_TEMPLATES_PATH,
-    packs_dir: Path = TEMPLATES_PACKS_DIR,
-) -> tuple[list[str], dict[str, dict[str, Any]], list[str]]:
-    """
-    Varre templates_e_regras/templates/<pack>/*.json filtrando apenas documentos de Item
-    (ignorando Atores/NPCs) e cruza com os packs oficiais do module.json.
-    """
-    tipos_validos: list[str] = []
-    templates_por_tipo: dict[str, dict[str, Any]] = {}
-    packs_oficiais = carregar_packs_do_modulo()
-    packs_disponiveis: list[str] = list(packs_oficiais)
-
-    if packs_dir.exists():
-        for subpasta in sorted(packs_dir.iterdir()):
-            if not subpasta.is_dir() or subpasta.name in PASTAS_ATORES:
-                continue
-            if not packs_oficiais and subpasta.name not in packs_disponiveis:
-                packs_disponiveis.append(subpasta.name)
-
-            for arq_json in sorted(subpasta.rglob("*.json")):
-                try:
-                    dados = json.loads(arq_json.read_text(encoding="utf-8"))
-                except Exception:
-                    continue
-
-                candidatos = dados if isinstance(dados, list) else [dados]
-                for doc in candidatos:
-                    if not isinstance(doc, dict):
-                        continue
-                    item_doc = doc.get("item") if isinstance(doc.get("item"), dict) else doc
-
-                    if "prototypeToken" in item_doc or "prototypeToken" in doc:
-                        continue
-
-                    tipo_raw = item_doc.get("type") or doc.get("type")
-                    if isinstance(tipo_raw, str) and tipo_raw.strip():
-                        tipo_limpo = tipo_raw.strip().lower()
-                        if tipo_limpo == "npc":
-                            continue
-                        if tipo_limpo not in tipos_validos:
-                            tipos_validos.append(tipo_limpo)
-                        if tipo_limpo not in templates_por_tipo and isinstance(item_doc.get("system"), dict):
-                            templates_por_tipo[tipo_limpo] = copy.deepcopy(item_doc)
-
-    for t_padrao in TIPOS_ITEM_VALIDOS_T20:
-        if t_padrao not in tipos_validos:
-            tipos_validos.append(t_padrao)
-
-    if not packs_disponiveis:
-        packs_disponiveis = [
-            "equipamentos-extras",
-            "itens-magicos-extras",
-            "poderes-extras",
-            "magias-extras",
-            "classe-extras",
-            "raca-extras",
-            "parceiros-extras",
-        ]
-
-    return tipos_validos, templates_por_tipo, packs_disponiveis
-
-
-def construir_system_prompt(tipos_validos: list[str], packs_disponiveis: list[str]) -> str:
-    tipos_str = ", ".join(tipos_validos)
-    packs_str = ", ".join(packs_disponiveis)
     return f"""Você é um estruturador de dados de Tormenta 20 para o Foundry VTT.
 Receberá um registro em JSON com nome, categoria, pagina, source_sugerido e texto_limpo.
-Responda EXCLUSIVAMENTE com um objeto JSON válido contendo exatamente estas chaves:
+Responda EXCLUSIVAMENTE com um objeto JSON válido contendo estas chaves:
 {{
-  "tipo_foundry": "Um dos tipos válidos: {tipos_str}",
-  "pack_sugerido": "Um dos packs oficiais: {packs_str}",
-  "descricao_html": "<p>Texto formatado em HTML limpo preservando fielmente as regras e o lore do texto_limpo, sem inventar valores.</p>",
-  "resumo_mecanico": "Resumo curto em português das penalidades, bônus, custos em PM ou condições.",
+  "tipo_foundry": "Tipo do documento no Foundry (padrão: {tipo_padrao})",
+  "pack_sugerido": "Um dos packs do módulo [{packs_str}] (padrão: {pack_padrao})",
+  "descricao_html": "<p>HTML limpo preservando regras, valores e lore sem alterar números.</p>",
+  "resumo_mecanico": "Resumo objetivo em português de bônus, penalidades, custos em PM, CDs ou condições.",
   "efeitos_sugeridos": [
-    {{"chave": "ex: system.attributes.defesa.outros ou regra_manual", "valor": "ex: 8 ou descricao", "modo": "add|override|manual"}}
+    {{"chave": "caminho ou regra", "valor": "valor ou descrição", "modo": "add|override|manual"}}
   ],
-  "descricao_visual": "Descrição visual objetiva EM PORTUGUÊS (8 a 20 palavras) do objeto para gerar um ícone RPG isolado, sem texto e sem cenário."
+  "descricao_visual": "Descrição visual objetiva EM PORTUGUÊS (8 a 20 palavras) do objeto/entidade isolada, sem texto e sem cenário."
 }}
-Regras obrigatórias:
-- Escolha "tipo_foundry" apenas entre: [{tipos_str}]. Nunca use "npc".
-- Para acessórios, joias, vestimentas, ferramentas e objetos específicos (anel, colar, cinto, bota, coroa, máscara, monóculo, óculos, frigideira, pena, cristal, elixir etc.), prefira "equipamento" ou "tesouro", mesmo que o texto mencione uso improvisado como arma/escudo ou magias.
-- Escolha "pack_sugerido" apenas entre: [{packs_str}]. Para artefatos e acessórios específicos, prefira "itens-magicos-extras" ou "equipamentos-extras".
-- Nunca altere números, CDs, dados ou custos em PM do texto original.
-- Em "efeitos_sugeridos", use "modo": "manual" sempre que a regra for condicional, situacional ou descritiva (ex.: depender de reflexo, raça/devoto, condição ou texto longo). Use valores numéricos curtos apenas quando houver bônus direto claro.
-- Em "descricao_visual", escreva OBRIGATORIAMENTE EM PORTUGUÊS (nunca em inglês), descrevendo forma, material, cores e detalhes físicos do objeto.
+{chaves_bloco}
+
+{regras_caso}
 """
 
 
-def _contem_palavra(texto: str, palavras: tuple[str, ...]) -> bool:
-    return any(re.search(rf"\b{re.escape(p)}\b", texto) for p in palavras)
+def _extrair_json_seguro(conteudo: str) -> dict[str, Any]:
+    """Extrai um objeto JSON mesmo que o modelo inclua ruído antes ou depois das chaves."""
+    texto = conteudo.strip()
+    if not texto:
+        raise ValueError("Resposta vazia retornada pelo modelo.")
+    try:
+        parsed = json.loads(texto)
+        if isinstance(parsed, dict):
+            return parsed
+    except json.JSONDecodeError:
+        pass
 
+    inicio = texto.find("{")
+    fim = texto.rfind("}")
+    if inicio != -1 and fim != -1 and fim > inicio:
+        candidato = texto[inicio : fim + 1]
+        parsed = json.loads(candidato)
+        if isinstance(parsed, dict):
+            return parsed
 
-def _detectar_tipo_por_texto(entrada: dict[str, Any], tipos_set: dict[str, str]) -> str | None:
-    nome = str(entrada.get("nome", "")).lower()
-    categoria = str(entrada.get("categoria", "")).lower()
-    texto_limpo = str(entrada.get("texto_limpo", "")).lower()
-    texto_completo = f"{nome} {categoria} {texto_limpo}"
-
-    # Acessórios e objetos específicos têm prioridade para não virarem arma/escudo por uso improvisado
-    if _contem_palavra(nome, PALAVRAS_ACESSORIO_OU_OBJETO) or "acessorios-especificos" in categoria:
-        if "tesouro" in tipos_set and _contem_palavra(
-            nome,
-            (
-                "anel",
-                "amuleto",
-                "colar",
-                "coroa",
-                "tiara",
-                "cristal",
-                "elixir",
-                "espelho",
-                "gaiola",
-                "gema",
-                "lâmpada",
-                "papiro",
-                "pedra",
-                "pergaminho",
-                "pérola",
-                "pingente",
-                "saco",
-                "tomo",
-                "algibeira",
-                "ampulheta",
-                "cálice",
-                "caixa",
-                "chave",
-                "corda",
-            ),
-        ):
-            return tipos_set["tesouro"]
-        if "equipamento" in tipos_set:
-            return tipos_set["equipamento"]
-        if "tesouro" in tipos_set:
-            return tipos_set["tesouro"]
-
-    if _contem_palavra(texto_completo, ("escudo",)):
-        for cand in ("escudo", "equipamento"):
-            if cand in tipos_set:
-                return tipos_set[cand]
-
-    if _contem_palavra(texto_completo, ("armadura", "couraça", "brunea")):
-        for cand in ("armadura", "equipamento"):
-            if cand in tipos_set:
-                return tipos_set[cand]
-
-    if _contem_palavra(
-        texto_completo,
-        (
-            "espada",
-            "arco",
-            "wakizashi",
-            "adaga",
-            "machado",
-            "lança",
-            "maça",
-            "martelo",
-            "arma",
-        ),
-    ):
-        for cand in ("arma", "equipamento"):
-            if cand in tipos_set:
-                return tipos_set[cand]
-
-    return None
-
-
-def resolver_tipo_foundry(
-    entrada: dict[str, Any],
-    ia: dict[str, Any],
-    tipos_validos: list[str],
-) -> str:
-    tipos_set = {t.lower(): t for t in tipos_validos}
-    nome = str(entrada.get("nome", "")).lower()
-    categoria = str(entrada.get("categoria", "")).lower()
-    texto_limpo = str(entrada.get("texto_limpo", "")).lower()
-    texto_completo = f"{nome} {categoria} {texto_limpo}"
-
-    tipo_textual = _detectar_tipo_por_texto(entrada, tipos_set)
-    if tipo_textual:
-        return tipo_textual
-
-    tipo_ia = str(ia.get("tipo_foundry", "")).strip().lower()
-    if tipo_ia in tipos_set and tipo_ia != "npc":
-        if tipo_ia == "magia" and _contem_palavra(texto_completo, PALAVRAS_ACESSORIO_OU_OBJETO):
-            for cand in ("equipamento", "tesouro"):
-                if cand in tipos_set:
-                    return tipos_set[cand]
-        return tipos_set[tipo_ia]
-
-    if "poder" in tipos_set:
-        return tipos_set["poder"]
-    return tipos_validos[0]
-
-
-def resolver_pack_sugerido(ia: dict[str, Any], entrada: dict[str, Any], packs_disponiveis: list[str]) -> str:
-    pack_ia = str(ia.get("pack_sugerido", "")).strip().lower()
-    if pack_ia in packs_disponiveis:
-        return pack_ia
-
-    categoria = str(entrada.get("categoria", "")).lower()
-    if "artefato" in categoria or "mágico" in categoria or "magico" in categoria or "acessorios" in categoria:
-        if "itens-magicos-extras" in packs_disponiveis:
-            return "itens-magicos-extras"
-    if "equipamentos-extras" in packs_disponiveis:
-        return "equipamentos-extras"
-    return packs_disponiveis[0]
-
-
-def ajustar_campos_por_tipo(
-    tipo_item: str,
-    system_base: dict[str, Any],
-    entrada: dict[str, Any],
-) -> None:
-    """Ajusta campos herdados do template de exemplo quando não condizem com o item."""
-    texto = f"{entrada.get('nome', '')} {entrada.get('texto_limpo', '')}".lower()
-
-    if tipo_item == "escudo":
-        system_base["tipo"] = "escudo"
-        equipado2 = system_base.get("equipado2")
-        if isinstance(equipado2, dict):
-            equipado2["type"] = "hand"
-        if isinstance(system_base.get("armadura"), dict):
-            system_base["armadura"]["maxAtr"] = 0
-            system_base["armadura"]["penalidade"] = 0
-
-    if tipo_item == "arma":
-        if system_base.get("proficiencia") == "fogo" and not _contem_palavra(texto, ("fogo",)):
-            system_base["proficiencia"] = ""
-        if system_base.get("proposito") == "disparo":
-            if _contem_palavra(texto, ("arco",)):
-                system_base["proposito"] = "disparo"
-                system_base["empunhadura"] = "duas"
-            elif _contem_palavra(
-                texto, ("espada", "wakizashi", "adaga", "machado", "lança", "maça", "martelo")
-            ):
-                system_base["proposito"] = "corpo-a-corpo"
-                if _contem_palavra(texto, ("wakizashi", "adaga")) or "espada curta" in texto:
-                    system_base["empunhadura"] = "leve"
-                elif system_base.get("empunhadura") == "duas" and "duas mãos" not in texto:
-                    system_base["empunhadura"] = "uma"
-
-
-def sanear_efeitos_sugeridos(efeitos_raw: Any) -> list[dict[str, str]]:
-    if not isinstance(efeitos_raw, list):
-        return []
-
-    saneados: list[dict[str, str]] = []
-    for ef in efeitos_raw:
-        if not isinstance(ef, dict):
-            continue
-        chave = str(ef.get("chave", "")).strip()
-        valor = str(ef.get("valor", "")).strip()
-        modo = str(ef.get("modo", "manual")).strip().lower()
-
-        if not chave and not valor:
-            continue
-        if modo not in {"add", "override", "manual"}:
-            modo = "manual"
-
-        if modo in {"add", "override"} and (len(valor) > 12 or not re.fullmatch(r"[+-]?\d+(?:[.,]\d+)?", valor)):
-            modo = "manual"
-
-        saneados.append(
-            {
-                "chave": chave or "regra_manual",
-                "valor": valor,
-                "modo": modo,
-            }
-        )
-    return saneados
-
-
-def montar_item_foundry(
-    entrada: dict[str, Any],
-    ia: dict[str, Any],
-    caminho_icone_relativo: str,
-    tipos_validos: list[str],
-    templates_por_tipo: dict[str, dict[str, Any]],
-    packs_disponiveis: list[str],
-) -> dict[str, Any]:
-    tipo_item = resolver_tipo_foundry(entrada, ia, tipos_validos)
-    pack_valido = resolver_pack_sugerido(ia, entrada, packs_disponiveis)
-
-    template_origem = templates_por_tipo.get(tipo_item) or templates_por_tipo.get("equipamento") or {}
-    base = copy.deepcopy(template_origem)
-
-    base.pop("_id", None)
-    base.pop("_stats", None)
-    base["folder"] = None
-    base["effects"] = []
-
-    system_base = base.get("system") if isinstance(base.get("system"), dict) else {}
-    desc_base = system_base.get("description") if isinstance(system_base.get("description"), dict) else {}
-
-    system_base["description"] = {
-        **desc_base,
-        "value": ia.get("descricao_html", f"<p>{entrada['texto_limpo']}</p>"),
-        "chat": ia.get("resumo_mecanico", ""),
-        "unidentified": desc_base.get("unidentified", ""),
-    }
-    system_base["source"] = entrada.get("source_sugerido", system_base.get("source", ""))
-    system_base["categoria"] = entrada.get("categoria", system_base.get("categoria", ""))
-    system_base["pagina"] = entrada.get("pagina", system_base.get("pagina"))
-    ajustar_campos_por_tipo(tipo_item, system_base, entrada)
-
-    flags_base = base.get("flags") if isinstance(base.get("flags"), dict) else {}
-    flags_base["t20-automatized"] = {
-        "efeitos_sugeridos": sanear_efeitos_sugeridos(ia.get("efeitos_sugeridos", [])),
-        "tabelas": entrada.get("tabelas", []),
-        "pack_sugerido": pack_valido,
-    }
-
-    base["name"] = entrada["nome"]
-    base["type"] = tipo_item
-    base["img"] = caminho_icone_relativo
-    base["system"] = system_base
-    base["flags"] = flags_base
-    return base
+    raise ValueError("Não foi possível extrair um objeto JSON válido da resposta da IA.")
 
 
 def gerar_com_retry(
@@ -455,11 +113,16 @@ def gerar_com_retry(
     ultimo_erro: Exception | None = None
     for tentativa in range(1, tentativas + 1):
         try:
-            return cliente.gerar_json(
+            resultado = cliente.gerar_json(
                 system_prompt=system_prompt,
                 user_prompt=user_prompt,
                 keep_alive=keep_alive,
             )
+            if isinstance(resultado, dict):
+                return resultado
+            if isinstance(resultado, str):
+                return _extrair_json_seguro(resultado)
+            raise ValueError("Formato inesperado retornado pelo cliente Ollama.")
         except Exception as exc:
             ultimo_erro = exc
             if tentativa < tentativas:
@@ -478,18 +141,32 @@ def salvar_saidas(
     out_fila_img.write_text(json.dumps(fila_imagens, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def consolidar_arquivos_fatiados(
+def _chave_ordenacao_fatia(caminho: Path, stem_limpo: str) -> tuple[int, int, str]:
+    """Ordena arquivos fatiados pelo índice inicial numérico (ex.: _0_31 antes de _32_63)."""
+    match = re.search(rf"_{re.escape(stem_limpo)}_(\d+)_(\d+)\.json$", caminho.name)
+    if match:
+        return (0, int(match.group(1)), caminho.name)
+    return (1, 10**9, caminho.name)
+
+
+def consolidar_arquivos_fatiados_ordenado(
+    foundry_dir: Path,
+    fila_dir: Path,
     stem_limpo: str,
-    total_registros: int,
+    ordem_nomes: list[str] | None = None,
 ) -> None:
-    """Mescla arquivos foundry_<stem>_<ini>_<fim>.json e fila_imagens_<stem>_<ini>_<fim>.json se existirem."""
-    foundry_consolidado = OUTPUT_FOUNDRY_DIR / f"foundry_{stem_limpo}.json"
-    fila_consolidada = IMAGE_QUEUE_DIR / f"fila_imagens_{stem_limpo}.json"
+    """Mescla fatias respeitando a ordem numérica das fatias e, se disponível, a ordem do .jsonl."""
+    foundry_consolidado = foundry_dir / f"foundry_{stem_limpo}.json"
+    fila_consolidada = fila_dir / f"fila_imagens_{stem_limpo}.json"
 
     mapa_foundry: dict[str, dict[str, Any]] = {}
     mapa_fila: dict[str, dict[str, Any]] = {}
 
-    for arq in sorted(OUTPUT_FOUNDRY_DIR.glob(f"foundry_{stem_limpo}_*.json")):
+    arqs_foundry = sorted(
+        foundry_dir.glob(f"foundry_{stem_limpo}_*.json"),
+        key=lambda p: _chave_ordenacao_fatia(p, stem_limpo),
+    )
+    for arq in arqs_foundry:
         try:
             dados = json.loads(arq.read_text(encoding="utf-8"))
             if isinstance(dados, list):
@@ -497,9 +174,13 @@ def consolidar_arquivos_fatiados(
                     if isinstance(item, dict) and item.get("name"):
                         mapa_foundry[str(item["name"])] = item
         except Exception:
-            pass
+            continue
 
-    for arq in sorted(IMAGE_QUEUE_DIR.glob(f"fila_imagens_{stem_limpo}_*.json")):
+    arqs_fila = sorted(
+        fila_dir.glob(f"fila_imagens_{stem_limpo}_*.json"),
+        key=lambda p: _chave_ordenacao_fatia(p, stem_limpo),
+    )
+    for arq in arqs_fila:
         try:
             dados = json.loads(arq.read_text(encoding="utf-8"))
             if isinstance(dados, list):
@@ -507,25 +188,50 @@ def consolidar_arquivos_fatiados(
                     if isinstance(item, dict) and item.get("nome"):
                         mapa_fila[str(item["nome"])] = item
         except Exception:
-            pass
+            continue
 
-    if mapa_foundry:
+    if ordem_nomes:
+        posicao = {nome: idx for idx, nome in enumerate(ordem_nomes)}
+        lista_foundry = sorted(
+            mapa_foundry.values(),
+            key=lambda it: posicao.get(str(it.get("name", "")), 10**9),
+        )
+        lista_fila = sorted(
+            mapa_fila.values(),
+            key=lambda it: posicao.get(str(it.get("nome", "")), 10**9),
+        )
+    else:
+        lista_foundry = list(mapa_foundry.values())
+        lista_fila = list(mapa_fila.values())
+
+    if lista_foundry:
         foundry_consolidado.write_text(
-            json.dumps(list(mapa_foundry.values()), ensure_ascii=False, indent=2), encoding="utf-8"
+            json.dumps(lista_foundry, ensure_ascii=False, indent=2), encoding="utf-8"
         )
-    if mapa_fila:
+    if lista_fila:
         fila_consolidada.write_text(
-            json.dumps(list(mapa_fila.values()), ensure_ascii=False, indent=2), encoding="utf-8"
+            json.dumps(lista_fila, ensure_ascii=False, indent=2), encoding="utf-8"
         )
+
+
+def _parsear_chaves(chaves_raw: str | None) -> list[str]:
+    if not chaves_raw:
+        return []
+    return [c.strip() for c in chaves_raw.split(",") if c.strip()]
 
 
 def processar_lote(
     arquivo_entrada: Path,
     model: str = DEFAULT_MODEL,
     base_url: str = OLLAMA_BASE_URL,
-    pasta_icones_foundry: str = "modules/t20-extras/img/Icones",
-    resumo_templates_path: Path = RESUMO_TEMPLATES_PATH,
-    templates_packs_dir: Path = TEMPLATES_PACKS_DIR,
+    pasta_icones_foundry: str = DEFAULT_ICONS_PATH,
+    pasta_templates: Path = TEMPLATES_PACKS_DIR,
+    pasta_regras: Path = REGRAS_DIR,
+    caso: str = DEFAULT_CASE,
+    tipo_padrao: str = DEFAULT_FOUNDRY_TYPE,
+    pack_padrao: str = DEFAULT_PACK,
+    subtipo_caso: str = "",
+    chaves: str | None = None,
     inicio: int = 0,
     limite: int | None = None,
 ) -> tuple[Path, Path]:
@@ -536,16 +242,22 @@ def processar_lote(
     fim = inicio + limite if limite is not None else None
     registros = registros_todos[inicio:fim]
     if not registros:
-        raise ValueError(f"Nenhum registro encontrado no intervalo inicio={inicio}, limite={limite}")
+        raise ValueError(f"Nenhum registro no intervalo inicio={inicio}, limite={limite}")
 
     OUTPUT_FOUNDRY_DIR.mkdir(parents=True, exist_ok=True)
     IMAGE_QUEUE_DIR.mkdir(parents=True, exist_ok=True)
 
-    tipos_validos, templates_por_tipo, packs_disponiveis = carregar_referencia_templates(
-        resumo_path=resumo_templates_path,
-        packs_dir=templates_packs_dir,
+    chaves_cli = _parsear_chaves(chaves)
+    packs_nomes = [str(p["name"]) for p in carregar_packs_do_modulo()]
+    indice_templates = indexar_templates(pasta_templates)
+    regras_caso = carregar_regras_caso(caso=caso, regras_dir=pasta_regras)
+    system_prompt = construir_system_prompt(
+        regras_caso=regras_caso,
+        packs_nomes=packs_nomes,
+        tipo_padrao=tipo_padrao,
+        pack_padrao=pack_padrao,
+        chaves_cli=chaves_cli,
     )
-    system_prompt = construir_system_prompt(tipos_validos, packs_disponiveis)
 
     stem_limpo = arquivo_entrada.stem.replace("extraido_", "")
     fatiado = inicio > 0 or limite is not None
@@ -561,7 +273,7 @@ def processar_lote(
     try:
         for idx, reg in enumerate(registros, start=1):
             indice_global = inicio + idx
-            nome = reg["nome"]
+            nome = normalizar_nome_registro(reg["nome"])
             categoria = reg.get("categoria", stem_limpo)
             slug_item = slugify(nome)
             nome_arquivo_webp = f"{slug_item}.webp"
@@ -587,65 +299,65 @@ def processar_lote(
                 keep_alive=keep_alive,
             )
 
-            descricao_visual = str(resposta_ia.get("descricao_visual", slug_item.replace("_", " "))).strip()
+            doc_foundry = montar_documento_foundry(
+                entrada=reg,
+                ia=resposta_ia,
+                icone_relativo=caminho_icone_foundry,
+                indice_templates=indice_templates,
+                tipo_padrao=tipo_padrao,
+                pack_padrao=pack_padrao,
+                subtipo_caso=subtipo_caso,
+                chaves_cli=chaves_cli,
+            )
 
-            itens_foundry.append(
-                montar_item_foundry(
-                    entrada=reg,
-                    ia=resposta_ia,
-                    caminho_icone_relativo=caminho_icone_foundry,
-                    tipos_validos=tipos_validos,
-                    templates_por_tipo=templates_por_tipo,
-                    packs_disponiveis=packs_disponiveis,
+            itens_foundry.append(doc_foundry)
+            if str(doc_foundry.get("type", "")).lower() != "journalentry":
+                descricao_visual = str(
+                    resposta_ia.get("descricao_visual", slug_item.replace("_", " "))
+                ).strip()
+                fila_imagens.append(
+                    {
+                        "nome": nome,
+                        "descricao_visual": descricao_visual,
+                        "arquivo_saida": nome_arquivo_webp,
+                    }
                 )
-            )
-            fila_imagens.append(
-                {
-                    "nome": nome,
-                    "descricao_visual": descricao_visual,
-                    "arquivo_saida": nome_arquivo_webp,
-                }
-            )
             salvar_saidas(out_foundry, out_fila_img, itens_foundry, fila_imagens)
     finally:
         cliente.descarregar_vram()
 
     salvar_saidas(out_foundry, out_fila_img, itens_foundry, fila_imagens)
     if fatiado:
-        consolidar_arquivos_fatiados(stem_limpo=stem_limpo, total_registros=len(registros_todos))
+        ordem_nomes = [normalizar_nome_registro(r.get("nome", "")) for r in registros_todos]
+        consolidar_arquivos_fatiados_ordenado(
+            foundry_dir=OUTPUT_FOUNDRY_DIR,
+            fila_dir=IMAGE_QUEUE_DIR,
+            stem_limpo=stem_limpo,
+            ordem_nomes=ordem_nomes,
+        )
 
     return out_foundry, out_fila_img
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Fase B: Estruturação T20 via Ollama (4 GB VRAM).")
+    parser = argparse.ArgumentParser(description="Estruturação T20 para Foundry VTT via Ollama.")
+    parser.add_argument("--entrada", type=Path, required=True, help="Caminho para o arquivo .jsonl de entrada")
+    parser.add_argument("--caso", type=str, default=DEFAULT_CASE, help="Caso/pasta de regras (padrão: JournalEntry)")
     parser.add_argument(
-        "--entrada",
-        type=Path,
-        required=True,
-        help="Caminho para o arquivo .jsonl gerado pelo Data_Extract (ex: database/extraido_artefatos.jsonl)",
-    )
-    parser.add_argument(
-        "--pasta-icones",
+        "--tipo-padrao",
         type=str,
-        default="modules/t20-extras/img/Icones",
-        help="Prefixo de caminho dos ícones dentro do módulo do Foundry VTT",
+        default=DEFAULT_FOUNDRY_TYPE,
+        help="Tipo padrão no Foundry VTT (padrão: JournalEntry)",
     )
-    parser.add_argument(
-        "--resumo-templates",
-        type=Path,
-        default=RESUMO_TEMPLATES_PATH,
-        help="Caminho para resumo_templates.json",
-    )
-    parser.add_argument(
-        "--pasta-templates",
-        type=Path,
-        default=TEMPLATES_PACKS_DIR,
-        help="Diretório base dos templates separados por pack",
-    )
-    parser.add_argument("--inicio", type=int, default=0, help="Índice inicial (0-based) do arquivo .jsonl")
-    parser.add_argument("--limite", type=int, default=None, help="Quantidade máxima de registros a processar")
-    parser.add_argument("--model", type=str, default=DEFAULT_MODEL, help="Modelo Ollama (padrão: qwen2.5:3b)")
+    parser.add_argument("--pack", type=str, default=DEFAULT_PACK, help="Pack padrão do módulo (padrão: regras-efeitos-extras)")
+    parser.add_argument("--subtipo", type=str, default="", help="Subtipo do template (ex.: acessorio, alchemy, geral)")
+    parser.add_argument("--chaves", type=str, default=None, help="Chaves separadas por vírgula a aplicar no documento")
+    parser.add_argument("--pasta-icones", type=str, default=DEFAULT_ICONS_PATH, help="Caminho base dos ícones no módulo")
+    parser.add_argument("--pasta-templates", type=Path, default=TEMPLATES_PACKS_DIR, help="Diretório dos templates")
+    parser.add_argument("--pasta-regras", type=Path, default=REGRAS_DIR, help="Diretório das regras .md")
+    parser.add_argument("--inicio", type=int, default=0, help="Índice inicial (0-based)")
+    parser.add_argument("--limite", type=int, default=None, help="Quantidade máxima de registros")
+    parser.add_argument("--model", type=str, default=DEFAULT_MODEL, help="Modelo Ollama")
     parser.add_argument("--url", type=str, default=OLLAMA_BASE_URL, help="Endpoint do Ollama")
     args = parser.parse_args()
 
@@ -654,8 +366,13 @@ def main() -> None:
         model=args.model,
         base_url=args.url,
         pasta_icones_foundry=args.pasta_icones.rstrip("/"),
-        resumo_templates_path=args.resumo_templates,
-        templates_packs_dir=args.pasta_templates,
+        pasta_templates=args.pasta_templates,
+        pasta_regras=args.pasta_regras,
+        caso=args.caso,
+        tipo_padrao=args.tipo_padrao,
+        pack_padrao=args.pack,
+        subtipo_caso=args.subtipo,
+        chaves=args.chaves,
         inicio=args.inicio,
         limite=args.limite,
     )

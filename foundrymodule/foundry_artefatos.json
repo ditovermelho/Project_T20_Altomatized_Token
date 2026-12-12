@@ -2,13 +2,13 @@
   {
     "folder": null,
     "name": "A Armadura de Crânio Negro",
-    "type": "armadura",
+    "type": "equipamento",
     "img": "modules/t20-extras/img/Icones/a_armadura_de_cranio_negro.webp",
     "system": {
       "description": {
         "value": "<p>A Armadura de Crânio Negro é uma armadura completa fortificada guardiã macabra que parece se mover sozinha (suas placas deslizam para manter o usuário protegido e defendê-lo). Apesar de seu peso e rigidez, não atrapalha os movimentos, permitindo saltos e acrobacias em meio ao combate: conta como uma armadura leve com penalidade de armadura 0. Contudo, tem um efeito colateral: bombardeia o usuário com pensamentos da pessoa cujas memórias foram usadas em sua confecção, um membro do Esquadrão do Inferno. No início de cada combate, você deve fazer um teste de Vontade (CD 25) ou fica atordoado por 1 rodada.</p>",
         "unidentified": "",
-        "chat": "Armadura leve com penalidade de armadura 0. Efeito colateral: pensamentos da pessoa cujas memórias foram usadas em sua confecção, um membro do Esquadrão do Inferno. Teste de Vontade (CD 25) para evitar ficar atordoado por 1 rodada."
+        "chat": "<ul>\n<li>Conta como uma armadura leve com penalidade de armadura 0</li>\n<li>Bombardeia o usuário com pensamentos da pessoa cujas memórias foram usadas em sua confecção, um membro do Esquadrão do Inferno</li>\n<li>No início de cada combate, você deve fazer um teste de Vontade (CD 25) ou fica atordoado por 1 rodada</li>\n</ul>"
       },
       "source": "Herois de Arton, p274",
       "origin": "",
@@ -18,10 +18,10 @@
       "chatFlavor": "",
       "chatGif": "",
       "carregado": true,
-      "espacos": 2,
+      "espacos": 0,
       "peso": 0,
       "qtd": 1,
-      "preco": 120,
+      "preco": 1000,
       "pv": {
         "value": 0,
         "max": 0
@@ -35,9 +35,7 @@
         "special": ""
       },
       "upgrades": {
-        "itemType": [
-          "armor"
-        ],
+        "itemType": [],
         "improvement": [],
         "material": [],
         "enchantment": [],
@@ -61,12 +59,10 @@
       },
       "armadura": {
         "maxAtr": 0,
-        "penalidade": -2,
-        "value": 3
+        "penalidade": 0,
+        "value": 0
       },
-      "tipo": "leve",
-      "categoria": "Artefatos",
-      "pagina": 274
+      "tipo": "acessorio"
     },
     "effects": [],
     "ownership": {
@@ -76,31 +72,26 @@
       "t20-automatized": {
         "efeitos_sugeridos": [
           {
-            "chave": "system.attributes.defesa.outros",
-            "valor": "0",
-            "modo": "override"
-          },
-          {
-            "chave": "system.attributes.intelecto.vontade",
-            "valor": "25",
+            "chave": "testes de vontade",
+            "valor": "CD 25",
             "modo": "manual"
           }
         ],
         "tabelas": [],
-        "pack_sugerido": "itens-magicos-extras"
+        "pack_sugerido": "itens-magicos-extras/novos artefatos"
       }
     }
   },
   {
     "folder": null,
     "name": "O Escudo Impérvio",
-    "type": "escudo",
+    "type": "equipamento",
     "img": "modules/t20-extras/img/Icones/o_escudo_impervio.webp",
     "system": {
       "description": {
-        "value": "<p>No coração das ruínas esquecidas de um templo sszzaazita, jaziam tesouros ocultos que sussurravam histórias de poder e perdição. Entre eles, erguia-se o Escudo Impérvio, obra-prima de mistério e magia. Moldado a partir de uma liga impossível de adamante e mitral, o artefato parecia desafiar todas as leis conhecidas da forja mortal. Muitos estão certos de que sua criação só pode envolver interferência direta de forças divinas, tamanha sua resistência e perfeição. De fato, até mesmo um deus teria dificuldade para quebrá-lo.</p>\n<p>Imenso e adornado com uma carranca monstruosa, este escudo teria sido um dos primeiros artefatos conquistados por Mestre Arsenal em suas jornadas por Arton. Alguns sussurram que tudo sobre o escudo seria mentira sszzaazita, simples armadilha para atrair desavisados; outros dizem que foi o prêmio de uma batalha épica no templo, contra o próprio avatar rastejante de Sszzaas. A única certeza é que, em posse de Arsenal, o Escudo Impérvio se tornou sinônimo de invencibilidade.</p>\n<p>Diz-se que o escudo não apenas protege fisicamente, mas reflete a força de vontade de quem o empunha. Nas mãos de Arsenal, cuja determinação é descrita como infinita, o Escudo Impérvio acabaria se tornando a mais impenetrável muralha, capaz de repelir o fogo dos dragões e a fúria de tempestades. Muitos o viram resistir a explosões que destruíram exércitos inteiros, incólume como o próprio aço do destino.</p>\n<p>O Escudo Impérvio é um escudo pesado que fornece +8 na Defesa, +5 em testes de resistência e redução de dano 30.</p>",
+        "value": "<p>Imenso e adornado com uma carranca monstruosa, o Escudo Impérvio é obra-prima de mistério e magia. Moldado a partir de uma liga impossível de adamante e mitral, o artefato parecia desafiar todas as leis conhecidas da forja mortal. Muitos estão certos de que sua criação só pode envolver interferência direta de forças divinas, tamanha sua resistência e perfeição. Em posse de Arsenal, o Escudo Impérvio se tornou sinônimo de invencibilidade.</p>",
         "unidentified": "",
-        "chat": "Fornece +8 na Defesa, +5 em testes de resistência e redução de dano 30. Reflete a força de vontade de quem o empunha, tornando-o impenetrável a muitos ataques."
+        "chat": "<ul>\n<li>+8 na Defesa</li>\n<li>+5 em testes de resistência</li>\n<li>Redução de dano 30</li>\n</ul>"
       },
       "source": "Herois de Arton, p274",
       "origin": "",
@@ -110,10 +101,10 @@
       "chatFlavor": "",
       "chatGif": "",
       "carregado": true,
-      "espacos": 2,
+      "espacos": 0,
       "peso": 0,
       "qtd": 1,
-      "preco": 120,
+      "preco": 1000,
       "pv": {
         "value": 0,
         "max": 0
@@ -127,9 +118,7 @@
         "special": ""
       },
       "upgrades": {
-        "itemType": [
-          "armor"
-        ],
+        "itemType": [],
         "improvement": [],
         "material": [],
         "enchantment": [],
@@ -149,16 +138,14 @@
       "equipado": false,
       "equipado2": {
         "slot": 0,
-        "type": "hand"
+        "type": "body"
       },
       "armadura": {
         "maxAtr": 0,
         "penalidade": 0,
-        "value": 3
+        "value": 0
       },
-      "tipo": "escudo",
-      "categoria": "Artefatos",
-      "pagina": 274
+      "tipo": "acessorio"
     },
     "effects": [],
     "ownership": {
@@ -168,40 +155,36 @@
       "t20-automatized": {
         "efeitos_sugeridos": [
           {
-            "chave": "system.attributes.defesa.outros",
-            "valor": "8",
-            "modo": "override"
-          },
-          {
-            "chave": "system.attributes.resistencia.outros",
-            "valor": "5",
-            "modo": "override"
-          },
-          {
-            "chave": "system.damageReduction",
+            "chave": "resistencia",
             "valor": "30",
+            "modo": "override"
+          },
+          {
+            "chave": "testes de resistência",
+            "valor": "+5",
+            "modo": "override"
+          },
+          {
+            "chave": "defesa",
+            "valor": "+8",
             "modo": "override"
           }
         ],
         "tabelas": [],
-        "pack_sugerido": "itens-magicos-extras"
+        "pack_sugerido": "itens-magicos-extras/novos artefatos"
       }
     }
   },
   {
     "folder": null,
     "name": "O Kailash",
-    "type": "arma",
+    "type": "equipamento",
     "img": "modules/t20-extras/img/Icones/o_kailash.webp",
     "system": {
-      "equipado2": {
-        "slot": 0,
-        "type": "hand"
-      },
       "description": {
-        "value": "<p>Esta é a icônica arma do notório (não) ladino Sandro Galtran, que teria atuado na derrota do Paladino de Arton. &quot;Kailash&quot; significa &quot;grande matador&quot; num antigo idioma hynne; assim como os hynne, esta é uma arma pequena e de aspecto quase inofensivo. Lembra uma esfera metálica com cravos, com um cordão de suporte para arremesso. No entanto, uma vez dominada, tem habilidades variadas e grande poder destrutivo.</p>",
+        "value": "<p>Esta é a icônica arma do notório (não) ladino Sandro Galtran, que teria atuado na derrota do Paladino de Arton. “Kailash” significa “grande matador” num antigo idioma hynne; assim como os hynne, esta é uma arma pequena e de aspecto quase inofensivo. Lembra uma esfera metálica com cravos, com um cordão de suporte para arremesso. No entanto, uma vez dominada, tem habilidades variadas e grande poder destrutivo.</p>\n\n<p>Sendo improvável que os próprios hynne tenham forjado o artefato, sua verdadeira origem é misteriosa. Talvez tenha sido ofertado a algum aventureiro hynne do passado por Hyninn ou outra divindade. Sabe-se apenas que o Kailash ressurgiu em tempos relativamente recentes — o célebre ladino Leon Galtran e seus companheiros teriam sido contratados por um rico fazendeiro de Deheon para salvar sua filha desaparecida, Karin (que mais tarde se tornaria esposa de Leon e mãe de Sandro). Para ajudá-los na empreitada, todos receberam itens mágicos diversos. A Leon coube esta estranha e improvável arma mágica, cujo potencial completo não havia ainda sido revelado até então.</p>\n\n<p>O Kailash é uma boleadeira precisa de arremesso dilacerante flamejante magnífica, com as seguintes habilidades:</p>\n\n<ol>\n  <li>Captura. Quando o Kailash é arremessado para agarrar à distância, seu cordão cresce e forma um laço ou rede, fornecendo +5 no teste de manobra. Além disso, se for usada para agarrar uma criatura Pequena ou menor, pode agarrar criaturas desses tamanhos adjacentes ao alvo principal (você faz um único teste e compara o resultado com os testes de cada criatura).</li>\n  <li>Arrastar. Se você tiver agarrado uma ou mais criaturas com o Kailash, pode gastar uma ação de movimento para fazer um novo teste de agarrar contra essas criaturas. Se vencer, arrasta-as até 9m em qualquer direção.</li>\n  <li>Novo Arma. Sob um comando do usuário, o Kailash pode distender um ou mais de seus espigões, que então funcionam como empunhaduras ou extremidades agressivas, mudando a forma e os poderes da arma. O artefato se transforma em uma maça-estrela anticriatura (mortos-vivos), uma picareta anticriatura (gigantes) ou uma lança anticriatura (dragões). O artefato mantém seus demais encantos e poderes.</li>\n</ol>",
         "unidentified": "",
-        "chat": "Captura: +5 no teste de manobra. Se for usada para agarrar uma criatura Pequena ou menor, pode agarrar criaturas desses tamanhos adjacentes ao alvo principal (você faz um único teste e compara o resultado com os testes de cada criatura). Arrastar: Sob um comando do usuário, pode arrastar até 9m em qualquer direção. Nova Arma: Sob um comando do usuário, o Kailash pode distender um ou mais de seus espigões, que então funcionam como empunhaduras ou extremidades agressivas, mudando a forma e os poderes da arma. O artefato se transforma em uma maça-estrela anticriatura (mortos-vivos), uma picareta anticriatura (gigantes) ou uma lança anticriatura (dragões)."
+        "chat": "<ul>\n  <li>Captura: +5 no teste de manobra ao arremessar o Kailash para agarrar à distância. Pode agarrar criaturas Pequenas ou menores adjacentes ao alvo principal.</li>\n  <li>Arrastar: Gasta uma ação de movimento para arrastar criaturas agarradas até 9m em qualquer direção.</li>\n  <li>Novo Arma: Pode se transformar em uma maça-estrela, picareta ou lança anticriatura, mantendo seus demais encantos e poderes.</li>\n</ul>"
       },
       "source": "Herois de Arton, p275",
       "origin": "",
@@ -211,10 +194,10 @@
       "chatFlavor": "",
       "chatGif": "",
       "carregado": true,
-      "espacos": 2,
+      "espacos": 0,
       "peso": 0,
       "qtd": 1,
-      "preco": 800,
+      "preco": 1000,
       "pv": {
         "value": 0,
         "max": 0
@@ -227,17 +210,8 @@
         "qtd": "",
         "special": ""
       },
-      "consume": {
-        "amount": 0,
-        "mpMultiplier": false,
-        "target": "",
-        "type": ""
-      },
-      "alcance": "medium",
       "upgrades": {
-        "itemType": [
-          "weapon"
-        ],
+        "itemType": [],
         "improvement": [],
         "material": [],
         "enchantment": [],
@@ -253,71 +227,18 @@
         "encanto3": "",
         "enableAutoUpgrades": true
       },
-      "rolls": [
-        {
-          "name": "Ataque",
-          "key": "ataque0",
-          "type": "ataque",
-          "parts": [
-            [
-              "1d20",
-              "",
-              ""
-            ],
-            [
-              "pont",
-              "",
-              ""
-            ],
-            [
-              "",
-              "",
-              ""
-            ]
-          ],
-          "adaptavel": "",
-          "versatil": ""
-        },
-        {
-          "name": "Dano",
-          "key": "dano1",
-          "type": "dano",
-          "parts": [
-            [
-              "2d10",
-              "dano",
-              ""
-            ],
-            [
-              "padrao",
-              "",
-              ""
-            ]
-          ],
-          "adaptavel": "",
-          "versatil": ""
-        }
-      ],
-      "ataques": 0,
-      "equipado": 0,
-      "tipoUso": "sim",
-      "proficiencia": "",
-      "proposito": "corpo-a-corpo",
-      "empunhadura": "uma",
-      "criticoM": 19,
-      "criticoX": 3,
-      "propriedades": {
-        "ada": false,
-        "agi": false,
-        "alo": false,
-        "des": false,
-        "dup": false,
-        "ver": false,
-        "hib": false
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
       },
-      "size": "normal",
-      "categoria": "Artefatos",
-      "pagina": 275
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": 0,
+        "value": 0
+      },
+      "tipo": "acessorio"
     },
     "effects": [],
     "ownership": {
@@ -327,30 +248,36 @@
       "t20-automatized": {
         "efeitos_sugeridos": [
           {
-            "chave": "system.attributes.defesa.outros",
-            "valor": "5",
-            "modo": "add"
+            "chave": "captura",
+            "valor": "+5 no teste de manobra para agarrar criaturas Pequenas ou menores",
+            "modo": "manual"
+          },
+          {
+            "chave": "arrastar",
+            "valor": "Gasta uma ação de movimento para arrastar criaturas agarradas até 9m em qualquer direção",
+            "modo": "manual"
+          },
+          {
+            "chave": "nova_arma",
+            "valor": "Pode se transformar em uma maça-estrela, picareta ou lança anticriatura",
+            "modo": "manual"
           }
         ],
         "tabelas": [],
-        "pack_sugerido": "itens-magicos-extras"
+        "pack_sugerido": "itens-magicos-extras/novos artefatos"
       }
     }
   },
   {
     "folder": null,
     "name": "Lorde Enxame",
-    "type": "arma",
+    "type": "equipamento",
     "img": "modules/t20-extras/img/Icones/lorde_enxame.webp",
     "system": {
-      "equipado2": {
-        "slot": 0,
-        "type": "hand"
-      },
       "description": {
-        "value": "<p>Fala sobre o monstruoso Lorde Enxame, vilão cujo corpo enganosamente humanoide era formado por milhares de insetos densamente agrupados — a mão composta empunhando uma reluzente espada mágica. Lorde Enxame se mostrava capaz de comandar todos os insetos presentes em regiões inteiras, lançando pragas voadoras e rastejantes contra os reinos, reduzindo batalhões a ossos. Seu propósito: exterminar as criaturas de sangue vermelho, transformar o mundo em um império rastejante, dominado por insetos. Sua presença aterrorizou vilarejos e causou grande pânico, até que corajosos aventureiros — auxiliados pela maga Raven Blackmoon e por ninguém menos que Mestre Arsenal — desvendaram o segredo do estranho conquistador.</p>\n\n<p>Descobriu-se que Lorde Enxame não era o que aparentava: o “corpo” feito de praga compacta não representava sua forma real. A inteligência maligna na verdade se alojava na própria espada, um raro artefato senciente, com vontade e objetivos próprios. Forjada por alguma civilização há muito desaparecida, ou mesmo em algum ponto longínquo no vazio entre mundos. Caprichosa, a arma até mesmo projetava sua voz zumbidora para sustentar a ilusão do corpo falso empunhando-a.</p>\n\n<p>Por muitos anos a espada esteve armazenada em um cofre metálico, trancado e protegido por poderosas magias, uma prisão edificada por mãos desconhecidas. Porém, um tremor de terra causou o rompimento da tranca — e Lorde Enxame escapou, convocando uma legião de insetos para realizar sua fuga. O artefato, mais tarde sob a posse de Mestre Arsenal, teria sido novamente trancado em segurança. Contudo, após sua ascensão divina, estará Lorde Enxame ainda seguro? Correm rumores de que o vilão insetoide foi novamente libertado, já planejando trazer novos horrores a Arton.</p>\n\n<p>Aquele capaz de dominar a perigosa espada também poderá reescrever o destino de Arton. Exterminar populações, destruir lavouras, dizimar florestas, debelar exércitos. É imperativo que Lorde Enxame jamais retorne.</p>\n\n<p>Lorde Enxame é uma espada longa certeira cruel anticriatura (humanoides) magnífica venenosa. Seu usuário pode lançar a magia Legião (CD Car), mas apenas em criaturas que, a critério do mestre, tenham natureza insetoide (inclui alguns kaiju). Por fim, ela é uma arma inteligente com as seguintes características: Artefato (nível 20); Ego 39, Int 5, Sab 2, Car 4 e 31 PM; Perícias Conhecimento +21, Enganação +20, Percepção +18; Magias Compreensão, Enxame de Pestes, Visão Mística (CD 25, atributo-chave Inteligência). Ele é capaz de falar e tem percepção às cegas (médio).</p>",
+        "value": "<p>Lorde Enxame é uma espada longa certeira cruel anticriatura (humanoides) magnífica venenosa. Seu usuário pode lançar a magia Legião (CD Car), mas apenas em criaturas que, a critério do mestre, tenham natureza insetoide (inclui alguns kaiju). Por fim, ela é uma arma inteligente com as seguintes características: Artefato (nível 20); Ego 39, Int 5, Sab 2, Car 4 e 31 PM; Perícias Conhecimento +21, Enganação +20, Percepção +18; Magias Compreensão, Enxame de Pestes, Visão Mística (CD 25, atributo-chave Inteligência). Ele é capaz de falar e tem percepção às cegas (médio).</p>",
         "unidentified": "",
-        "chat": "Ego 39, Int 5, Sab 2, Car 4 e 31 PM. Perícias Conhecimento +21, Enganação +20, Percepção +18. Magias Compreensão, Enxame de Pestes, Visão Mística (CD 25, atributo-chave Inteligência)."
+        "chat": "<ul>\n<li>Ego: 39</li>\n<li>Int: 5</li>\n<li>Sab: 2</li>\n<li>Car: 4</li>\n<li>PM: 31</li>\n<li>Perícias: Conhecimento +21, Enganação +20, Percepção +18</li>\n<li>Magias: Compreensão, Enxame de Pestes, Visão Mística (CD 25, atributo-chave Inteligência)</li>\n<li>Capaz de falar e tem percepção às cegas (médio)</li>\n</ul>"
       },
       "source": "Herois de Arton, p275",
       "origin": "",
@@ -360,10 +287,10 @@
       "chatFlavor": "",
       "chatGif": "",
       "carregado": true,
-      "espacos": 2,
+      "espacos": 0,
       "peso": 0,
       "qtd": 1,
-      "preco": 800,
+      "preco": 1000,
       "pv": {
         "value": 0,
         "max": 0
@@ -376,17 +303,8 @@
         "qtd": "",
         "special": ""
       },
-      "consume": {
-        "amount": 0,
-        "mpMultiplier": false,
-        "target": "",
-        "type": ""
-      },
-      "alcance": "medium",
       "upgrades": {
-        "itemType": [
-          "weapon"
-        ],
+        "itemType": [],
         "improvement": [],
         "material": [],
         "enchantment": [],
@@ -402,71 +320,18 @@
         "encanto3": "",
         "enableAutoUpgrades": true
       },
-      "rolls": [
-        {
-          "name": "Ataque",
-          "key": "ataque0",
-          "type": "ataque",
-          "parts": [
-            [
-              "1d20",
-              "",
-              ""
-            ],
-            [
-              "pont",
-              "",
-              ""
-            ],
-            [
-              "",
-              "",
-              ""
-            ]
-          ],
-          "adaptavel": "",
-          "versatil": ""
-        },
-        {
-          "name": "Dano",
-          "key": "dano1",
-          "type": "dano",
-          "parts": [
-            [
-              "2d10",
-              "dano",
-              ""
-            ],
-            [
-              "padrao",
-              "",
-              ""
-            ]
-          ],
-          "adaptavel": "",
-          "versatil": ""
-        }
-      ],
-      "ataques": 0,
-      "equipado": 0,
-      "tipoUso": "sim",
-      "proficiencia": "",
-      "proposito": "corpo-a-corpo",
-      "empunhadura": "uma",
-      "criticoM": 19,
-      "criticoX": 3,
-      "propriedades": {
-        "ada": false,
-        "agi": false,
-        "alo": false,
-        "des": false,
-        "dup": false,
-        "ver": false,
-        "hib": false
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
       },
-      "size": "normal",
-      "categoria": "Artefatos",
-      "pagina": 275
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": 0,
+        "value": 0
+      },
+      "tipo": "acessorio"
     },
     "effects": [],
     "ownership": {
@@ -476,18 +341,13 @@
       "t20-automatized": {
         "efeitos_sugeridos": [
           {
-            "chave": "system.attributes.defesa.outros",
-            "valor": "manual",
+            "chave": "magia Legião",
+            "valor": "Lorde Enxame pode lançar a magia Legião (CD Car)",
             "modo": "manual"
-          },
-          {
-            "chave": "system.attributes.defesa.outros",
-            "valor": "10",
-            "modo": "add"
           }
         ],
         "tabelas": [],
-        "pack_sugerido": "itens-magicos-extras"
+        "pack_sugerido": "itens-magicos-extras/novos artefatos"
       }
     }
   },
@@ -498,9 +358,9 @@
     "img": "modules/t20-extras/img/Icones/o_monoculo_da_verdade.webp",
     "system": {
       "description": {
-        "value": "<p>Entre os tesouros mais enigmáticos de Arton, o Monóculo da Verdade carrega a lenda de um soberano cuja astúcia rivalizava com qualquer deus. Este artefato teria sido forjado nos salões ocultos dos magos de Ahlen e pertenceu a Orestes Rigaud, o Longevo — monarca que desafiou tanto o tempo quanto as intrigas de seus inimigos. Com armação de prata ornada e lente escura como a noite, o monóculo brilhava em arcos coloridos ao capturar a luz, como se revelasse fragmentos da verdade universal.</p>\n<p>A obsessão de Orestes por desmascarar mentiras e traições se tornou lendária. Com o monóculo, enxergava através de ilusões e reconhecia venenos ocultos, frustrando assassinos e desarmando conspirações. Sob sua vigília severa, o reino de Ahlen permaneceu estável e sua coroa, segura. Contudo, nenhum monarca vive para sempre. Após décadas de reinado, Orestes sucumbiu à morte natural, e o monóculo desapareceu misteriosamente.</p>\n<p>A história conta que um clérigo de Hyninn, enviado para destruir o artefato por ordem divina, foi seduzido por sua cobiça. Substituindo-o por uma imitação, vendeu o original a Mestre Arsenal por uma fortuna exorbitante, traindo tanto sua missão quanto seu deus. Transformado de relíquia de justiça em ferramenta de engano, hoje o Monóculo da Verdade está nas mãos de algum novo dono, ou em meio aos tesouros de alguma masmorra. Seu brilho colorido não revela apenas verdades ocultas, mas também reflete as escolhas sombrias daqueles que ousam possuí-lo.</p>\n<p>O usuário do Monóculo da Verdade recebe +10 PM (apenas após um dia de uso) e +10 em Iniciativa, Intuição e Percepção. Além disso, pode lançar as magias Orientação e Visão da Verdade e pode usar seus aprimoramentos como se tivesse acesso aos mesmos círculos de magia que um clérigo de seu nível.</p>",
+        "value": "<p>Este artefato teria sido forjado nos salões ocultos dos magos de Ahlen e pertenceu a Orestes Rigaud, o Longevo — monarca que desafiou tanto o tempo quanto as intrigas de seus inimigos. Com armação de prata ornada e lente escura como a noite, o monóculo brilhava em arcos coloridos ao capturar a luz, como se revelasse fragmentos da verdade universal.</p>",
         "unidentified": "",
-        "chat": "O usuário do Monóculo da Verdade recebe +10 PM (apenas após um dia de uso) e +10 em Iniciativa, Intuição e Percepção. Além disso, pode lançar as magias Orientação e Visão da Verdade e pode usar seus aprimoramentos como se tivesse acesso aos mesmos círculos de magia que um clérigo de seu nível."
+        "chat": "<ul>\n<li>+10 PM (apenas após um dia de uso)</li>\n<li>+10 em Iniciativa, Intuição e Percepção</li>\n<li>Pode lançar as magias Orientação e Visão da Verdade</li>\n<li>Pode usar seus aprimoramentos como se tivesse acesso aos mesmos círculos de magia que um clérigo de seu nível.</li>\n</ul>"
       },
       "source": "Herois de Arton, p276",
       "origin": "",
@@ -510,10 +370,10 @@
       "chatFlavor": "",
       "chatGif": "",
       "carregado": true,
-      "espacos": 2,
+      "espacos": 0,
       "peso": 0,
       "qtd": 1,
-      "preco": 120,
+      "preco": 1000,
       "pv": {
         "value": 0,
         "max": 0
@@ -527,9 +387,7 @@
         "special": ""
       },
       "upgrades": {
-        "itemType": [
-          "armor"
-        ],
+        "itemType": [],
         "improvement": [],
         "material": [],
         "enchantment": [],
@@ -553,12 +411,10 @@
       },
       "armadura": {
         "maxAtr": 0,
-        "penalidade": -2,
-        "value": 3
+        "penalidade": 0,
+        "value": 0
       },
-      "tipo": "leve",
-      "categoria": "Artefatos",
-      "pagina": 276
+      "tipo": "acessorio"
     },
     "effects": [],
     "ownership": {
@@ -568,30 +424,31 @@
       "t20-automatized": {
         "efeitos_sugeridos": [
           {
-            "chave": "system.attributes.defesa.outros",
-            "valor": "10",
-            "modo": "add"
+            "chave": "magia Orientação",
+            "valor": "magia Orientação",
+            "modo": "manual"
+          },
+          {
+            "chave": "magia Visão da Verdade",
+            "valor": "magia Visão da Verdade",
+            "modo": "manual"
           }
         ],
         "tabelas": [],
-        "pack_sugerido": "itens-magicos-extras"
+        "pack_sugerido": "itens-magicos-extras/novos artefatos"
       }
     }
   },
   {
     "folder": null,
     "name": "Slash Calliber",
-    "type": "arma",
+    "type": "equipamento",
     "img": "modules/t20-extras/img/Icones/slash_calliber.webp",
     "system": {
-      "equipado2": {
-        "slot": 0,
-        "type": "hand"
-      },
       "description": {
-        "value": "<p>Os artefatos de Arton acompanham grandes campeões ou figuram em aventuras épicas. Quase sempre.</p>\n<p>Era uma vez uma espada mágica chamada Slash Calliber, cujas histórias enchiam tavernas de incredulidade. Mais que uma arma encantada consciente, era uma personalidade — e das mais inconvenientes. Forjada como uma combinação improvável de magia divina e sarcasmo puro, a espada tinha um talento singular: transformar qualquer encontro pacífico em uma batalha sangrenta (ou, no mínimo, desastrosa).</p>\n<p>Dizia-se que Slash Calliber podia ler os pensamentos mais sombrios e proibidos de seu portador e de quem mais estivesse por perto. “Meu dono acha que você fede mais que um cadáver de orc”, proclamava a espada para um bárbaro que até então era aliado de seu portador. Quando o bárbaro inevitavelmente se enfurecia e decidia mostrar quem seria o cadáver agora, o portador de Slash Calliber só podia tentar desmentir (e escapar).</p>\n<p>Outras histórias mencionam sua incapacidade completa de ficar calada. Quando um ladino tentou utilizá-la durante uma infiltração no palácio imperial, percebeu tarde demais ser impossível percorrer dois metros sem que o artefato disparasse sonoros insultos contra cada progenitora de cada guarda, nobre ou regente. Conta-se que o infeliz acabou capturado e sentenciado a dezessete prisões perpétuas. Quanto à arma, agora integrando o tesouro do palácio, teria sido parcialmente responsável por incitar a Guerra Artoniana. Exagero, é claro. Ou não.</p>\n<p>Mas o ápice de sua infâmia teria ocorrido séculos antes, durante a Guerra dos Seis Reinos, evento sem registros oficiais na história de Arton — mencionado apenas em causos de credibilidade escassa. Durante uma reunião de paz, Slash Calliber, então na bainha de um nobre distraído, decidiu fazer uma piada sobre a cintura avantajada do rei anão. A tensão aumentou, culminando em uma peleja tão grandiosa quanto catastrófica. A espada ficaria conhecida nos antigos reinos de Lamnor como “a Iniciadora de Guerras”.</p>\n<p>Mas nem tudo é desastre. Uma vez satisfeita com o caos obtido, diz-se que esta arma compensa seu portador com relâmpagos destruidores e habilidades de combate dignas de um guerreiro veterano. O segredo é evitar que ela fique entediada: quando esse evento terrível acontece, Slash Calliber é capaz de qualquer coisa!</p>\n<p>Slash Calliber é uma espada longa certeira cruel elétrica formidável. Você pode lançar Relâmpago (se já puder lançar essa magia, seu custo diminui em –1 PM). Ela é uma arma inteligente com as seguintes características: artefato (nível 20); Ego 31, Int 1, Sab –1, Car 5 e 25 PM; Perícias Enganação +21, Intimidação +21, Intuição +18, Percepção +18; Magias Compreensão, Relâmpago (CD 25, atributo-chave Carisma).</p>\n<p>Ela é capaz de falar (mais do que devia) e tem visão no escuro.</p>",
+        "value": "<p>Slash Calliber é uma espada longa formidável, com características de artefato de nível 20. Ela possui Ego 31, Int 1, Sab 1, Car 5 e 25 PM. Suas perícias incluem Enganação +21, Intimidação +21, Intuição +18 e Percepção +18. Slash Calliber tem as seguintes magias: Compreensão e Relâmpago (CD 25, atributo-chave Carisma). Ela também pode falar e possui visão no escuro. Além disso, Slash Calliber tem um talento singular: transformar qualquer encontro pacífico em uma batalha sangrenta ou desastrosa. Ela também pode ler os pensamentos de seu portador e de quem estiver por perto, e pode disparar insultos contra cada pessoa que estiver perto, o que a torna difícil de controlar. Quando Slash Calliber está satisfeita com o caos, ela pode lançar Relâmpago (se já puder lançar essa magia, seu custo diminui em –1 PM).</p>",
         "unidentified": "",
-        "chat": "Ego 31, Int 1, Sab –1, Car 5 e 25 PM. Perícias Enganação +21, Intimidação +21, Intuição +18, Percepção +18. Magias Compreensão, Relâmpago (CD 25, atributo-chave Carisma)."
+        "chat": "<ul>\n<li>Artefato de nível 20</li>\n<li>Ego 31, Int 1, Sab 1, Car 5 e 25 PM</li>\n<li>Perícias: Enganação +21, Intimidação +21, Intuição +18, Percepção +18</li>\n<li>Magias: Compreensão, Relâmpago (CD 25, atributo-chave Carisma)</li>\n<li>Capacidade de falar e visão no escuro</li>\n<li>Talentos: transformar encontros pacíficos em batalhas sangrentas ou desastrosas; ler os pensamentos de seu portador e de quem estiver por perto; disparar insultos contra cada pessoa perto</li>\n<li>Relâmpago (se já puder lançar, seu custo diminui em –1 PM)</li>\n</ul>"
       },
       "source": "Herois de Arton, p276",
       "origin": "",
@@ -601,10 +458,10 @@
       "chatFlavor": "",
       "chatGif": "",
       "carregado": true,
-      "espacos": 2,
+      "espacos": 0,
       "peso": 0,
       "qtd": 1,
-      "preco": 800,
+      "preco": 1000,
       "pv": {
         "value": 0,
         "max": 0
@@ -617,17 +474,8 @@
         "qtd": "",
         "special": ""
       },
-      "consume": {
-        "amount": 0,
-        "mpMultiplier": false,
-        "target": "",
-        "type": ""
-      },
-      "alcance": "medium",
       "upgrades": {
-        "itemType": [
-          "weapon"
-        ],
+        "itemType": [],
         "improvement": [],
         "material": [],
         "enchantment": [],
@@ -643,71 +491,18 @@
         "encanto3": "",
         "enableAutoUpgrades": true
       },
-      "rolls": [
-        {
-          "name": "Ataque",
-          "key": "ataque0",
-          "type": "ataque",
-          "parts": [
-            [
-              "1d20",
-              "",
-              ""
-            ],
-            [
-              "pont",
-              "",
-              ""
-            ],
-            [
-              "",
-              "",
-              ""
-            ]
-          ],
-          "adaptavel": "",
-          "versatil": ""
-        },
-        {
-          "name": "Dano",
-          "key": "dano1",
-          "type": "dano",
-          "parts": [
-            [
-              "2d10",
-              "dano",
-              ""
-            ],
-            [
-              "padrao",
-              "",
-              ""
-            ]
-          ],
-          "adaptavel": "",
-          "versatil": ""
-        }
-      ],
-      "ataques": 0,
-      "equipado": 0,
-      "tipoUso": "sim",
-      "proficiencia": "",
-      "proposito": "corpo-a-corpo",
-      "empunhadura": "uma",
-      "criticoM": 19,
-      "criticoX": 3,
-      "propriedades": {
-        "ada": false,
-        "agi": false,
-        "alo": false,
-        "des": false,
-        "dup": false,
-        "ver": false,
-        "hib": false
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
       },
-      "size": "normal",
-      "categoria": "Artefatos",
-      "pagina": 276
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": 0,
+        "value": 0
+      },
+      "tipo": "acessorio"
     },
     "effects": [],
     "ownership": {
@@ -717,35 +512,31 @@
       "t20-automatized": {
         "efeitos_sugeridos": [
           {
-            "chave": "system.attributes.defesa.outros",
-            "valor": "–1",
+            "chave": "magia relâmpago",
+            "valor": "Relâmpago (CD 25, atributo-chave Carisma)",
             "modo": "manual"
           },
           {
-            "chave": "system.attributes.combate.outros",
-            "valor": "25",
-            "modo": "override"
+            "chave": "tamanho",
+            "valor": "longa",
+            "modo": "manual"
           }
         ],
         "tabelas": [],
-        "pack_sugerido": "itens-magicos-extras"
+        "pack_sugerido": "itens-magicos-extras/novos artefatos"
       }
     }
   },
   {
     "folder": null,
     "name": "A Vingança de Khinlanas",
-    "type": "arma",
+    "type": "equipamento",
     "img": "modules/t20-extras/img/Icones/a_vinganca_de_khinlanas.webp",
     "system": {
-      "equipado2": {
-        "slot": 0,
-        "type": "hand"
-      },
       "description": {
-        "value": "<p>A lenda da queda da cidade-estado de Lenórienn é conhecida, mas poucos sabem sobre o arco encantado do último rei élfico, Khinlanas. Este artefato, feito de madeira verde-oliva e banhado em séculos de magia, é conhecido como Vingança de Khinlanas. Seu poder é nutrido pela determinação do arqueiro e pela fama do rei orgulhoso.</p>",
+        "value": "<p>A queda da cidade-estado de Lenórienn é bem conhecida. Contudo, nem todos sabem sobre o último rei élfico e seu arco encantado.</p>\n<p>No coração da grande tragédia élfica, destaca-se a figura imponente do Rei Khinlanas. Orgulhoso e intransigente, portava-se um como símbolo vivo da superioridade élfica, governando com políticas de isolamento absoluto. A crença de Khinlanas na perfeição de seu próprio povo se tornou um muro, separando Lenórienn do restante de Lamnor, até mesmo de aliados em potencial.</p>\n<p>Mesmo quando a Aliança Negra marchou sobre o continente, liderada pelo cruel Thwor Khoshkothruk, o altivo Khinlanas se recusou a buscar ajuda das “raças inferiores”. A captura de sua filha Tanya pelas mãos do líder bugbear deveria ter sido um alerta, mas seu orgulho inabalável o manteve obstinado. Enquanto as torres delicadas de Lenórienn ardiam, nenhum reforço humano veio em socorro. O destino da cidade foi selado, sangue élfico regou as ruínas. Quanto a Khinlanas, seu cadáver acabou transformado em parte de um trono para o general bugbear.</p>\n<p>A lenda, no entanto, não termina com sua morte. Seu arco pessoal sagrado, ofertado pela própria Glórienn, acabaria resgatado por aventureiros. Feito de madeira verde-oliva e banhado em séculos de magia, ficaria conhecido como Vingança de Khinlanas. Um artefato que evoca a arrogância do monarca, mas também uma promessa de justiça para os elfos.</p>\n<p>Diz-se que o arco contém a fúria reprimida de Khinlanas, amplificando a força do portador, especialmente se for elfo ou devoto de Glórienn. Em batalha, seu poder é nutrido pela determinação do arqueiro e, paradoxalmente, pela fama — ou infâmia — que o acompanha.</p>\n<p>Vingança de Khinlanas é um arco longo atroz preciso pungente magnífico. Se você for elfo e/ou devoto de Glórienn, recebe um bônus adicional cumulativo de +1 em testes de ataque e rolagens de dano (ou seja, +2 se for ambos). Além disso, por pertencer ao rei de uma raça orgulhosa, reage à personalidade de seu portador: você soma seu Carisma ao dano.</p>",
         "unidentified": "",
-        "chat": "Vingança de Khinlanas evoca a arrogância do monarca e promete justiça para os elfos. Se o portador for elfo e/ou devoto de Glórienn, recebe um bônus adicional cumulativo de +1 em testes de ataque e rolagens de dano (ou seja, +2 se for ambos). Além disso, por pertencer ao rei de uma raça orgulhosa, reage à personalidade de seu portador: você soma seu Carisma ao dano."
+        "chat": "<ul>\n<li>Se você for elfo e/ou devoto de Glórienn, recebe um bônus adicional cumulativo de +1 em testes de ataque e rolagens de dano (ou seja, +2 se for ambos).</li>\n<li>Por pertencer ao rei de uma raça orgulhosa, reage à personalidade de seu portador: você soma seu Carisma ao dano.</li>\n</ul>"
       },
       "source": "Herois de Arton, p277",
       "origin": "",
@@ -755,10 +546,10 @@
       "chatFlavor": "",
       "chatGif": "",
       "carregado": true,
-      "espacos": 2,
+      "espacos": 0,
       "peso": 0,
       "qtd": 1,
-      "preco": 800,
+      "preco": 1000,
       "pv": {
         "value": 0,
         "max": 0
@@ -771,17 +562,8 @@
         "qtd": "",
         "special": ""
       },
-      "consume": {
-        "amount": 0,
-        "mpMultiplier": false,
-        "target": "",
-        "type": ""
-      },
-      "alcance": "medium",
       "upgrades": {
-        "itemType": [
-          "weapon"
-        ],
+        "itemType": [],
         "improvement": [],
         "material": [],
         "enchantment": [],
@@ -797,71 +579,18 @@
         "encanto3": "",
         "enableAutoUpgrades": true
       },
-      "rolls": [
-        {
-          "name": "Ataque",
-          "key": "ataque0",
-          "type": "ataque",
-          "parts": [
-            [
-              "1d20",
-              "",
-              ""
-            ],
-            [
-              "pont",
-              "",
-              ""
-            ],
-            [
-              "",
-              "",
-              ""
-            ]
-          ],
-          "adaptavel": "",
-          "versatil": ""
-        },
-        {
-          "name": "Dano",
-          "key": "dano1",
-          "type": "dano",
-          "parts": [
-            [
-              "2d10",
-              "dano",
-              ""
-            ],
-            [
-              "padrao",
-              "",
-              ""
-            ]
-          ],
-          "adaptavel": "",
-          "versatil": ""
-        }
-      ],
-      "ataques": 0,
-      "equipado": 0,
-      "tipoUso": "sim",
-      "proficiencia": "",
-      "proposito": "disparo",
-      "empunhadura": "duas",
-      "criticoM": 19,
-      "criticoX": 3,
-      "propriedades": {
-        "ada": false,
-        "agi": false,
-        "alo": false,
-        "des": false,
-        "dup": false,
-        "ver": false,
-        "hib": false
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
       },
-      "size": "normal",
-      "categoria": "Artefatos",
-      "pagina": 277
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": 0,
+        "value": 0
+      },
+      "tipo": "acessorio"
     },
     "effects": [],
     "ownership": {
@@ -871,30 +600,26 @@
       "t20-automatized": {
         "efeitos_sugeridos": [
           {
-            "chave": "system.attributes.defesa.outros",
-            "valor": "manual",
+            "chave": "bônus de ataque e dano",
+            "valor": "+1 em testes de ataque e rolagens de dano (ou seja, +2 se for ambos) e soma seu Carisma ao dano",
             "modo": "manual"
           }
         ],
         "tabelas": [],
-        "pack_sugerido": "itens-magicos-extras"
+        "pack_sugerido": "itens-magicos-extras/novos artefatos"
       }
     }
   },
   {
     "folder": null,
     "name": "Wakizashi da Morte",
-    "type": "arma",
+    "type": "equipamento",
     "img": "modules/t20-extras/img/Icones/wakizashi_da_morte.webp",
     "system": {
-      "equipado2": {
-        "slot": 0,
-        "type": "hand"
-      },
       "description": {
-        "value": "<p>Esta bela espada curta tamuraniana não é apenas uma arma, mas um arauto do inevitável. Forjada nos dias dourados de Tamu-ra, muito antes de sua destruição pela Tormenta, a espada, diz-se, foi abençoada pelo próprio Deus da Honra. Sua missão: ser empunhada pelo Executor Imperial, uma casta samurai destinada a eliminar aqueles apontados por seu senhor.</p>\n\n<p>Embora o nome da espada soe agourento aos povos do Reinado, o Império de Jade tem postura diferente em relação à morte. Consideram-na algo natural e necessário, tão importante quanto a própria vida. Tudo que inicia deve terminar, tudo que nasce deve morrer. Em Tamu-ra, não existe aspiração maior que encontrar a morte com plenitude, dignidade e honra. Assim, o Executor Imperial com a Wakizashi da Morte na verdade tem a importante missão de proporcionar morte honrada aos escolhidos do Imperador.</p>\n\n<p>Aquele que encara o portador da arma como inimigo em batalha enfrenta uma provação terrível. Brilhante como o luar, a lâmina polida guarda um segredo: ao refletir o rosto de alguém, revela o momento exato de sua morte. Contam os bardos que guerreiros destemidos já tremeram ao testeminar seus destinos, enquanto nobres e senhores da guerra esmoreceram vislumbrando a inexorável decadência de suas vidas. Aqueles que enxergam a própria morte recebem forças extraordinárias para adiar o momento fatal: tornam-se mais ágeis, mais resistentes, como se a Criação lhes concedesse uma última chance de recuperar a honra. Contudo, quando o instante profetizado se aproxima, o fio da espada corta a favor do destino, tornando impossível resistir ao golpe derradeiro.</p>\n\n<p>A Wakizashi da Morte é uma espada curta formidável. Qualquer criatura inteligente (Int –3 ou maior) que veja seu reflexo na lâmina enxerga o momento da própria morte. Essa criatura passa a receber +2 na Defesa e em testes de resistência. Contudo, quando o evento profetizado se aproxima, em vez disso ela sofre –10 na Defesa e em testes de resistência, e qualquer ataque que a acerte é um crítico automático. Tudo conspira para que a profecia se cumpra.</p>\n\n<p>Nem sempre o destino profetizado é inevitável. Caso o condenado consiga eliminar por completo a causa da morte (matando o assassino, erradicando a doença...), o futuro muda. Contudo, muitas vezes essa solução será ilusória: o assassino tinha um irmão gêmeo, ou a doença “erradicada” volta mais forte.</p>",
+        "value": "<p>Esta bela espada curta tamuraniana não é apenas uma arma, mas um arauto do inevitável. Forjada nos dias dourados de Tamu-ra, muito antes de sua destruição pela Tormenta, a espada, diz-se, foi abençoada pelo próprio Deus da Honra. Sua missão: ser empunhada pelo Executor Imperial, uma casta samurai destinada a eliminar aqueles apontados por seu senhor.</p>\n\n<p>Embora o nome da espada soe agourento aos povos do Reinado, o Império de Jade tem postura diferente em relação à morte. Consideram-na algo natural e necessário, tão importante quanto a própria vida. Tudo que inicia deve terminar, tudo que nasce deve morrer. Em Tamu-ra, não existe aspiração maior que encontrar a morte com plenitude, dignidade e honra. Assim, o Executor Imperial com a Wakizashi da Morte na verdade tem a importante missão de proporcionar morte honrada aos escolhidos do Imperador.</p>\n\n<p>É interessante notar que o nome da arma tem significado especial no idioma tamuraniano. Uma espada curta normal, wakizashi, é escrita 脇差: algo como “inserida lateralmente”, devido ao hábito tradicional de usá-la em uma faixa na cintura. A arma sagrada de execução tem a mesma pronúncia, /wakizashi/, mas é escrita com símbolos diferentes — 脇座死, que podem ser interpretados como “morte ao lado”.</p>\n\n<p>Aquele que encara o portador da arma como inimigo em batalha enfrenta uma provação terrível. Brilhante como o luar, a lâmina polida guarda um segredo: ao refletir o rosto de alguém, revela o momento exato de sua morte. Contam os bardos que guerreiros destemidos já tremeram ao testeminar seus destinos, enquanto nobres e senhores da guerra esmoreceram vislumbrando a inexorável decadência de suas vidas. Aqueles que enxergam a própria morte recebem forças extraordinárias para adiar o momento fatal: tornam-se mais ágeis, mais resistentes, como se a Criação lhes concedesse uma última chance de recuperar a honra. Contudo, quando o instante profetizado se aproxima, o fio da espada corta a favor do destino, tornando impossível resistir ao golpe derradeiro.</p>\n\n<p>A Wakizashi da Morte é uma espada curta formidável. Qualquer criatura inteligente (Int –3 ou maior) que veja seu reflexo na lâmina enxerga o momento da própria morte. Essa criatura passa a receber +2 na Defesa e em testes de resistência. Contudo, quando o evento profetizado se aproxima, em vez disso ela sofre –10 na Defesa e em testes de resistência, e qualquer ataque que a acerte é um crítico automático. Tudo conspira para que a profecia se cumpra.</p>\n\n<p>Nem sempre o destino profetizado é inevitável. Caso o condenado consiga eliminar por completo a causa da morte (matando o assassino, erradicando a doença...), o futuro muda. Contudo, muitas vezes essa solução será ilusória: o assassino tinha um irmão gêmeo, ou a doença “erradicada” volta mais forte.</p>",
         "unidentified": "",
-        "chat": "A espada permite que qualquer criatura inteligente veja seu reflexo na lâmina e enxergue o momento da própria morte. Essa criatura recebe +2 na Defesa e em testes de resistência. Quando o evento profetizado se aproxima, ela sofre –10 na Defesa e em testes de resistência, e qualquer ataque que a acerte é um crítico automático. Se a causa da morte for eliminada, o futuro muda. Caso contrário, muitas vezes essa solução será ilusória."
+        "chat": "<ul>\n<li>Qualquer criatura inteligente (Int –3 ou maior) que veja seu reflexo na lâmina enxerga o momento da própria morte.</li>\n<li>Essa criatura passa a receber +2 na Defesa e em testes de resistência.</li>\n<li>Quando o evento profetizado se aproxima, em vez disso ela sofre –10 na Defesa e em testes de resistência, e qualquer ataque que a acerte é um crítico automático.</li>\n<li>Tudo conspira para que a profecia se cumpra.</li>\n<li>Nem sempre o destino profetizado é inevitável. Caso o condenado consiga eliminar por completo a causa da morte (matando o assassino, erradicando a doença...), o futuro muda.</li>\n<li>Muitas vezes essa solução será ilusória: o assassino tinha um irmão gêmeo, ou a doença “erradicada” volta mais forte.</li>\n</ul>"
       },
       "source": "Herois de Arton, p277",
       "origin": "",
@@ -904,10 +629,10 @@
       "chatFlavor": "",
       "chatGif": "",
       "carregado": true,
-      "espacos": 2,
+      "espacos": 0,
       "peso": 0,
       "qtd": 1,
-      "preco": 800,
+      "preco": 1000,
       "pv": {
         "value": 0,
         "max": 0
@@ -920,17 +645,8 @@
         "qtd": "",
         "special": ""
       },
-      "consume": {
-        "amount": 0,
-        "mpMultiplier": false,
-        "target": "",
-        "type": ""
-      },
-      "alcance": "medium",
       "upgrades": {
-        "itemType": [
-          "weapon"
-        ],
+        "itemType": [],
         "improvement": [],
         "material": [],
         "enchantment": [],
@@ -946,71 +662,18 @@
         "encanto3": "",
         "enableAutoUpgrades": true
       },
-      "rolls": [
-        {
-          "name": "Ataque",
-          "key": "ataque0",
-          "type": "ataque",
-          "parts": [
-            [
-              "1d20",
-              "",
-              ""
-            ],
-            [
-              "pont",
-              "",
-              ""
-            ],
-            [
-              "",
-              "",
-              ""
-            ]
-          ],
-          "adaptavel": "",
-          "versatil": ""
-        },
-        {
-          "name": "Dano",
-          "key": "dano1",
-          "type": "dano",
-          "parts": [
-            [
-              "2d10",
-              "dano",
-              ""
-            ],
-            [
-              "padrao",
-              "",
-              ""
-            ]
-          ],
-          "adaptavel": "",
-          "versatil": ""
-        }
-      ],
-      "ataques": 0,
-      "equipado": 0,
-      "tipoUso": "sim",
-      "proficiencia": "",
-      "proposito": "corpo-a-corpo",
-      "empunhadura": "leve",
-      "criticoM": 19,
-      "criticoX": 3,
-      "propriedades": {
-        "ada": false,
-        "agi": false,
-        "alo": false,
-        "des": false,
-        "dup": false,
-        "ver": false,
-        "hib": false
+      "rolls": [],
+      "equipado": false,
+      "equipado2": {
+        "slot": 0,
+        "type": "body"
       },
-      "size": "normal",
-      "categoria": "Artefatos",
-      "pagina": 277
+      "armadura": {
+        "maxAtr": 0,
+        "penalidade": 0,
+        "value": 0
+      },
+      "tipo": "acessorio"
     },
     "effects": [],
     "ownership": {
@@ -1020,18 +683,13 @@
       "t20-automatized": {
         "efeitos_sugeridos": [
           {
-            "chave": "system.attributes.defesa.outros",
-            "valor": "–10",
-            "modo": "manual"
-          },
-          {
-            "chave": "system.attributes.defesa.outros",
-            "valor": "add",
+            "chave": "efeito de reflexo da morte",
+            "valor": "+2 na Defesa e em testes de resistência para criaturas que veem seu reflexo na lâmina, –10 na Defesa e em testes de resistência quando o evento profetizado se aproxima, e ataques que a acertam são críticos",
             "modo": "manual"
           }
         ],
         "tabelas": [],
-        "pack_sugerido": "itens-magicos-extras"
+        "pack_sugerido": "itens-magicos-extras/novos artefatos"
       }
     }
   }

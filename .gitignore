@@ -4,6 +4,9 @@ venv*
 node_modules*
 
 # Project
+foundrymodule*
+image_queue*
+database*
 
 # Data
 Data_Extract/data/*

@@ -1,45 +1,54 @@
 # LLM_Structurer
 
-Módulo responsável pela **Fase B** do pipeline **Project T20 Automatized Token**: leitura dos registros extraídos em formato `.jsonl` (`Data_Extract`), estruturação semântica e mecânica via LLM local (**Ollama**) para o sistema **Tormenta 20 no Foundry VTT**, e geração de filas de metadados visuais para criação de ícones.
+Módulo responsável pela **Fase B** do pipeline **Project T20 Automatized Token**: leitura dos registros extraídos em formato `.jsonl` (`Data_Extract`), estruturação semântica e mecânica via LLM local (**Ollama**) guiada por templates oficiais e regras em Markdown (`templates_e_regras/`), gerando documentos prontos para o sistema **Tormenta 20 no Foundry VTT** e filas de metadados visuais em português para criação de ícones.
 
 ---
 
-## Arquitetura e Fluxo de Dados
+## Diretrizes da Arquitetura Atual
 
 ```text
 database/extraido_*.jsonl
         │
-        ▼
-  [ structurer.py ]  ──►  Ollama (qwen2.5:3b / 4 GB VRAM)
+        ├──► templates_e_regras/regras/**/*.md      (Regras modulares por caso/subpasta)
+        ├──► templates_e_regras/templates/**/*.json (Estruturas base do Foundry VTT)
         │
-        ├──► foundrymodule/foundry_*.json      (Dados estruturados para Foundry VTT)
-        └──► image_queue/fila_imagens_*.json   (Fila limpa para geração de ícones via modelo de ia gerador de img)
+        ▼
+  [ structurer.py ] + [ item_handlers.py ]  ──►  Ollama (qwen2.5:3b / 4 GB VRAM)
+        │
+        ├──► foundrymodule/foundry_*.json           (Documentos estruturados para Foundry VTT)
+        └──► image_queue/fila_imagens_*.json        (Fila de ícones em português — apenas para Itens/Atores)
 ```
 
-### Mudança de Arquitetura (Geração de Imagens)
-Anteriormente, o pipeline acoplava um consumidor local via **InvokeAI (Stable Diffusion 1.5)** (`invoke_queue.py`). Devido às limitações de hardware (**4 GB de VRAM**) e à baixa fidelidade semântica com nomes e itens específicos de Tormenta 20, a geração de imagens foi **desacoplada** da execução local:
-- O `structurer.py` agora produz apenas os metadados essenciais (`nome`, `subject_en` como guia descritivo visual e `arquivo_saida` padronizado em `.webp`).
-- As imagens são geradas externamente (via **modelo de ia gerador de img** / agente especializado de ícones) mantendo o padrão visual do projeto (**670×670px**, formato `.webp`, estética *gritty dark fantasy*, fusão de *cel-shading* e pintura digital texturizada, objeto isolado centralizado em fundo neutro).
+### Princípios Estruturais
+- **Orientação a Dados e Templates (`templates_e_regras/`):** A lógica de cada categoria foi removida do código Python e migrada para arquivos `.md` de instrução (`_base.md`, `_padrao.md` e regras específicas por pack/subpasta) combinados aos templates JSON do módulo.
+- **Fallback Padrão em `JournalEntry`:** Quando `--caso` e `--tipo-padrao` não são informados, o pipeline estrutura o registro como documento textual (`JournalEntry`) no pack `regras-efeitos-extras`, sem gerar efeitos mecânicos automáticos (`efeitos_sugeridos: []`) e sem enfileirar geração de ícone.
+- **Saneamento e Preservação Numérica:**
+  - `effects` de itens equipáveis/consumíveis/armas são limpos (`[]`) para evitar herança acidental de efeitos de templates de exemplo.
+  - Resumos mecânicos (`system.description.chat`) são saneados para texto/HTML legível em português, impedindo JSON serializado dentro de campos descritivos.
+  - Sugestões complexas ou condicionais são marcadas com `"modo": "manual"`.
+- **Geração de Ícones Desacoplada e em Português:**
+  - O `structurer.py` gera apenas o manifesto (`nome`, `descricao_visual` em português natural e `arquivo_saida` em `.webp`).
+  - Documentos `JournalEntry` são ignorados pela fila de imagens.
 
----
-
-## Estrutura de Arquivos
+### Estrutura de Arquivos
 
 | Arquivo | Função |
 | :--- | :--- |
-| `config.py` | Centraliza caminhos padrão (`ROOT_DIR`, `DATABASE_DIR`, `OUTPUT_FOUNDRY_DIR`, `IMAGE_QUEUE_DIR`), endpoint do Ollama e parâmetros de contenção de VRAM (`num_ctx`, `temperature`, `top_p`). |
+| `config.py` | Centraliza caminhos padrão (`ROOT_DIR`, `DATABASE_DIR`, `OUTPUT_FOUNDRY_DIR`, `IMAGE_QUEUE_DIR`, `REGRAS_DIR`, `TEMPLATES_PACKS_DIR`, `MODULE_JSON_PATH`), constantes de fallback (`JournalEntry`, `regras-efeitos-extras`) e limites de VRAM. |
 | `ollama_client.py` | Cliente HTTP leve (biblioteca padrão `urllib`) para comunicação com a API `/api/chat` do Ollama com saída forçada em JSON e liberação explícita de memória (`keep_alive=0`). |
-| `structurer.py` | Orquestrador da fase de estruturação. Lê os arquivos `.jsonl`, monta os prompts de sistema, valida a saída JSON, gera os objetos no padrão Foundry VTT e salva a fila de imagens. |
+| `item_handlers.py` | Carrega regras `.md` por tokenização de caso/subpasta, indexa templates JSON por `(type, subtipo)`, despacha handlers específicos por tipo (`equipamento`, `consumivel`, `arma`, `poder`, `magia`, `classe`, `race`, `npc`, `JournalEntry`), aplica `--chaves` e saneia resumos/efeitos. |
+| `structurer.py` | Orquestrador CLI. Lê `.jsonl`, injeta regras do caso no prompt, executa retentativas (`gerar_com_retry`), salva saídas incrementalmente e consolida fatias (`--inicio`/`--limite`) na ordem original. |
 
 ---
 
 ## Requisitos e Otimização de Hardware
 
-- **Python:** 3.10+ (utiliza apenas bibliotecas padrão: `json`, `urllib`, `pathlib`, `re`, `unicodedata`, `argparse`).
+- **Python:** 3.10+ (utiliza exclusivamente biblioteca padrão: `json`, `urllib`, `pathlib`, `re`, `unicodedata`, `argparse`, `copy`, `time`, `typing`).
 - **Ollama:** Serviço local ativo em `http://localhost:11434` com o modelo configurado (`qwen2.5:3b` por padrão).
 - **Gerenciamento de VRAM (4 GB):**
-  - Contexto limitado a `num_ctx: 4096` e `temperature: 0.15` em `config.py`.
-  - No último item do lote (e no bloco `finally`), o `OllamaClient` envia `keep_alive=0` para descarregar o modelo da GPU imediatamente após o término.
+  - Contexto limitado a `num_ctx: 4096`, `temperature: 0.15` e `top_p: 0.9` em `config.py`.
+  - Durante o lote, o modelo permanece carregado com `keep_alive: "2m"`; no último registro e no bloco `finally`, envia `keep_alive: 0` para liberar a VRAM imediatamente.
+  - Suporte nativo a processamento fatiado (`--inicio` e `--limite`) com salvamento incremental a cada item e consolidação ordenada automática ao final.
 
 ---
 
@@ -47,8 +56,19 @@ Anteriormente, o pipeline acoplava um consumidor local via **InvokeAI (Stable Di
 
 A partir da raiz do projeto (`Project_T20_Altomatized_Token`), execute:
 
+**1. Padrão (`JournalEntry` para regras e tabelas):**
 ```bash
-python .\LLM_Structurer\structurer.py --entrada .\database\extraido_artefatos.jsonl
+python .\LLM_Structurer\structurer.py --entrada .\database\extraido_regras.jsonl
+```
+
+**2. Caso específico com template, pack e chaves direcionadas:**
+```bash
+python .\LLM_Structurer\structurer.py --entrada .\database\extraido_artefatos.jsonl --caso artefato --tipo-padrao equipamento --subtipo acessorio --pack itens-magicos-extras
+```
+
+**3. Execução fatiada (lotes pequenos para validação ou economia de tempo):**
+```bash
+python .\LLM_Structurer\structurer.py --entrada .\database\extraido_magias.jsonl --caso magias-extras/arcanas --tipo-padrao magia --pack magias-extras --inicio 0 --limite 10
 ```
 
 ### Argumentos Disponíveis
@@ -56,7 +76,16 @@ python .\LLM_Structurer\structurer.py --entrada .\database\extraido_artefatos.js
 | Flag | Obrigatório | Padrão | Descrição |
 | :--- | :---: | :--- | :--- |
 | `--entrada` | Sim | — | Caminho para o arquivo `.jsonl` gerado na etapa de extração. |
-| `--pasta-icones` | Não | `modules/t20-extras/img/Icones` | Prefixo de diretório referenciado no campo `img` dos itens gerados para o Foundry VTT. |
+| `--caso` | Não | `JournalEntry` | Nome ou subcaminho da pasta em `templates_e_regras/regras/` usado para carregar as regras `.md` específicas. |
+| `--tipo-padrao` | Não | `JournalEntry` | Tipo de documento padrão no Foundry VTT (`JournalEntry`, `equipamento`, `consumivel`, `arma`, `poder`, `magia`, `classe`, `race`, `npc`). |
+| `--pack` | Não | `regras-efeitos-extras` | Compêndio (`pack`) padrão sugerido no módulo. |
+| `--subtipo` | Não | `""` | Subtipo usado na seleção do template base (ex.: `acessorio`, `alchemy`, `geral`, `combate`). |
+| `--chaves` | Não | `None` | Lista separada por vírgula de caminhos a preencher via IA no documento (ex.: `system.tipo,system.espacos,system.preco`). |
+| `--pasta-icones` | Não | `modules/t20-extras/img/Icones` | Prefixo de diretório referenciado no campo `img` dos itens/atores gerados. |
+| `--pasta-templates` | Não | `templates_e_regras/templates` | Diretório raiz onde ficam os templates JSON de referência. |
+| `--pasta-regras` | Não | `templates_e_regras/regras` | Diretório raiz onde ficam os arquivos `.md` de regras por caso. |
+| `--inicio` | Não | `0` | Índice inicial (base 0) para processamento fatiado. |
+| `--limite` | Não | `None` | Quantidade máxima de registros a processar a partir de `--inicio`. |
 | `--model` | Não | `qwen2.5:3b` | Nome do modelo carregado no Ollama. |
 | `--url` | Não | `http://localhost:11434` | URL base da API do Ollama. |
 
@@ -65,32 +94,34 @@ python .\LLM_Structurer\structurer.py --entrada .\database\extraido_artefatos.js
 ## Formatos de Saída
 
 ### 1. Dados do Foundry VTT (`foundrymodule/foundry_<categoria>.json`)
-Lista de itens compatíveis com importação no Foundry VTT (sistema Tormenta 20):
-- `name`: Nome original do registro.
-- `type`: Tipo do documento (ex.: `"poder"`).
-- `img`: Caminho relativo completo apontando para o arquivo `.webp` final.
-- `system.description.value`: Descrição em HTML limpo preservando regras, valores e *lore* originais.
-- `system.description.chat`: Resumo mecânico curto (bônus, custos em PM, condições).
-- `flags.t20-automatized`: Sugestões de automação de efeitos (`add`, `override` ou `manual`) e tabelas extraídas.
+Lista de documentos compatíveis com importação no Foundry VTT (sistema Tormenta 20). Quando executado com `--inicio` ou `--limite`, gera arquivos fatiados (`foundry_<categoria>_<inicio>_<fim>.json`) e consolida automaticamente no arquivo principal ordenado:
+
+- **Para Itens / Poderes / Magias:**
+  - `name`: Nome original do registro.
+  - `type`: Tipo do documento no Foundry (`equipamento`, `consumivel`, `arma`, `poder`, `magia`, etc.).
+  - `img`: Caminho relativo completo apontando para o arquivo `.webp` final.
+  - `system.description.value`: Descrição em HTML limpo preservando regras, valores e *lore* originais.
+  - `system.description.chat`: Resumo mecânico legível em português (bônus, penalidades, custos em PM, CDs ou condições).
+  - `flags.t20-automatized`: Contém `efeitos_sugeridos` (`add`, `override` ou `manual`), `tabelas` e `pack_sugerido`.
+- **Para `JournalEntry` (Regras e Tabelas):**
+  - `name` e `type: "JournalEntry"`.
+  - `pages`: Lista com página textual (`type: "text"`, `text.format: 1`, `text.content` em HTML).
+  - `flags.t20-automatized`: Mantém `resumo_mecanico`, `efeitos_sugeridos: []`, `icone_sugerido: ""` e `pack_sugerido`.
 
 ### 2. Fila de Imagens (`image_queue/fila_imagens_<categoria>.json`)
-Manifesto enxuto para alimentar a geração de ícones via modelo de ia gerador de im:
+Manifesto enxuto contendo **apenas documentos que exigem ícone** (exclui `JournalEntry`), pronto para alimentar o gerador de imagens:
 
 ```json
 [
   {
-    "nome": "A Armadura de Crânio Negro",
-    "subject_en": "Armadura Negra Oculta",
-    "arquivo_saida": "a_armadura_de_cranio_negro.webp"
+    "nome": "Armadura",
+    "descricao_visual": "Armadura completa de placas",
+    "arquivo_saida": "armadura_completa.webp"
   }
 ]
 ```
 
----
-
-## Diretrizes para Geração de Ícones (Padrão do Projeto)
-
-Ao utilizar `fila_imagens_*.json` no modelo de ia gerador de img, para produzir os arquivos finais listados em `arquivo_saida`:
+#### Diretrizes Visuais para Geração de Ícones
 1. **Dimensão e Formato:** Exportar/converter o resultado final para **670×670px** em formato **`.webp`**.
 2. **Composição:** Objeto ou ícone único isolado, centralizado, ocupando cerca de **80% a 90%** do quadro, sem personagens segurando ou vestindo o item (salvo quando o próprio registro for uma criatura/NPC).
 3. **Estilo Visual:** Fusão de *cel-shading* com pintura digital texturizada em estética *gritty dark fantasy*, silhueta limpa e fundo neutro sólido, sem textos, bordas ou marcas d'água.
