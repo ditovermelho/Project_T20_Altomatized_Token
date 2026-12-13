@@ -13,7 +13,13 @@ DEFAULT_OUT_DIR = PROJECT_ROOT / "database"
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
-from slicing import _encontrar_marcadores, _limpar_simbolo_adaga, _mesclar_fragmentos_mesmo_item
+from slicing import (
+    _anexar_tabelas_por_pagina,
+    _encontrar_marcadores,
+    _fatiar_titulos_especificos,
+    _limpar_simbolo_adaga,
+    _mesclar_fragmentos_mesmo_item,
+)
 from text_cleaning import REGEX_ENTRADA_PONTO, eh_titulo_secao_valido, sanitizar_categoria_arquivo
 
 SUBROTULOS_PADRAO = {
@@ -25,9 +31,20 @@ SUBROTULOS_PADRAO = {
     "efeito",
     "pré-requisito",
     "pre-requisito",
+    "pré-requisitos",
+    "pre-requisitos",
+    "requisito",
+    "requisitos",
     "uso",
     "restrição",
     "restricao",
+    "itens",
+    "item",
+    "poderes",
+    "perícias",
+    "pericias",
+    "especial",
+    "custo",
 }
 
 
@@ -63,6 +80,15 @@ def resolver_saida_regras(regras_arg: Path | None, bruto_path: Path, categoria: 
     return DEFAULT_OUT_DIR / f"extraido_{slug}_regras.jsonl"
 
 
+def _corrigir_capitulares_texto(texto: str) -> str:
+    """Junta letra capitular isolada (ex.: 'C\\n\\nom...') ao início do parágrafo seguinte."""
+    return re.sub(
+        r"(^|\n\n)([A-ZÁÉÍÓÚÂÊÔÃÕÇ])\n\n(?=[a-záéíóúâêôãõç])",
+        r"\1\2",
+        texto,
+    )
+
+
 def _unir_paginas_brutas(
     registros_brutos: list[dict[str, Any]],
 ) -> tuple[str, list[tuple[int, int]], list[dict[str, Any]], list[dict[str, Any]]]:
@@ -75,7 +101,9 @@ def _unir_paginas_brutas(
     for reg in registros_brutos:
         pag = int(reg.get("pagina", 0))
         marcadores.append((cursor, pag))
-        texto = _limpar_simbolo_adaga(str(reg.get("texto_limpo", "")).strip())
+        texto = _corrigir_capitulares_texto(
+            _limpar_simbolo_adaga(str(reg.get("texto_limpo", "")).strip())
+        )
         if texto:
             partes.append(texto)
             cursor += len(texto) + 2
@@ -106,23 +134,58 @@ def _pagina_na_posicao(marcadores: list[tuple[int, int]], pos: int) -> int:
             break
     return pag_ref
 
-
 def _parece_titulo_curto_valido(bloco: str) -> bool:
     limpo = bloco.strip().strip("“”\"'")
-    if not limpo or len(limpo) > 55:
+    if len(limpo) < 2 or len(limpo) > 60:
         return False
     if limpo.endswith((".", "!", "?", ":", ";")):
         return False
     palavras = limpo.split()
-    if not (1 <= len(palavras) <= 5):
+    if not (1 <= len(palavras) <= 6):
         return False
-    # Evita frases oracionais com verbos conjugados típicos de corpo de texto
+    # Evita frases oracionais com verbos conjugados ou pronomes típicos de corpo de texto,
+    # mas permite artigos e preposições comuns em títulos (ex.: "Concluindo um Objetivo", "Anão de Armas Doherimm").
     if re.search(
-        r"\b(você|voce|seu|sua|seus|suas|é|são|sao|foi|foram|pode|podem|deve|devem|recebe|sofre|fica|não|nao|quando|se|para|com|por|em|no|na|nos|nas|ao|aos|os|as|um|uma)\b",
+        r"\b(você|voce|seu|sua|seus|suas|é|são|sao|foi|foram|pode|podem|deve|devem|recebe|sofre|fica|não|nao|quando|se)\b",
         limpo.lower(),
     ):
         return False
     return limpo[0].isupper()
+
+
+def _descolar_titulo_final(bloco: str) -> tuple[str, str] | None:
+    """
+    Detecta quando um título curto veio colado no final de um parágrafo encerrado por pontuação
+    (ex.: 'Se for o advogado, você recebe +1 ponto de mana. Arquivista').
+    """
+    m = re.search(
+        r"^(.*[.!?][”\"']?)\s+([A-ZÁÉÍÓÚÂÊÔÃÕÇ][^\n.!?]{1,59})$",
+        bloco.strip(),
+        flags=re.DOTALL,
+    )
+    if not m:
+        return None
+    antes = m.group(1).strip()
+    candidato = m.group(2).strip()
+    if antes and _parece_titulo_curto_valido(candidato):
+        return antes, candidato
+    return None
+
+
+def _anexar_paragrafo(destino: list[str], texto_par: str) -> None:
+    """
+    Adiciona parágrafo à lista, unindo com espaço quando o bloco anterior foi partido
+    no meio de uma frase por quebra de página ou coluna.
+    """
+    if (
+        destino
+        and texto_par
+        and texto_par[0].islower()
+        and not destino[-1].endswith((".", "!", "?", ":", ";", "”", '"', ")"))
+    ):
+        destino[-1] = f"{destino[-1]} {texto_par}"
+    else:
+        destino.append(texto_par)
 
 
 def segmentar_itens(
@@ -193,16 +256,30 @@ def segmentar_blocos(
     categoria: str,
     livro: str,
     separar_regras: bool = False,
+    inicio_itens: str | None = None,
+    categoria_regras: str | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     """
-    Agrupa títulos de bloco curtos com seus parágrafos e sub-rótulos (ex.: Benefício, Penalidade, Conclusão).
-    Opcionalmente separa a introdução/regras iniciais como documento de regra (JournalEntry).
+    Agrupa títulos de bloco curtos com seus parágrafos e sub-rótulos (ex.: Benefício, Penalidade, Conclusão, Itens).
+    Quando separar_regras=True, separa a introdução/regras iniciais (e quadros de destaque) como documentos de regra.
+    Opcionalmente usa inicio_itens para marcar explicitamente o primeiro título de item estruturado.
     """
-    blocos = [b.strip() for b in re.split(r"\n\n+", corpo) if b.strip()]
+    blocos_brutos = [b.strip() for b in re.split(r"\n\n+", corpo) if b.strip()]
+    blocos: list[str] = []
+    for b in blocos_brutos:
+        separado = _descolar_titulo_final(b)
+        if separado is not None:
+            blocos.append(separado[0])
+            blocos.append(separado[1])
+        else:
+            blocos.append(b)
+
     regras_intro: list[str] = []
     grupos: list[dict[str, Any]] = []
     atual: dict[str, Any] | None = None
     pos_acumulada = 0
+    inicio_itens_norm = inicio_itens.strip().casefold() if inicio_itens and inicio_itens.strip() else None
+    cat_regras = (categoria_regras or categoria).strip()
 
     for bloco in blocos:
         pos_bloco = corpo.find(bloco, pos_acumulada)
@@ -221,6 +298,7 @@ def segmentar_blocos(
             conteudo_sub = re.sub(r"\s+", " ", m_sub.group(2)).strip()
             if atual is not None:
                 atual["partes"].append(f"{rotulo}: {conteudo_sub}")
+                atual["tem_subrotulo"] = True
             else:
                 regras_intro.append(f"{rotulo}: {conteudo_sub}")
             continue
@@ -234,20 +312,41 @@ def segmentar_blocos(
                 "pagina": pag_ref,
                 "source_sugerido": f"{livro}, p{pag_ref}",
                 "partes": [],
+                "tem_subrotulo": False,
             }
             continue
 
         texto_par = re.sub(r"\s+", " ", bloco).strip()
         if atual is not None:
-            atual["partes"].append(texto_par)
+            _anexar_paragrafo(atual["partes"], texto_par)
         else:
-            regras_intro.append(texto_par)
+            _anexar_paragrafo(regras_intro, texto_par)
 
     if atual is not None:
         grupos.append(atual)
 
+    grupos_itens = grupos
+    if separar_regras:
+        idx_corte = 0
+        if inicio_itens_norm is not None:
+            for idx, grp in enumerate(grupos):
+                if grp["nome"].strip().casefold() == inicio_itens_norm:
+                    idx_corte = idx
+                    break
+        else:
+            for idx, grp in enumerate(grupos):
+                if grp["tem_subrotulo"]:
+                    idx_corte = idx
+                    break
+
+        if idx_corte > 0:
+            for grp in grupos[:idx_corte]:
+                regras_intro.append(grp["nome"])
+                regras_intro.extend(grp["partes"])
+            grupos_itens = grupos[idx_corte:]
+
     itens_final: list[dict[str, Any]] = []
-    for grp in grupos:
+    for grp in grupos_itens:
         itens_final.append(
             {
                 "nome": grp["nome"],
@@ -258,12 +357,13 @@ def segmentar_blocos(
             }
         )
 
+    destaques_formatados: list[dict[str, Any]] = []
     for dest in destaques:
         pag_d = int(dest.get("pagina", 0))
-        itens_final.append(
+        destaques_formatados.append(
             {
                 "nome": str(dest.get("nome", "Destaque")).strip(),
-                "categoria": str(dest.get("categoria", categoria)).strip(),
+                "categoria": str(dest.get("categoria", cat_regras if separar_regras else categoria)).strip(),
                 "pagina": pag_d,
                 "source_sugerido": str(dest.get("source_sugerido", f"{livro}, p{pag_d}")).strip(),
                 "texto_limpo": str(dest.get("texto_limpo", "")).strip(),
@@ -271,19 +371,121 @@ def segmentar_blocos(
         )
 
     regras_final: list[dict[str, Any]] = []
-    if separar_regras and regras_intro:
-        pag_ini = marcadores[0][1] if marcadores else 0
-        regras_final.append(
-            {
-                "nome": f"{categoria} - Regras e Introdução".strip(" -"),
-                "categoria": categoria,
-                "pagina": pag_ini,
-                "source_sugerido": f"{livro}, p{pag_ini}",
-                "texto_limpo": "\n\n".join(regras_intro).strip(),
-            }
-        )
+    if separar_regras:
+        if regras_intro:
+            pag_ini = marcadores[0][1] if marcadores else 0
+            regras_final.append(
+                {
+                    "nome": f"{cat_regras} - Regras e Introdução".strip(" -"),
+                    "categoria": cat_regras,
+                    "pagina": pag_ini,
+                    "source_sugerido": f"{livro}, p{pag_ini}",
+                    "texto_limpo": "\n\n".join(regras_intro).strip(),
+                }
+            )
+        regras_final.extend(destaques_formatados)
+    else:
+        itens_final.extend(destaques_formatados)
 
     return itens_final, regras_final
+
+
+def _casar_titulo(nome: str, alvo: str) -> tuple[bool, bool]:
+    """Retorna (casamento_exato, casamento_parcial) case-insensitive."""
+    n_norm = nome.strip().casefold()
+    a_norm = alvo.strip().casefold()
+    if not a_norm:
+        return False, False
+    return n_norm == a_norm, a_norm in n_norm
+
+
+def _indice_titulo(registros: list[dict[str, Any]], alvo: str, inicio: int = 0) -> int | None:
+    parcial_idx: int | None = None
+    for i in range(inicio, len(registros)):
+        exato, parcial = _casar_titulo(str(registros[i].get("nome", "")), alvo)
+        if exato:
+            return i
+        if parcial and parcial_idx is None:
+            parcial_idx = i
+    return parcial_idx
+
+
+def filtrar_por_intervalo(
+    registros: list[dict[str, Any]],
+    primeiro: str | None = None,
+    ultimo: str | None = None,
+) -> list[dict[str, Any]]:
+    """Recorta os registros do intervalo [primeiro..ultimo], se informados."""
+    if not registros or (not primeiro and not ultimo):
+        return registros
+
+    idx_ini = 0
+    if primeiro and primeiro.strip():
+        achado_ini = _indice_titulo(registros, primeiro)
+        if achado_ini is not None:
+            idx_ini = achado_ini
+
+    idx_fim = len(registros) - 1
+    if ultimo and ultimo.strip():
+        achado_fim = _indice_titulo(registros, ultimo, inicio=idx_ini)
+        if achado_fim is not None:
+            idx_fim = achado_fim
+
+    return registros[idx_ini : idx_fim + 1]
+
+
+def filtrar_por_titulos(
+    registros: list[dict[str, Any]],
+    titulos: list[str],
+) -> list[dict[str, Any]]:
+    """Seleciona registros cujos nomes correspondem aos títulos solicitados."""
+    alvos = [t.strip() for t in titulos if t and t.strip()]
+    if not alvos:
+        return registros
+
+    selecionados: list[dict[str, Any]] = []
+    usados: set[int] = set()
+    for alvo in alvos:
+        idx = _indice_titulo(registros, alvo)
+        if idx is not None and idx not in usados:
+            selecionados.append(registros[idx])
+            usados.add(idx)
+    return selecionados
+
+
+def _distribuir_tabelas(
+    segmentados: list[dict[str, Any]],
+    regras_segmentadas: list[dict[str, Any]],
+    tabelas: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Anexa tabelas estruturadas por página aos itens segmentados (ou regras, se a página for exclusiva de regra)."""
+    if not tabelas:
+        return segmentados, regras_segmentadas
+
+    if not segmentados and regras_segmentadas:
+        return segmentados, _anexar_tabelas_por_pagina(regras_segmentadas, tabelas)
+
+    if not regras_segmentadas:
+        return _anexar_tabelas_por_pagina(segmentados, tabelas), regras_segmentadas
+
+    pags_itens = {r.get("pagina") for r in segmentados if r.get("pagina") is not None}
+    pags_regras = {r.get("pagina") for r in regras_segmentadas if r.get("pagina") is not None}
+
+    tabs_itens: list[dict[str, Any]] = []
+    tabs_regras: list[dict[str, Any]] = []
+    for tab in tabelas:
+        pag = tab.get("pagina")
+        if pag not in pags_itens and pag in pags_regras:
+            tabs_regras.append(tab)
+        else:
+            tabs_itens.append(tab)
+
+    if tabs_itens:
+        segmentados = _anexar_tabelas_por_pagina(segmentados, tabs_itens)
+    if tabs_regras:
+        regras_segmentadas = _anexar_tabelas_por_pagina(regras_segmentadas, tabs_regras)
+
+    return segmentados, regras_segmentadas
 
 
 def main() -> None:
@@ -310,6 +512,21 @@ def main() -> None:
         default=None,
         help="Caminho explícito opcional do .jsonl de regras/introdução",
     )
+    parser.add_argument(
+        "--inicio-itens",
+        type=str,
+        default=None,
+        help="No modo 'blocos' com --separar-regras, título do primeiro item estruturado (tudo antes vai para regras)",
+    )
+    parser.add_argument("--primeiro", type=str, default=None, help="Primeiro título do intervalo a manter na saída")
+    parser.add_argument("--ultimo", type=str, default=None, help="Último título do intervalo a manter na saída")
+    parser.add_argument(
+        "--titulos",
+        type=str,
+        nargs="*",
+        default=[],
+        help="Lista opcional de títulos específicos a extrair do bruto",
+    )
     parser.add_argument("--categoria", type=str, default=None, help="Sobrescreve a categoria no arquivo de saída")
     parser.add_argument("--livro", type=str, default="Herois de Arton", help="Nome do livro para source_sugerido")
     args = parser.parse_args()
@@ -323,16 +540,27 @@ def main() -> None:
         print("Nenhum registro encontrado no arquivo bruto.")
         return
 
+    categoria_bruto = str(registros_brutos[0].get("categoria", "")).strip()
     categoria = (
         args.categoria.strip()
         if args.categoria is not None and args.categoria.strip()
-        else str(registros_brutos[0].get("categoria", "")).strip()
+        else categoria_bruto
     )
 
-    corpo, marcadores, destaques, _tabelas = _unir_paginas_brutas(registros_brutos)
+    corpo, marcadores, destaques, tabelas = _unir_paginas_brutas(registros_brutos)
     regras_segmentadas: list[dict[str, Any]] = []
 
-    if args.modo == "itens":
+    if args.titulos and args.modo in ("itens", "titulos"):
+        segmentados = _fatiar_titulos_especificos(
+            corpo=corpo,
+            marcadores_pagina=marcadores,
+            destaques=destaques,
+            titulos_alvo=args.titulos,
+            categoria=categoria,
+            livro=args.livro,
+            modo_titulos=(args.modo == "titulos"),
+        )
+    elif args.modo == "itens":
         segmentados = segmentar_itens(corpo, marcadores, categoria, args.livro)
     elif args.modo == "titulos":
         segmentados = segmentar_titulos(corpo, marcadores, categoria, args.livro)
@@ -344,7 +572,16 @@ def main() -> None:
             categoria=categoria,
             livro=args.livro,
             separar_regras=args.separar_regras,
+            inicio_itens=args.inicio_itens,
+            categoria_regras=categoria_bruto or categoria,
         )
+        if args.titulos:
+            segmentados = filtrar_por_titulos(segmentados, args.titulos)
+
+    if args.primeiro or args.ultimo:
+        segmentados = filtrar_por_intervalo(segmentados, args.primeiro, args.ultimo)
+
+    segmentados, regras_segmentadas = _distribuir_tabelas(segmentados, regras_segmentadas, tabelas)
 
     out_path = resolver_saida_segmentado(args.out, args.bruto, categoria)
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -352,8 +589,13 @@ def main() -> None:
         for reg in segmentados:
             f.write(json.dumps(reg, ensure_ascii=False) + "\n")
 
+    total_tabelas_anexadas = sum(len(r.get("tabelas", [])) for r in segmentados) + sum(
+        len(r.get("tabelas", [])) for r in regras_segmentadas
+    )
     print(f"Modo aplicado: {args.modo}")
     print(f"Registros segmentados: {len(segmentados)}")
+    if total_tabelas_anexadas:
+        print(f"Tabelas anexadas: {total_tabelas_anexadas}")
     print(f"Arquivo gerado: {out_path}")
 
     if args.separar_regras and regras_segmentadas:

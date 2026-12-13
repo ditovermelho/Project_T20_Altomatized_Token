@@ -1,0 +1,87 @@
+# Workflow Operacional — Project_T20_Altomatized_Token
+
+Este documento define as regras de colaboração entre **Você (Diretor / Aprovador)** e os quatro papéis operacionais (**Supervisor**, **Assistente de Código**, **Agente Teste** e **Observador**) no ambiente VS Code + terminal + ferramenta agêntica.
+
+---
+
+## 1. Premissa e Modo de Operação
+
+- **Controle humano explícito:** Os agentes apoiam a implementação, validam contratos e avaliam alinhamento ao objetivo do projeto — sem terceirização cega.
+- **Supervisão por padrão:** Nenhuma edição em arquivos críticos ou execução de comando pesado/lote acontece sem confirmação explícita do Diretor nos gates definidos.
+- **Contexto enxuto e baixo consumo:** Trabalhar com escopo curto, trechos relevantes e amostras pequenas durante validações.
+
+---
+
+## 2. Papéis do Sistema
+
+### Diretor / Aprovador (Você)
+- Define o objetivo e o prompt de cada rodada.
+- Aprova ou rejeita mudanças nos pontos de controle (*gates*).
+- Decide prioridades e próximos passos do projeto.
+
+### Supervisor (Coordenação e Alinhamento ao Objetivo)
+- Quebra o pedido em passos pequenos e sequenciais.
+- Define a ordem de atuação entre **Observador**, **Assistente de Código** e **Agente Teste**.
+- Avalia se cada alteração aproxima o `Project_T20_Altomatized_Token` do objetivo real ou apenas adiciona complexidade sem ganho.
+- Resume cada rodada, aponta bloqueios e solicita aprovação nos checkpoints.
+
+### Assistente de Código (Execução Guiada — Baixo Consumo)
+- Executa **apenas** o que consta no prompt do passo e nos contratos acordados.
+- Faz edições cirúrgicas, sem reescrever arquivos inteiros sem necessidade e sem adicionar dependências desnecessárias.
+- Não reintroduz legados removidos (como `InvokeAI`).
+
+### Agente Teste (Validação de Resultados — Baixo Custo)
+- Valida saídas contra os contratos usando amostras reduzidas e verificações rápidas:
+  - Tipos válidos em `templates_e_regras/resumo_templates.json`.
+  - Regras em `templates_e_regras/regras/` (incluindo casos como `acessorios-especificos`, `shield`, `JournalEntry`, `convocacoes-extras` e custos de PM por círculo de 1º a 5º).
+  - Casos de borda e campos da fila de ícones.
+- Reporta falhas objetivas e regressões sem tentar reescrever o projeto inteiro sozinho.
+
+### Observador (Estrutura do Projeto e Etapas)
+- Monitora a organização dos diretórios e módulos principais:
+  - `extrator_bruto.py`, `segmentador.py`, `structurer.py`, `item_handlers.py`, `learning_store.py`, `config.py`
+  - `database/bruto/`, `templates_e_regras/`, `README.md`
+- Aponta inconsistências entre código, templates/regras e documentação, além de etapas puladas antes que virem dívida técnica.
+
+---
+
+## 3. Regras e Guardrails
+
+- **Escopo estrito:** Proibido alterar módulos fora do passo aprovado sem aviso prévio.
+- **Sem lotes pesados em testes de lógica:** Proibido rodar varreduras completas de PDF, lotes grandes no Ollama ou geração massiva de imagens para testar lógica ou regras.
+- **Fidelidade ao domínio T20:** Manter aderência estrita aos schemas, regras e convenções de Tormenta 20 e Foundry VTT do repositório.
+
+---
+
+## 4. Gates de Aprovação Humana (Obrigatórios)
+
+Exigem confirmação explícita antes da execução:
+1. **Schema, contratos e regras centrais:** Antes de alterar schemas de dados, contratos entre estágios ou regras centrais em `templates_e_regras/`.
+2. **Comandos pesados / lotes:** Antes de rodar extração massiva em PDF, varreduras grandes com modelo local/Ollama ou geração em lote de imagens.
+3. **Aprendizado persistido:** Antes de gravar regras aprendidas em `learning_store.py` sem validação prévia.
+
+---
+
+## 5. Contratos de Entrada e Saída por Etapa
+
+- **Extração bruta (`extrator_bruto.py` / `database/bruto/*.jsonl`):** Preserva a ordem natural das colunas, isola quadros/caixas de destaque e anexa tabelas estruturadas sem poluir o texto corrido. A segmentação/agrupamento opera sobre o bruto sem reabrir o PDF na marra, cobrindo modos para `itens`, `titulos` e `blocos`/objetivos heroicos.
+- **Estruturação (`structurer.py`, `item_handlers.py`, `learning_store.py`):** Produz saída tipada conforme `templates_e_regras/resumo_templates.json` e regras em `templates_e_regras/regras/`.
+- **Fila de ícones:** Objetos contendo `id`, `categoria`, `caminho_foundry`, `render_size`, `target_size` e `format` (`.png` ou `.jpeg`), utilizando `subject_en` como descrição visual objetiva.
+
+---
+
+## 6. Ciclo da Rodada e Resumo de Estado
+
+**Ordem padrão da rodada:**
+1. Diretor define o objetivo e o passo.
+2. **Observador** verifica estrutura, contratos e pendências.
+3. **Assistente de Código** aplica a mudança cirúrgica (respeitando os gates).
+4. **Agente Teste** executa validação rápida em amostra reduzida.
+5. **Supervisor** consolida o resumo e pede aprovação do Diretor.
+
+**Template curto de Resumo de Rodada:**
+- **Objetivo da rodada:** ...
+- **Arquivos em escopo:** ...
+- **Checklist do Observador:** ...
+- **Resultado do Agente Teste:** ...
+- **Decisão / Próximo passo:** ...

@@ -1,42 +1,59 @@
-# Repositório do Projeto T20-Extras Altomatized Token
+# Project_T20_Altomatized_Token
 
-Sistema local de automação para popular compêndios e assets de um módulo de conteúdo extra para o sistema **Tormenta 20** no **Foundry VTT**, calibrado para execução sequencial em hardware com **4 GB de VRAM** (RTX 3050 / Acer Nitro).
+Pipeline local em Python para extrair conteúdo de regras de **Tormenta 20** a partir de PDFs, segmentar e estruturar entradas para o **Foundry VTT** com base em `templates_e_regras/` e preparar a fila de ícones (`.webp`) com execução sequencial e supervisão humana.
 
-## Estrutura de Pastas
-* `assets/`: Ícones `.webp` existentes, assets gerados e fila/controle de ícones.
-* `data_extract/`: Extração e limpeza de PDFs em Python (`extract.ipynb` e scripts `.py`) gerando blocos estruturados (`.jsonl`).
-* `templates_e_regras/`: JSONs modelo exportados de itens feitos manualmente, dicionário de *keys* de `Active Effects` do T20 e prompts por etapa.
-* `database/`: Saídas JSON intermediárias, controle de retomada (`status.json`) e itens enviados para revisão.
-* `foundry_module/`: Estrutura do módulo do Foundry VTT e compêndios compilados (LevelDB).
+---
 
-## Etapas de Desenvolvimento
-1. **Preparação do Ambiente, Templates Reais e Dicionário T20**
-   * Verificar Python (`venv`), Node.js e driver/CUDA da RTX 3050 via terminal (`PowerShell`), usando o VS Code apenas como apoio para inspeção rápida.
-   * Configurar `OLLAMA_MAX_LOADED_MODELS=1` para evitar carregamentos simultâneos nos **4 GB de VRAM**.
-   * Exportar em `.json` exemplos reais de itens já montados manualmente no Foundry para servir de gabarito (`system`, `effects`, `img` e fonte).
-   * Consolidar o mapeamento das *keys* de modificadores do `tormenta20` usados nos efeitos.
-2. **Refinamento da Extração de PDF (`extract.ipynb` → `pdf_extractor.py`)**
-   * Manter `PyMuPDF` (`fitz`), separação por colunas e ordenação vertical em CPU.
-   * Corrigir cortes entre entradas para impedir vazamento de texto da seção seguinte.
-   * Remover cabeçalhos, rodapés, numeração, títulos de tabela e quebras soltas antes do envio ao modelo.
-   * Exportar cada entrada isolada em `.jsonl` para processamento em lote.
-3. **Configuração dos Modelos Locais (Foco em 4 GB de VRAM)**
-   * Instalar o Ollama e usar modelo compacto (`qwen2.5-coder:3b` ou `qwen2.5:3b`; `qwen2.5:7b` em quantização baixa apenas para testes pontuais).
-   * Fixar `num_ctx: 4096` para conter o KV cache na VRAM e usar `keep_alive: 0` ao fim dos lotes de texto.
-   * Se usar agente de terminal, apontá-lo para `localhost:11434` sem processos pesados competindo pela GPU.
-4. **Scripts, Prompts em Estágios e Controle de Retomada**
-   * Dividir em etapas curtas: (1) estrutura base do item, (2) `Active Effects` conforme o dicionário de *keys*, (3) vínculo/geração de `.webp` em fila separada.
-   * Manter registro de progresso (`status.json`) e fila de revisão/erro para retomar lotes sem reprocessar tudo.
-5. **Execução Sequencial em Lote no Acer Nitro**
-   * Executar em fases isoladas (nunca LLM e geração de imagem ao mesmo tempo na RTX 3050 de 4 GB): CPU (extração) → GPU LLM (`keep_alive: 0`) → Assets.
-   * Fechar o Foundry VTT ou abas pesadas com aceleração gráfica durante as fases de GPU.
-6. **Validação Técnica, Empacotamento e Revisão no Foundry VTT**
-   * Validar sintaxe JSON, campos obrigatórios e caminhos `img`.
-   * Compilar os JSONs aprovados para o banco LevelDB do módulo.
-   * Testar amostras de cada tipo de item no Foundry VTT (`tormenta20`) comparando com os itens feitos à mão.
+## Arquitetura em Etapas
 
-# Como Rodar o Projeto
-## Pré-requisitos
-* __Python__: Certifique-se de ter Python 3.x instalado para rodar a extração de dados.
-* __Node.js__: .
-* __Foundry VTT__: Para utilizar o módulo gerado.
+O fluxo é dividido em estágios desacoplados para evitar reprocessamento desnecessário e manter a execução previsível:
+
+1. **Extração Bruta (CPU — `extrator_bruto.py` → `database/bruto/`):**
+   - Lê os intervalos de páginas do PDF (`--inicio`, `--fim`, `--offset`) usando `PyMuPDF` (`fitz`).
+   - Preserva a ordem natural de leitura das colunas, corrige quebras de linha/hifenização e capitulares, isola quadros/caixas de destaque e extrai tabelas estruturadas (`cabecalhos`, `linhas`, `html`) sem poluir o texto corrido.
+   - Grava arquivos brutos `.jsonl` em `database/bruto/`.
+2. **Segmentação e Agrupamento (`segmentador.py` → `database/`):**
+   - Opera sobre os arquivos `.jsonl` de `database/bruto/` sem reabrir o PDF.
+   - Aplica modos genéricos conforme o padrão da seção:
+     - `itens`: entradas no formato `Nome. Descrição...` (ex.: poderes e complicações gerais).
+     - `titulos`: seções encabeçadas por títulos ou nomes próprios de bloco (ex.: artefatos e regras temáticas).
+     - `blocos`: agrupa títulos curtos com seus parágrafos e sub-rótulos (`Benefício`, `Penalidade`, `Conclusão`, etc.), com opção de separar regras introdutórias para `JournalEntry`.
+3. **Estruturação para o Foundry VTT (`LLM_Structurer/`):**
+   - `structurer.py` e `item_handlers.py` montam os documentos JSON tipados conforme `templates_e_regras/resumo_templates.json` e as diretrizes em `templates_e_regras/regras/`.
+   - `learning_store.py` gerencia regras aprendidas e validações do pipeline.
+   - Gera os JSONs finais em `database/` e alimenta a fila de ícones em `.webp`.
+4. **Assets e Validação no Foundry VTT:**
+   - Processa a fila de ícones de forma isolada em relação às etapas pesadas de texto/modelo.
+   - Confere schema, caminhos de imagem (`img`), campos obrigatórios e comportamento dos itens no sistema `tormenta20` do Foundry VTT.
+
+---
+
+## Estrutura do Repositório
+
+- `data_extract/`: Scripts de extração e segmentação em Python (`extrator_bruto.py`, `segmentador.py`, `slicing.py`, `table_parser.py`, `text_cleaning.py`) e PDFs locais em `data_extract/data/` (fora do versionamento público).
+- `LLM_Structurer/`: Orquestração da estruturação (`structurer.py`), handlers por tipo de item (`item_handlers.py`), persistência de aprendizado (`learning_store.py`) e configurações (`config.py`).
+- `templates_e_regras/`: Gabaritos JSON por tipo/subtipo de documento, `resumo_templates.json` e regras específicas por caso em `templates_e_regras/regras/`.
+- `database/`: Arquivos `.jsonl` intermediários e consolidados, `database/bruto/` (extração bruta por página/seção), saídas JSON do Foundry e filas de ícones.
+
+---
+
+## Modo de Operação e Guardrails
+
+- **Você no controle (Diretor / Aprovador):** Os agentes atuam como apoio técnico, avaliadores de alinhamento e executores guiados — sem terceirização cega.
+- **Gates de aprovação obrigatórios:**
+  1. Antes de alterar schemas de dados, contratos entre estágios ou regras centrais em `templates_e_regras/`.
+  2. Antes de rodar comandos pesados ou em lote (varreduras amplas de PDF, lotes grandes no modelo local ou geração em massa de imagens).
+  3. Antes de persistir regras em `learning_store.py` sem validação prévia.
+- **Execução enxuta:** Validar lógica em amostras pequenas e rodar fases pesadas de forma sequencial, evitando sobrecarga de memória ou retrabalho.
+
+---
+
+## Como Executar (Fluxo Base)
+
+### 1. Preparar o ambiente (`venv`)
+
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install PyMuPDF

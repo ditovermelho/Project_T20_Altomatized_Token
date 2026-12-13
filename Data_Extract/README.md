@@ -1,84 +1,117 @@
-# Extração de Dados (`Data_Extract/`)
+# Extração de Dados (`data_extract/`)
 
-Esta pasta é responsável pela **Fase A (CPU)** do pipeline do projeto de extração automatizada de dados de **Tormenta 20**, convertendo os PDFs de regras em registos `.jsonl` limpos, estruturados e isolados por entrada antes do processamento pelos modelos locais na GPU.
+Esta pasta é responsável pela **Fase A (CPU)** do pipeline de extração automatizada de dados de **Tormenta 20**, convertendo PDFs de regras em registros `.jsonl` limpos e isolados por entrada antes da estruturação pela LLM na GPU (`LLM_Structurer/`).
 
-## Objetivo
-Extrair o conteúdo dos PDFs sem consumir VRAM da GPU, separando corretamente colunas, capítulos, quadros de destaque, tabelas e itens individuais (poderes, magias, equipamentos, maldições, artefactos, habilidades e regras) e removendo ruídos de diagramação para alimentar a etapa de geração estruturada para o **Foundry VTT**.
+## Arquitetura em Duas Etapas
+
+O fluxo foi dividido em duas etapas independentes para evitar reabrir o PDF a cada ajuste de segmentação:
+
+1. **Etapa 1 — Extração Bruta (`extrator_bruto.py` → `database/bruto/`):**
+   - Lê as páginas do PDF em CPU com `PyMuPDF` (`fitz`).
+   - Preserva a ordem natural das colunas, separa sub-blocos por salto de tamanho de fonte (evitando fundir títulos ao parágrafo anterior), isola quadros de destaque (`destaques`) e extrai tabelas estruturadas (`tabelas`) sem poluir o texto corrido.
+   - Gera `database/bruto/bruto_<categoria>.jsonl` (um registro por página).
+
+2. **Etapa 2 — Segmentação e Agrupamento (`segmentador.py` → `database/`):**
+   - Opera **somente** sobre o arquivo `.jsonl` bruto (sem reabrir o PDF).
+   - Corrige letras capitulares isoladas, reconstrói parágrafos partidos por quebra de página/coluna e aplica uma estratégia genérica de segmentação (`--modo`):
+     - `itens`: entradas iniciadas por título seguido de ponto (ex.: poderes, maldições, acessórios).
+     - `titulos`: entradas demarcadas por títulos/subtítulos isolados (ex.: artefatos, seções).
+     - `blocos`: títulos curtos agrupados com descrição e sub-rótulos (`Benefício.`, `Penalidade.`, `Conclusão.`, `Itens.`, `Efeito.`, `Pré-requisito.`, etc.), cobrindo estruturas como *Tipos de Objetivos*, *Papéis no grupo* e *Origens Regionais*.
+   - Com `--separar-regras` no modo `blocos`, separa a introdução/regras gerais e os quadros de destaque em `database/extraido_<slug>_regras.jsonl`.
+   - Suporta filtros por intervalo (`--primeiro` / `--ultimo`) ou lista explícita (`--titulos`) e anexa automaticamente as `tabelas` estruturadas do bruto por página.
+
+---
 
 ## Estrutura do Módulo
-* `data/`: Diretório local para armazenar os ficheiros PDF de origem (mantidos fora do versionamento público do Git).
-* `pdf_extractor.py`: Ponto de entrada da CLI (`argparse`), responsável por resolver o caminho de saída, orquestrar a extração/fatiamento e gravar o ficheiro `.jsonl`.
-* `text_cleaning.py`: Funções de normalização Unicode, remoção de hifenização e quebras de linha, filtragem de ruído/linhas de tabela e validação de títulos/secções.
-* `table_parser.py`: Extração e higienização de tabelas via `PyMuPDF` (`page.find_tables()`), gerando estrutura em dicionário (`cabecalhos` e `linhas`) e marcação `<table>` em HTML escapado.
-* `slicing.py`: Leitura de páginas e blocos em `PyMuPDF`, deteção de quadros de destaque, localização de marcadores, fatiamento por `--primeiro` / `--ultimo` / `--titulos` / `--modo-titulos` e associação de tabelas aos registos.
-* `../database/`: Diretório na raiz do projeto onde os ficheiros intermediários `.jsonl` são gravados (`extraido.jsonl` por padrão ou `extraido_<categoria>.jsonl` quando `--categoria` é informada).
 
-## Regras de Extração e Limpeza
-* **Execução em CPU:** Utiliza `PyMuPDF` (`fitz`) para leitura de blocos, ordenação por coluna/posição vertical e análise de tabelas, preservando a VRAM da GPU para a etapa seguinte.
-* **Isolamento de Entradas:** Suporta fatiamento por títulos terminados em ponto, por títulos/subtítulos (`--modo-titulos`), por intervalo (`--primeiro` e `--ultimo`) ou por lista explícita (`--titulos`), reduzindo o vazamento de texto entre secções adjacentes.
-* **Remoção de Ruído e Tabelas Estruturadas:** Filtra cabeçalhos e rodapés, numeração de página isolada e hifenizações. Quando `--manter-tabelas` está ativo, extrai as tabelas em formato estruturado (`cabecalhos`, `linhas` e `html`) e evita duplicar o conteúdo da tabela no texto corrido.
-* **Padronização de Fonte e Offset:** Aceita o intervalo conforme a numeração do leitor (`--inicio` e `--fim`) com deslocamento opcional (`--offset`), gravando a página de referência e `source_sugerido` para o Foundry VTT.
+| Arquivo / Pasta | Papel | Status |
+| :--- | :--- | :--- |
+| `extrator_bruto.py` | CLI da **Etapa 1**: extrai páginas, destaques e tabelas do PDF para `database/bruto/`. | Ativo |
+| `segmentador.py` | CLI da **Etapa 2**: segmenta o `.jsonl` bruto em `itens`, `titulos` ou `blocos` (+ regras). | Ativo |
+| `slicing.py` | Núcleo de leitura em `PyMuPDF` (sub-blocos por estilo, colunas, destaques) e utilitários de marcadores/mesclagem. | Ativo |
+| `text_cleaning.py` | Normalização Unicode, limpeza de hifenização/ruído, regexes de entrada e sanitização de slugs. | Ativo |
+| `table_parser.py` | Extração e higienização de tabelas (`cabecalhos`, `linhas` e HTML escapado). | Ativo |
+| `data/` | PDFs locais de origem (fora do versionamento público do Git). | Ativo (local) |
+
+---
 
 ## Parâmetros da CLI
+
+### Etapa 1 — `extrator_bruto.py`
 
 | Parâmetro | Tipo | Padrão | Descrição |
 | :--- | :--- | :--- | :--- |
 | `--inicio` | `int` | Obrigatório | Página inicial conforme a numeração do leitor |
 | `--fim` | `int` | Obrigatório | Página final conforme a numeração do leitor |
-| `--offset` | `int` | `0` | Deslocamento aplicado na leitura física do PDF (subtraído na página de referência) |
-| `--categoria` | `str` | `""` | Categoria gravada no registo e usada no sufixo de `extraido_<categoria>.jsonl` |
-| `--livro` | `str` | `"Herois de Arton"` | Rótulo de origem usado em `source_sugerido` (ex.: `Herois de Arton, p269`) |
-| `--primeiro` | `str` | `None` | Título inicial a partir do qual o fatiamento começa |
-| `--ultimo` | `str` | `None` | Título final até onde o fatiamento é recortado |
-| `--titulos` | `str` (`nargs="*"`) | `[]` | Lista opcional de títulos específicos a extrair |
-| `--manter-tabelas` | `flag` | `False` | Extrai tabelas estruturadas (dicionário e HTML) e mantém linhas de tabela |
-| `--modo-titulos` | `flag` | `False` | Trata títulos/subtítulos como entradas, agrupando o texto até o marcador seguinte |
-| `--pdf` | `Path` | `Data_Extract/data/T20-Herois-de-Arton-v1-1.pdf` | Caminho alternativo para o PDF de origem |
-| `--out` | `Path` | `database/extraido[_<categoria>].jsonl` | Caminho explícito de saída `.jsonl` |
+| `--offset` | `int` | `0` | Deslocamento entre a numeração do leitor e a página física do PDF |
+| `--categoria` | `str` | `""` | Categoria gravada nos registros e usada em `bruto_<categoria>.jsonl` |
+| `--livro` | `str` | `"Herois de Arton"` | Rótulo de origem usado em `source_sugerido` |
+| `--ignorar-tabelas` | `flag` | `False` | Desativa a extração estruturada de tabelas (por padrão, tabelas são extraídas) |
+| `--pdf` | `Path` | `data_extract/data/T20-Herois-de-Arton-v1-1.pdf` | Caminho alternativo para o PDF de origem |
+| `--out` | `Path` | `database/bruto/bruto_<categoria>.jsonl` | Caminho explícito de saída do bruto |
+
+### Etapa 2 — `segmentador.py`
+
+| Parâmetro | Tipo | Padrão | Descrição |
+| :--- | :--- | :--- | :--- |
+| `--bruto` | `Path` | Obrigatório | Caminho para o arquivo `.jsonl` em `database/bruto/` |
+| `--modo` | `itens` \| `titulos` \| `blocos` | Obrigatório | Estratégia genérica de segmentação aplicada ao bruto |
+| `--separar-regras` | `flag` | `False` | No modo `blocos`, separa introdução/regras iniciais e quadros de destaque em `*_regras.jsonl` |
+| `--inicio-itens` | `str` | `None` | No modo `blocos` com `--separar-regras`, marca o primeiro título de item estruturado (tudo antes vai para regras) |
+| `--primeiro` | `str` | `None` | Primeiro título do intervalo a manter na saída |
+| `--ultimo` | `str` | `None` | Último título do intervalo a manter na saída |
+| `--titulos` | `str` (`nargs="*"`) | `[]` | Lista opcional de títulos específicos a extrair do bruto |
+| `--saida-regras` | `Path` | `database/extraido_<slug>_regras.jsonl` | Caminho explícito opcional do `.jsonl` de regras |
+| `--categoria` | `str` | Categoria do bruto | Sobrescreve a categoria nos itens de saída (regras preservam a categoria do bruto) |
+| `--livro` | `str` | `"Herois de Arton"` | Nome do livro para `source_sugerido` |
+| `--out` | `Path` | `database/extraido_<slug>.jsonl` | Caminho explícito opcional do `.jsonl` segmentado |
+
+---
 
 ## Configuração Inicial do Ambiente (`venv`)
 
-1. Criar o ambiente virtual na raiz do repositório:
-```javascript
+```powershell
+# 1. Criar e ativar o ambiente virtual na raiz do repositório
 python -m venv venv
-```
+.\venv\Scripts\Activate.ps1
 
-2. Ativar a venv:
-```javascript
-./venv/Scripts/Activate.ps1
-```
-
-3. Atualização do pip da venv:
-```javascript
+# 2. Instalar dependência principal
 python -m pip install --upgrade pip
 pip install PyMuPDF
 ```
-4. Como Executar exmplos
-```javascript
-python .\Data_Extract\pdf_extractor.py --inicio  --fim  --categoria ""
+
+---
+
+## Exemplos de Execução
+
+### 1. Extração Bruta (Etapa 1)
+
+```powershell
+# Extrair páginas de Objetivos Heroicos (leitor 292–293, PDF 294–295)
+python .\data_extract\extrator_bruto.py --inicio 292 --fim 293 --offset 2 --categoria "Objetivos heroicos"
+
+# Extrair páginas de Papéis no Grupo (leitor 294–295, PDF 296–297)
+python .\data_extract\extrator_bruto.py --inicio 294 --fim 295 --offset 2 --categoria "Papéis no grupo"
 ```
 
-Extração com deslocamento (--offset) e recorte por título (--primeiro / --ultimo)
-```javascript
-python .\Data_Extract\pdf_extractor.py --inicio  --fim  --offset 2 --categoria "" --primeiro "" --ultimo ""
-```
+### 2. Segmentação (Etapa 2)
 
-Extração direta por intervalo e categoria
-```javascript
-python .\Data_Extract\pdf_extractor.py --inicio 271 --fim 272 --offset 2 --categoria "Maldições de Armas" --primeiro "Acalentadora" --ultimo "Vaidosa"
-```
+```powershell
+# Objetivos Heroicos: separa regras + quadro de destaque e gera os 7 Tipos de Objetivos
+python .\data_extract\segmentador.py `
+  --bruto .\database\bruto\bruto_objetivos_heroicos.jsonl `
+  --modo blocos `
+  --separar-regras `
+  --inicio-itens "Desafio" `
+  --categoria "Tipos de Objetivos" `
+  --out .\database\extraido_tipos_de_objetivos_heroicos.jsonl `
+  --saida-regras .\database\extraido_objetivos_heroicos_regras.jsonl
 
-Extração de regras e tabelas estruturadas de Itens Inteligentes:
-```javascript
-python .\Data_Extract\pdf_extractor.py --inicio 269  --fim 269  --offset 2 --categoria "Itens-Inteligentes" --titulos "Itens Inteligentes" "Criando um Item Mágico Inteligente" "Ego"
-```
-
-Extração focada nas tabelas de Itens Inteligentes:
-```javascript 
-python .\Data_Extract\pdf_extractor.py --inicio 270 --fim 270 --offset 2 --categoria "Itens Inteligentes Tabelas" --manter-tabelas --titulos "Tabela 3-13: Capacidades de Itens Mágicos Inteligentes" "Tabela 3-14: Poderes de Itens Mágicos Inteligentes" "Tabela 3-15: Ego"
-```
-
-Extração de Artefatos por intervalo de títulos:
-```javascript
-python .\Data_Extract\pdf_extractor.py --inicio 274 --fim 277 --offset 2 --categoria "Artefatos" --modo-titulos --primeiro "A Armadura de Crânio Negro" --ultimo "Wakizashi da Morte"
+# Papéis no Grupo: separa regras introdutórias e gera os 9 papéis
+python .\data_extract\segmentador.py `
+  --bruto .\database\bruto\bruto_papeis_no_grupo.jsonl `
+  --modo blocos `
+  --separar-regras `
+  --out .\database\extraido_papeis_no_grupo.jsonl `
+  --saida-regras .\database\extraido_papeis_no_grupo_regras.jsonl
 ```

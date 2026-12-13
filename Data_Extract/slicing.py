@@ -92,6 +92,69 @@ def _montar_item_destaque(texto_box: str, pag_ref: int, categoria: str, livro: s
     }
 
 
+def _extrair_subblocos_por_estilo(page: fitz.Page) -> list[tuple[float, float, float, float, str]]:
+    """
+    Extrai blocos de texto via get_text('dict') separando sub-blocos quando há
+    salto relevante de tamanho de fonte (>= 2.5pt), evitando fundir títulos
+    (ex.: 21pt) ao parágrafo anterior (ex.: 9.5pt).
+    """
+    subblocos: list[tuple[float, float, float, float, str]] = []
+    dados = page.get_text("dict")
+
+    for block in dados.get("blocks", []):
+        if block.get("type") != 0:
+            continue
+
+        grupo_linhas: list[str] = []
+        grupo_bbox: list[float] | None = None
+        tam_ref: float | None = None
+
+        def _descarregar() -> None:
+            nonlocal grupo_linhas, grupo_bbox, tam_ref
+            if grupo_linhas and grupo_bbox is not None:
+                subblocos.append(
+                    (
+                        grupo_bbox[0],
+                        grupo_bbox[1],
+                        grupo_bbox[2],
+                        grupo_bbox[3],
+                        "\n".join(grupo_linhas),
+                    )
+                )
+            grupo_linhas = []
+            grupo_bbox = None
+            tam_ref = None
+
+        for line in block.get("lines", []):
+            spans = [s for s in line.get("spans", []) if str(s.get("text", "")).strip()]
+            if not spans:
+                continue
+
+            texto_linha = "".join(str(s.get("text", "")) for s in line.get("spans", [])).strip()
+            if not texto_linha:
+                continue
+
+            tam_linha = max(float(s.get("size", 0.0)) for s in spans)
+            lb = line.get("bbox", block.get("bbox", (0.0, 0.0, 0.0, 0.0)))
+
+            if tam_ref is not None and abs(tam_linha - tam_ref) >= 2.5:
+                _descarregar()
+
+            grupo_linhas.append(texto_linha)
+            if grupo_bbox is None:
+                grupo_bbox = [float(lb[0]), float(lb[1]), float(lb[2]), float(lb[3])]
+                tam_ref = tam_linha
+            else:
+                grupo_bbox[0] = min(grupo_bbox[0], float(lb[0]))
+                grupo_bbox[1] = min(grupo_bbox[1], float(lb[1]))
+                grupo_bbox[2] = max(grupo_bbox[2], float(lb[2]))
+                grupo_bbox[3] = max(grupo_bbox[3], float(lb[3]))
+
+        _descarregar()
+
+    return subblocos
+
+
 def extrair_paginas(
     pdf_path: str,
     pag_inicio: int,
@@ -133,9 +196,7 @@ def extrair_paginas(
         grupos_destaque: dict[int, list[tuple[float, float, str]]] = {}
         blocos_principais: list[tuple[int, float, float, str]] = []
 
-        for x0, y0, x1, y1, txt, _block_no, block_type in page.get_text("blocks"):
-            if block_type != 0:
-                continue
+        for x0, y0, x1, y1, txt in _extrair_subblocos_por_estilo(page):
             rect = fitz.Rect(x0, y0, x1, y1)
             if eh_ruido_bloco(rect, altura, txt, manter_tabelas=manter_tabelas):
                 continue
@@ -375,148 +436,3 @@ def _fatiar_titulos_especificos(
             registros.append({k: v for k, v in d.items() if k != "_tipo"})
 
     return registros
-
-
-def fatiar_entradas(
-    paginas: list[dict],
-    destaques: list[dict],
-    categoria: str,
-    livro: str,
-    primeiro: str | None = None,
-    ultimo: str | None = None,
-    modo_titulos: bool = False,
-    titulos: list[str] | None = None,
-    tabelas_geral: list[dict] | None = None,
-) -> list[dict]:
-    marcadores = []
-    partes = []
-    cursor = 0
-
-    for p in paginas:
-        marcadores.append((cursor, p["pagina"]))
-        if p["texto"]:
-            partes.append(p["texto"])
-            cursor += len(p["texto"]) + 2
-
-    corpo = "\n\n".join(partes)
-    corpo = _limpar_simbolo_adaga(corpo)
-
-    if titulos:
-        registros = _fatiar_titulos_especificos(
-            corpo=corpo,
-            marcadores_pagina=marcadores,
-            destaques=destaques,
-            titulos_alvo=titulos,
-            categoria=categoria,
-            livro=livro,
-            modo_titulos=modo_titulos,
-        )
-        return _anexar_tabelas_por_pagina(registros, tabelas_geral or [])
-
-    matches = _encontrar_marcadores(corpo, modo_titulos=modo_titulos)
-
-    for marcador_nome in (primeiro, ultimo):
-        if marcador_nome:
-            alvo_low = marcador_nome.strip().lower()
-            ja_existe = any(
-                m[2].strip().lower() == alvo_low or alvo_low in m[2].strip().lower()
-                for m in matches
-            )
-            if not ja_existe:
-                loc = _localizar_titulo_no_corpo(corpo, marcador_nome)
-                if loc:
-                    _adicionar_se_unico(matches, loc[0], loc[1], marcador_nome.strip())
-    matches.sort(key=lambda item: item[0])
-
-    if not matches:
-        registros_pag = [
-            {
-                "nome": f"Pagina_{p['pagina']}",
-                "categoria": categoria,
-                "pagina": p["pagina"],
-                "source_sugerido": f"{livro}, p{p['pagina']}",
-                "texto_limpo": p["texto"],
-            }
-            for p in paginas
-        ]
-        for d in destaques:
-            registros_pag.append({k: v for k, v in d.items() if k != "_tipo"})
-        return _anexar_tabelas_por_pagina(registros_pag, tabelas_geral or [])
-
-    idx_inicio = 0
-    if primeiro:
-        alvo_ini = primeiro.strip().lower()
-        for i, (_pos_ini, _pos_fim, nome_m) in enumerate(matches):
-            if nome_m.strip().lower() == alvo_ini or alvo_ini in nome_m.strip().lower():
-                idx_inicio = i
-                break
-
-    idx_fim = len(matches) - 1
-    corte_exato_ultimo = None
-    if ultimo:
-        alvo_fim = ultimo.strip().lower()
-        for i in range(idx_inicio, len(matches)):
-            nome_atual = matches[i][2].strip().lower()
-            if nome_atual == alvo_fim or alvo_fim in nome_atual:
-                idx_fim = i
-                if i + 1 < len(matches):
-                    corte_exato_ultimo = matches[i + 1][0]
-                else:
-                    apos_item = matches[i][1]
-                    candidatos = []
-                    m_lin = REGEX_TITULO_LINHA.search(corpo, pos=apos_item)
-                    if m_lin:
-                        candidatos.append(m_lin.start())
-                    m_pt = REGEX_ENTRADA_PONTO.search(corpo, pos=apos_item)
-                    if m_pt:
-                        candidatos.append(m_pt.start())
-                    corte_exato_ultimo = min(candidatos) if candidatos else len(corpo)
-                break
-
-    selecionados = matches[idx_inicio : idx_fim + 1]
-    registros: list[dict] = []
-
-    for pos_local, (pos_ini, pos_fim, nome) in enumerate(selecionados):
-        inicio_corpo = pos_fim
-
-        if pos_local + 1 < len(selecionados):
-            fim_corpo = selecionados[pos_local + 1][0]
-        elif corte_exato_ultimo is not None:
-            fim_corpo = corte_exato_ultimo
-        else:
-            fim_corpo = len(corpo)
-
-        texto_item = corpo[inicio_corpo:fim_corpo].strip()
-        if pos_local + 1 < len(selecionados):
-            prox_titulo = re.escape(selecionados[pos_local + 1][2].strip())
-            texto_item = re.sub(rf"(?:\n\n|\s+){prox_titulo}\s*$", "", texto_item, flags=re.IGNORECASE).strip()
-
-        texto_item = re.sub(r"[ \t]+", " ", texto_item).strip()
-
-        pag_ref = marcadores[0][1] if marcadores else 0
-        for pos_mar, num_pag in marcadores:
-            if pos_mar <= pos_ini:
-                pag_ref = num_pag
-            else:
-                break
-
-        registros.append(
-            {
-                "nome": nome,
-                "categoria": categoria,
-                "pagina": pag_ref,
-                "source_sugerido": f"{livro}, p{pag_ref}",
-                "texto_limpo": texto_item,
-            }
-        )
-    
-    registros = _mesclar_fragmentos_mesmo_item(registros)
-
-    if not ultimo:
-        for d in destaques:
-            pag_d = d["pagina"]
-            if paginas and not (paginas[0]["pagina"] <= pag_d <= paginas[-1]["pagina"]):
-                continue
-            registros.append({k: v for k, v in d.items() if k != "_tipo"})
-
-    return _anexar_tabelas_por_pagina(registros, tabelas_geral or [])
