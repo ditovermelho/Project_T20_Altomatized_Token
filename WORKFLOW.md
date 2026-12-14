@@ -39,8 +39,8 @@ Este documento define as regras de colaboração entre **Você (Diretor / Aprova
 
 ### Observador (Estrutura do Projeto e Etapas)
 - Monitora a organização dos diretórios e módulos principais:
-  - `extrator_bruto.py`, `segmentador.py`, `structurer.py`, `item_handlers.py`, `learning_store.py`, `config.py`
-  - `database/bruto/`, `templates_e_regras/`, `README.md`
+  - `extrator_bruto.py`, `segmentador.py`, `structurer.py`, `item_handlers.py`, `ollama_client.py`, `config.py`
+  - `pipeline_manifest.json`, `database/bruto/`, `templates_e_regras/`, `foundrymodule/`, `image_queue/`, `README.md`
 - Aponta inconsistências entre código, templates/regras e documentação, além de etapas puladas antes que virem dívida técnica.
 
 ---
@@ -58,15 +58,17 @@ Este documento define as regras de colaboração entre **Você (Diretor / Aprova
 Exigem confirmação explícita antes da execução:
 1. **Schema, contratos e regras centrais:** Antes de alterar schemas de dados, contratos entre estágios ou regras centrais em `templates_e_regras/`.
 2. **Comandos pesados / lotes:** Antes de rodar extração massiva em PDF, varreduras grandes com modelo local/Ollama ou geração em lote de imagens.
-3. **Aprendizado persistido:** Antes de gravar regras aprendidas em `learning_store.py` sem validação prévia.
+3. **Regras e aprendizado em Markdown:** Antes de adicionar ou alterar regras de domínio persistidas em `templates_e_regras/regras/` sem validação prévia.
 
 ---
 
 ## 5. Contratos de Entrada e Saída por Etapa
 
-- **Extração bruta (`extrator_bruto.py` / `database/bruto/*.jsonl`):** Preserva a ordem natural das colunas, isola quadros/caixas de destaque e anexa tabelas estruturadas sem poluir o texto corrido. A segmentação/agrupamento opera sobre o bruto sem reabrir o PDF na marra, cobrindo modos para `itens`, `titulos` e `blocos`/objetivos heroicos.
-- **Estruturação (`structurer.py`, `item_handlers.py`, `learning_store.py`):** Produz saída tipada conforme `templates_e_regras/resumo_templates.json` e regras em `templates_e_regras/regras/`.
-- **Fila de ícones:** Objetos contendo `id`, `categoria`, `caminho_foundry`, `render_size`, `target_size` e `format` (`.png` ou `.jpeg`), utilizando `subject_en` como descrição visual objetiva.
+- **Extração bruta (`extrator_bruto.py` / `database/bruto/*.jsonl`):** Preserva a ordem natural das colunas, separa sub-blocos por salto de fonte, isola quadros/caixas de destaque e anexa tabelas estruturadas sem poluir o texto corrido. A segmentação/agrupamento (`segmentador.py`) opera sobre o bruto sem reabrir o PDF, cobrindo modos `itens`, `titulos` e `blocos` (com `--separar-regras`, `--inicio-itens`, `--primeiro`/`--ultimo`, `--titulos` e anexo de `tabelas`).
+- **Estruturação (`structurer.py`, `item_handlers.py`, `templates_e_regras/regras/*.md`):** Produz saída tipada em `foundrymodule/foundry_*.json` conforme `templates_e_regras/resumo_templates.json` e regras `.md`, mantendo `efeitos_sugeridos` em `flags.t20-automatized` para revisão humana.
+- **Fila de ícones e QA (`image_queue/fila_imagens_*.json`):** Manifestos em português com `nome`, `descricao_visual` e `arquivo_saida` (`.webp`, `670×670px`), excluindo `JournalEntry`, validados em conjunto com o schema e caminhos `img` antes da importação.
+- **Importação no Foundry VTT (v12/v13):** Macro/script JS que cria os documentos no Mundo organizados em pastas por categoria, **sem fazer inserções diretas em compêndios**.
+- **Controle de progresso (`pipeline_manifest.json`):** Registra parâmetros e status por etapa de cada seção do livro, respeitando os gates humanos.
 
 ---
 

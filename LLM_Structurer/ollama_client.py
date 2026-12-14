@@ -6,6 +6,28 @@ from typing import Any
 from config import DEFAULT_MODEL, OLLAMA_BASE_URL, OLLAMA_OPTIONS
 
 
+def _extrair_json_seguro(conteudo: str) -> dict[str, Any]:
+    """Extrai um objeto JSON mesmo que o modelo inclua ruído antes ou depois das chaves."""
+    texto = conteudo.strip()
+    if not texto:
+        raise ValueError("Resposta vazia retornada pelo Ollama.")
+    try:
+        parsed = json.loads(texto)
+        if isinstance(parsed, dict):
+            return parsed
+    except json.JSONDecodeError:
+        pass
+
+    inicio = texto.find("{")
+    fim = texto.rfind("}")
+    if inicio != -1 and fim != -1 and fim > inicio:
+        parsed = json.loads(texto[inicio : fim + 1])
+        if isinstance(parsed, dict):
+            return parsed
+
+    raise ValueError("Não foi possível extrair um objeto JSON válido da resposta do Ollama.")
+
+
 class OllamaClient:
     def __init__(self, base_url: str = OLLAMA_BASE_URL, model: str = DEFAULT_MODEL) -> None:
         self.base_url = base_url.rstrip("/")
@@ -31,12 +53,10 @@ class OllamaClient:
         }
         resposta = self._post("/api/chat", payload, timeout=timeout)
         conteudo = resposta.get("message", {}).get("content", "").strip()
-        if not conteudo:
-            raise ValueError("Resposta vazia retornada pelo Ollama.")
-        return json.loads(conteudo)
+        return _extrair_json_seguro(conteudo)
 
     def descarregar_vram(self) -> None:
-        """Força keep_alive=0 para liberar os 4 GB de VRAM antes de abrir o InvokeAI."""
+        """Força keep_alive=0 para liberar os 4 GB de VRAM ao encerrar a etapa."""
         payload = {
             "model": self.model,
             "messages": [],

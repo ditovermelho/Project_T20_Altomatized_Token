@@ -1,0 +1,145 @@
+{
+  "versao_schema": "1.0",
+  "livro_padrao": "Herois de Arton",
+  "pdf_padrao": "Data_Extract/data/T20-Herois-de-Arton-v1-1.pdf",
+  "pasta_icones_foundry": "modules/t20-extras/img/Icones",
+  "secoes": [
+    {
+      "id": "objetivos_heroicos",
+      "titulo": "Objetivos Heroicos",
+      "extracao": {
+        "inicio": 292,
+        "fim": 293,
+        "offset": 2,
+        "categoria": "Objetivos heroicos",
+        "bruto": "database/bruto/bruto_objetivos_heroicos.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": true,
+        "inicio_itens": "Desafio",
+        "categoria_itens": "Tipos de Objetivos",
+        "saida_itens": "database/extraido/extraido_tipos_de_objetivos_heroicos.jsonl",
+        "saida_regras": "database/extraido/extraido_objetivos_heroicos_regras.jsonl"
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_objetivos_heroicos_regras.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Objetivos Heroicos",
+          "saida_foundry": "foundrymodule/foundry_objetivos_heroicos_regras.json",
+          "fila_imagens": null
+        },
+        {
+          "entrada": "database/extraido/extraido_tipos_de_objetivos_heroicos.jsonl",
+          "caso": "poderes-extras",
+          "tipo_padrao": "poder",
+          "subtipo": "geral",
+          "pack": "poderes-extras",
+          "pasta_mundo": "Poderes / Tipos de Objetivos",
+          "saida_foundry": "foundrymodule/foundry_tipos_de_objetivos_heroicos.json",
+          "fila_imagens": "image_queue/fila_imagens_tipos_de_objetivos_heroicos.json"
+        }
+      ],
+      "status": {
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "pendente",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "papeis_no_grupo",
+      "titulo": "Papéis no Grupo",
+      "extracao": {
+        "inicio": 294,
+        "fim": 295,
+        "offset": 2,
+        "categoria": "Papéis no grupo",
+        "bruto": "database/bruto/bruto_papeis_no_grupo.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": true,
+        "inicio_itens": null,
+        "categoria_itens": "Papéis no grupo",
+        "saida_itens": "database/extraido/extraido_papeis_no_grupo.jsonl",
+        "saida_regras": "database/extraido/extraido_papeis_no_grupo_regras.jsonl"
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_papeis_no_grupo_regras.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Papéis no Grupo",
+          "saida_foundry": "foundrymodule/foundry_papeis_no_grupo_regras.json",
+          "fila_imagens": null
+        },
+        {
+          "entrada": "database/extraido/extraido_papeis_no_grupo.jsonl",
+          "caso": "poderes-extras",
+          "tipo_padrao": "poder",
+          "subtipo": "geral",
+          "pack": "poderes-extras",
+          "pasta_mundo": "Poderes / Papéis no Grupo",
+          "saida_foundry": "foundrymodule/foundry_papeis_no_grupo.json",
+          "fila_imagens": "image_queue/fila_imagens_papeis_no_grupo.json"
+        }
+      ],
+      "status": {
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "combate_avancado",
+      "titulo": "Combate Avançado",
+      "extracao": {
+        "inicio": 296,
+        "fim": 304,
+        "offset": 2,
+        "categoria": "Combate avançado",
+        "bruto": "database/bruto/bruto_combate_avancado.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Combate avançado",
+        "saida_itens": "database/extraido/extraido_combate_avancado.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_combate_avancado.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Combate Avançado",
+          "saida_foundry": "foundrymodule/foundry_combate_avancado.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    }
+  ]
+}

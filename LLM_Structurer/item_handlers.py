@@ -227,12 +227,29 @@ def sanear_efeitos_sugeridos(efeitos_raw: Any) -> list[dict[str, str]]:
     return resultado
 
 
+def _formatar_estrutura_legivel(valor: Any) -> str:
+    if isinstance(valor, dict):
+        partes: list[str] = []
+        for k, v in valor.items():
+            if isinstance(v, dict):
+                detalhes = ", ".join(f"{sub_k}: {sub_v}" for sub_k, sub_v in v.items())
+                partes.append(f"{k} ({detalhes})")
+            elif isinstance(v, list):
+                partes.append(f"{k}: {', '.join(str(x) for x in v)}")
+            else:
+                partes.append(f"{k}: {v}")
+        return "; ".join(partes)
+    if isinstance(valor, list):
+        return "; ".join(str(item) for item in valor)
+    return str(valor)
+
+
 def _formatar_resumo_legivel(resumo_raw: Any) -> str:
     """Garante que o resumo mecânico seja texto legível em português, sem JSON bruto ou eco do prompt."""
     if resumo_raw is None:
         return ""
     if isinstance(resumo_raw, (dict, list)):
-        return json.dumps(resumo_raw, ensure_ascii=False)
+        return _formatar_estrutura_legivel(resumo_raw)
 
     texto = str(resumo_raw).strip()
     if not texto:
@@ -247,19 +264,8 @@ def _formatar_resumo_legivel(resumo_raw: Any) -> str:
     if texto.startswith("{") or texto.startswith("["):
         try:
             parsed = json.loads(texto)
-            if isinstance(parsed, dict):
-                partes: list[str] = []
-                for k, v in parsed.items():
-                    if isinstance(v, dict):
-                        detalhes = ", ".join(f"{sub_k}: {sub_v}" for sub_k, sub_v in v.items())
-                        partes.append(f"{k} ({detalhes})")
-                    elif isinstance(v, list):
-                        partes.append(f"{k}: {', '.join(str(x) for x in v)}")
-                    else:
-                        partes.append(f"{k}: {v}")
-                return "; ".join(partes)
-            if isinstance(parsed, list):
-                return "; ".join(str(item) for item in parsed)
+            if isinstance(parsed, (dict, list)):
+                return _formatar_estrutura_legivel(parsed)
         except json.JSONDecodeError:
             pass
 
@@ -276,6 +282,24 @@ def _preencher_descricao_item(doc: dict[str, Any], entrada: dict[str, Any], ia: 
         system["source"] = entrada["source_sugerido"]
 
 
+def _anexar_html_tabelas(conteudo_html: str, tabelas: Any) -> str:
+    """Anexa o HTML das tabelas estruturadas ao conteúdo quando ainda não houver <table> no HTML."""
+    if not isinstance(tabelas, list) or not tabelas:
+        return conteudo_html
+    if "<table" in conteudo_html.lower():
+        return conteudo_html
+    blocos_html = [
+        str(tab.get("html", "")).strip()
+        for tab in tabelas
+        if isinstance(tab, dict) and str(tab.get("html", "")).strip()
+    ]
+    if not blocos_html:
+        return conteudo_html
+    base = conteudo_html.strip()
+    extra = "\n".join(blocos_html)
+    return f"{base}\n{extra}".strip() if base else extra
+
+
 def handle_journal_entry(
     doc: dict[str, Any],
     entrada: dict[str, Any],
@@ -283,10 +307,12 @@ def handle_journal_entry(
     icone_relativo: str,
     pack_valido: str,
 ) -> dict[str, Any]:
-    """JournalEntry é documento textual/de consulta: sem efeitos mecânicos e sem ícone."""
+    """JournalEntry é documento textual/de consulta: sem efeitos mecânicos e sem ícone, mas preserva tabelas."""
     doc["type"] = "JournalEntry"
     doc["name"] = normalizar_nome_registro(entrada.get("nome", doc.get("name", "")))
+    tabelas = entrada.get("tabelas", []) if isinstance(entrada.get("tabelas"), list) else []
     conteudo_html = ia.get("descricao_html", f"<p>{entrada.get('texto_limpo', '')}</p>")
+    conteudo_html = _anexar_html_tabelas(str(conteudo_html), tabelas)
     paginas = doc.get("pages")
     if isinstance(paginas, list) and paginas and isinstance(paginas[0], dict):
         paginas[0]["name"] = doc["name"]
@@ -305,6 +331,7 @@ def handle_journal_entry(
     doc.setdefault("flags", {})["t20-automatized"] = {
         "resumo_mecanico": _formatar_resumo_legivel(ia.get("resumo_mecanico", "")),
         "efeitos_sugeridos": [],
+        "tabelas": tabelas,
         "icone_sugerido": "",
         "pack_sugerido": pack_valido,
     }
@@ -462,16 +489,26 @@ def montar_documento_foundry(
     pack_padrao: str = DEFAULT_PACK,
     subtipo_caso: str = "",
     chaves_cli: list[str] | None = None,
+    packs_validos: set[str] | None = None,
+    pasta_mundo: str = "",
 ) -> dict[str, Any]:
     tipo_padrao_limpo = str(tipo_padrao or DEFAULT_FOUNDRY_TYPE).strip()
     tipo_ia = str(ia.get("tipo_foundry") or "").strip()
 
-    if tipo_padrao_limpo.lower() != "journalentry":
-        tipo_escolhido = tipo_padrao_limpo
+    if tipo_padrao_limpo.lower() == "auto":
+        tipo_escolhido = tipo_ia if tipo_ia.lower() in HANDLERS_POR_TIPO else DEFAULT_FOUNDRY_TYPE
     else:
-        tipo_escolhido = tipo_ia if tipo_ia else tipo_padrao_limpo
+        tipo_escolhido = tipo_padrao_limpo
 
-    pack_valido = str(ia.get("pack_sugerido") or pack_padrao or DEFAULT_PACK).strip()
+    pack_fallback = str(pack_padrao or DEFAULT_PACK).strip()
+    pack_ia = str(ia.get("pack_sugerido") or "").strip()
+    if pack_fallback.lower() == "auto":
+        if packs_validos:
+            pack_valido = pack_ia if pack_ia in packs_validos else DEFAULT_PACK
+        else:
+            pack_valido = pack_ia or DEFAULT_PACK
+    else:
+        pack_valido = pack_fallback
 
     doc = selecionar_template(indice_templates, tipo_escolhido, subtipo=subtipo_caso)
     doc.pop("_id", None)
@@ -481,6 +518,12 @@ def montar_documento_foundry(
 
     handler = HANDLERS_POR_TIPO.get(tipo_escolhido.lower(), handle_journal_entry)
     doc = handler(doc, entrada, ia, icone_relativo, pack_valido)
+
+    flags_mod = doc.setdefault("flags", {}).setdefault("t20-automatized", {})
+    if pasta_mundo:
+        flags_mod["pasta_mundo"] = pasta_mundo
+    elif entrada.get("categoria"):
+        flags_mod.setdefault("pasta_mundo", str(entrada["categoria"]).strip())
 
     if chaves_cli:
         aplicar_chaves_informadas(doc, chaves_cli, ia)

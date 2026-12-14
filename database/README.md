@@ -1,23 +1,21 @@
-# Banco de Dados e Controle de Lote (`database/`)
+# Banco de Dados Intermediário (`database/`)
 
-Esta pasta armazena os dados intermediários extraídos dos PDFs de **Tormenta 20**, o controle de progresso e retomada dos lotes processados no **Acer Nitro**, os itens encaminhados para revisão e os arquivos JSON validados prontos para compilação no módulo **`t20-extras`** do **Foundry VTT**[cite: 2, 3, 4].
+Esta pasta armazena os dados intermediários `.jsonl` produzidos pela **Fase A (CPU — `Data_Extract/`)** antes da estruturação semântica pela LLM (`LLM_Structurer/`). Os arquivos `.jsonl` locais ficam fora do versionamento público (`.gitignore`).
 
-## Objetivo
-Separar claramente o que é entrada bruta/intermediária, o que falhou ou exige conferência manual e o que já está aprovado para empacotamento nos compêndios (`packs/`) do sistema `tormenta20`, permitindo retomar execuções sem retrabalho na GPU[cite: 2, 4].
+## Estrutura
 
-## Estrutura Esperada
-* `extraido.jsonl` *(etapa seguinte)*: Saída estruturada gerada pela etapa de extração em CPU (`Data_Extract/`), com uma entrada isolada por linha (nome, categoria, texto limpo, página e fonte)[cite: 2, 3].
-* `status.json` *(etapa seguinte)*: Registro de estado do pipeline em lote (itens concluídos, pendentes, falhas de validação e último ponto processado) para retomada segura.
-* `quarentena/` *(etapa seguinte)*: JSONs com erro de schema, dúvida em `Active Effects` ou necessidade de revisão humana antes de irem para o build.
-* `build_ready/` *(etapa seguinte)*: Arquivos JSON validados e prontos para compilação nos bancos LevelDB do módulo em `foundry_module/`[cite: 2, 4].
+- `bruto/`: Saída da **Etapa 1 (`extrator_bruto.py`)**, com um registro por página contendo texto limpo em ordem de colunas, quadros de destaque isolados (`destaques`) e tabelas estruturadas (`tabelas`).
+  - Padrão de nome: `bruto_<categoria>.jsonl` (ex.: `bruto_objetivos_heroicos.jsonl`).
+- `extraido/`: Saída da **Etapa 2 (`segmentador.py`)**, com um registro isolado por entrada (`nome`, `categoria`, `pagina`, `source_sugerido`, `texto_limpo` e `tabelas` opcional).
+  - Padrão de nome: `extraido_<slug>.jsonl` e, quando `--separar-regras` está ativo, `extraido_<slug>_regras.jsonl`.
 
 ## Fluxo no Pipeline
-1. **Entrada (`extraido.jsonl`):** Recebe os blocos limpos extraídos do PDF sem uso de GPU.
-2. **Processamento e Estado (`status.json`):** O script de geração em lote percorre as entradas de forma sequencial, atualizando o status de cada item.
-3. **Triagem (`quarentena/` vs. `build_ready/`):** Itens que passam na validação técnica (JSON válido, campos obrigatórios e `img` existente) seguem para `build_ready/`; casos inconsistentes vão para `quarentena/` para ajuste.
-4. **Empacotamento:** Os arquivos de `build_ready/` alimentam a compilação dos compêndios (`classe-extras`, `magias-extras`, `poderes-extras`, `raca-extras`, `equipamentos-extras`, `itens-magicos-extras`, `parceiros-extras`, etc.) no módulo[cite: 4].
+
+1. **Extração Bruta (`Data_Extract/extrator_bruto.py`):** Lê o PDF uma única vez e grava em `database/bruto/`.
+2. **Segmentação (`Data_Extract/segmentador.py`):** Lê o arquivo em `database/bruto/` (sem reabrir o PDF) e grava as entradas prontas em `database/extraido/`.
+3. **Estruturação (`LLM_Structurer/structurer.py`):** Consome os arquivos de `database/extraido/` (manualmente via `--entrada` ou via `--secao <id>` lendo `pipeline_manifest.json`) e grava as saídas finais em `foundrymodule/` e `image_queue/`.
 
 ## Boas Práticas
-* Não misturar rascunhos ou arquivos não validados dentro da pasta final de compilação do módulo[cite: 2, 4].
-* Manter o `status.json` atualizado para evitar reprocessamento desnecessário na RTX 3050 (4 GB VRAM).
-* Conferir sempre o caminho relativo de `img` antes de considerar um item pronto para o Foundry VTT.
+
+- Não misturar arquivos `extraido_*.jsonl` na raiz de `database/`; manter sempre separados em `database/bruto/` e `database/extraido/`.
+- Atualizar os caminhos e status em `pipeline_manifest.json` ao adicionar novas seções ou concluir etapas.

@@ -7,7 +7,7 @@ Módulo responsável pela **Fase B** do pipeline **Project T20 Automatized Token
 ## Diretrizes da Arquitetura Atual
 
 ```text
-database/extraido_*.jsonl
+database/extraido/extraido_*.jsonl
         │
         ├──► templates_e_regras/regras/**/*.md      (Regras modulares por caso/subpasta)
         ├──► templates_e_regras/templates/**/*.json (Estruturas base do Foundry VTT)
@@ -56,30 +56,39 @@ database/extraido_*.jsonl
 
 A partir da raiz do projeto (`Project_T20_Altomatized_Token`), execute:
 
-**1. Padrão (`JournalEntry` para regras e tabelas):**
-```bash
-python .\LLM_Structurer\structurer.py --entrada .\database\extraido_regras.jsonl
+**1. Pelo manifesto central (`pipeline_manifest.json` — recomendado):**
+```powershell
+python .\LLM_Structurer\structurer.py --secao objetivos_heroicos
+python .\LLM_Structurer\structurer.py --secao papeis_no_grupo
 ```
 
-**2. Caso específico com template, pack e chaves direcionadas:**
-```bash
-python .\LLM_Structurer\structurer.py --entrada .\database\extraido_artefatos.jsonl --caso artefato --tipo-padrao equipamento --subtipo acessorio --pack itens-magicos-extras
+**2. Padrão manual (`JournalEntry` para regras e tabelas):**
+```powershell
+python .\LLM_Structurer\structurer.py --entrada .\database\extraido\extraido_combate_avancado.jsonl
 ```
 
-**3. Execução fatiada (lotes pequenos para validação ou economia de tempo):**
-```bash
-python .\LLM_Structurer\structurer.py --entrada .\database\extraido_magias.jsonl --caso magias-extras/arcanas --tipo-padrao magia --pack magias-extras --inicio 0 --limite 10
+**3. Caso específico com template, pack e chaves direcionadas:**
+```powershell
+python .\LLM_Structurer\structurer.py --entrada .\database\extraido\extraido_artefatos.jsonl --caso artefato --tipo-padrao equipamento --subtipo acessorio --pack itens-magicos-extras
+```
+
+**4. Execução fatiada (lotes pequenos para validação ou economia de tempo):**
+```powershell
+python .\LLM_Structurer\structurer.py --entrada .\database\extraido\extraido_magias.jsonl --caso magias-extras/arcanas --tipo-padrao magia --pack magias-extras --inicio 0 --limite 10
 ```
 
 ### Argumentos Disponíveis
 
 | Flag | Obrigatório | Padrão | Descrição |
 | :--- | :---: | :--- | :--- |
-| `--entrada` | Sim | — | Caminho para o arquivo `.jsonl` gerado na etapa de extração. |
+| `--entrada` | Condicional* | `None` | Caminho para o arquivo `.jsonl` gerado na etapa de extração (*obrigatório se `--secao` não for informado). |
+| `--secao` | Condicional* | `None` | ID de uma seção em `pipeline_manifest.json` (carrega entrada, caso, tipo, pack, `pasta_mundo` e saídas automaticamente). |
+| `--manifesto` | Não | `pipeline_manifest.json` | Caminho alternativo para o arquivo de manifesto central. |
 | `--caso` | Não | `JournalEntry` | Nome ou subcaminho da pasta em `templates_e_regras/regras/` usado para carregar as regras `.md` específicas. |
-| `--tipo-padrao` | Não | `JournalEntry` | Tipo de documento padrão no Foundry VTT (`JournalEntry`, `equipamento`, `consumivel`, `arma`, `poder`, `magia`, `classe`, `race`, `npc`). |
-| `--pack` | Não | `regras-efeitos-extras` | Compêndio (`pack`) padrão sugerido no módulo. |
+| `--tipo-padrao` | Não | `JournalEntry` | Tipo determinístico no Foundry VTT (`JournalEntry`, `equipamento`, `consumivel`, `arma`, `poder`, `magia`, `classe`, `race`, `npc`). Use `auto` para delegar à IA. |
+| `--pack` | Não | `regras-efeitos-extras` | Compêndio (`pack`) determinístico registrado em `flags`. Use `auto` para delegar à IA (validado contra `module.json`). |
 | `--subtipo` | Não | `""` | Subtipo usado na seleção do template base (ex.: `acessorio`, `alchemy`, `geral`, `combate`). |
+| `--pasta-mundo` | Não | `""` | Pasta de categoria no Mundo do Foundry gravada em `flags.t20-automatized.pasta_mundo` para a macro de importação. |
 | `--chaves` | Não | `None` | Lista separada por vírgula de caminhos a preencher via IA no documento (ex.: `system.tipo,system.espacos,system.preco`). |
 | `--pasta-icones` | Não | `modules/t20-extras/img/Icones` | Prefixo de diretório referenciado no campo `img` dos itens/atores gerados. |
 | `--pasta-templates` | Não | `templates_e_regras/templates` | Diretório raiz onde ficam os templates JSON de referência. |

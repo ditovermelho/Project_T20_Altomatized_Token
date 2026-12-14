@@ -1,12 +1,16 @@
 # Python
 venv*
+__pycache__/
+*.py[cod]
 # Node
 node_modules*
 
 # Project
 foundrymodule*
 image_queue*
-database*
+database/extraido*
+database/bruto*
 
 # Data
 Data_Extract/data/*
+assets/img/*

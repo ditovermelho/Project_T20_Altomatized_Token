@@ -13,13 +13,15 @@ OLLAMA_OPTIONS = {
 # Diretórios padrão
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATABASE_DIR = ROOT_DIR / "database"
+EXTRACTED_DIR = DATABASE_DIR / "extraido"
 OUTPUT_FOUNDRY_DIR = ROOT_DIR / "foundrymodule"
 IMAGE_QUEUE_DIR = ROOT_DIR / "image_queue"
 TEMPLATES_DIR = ROOT_DIR / "templates_e_regras"
 TEMPLATES_PACKS_DIR = TEMPLATES_DIR / "templates"
 REGRAS_DIR = TEMPLATES_DIR / "regras"
 RESUMO_TEMPLATES_PATH = TEMPLATES_DIR / "resumo_templates.json"
-MODULE_JSON_PATH = ROOT_DIR / "module.json"
+MODULE_JSON_PATH = TEMPLATES_DIR / "module.json"
+MANIFEST_PATH = ROOT_DIR / "pipeline_manifest.json"
 
 # Regras raiz e fallback padrão (JournalEntry)
 REGRA_BASE_PATH = REGRAS_DIR / "_base.md"

@@ -13,9 +13,11 @@ from config import (
     DEFAULT_MODEL,
     DEFAULT_PACK,
     IMAGE_QUEUE_DIR,
+    MANIFEST_PATH,
     OLLAMA_BASE_URL,
     OUTPUT_FOUNDRY_DIR,
     REGRAS_DIR,
+    ROOT_DIR,
     TEMPLATES_PACKS_DIR,
 )
 from item_handlers import (
@@ -79,29 +81,6 @@ Responda EXCLUSIVAMENTE com um objeto JSON válido contendo estas chaves:
 """
 
 
-def _extrair_json_seguro(conteudo: str) -> dict[str, Any]:
-    """Extrai um objeto JSON mesmo que o modelo inclua ruído antes ou depois das chaves."""
-    texto = conteudo.strip()
-    if not texto:
-        raise ValueError("Resposta vazia retornada pelo modelo.")
-    try:
-        parsed = json.loads(texto)
-        if isinstance(parsed, dict):
-            return parsed
-    except json.JSONDecodeError:
-        pass
-
-    inicio = texto.find("{")
-    fim = texto.rfind("}")
-    if inicio != -1 and fim != -1 and fim > inicio:
-        candidato = texto[inicio : fim + 1]
-        parsed = json.loads(candidato)
-        if isinstance(parsed, dict):
-            return parsed
-
-    raise ValueError("Não foi possível extrair um objeto JSON válido da resposta da IA.")
-
-
 def gerar_com_retry(
     cliente: OllamaClient,
     system_prompt: str,
@@ -120,8 +99,6 @@ def gerar_com_retry(
             )
             if isinstance(resultado, dict):
                 return resultado
-            if isinstance(resultado, str):
-                return _extrair_json_seguro(resultado)
             raise ValueError("Formato inesperado retornado pelo cliente Ollama.")
         except Exception as exc:
             ultimo_erro = exc
@@ -133,12 +110,15 @@ def gerar_com_retry(
 
 def salvar_saidas(
     out_foundry: Path,
-    out_fila_img: Path,
+    out_fila_img: Path | None,
     itens_foundry: list[dict[str, Any]],
     fila_imagens: list[dict[str, Any]],
 ) -> None:
+    out_foundry.parent.mkdir(parents=True, exist_ok=True)
     out_foundry.write_text(json.dumps(itens_foundry, ensure_ascii=False, indent=2), encoding="utf-8")
-    out_fila_img.write_text(json.dumps(fila_imagens, ensure_ascii=False, indent=2), encoding="utf-8")
+    if out_fila_img is not None and fila_imagens:
+        out_fila_img.parent.mkdir(parents=True, exist_ok=True)
+        out_fila_img.write_text(json.dumps(fila_imagens, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def _chave_ordenacao_fatia(caminho: Path, stem_limpo: str) -> tuple[int, int, str]:
@@ -220,6 +200,21 @@ def _parsear_chaves(chaves_raw: str | None) -> list[str]:
     return [c.strip() for c in chaves_raw.split(",") if c.strip()]
 
 
+def carregar_alvos_manifesto(secao_id: str, manifest_path: Path = MANIFEST_PATH) -> tuple[str, list[dict[str, Any]]]:
+    """Carrega a lista de alvos de estruturação para uma seção do pipeline_manifest.json."""
+    if not manifest_path.exists():
+        raise FileNotFoundError(f"Manifesto não encontrado em: {manifest_path}")
+    dados = json.loads(manifest_path.read_text(encoding="utf-8"))
+    pasta_icones = str(dados.get("pasta_icones_foundry", DEFAULT_ICONS_PATH)).rstrip("/")
+    for sec in dados.get("secoes", []):
+        if str(sec.get("id", "")).strip() == secao_id.strip():
+            alvos = sec.get("estruturacao", [])
+            if not isinstance(alvos, list) or not alvos:
+                raise ValueError(f"Seção '{secao_id}' não possui alvos em 'estruturacao'.")
+            return pasta_icones, alvos
+    raise ValueError(f"Seção '{secao_id}' não encontrada em {manifest_path}.")
+
+
 def processar_lote(
     arquivo_entrada: Path,
     model: str = DEFAULT_MODEL,
@@ -234,7 +229,10 @@ def processar_lote(
     chaves: str | None = None,
     inicio: int = 0,
     limite: int | None = None,
-) -> tuple[Path, Path]:
+    pasta_mundo: str = "",
+    out_foundry_override: Path | None = None,
+    out_fila_override: Path | None = None,
+) -> tuple[Path, Path | None]:
     registros_todos = carregar_jsonl(arquivo_entrada)
     if not registros_todos:
         raise ValueError(f"Nenhum registro encontrado em {arquivo_entrada}")
@@ -249,6 +247,7 @@ def processar_lote(
 
     chaves_cli = _parsear_chaves(chaves)
     packs_nomes = [str(p["name"]) for p in carregar_packs_do_modulo()]
+    packs_validos = set(packs_nomes)
     indice_templates = indexar_templates(pasta_templates)
     regras_caso = carregar_regras_caso(caso=caso, regras_dir=pasta_regras)
     system_prompt = construir_system_prompt(
@@ -262,8 +261,15 @@ def processar_lote(
     stem_limpo = arquivo_entrada.stem.replace("extraido_", "")
     fatiado = inicio > 0 or limite is not None
     sufixo_fatia = f"_{inicio}_{inicio + len(registros) - 1}" if fatiado else ""
-    out_foundry = OUTPUT_FOUNDRY_DIR / f"foundry_{stem_limpo}{sufixo_fatia}.json"
-    out_fila_img = IMAGE_QUEUE_DIR / f"fila_imagens_{stem_limpo}{sufixo_fatia}.json"
+    if out_foundry_override is not None and not fatiado:
+        out_foundry = out_foundry_override
+    else:
+        out_foundry = OUTPUT_FOUNDRY_DIR / f"foundry_{stem_limpo}{sufixo_fatia}.json"
+
+    if out_fila_override is not None and not fatiado:
+        out_fila_img: Path | None = out_fila_override
+    else:
+        out_fila_img = IMAGE_QUEUE_DIR / f"fila_imagens_{stem_limpo}{sufixo_fatia}.json"
 
     cliente = OllamaClient(base_url=base_url, model=model)
     itens_foundry: list[dict[str, Any]] = []
@@ -308,6 +314,8 @@ def processar_lote(
                 pack_padrao=pack_padrao,
                 subtipo_caso=subtipo_caso,
                 chaves_cli=chaves_cli,
+                packs_validos=packs_validos,
+                pasta_mundo=pasta_mundo,
             )
 
             itens_foundry.append(doc_foundry)
@@ -336,21 +344,29 @@ def processar_lote(
             ordem_nomes=ordem_nomes,
         )
 
-    return out_foundry, out_fila_img
+    return out_foundry, (out_fila_img if fila_imagens else None)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Estruturação T20 para Foundry VTT via Ollama.")
-    parser.add_argument("--entrada", type=Path, required=True, help="Caminho para o arquivo .jsonl de entrada")
+    parser.add_argument("--entrada", type=Path, default=None, help="Caminho para o arquivo .jsonl de entrada")
+    parser.add_argument("--secao", type=str, default=None, help="ID de seção em pipeline_manifest.json (alternativa a --entrada)")
+    parser.add_argument("--manifesto", type=Path, default=MANIFEST_PATH, help="Caminho para pipeline_manifest.json")
     parser.add_argument("--caso", type=str, default=DEFAULT_CASE, help="Caso/pasta de regras (padrão: JournalEntry)")
     parser.add_argument(
         "--tipo-padrao",
         type=str,
         default=DEFAULT_FOUNDRY_TYPE,
-        help="Tipo padrão no Foundry VTT (padrão: JournalEntry)",
+        help="Tipo padrão no Foundry VTT (padrão: JournalEntry; use 'auto' para delegar à IA)",
     )
-    parser.add_argument("--pack", type=str, default=DEFAULT_PACK, help="Pack padrão do módulo (padrão: regras-efeitos-extras)")
+    parser.add_argument(
+        "--pack",
+        type=str,
+        default=DEFAULT_PACK,
+        help="Pack padrão do módulo (padrão: regras-efeitos-extras; use 'auto' para delegar à IA)",
+    )
     parser.add_argument("--subtipo", type=str, default="", help="Subtipo do template (ex.: acessorio, alchemy, geral)")
+    parser.add_argument("--pasta-mundo", type=str, default="", help="Pasta de categoria no Mundo do Foundry (gravada em flags)")
     parser.add_argument("--chaves", type=str, default=None, help="Chaves separadas por vírgula a aplicar no documento")
     parser.add_argument("--pasta-icones", type=str, default=DEFAULT_ICONS_PATH, help="Caminho base dos ícones no módulo")
     parser.add_argument("--pasta-templates", type=Path, default=TEMPLATES_PACKS_DIR, help="Diretório dos templates")
@@ -360,6 +376,39 @@ def main() -> None:
     parser.add_argument("--model", type=str, default=DEFAULT_MODEL, help="Modelo Ollama")
     parser.add_argument("--url", type=str, default=OLLAMA_BASE_URL, help="Endpoint do Ollama")
     args = parser.parse_args()
+
+    if not args.secao and args.entrada is None:
+        parser.error("Informe --entrada <arquivo.jsonl> ou --secao <id_no_manifesto>.")
+
+    if args.secao:
+        pasta_icones_man, alvos = carregar_alvos_manifesto(args.secao, args.manifesto)
+        for alvo in alvos:
+            entrada_path = ROOT_DIR / alvo["entrada"]
+            out_foundry_path = ROOT_DIR / alvo["saida_foundry"] if alvo.get("saida_foundry") else None
+            out_fila_path = ROOT_DIR / alvo["fila_imagens"] if alvo.get("fila_imagens") else None
+            print(f"\n=== Manifesto [{args.secao}] -> {entrada_path.name} ({alvo.get('tipo_padrao', DEFAULT_FOUNDRY_TYPE)}) ===")
+            out_foundry, out_fila = processar_lote(
+                arquivo_entrada=entrada_path,
+                model=args.model,
+                base_url=args.url,
+                pasta_icones_foundry=pasta_icones_man,
+                pasta_templates=args.pasta_templates,
+                pasta_regras=args.pasta_regras,
+                caso=str(alvo.get("caso", DEFAULT_CASE)),
+                tipo_padrao=str(alvo.get("tipo_padrao", DEFAULT_FOUNDRY_TYPE)),
+                pack_padrao=str(alvo.get("pack", DEFAULT_PACK)),
+                subtipo_caso=str(alvo.get("subtipo", "")),
+                chaves=args.chaves,
+                inicio=args.inicio,
+                limite=args.limite,
+                pasta_mundo=str(alvo.get("pasta_mundo", "")),
+                out_foundry_override=out_foundry_path,
+                out_fila_override=out_fila_path,
+            )
+            print(f"Foundry JSON: {out_foundry}")
+            print(f"Fila de Imagens: {out_fila if out_fila else 'Nenhuma (JournalEntry)'}")
+        print("\nConcluído! VRAM liberada (keep_alive=0).")
+        return
 
     out_foundry, out_fila = processar_lote(
         arquivo_entrada=args.entrada,
@@ -375,10 +424,11 @@ def main() -> None:
         chaves=args.chaves,
         inicio=args.inicio,
         limite=args.limite,
+        pasta_mundo=args.pasta_mundo,
     )
     print("\nConcluído! VRAM liberada (keep_alive=0).")
     print(f"Foundry JSON: {out_foundry}")
-    print(f"Fila de Imagens: {out_fila}")
+    print(f"Fila de Imagens: {out_fila if out_fila else 'Nenhuma (JournalEntry)'}")
 
 
 if __name__ == "__main__":
