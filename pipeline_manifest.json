@@ -37,7 +37,7 @@
           "entrada": "database/extraido/extraido_tipos_de_objetivos_heroicos.jsonl",
           "caso": "poderes-extras",
           "tipo_padrao": "poder",
-          "subtipo": "geral",
+          "subtipo": "Objetivos Heroicos",
           "pack": "poderes-extras",
           "pasta_mundo": "Poderes / Tipos de Objetivos",
           "saida_foundry": "foundrymodule/foundry_tipos_de_objetivos_heroicos.json",
@@ -48,7 +48,7 @@
         "extracao": "concluido",
         "segmentacao": "concluido",
         "estruturacao": "concluido",
-        "validacao": "pendente",
+        "validacao": "concluido",
         "assets": "pendente",
         "importacao": "pendente"
       }
@@ -86,7 +86,7 @@
           "entrada": "database/extraido/extraido_papeis_no_grupo.jsonl",
           "caso": "poderes-extras",
           "tipo_padrao": "poder",
-          "subtipo": "geral",
+          "subtipo": "Papéis no Grupo",
           "pack": "poderes-extras",
           "pasta_mundo": "Poderes / Papéis no Grupo",
           "saida_foundry": "foundrymodule/foundry_papeis_no_grupo.json",
@@ -136,7 +136,7 @@
         "extracao": "concluido",
         "segmentacao": "concluido",
         "estruturacao": "concluido",
-        "validacao": "pendente",
+        "validacao": "concluido",
         "assets": "nao_aplicavel",
         "importacao": "pendente"
       }

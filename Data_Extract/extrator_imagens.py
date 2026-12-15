@@ -2,6 +2,8 @@ import argparse
 import hashlib
 import io
 import json
+import re
+import unicodedata
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -12,7 +14,22 @@ from PIL import Image
 BASE_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BASE_DIR.parent
 DEFAULT_PDF = BASE_DIR / "data" / "T20-Herois-de-Arton-v1-1.pdf"
-DEFAULT_IMG_DIR = PROJECT_ROOT / "assets" / "img"
+DEFAULT_IMG_ROOT = PROJECT_ROOT / "assets" / "img" / "t20"
+
+
+def _slug_livro(texto: str) -> str:
+    norm = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode("ascii")
+    slug = re.sub(r"[^a-zA-Z0-9]+", "_", norm.lower()).strip("_")
+    if slug.startswith("t20_"):
+        slug = slug[4:]
+    return slug or "livro"
+
+
+def resolver_diretorio_saida(out_dir: Path | None, pdf_path: Path, livro: str | None = None) -> Path:
+    if out_dir is not None:
+        return out_dir
+    nome_base = livro.strip() if (livro and livro.strip()) else pdf_path.stem
+    return DEFAULT_IMG_ROOT / _slug_livro(nome_base)
 
 
 def _contar_repeticoes_xref(doc: fitz.Document, idx_ini: int, idx_fim: int) -> Counter[int]:
@@ -128,7 +145,8 @@ def _eh_par_pagina_dupla(esq: dict[str, Any], dir_: dict[str, Any]) -> bool:
 
 def extrair_imagens_pdf(
     pdf_path: Path,
-    out_dir: Path = DEFAULT_IMG_DIR,
+    out_dir: Path | None = None,
+    livro: str | None = None,
     inicio: int | None = None,
     fim: int | None = None,
     offset: int = 0,
@@ -139,6 +157,7 @@ def extrair_imagens_pdf(
     salvar_indice: bool = True,
     juntar_paginas_duplas: bool = True,
 ) -> dict[str, Any]:
+    out_dir = resolver_diretorio_saida(out_dir, pdf_path, livro)
     doc = fitz.open(str(pdf_path))
     total_paginas = len(doc)
 
@@ -319,10 +338,21 @@ def extrair_imagens_pdf(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Extrai imagens incorporadas de um PDF (do começo ao fim ou por intervalo) para assets/img/"
+        description="Extrai imagens incorporadas de um PDF (do começo ao fim ou por intervalo) para assets/img/<livro>/"
     )
     parser.add_argument("--pdf", type=Path, default=DEFAULT_PDF, help="Caminho para o PDF de origem")
-    parser.add_argument("--out-dir", type=Path, default=DEFAULT_IMG_DIR, help="Diretório de saída das imagens (padrão: assets/img)")
+    parser.add_argument(
+        "--livro",
+        type=str,
+        default=None,
+        help="Nome do livro para a subpasta em assets/img/<livro>/ (padrão: nome do arquivo PDF)",
+    )
+    parser.add_argument(
+        "--out-dir",
+        type=Path,
+        default=None,
+        help="Diretório explícito opcional (sobrescreve assets/img/<livro>/)",
+    )
     parser.add_argument("--inicio", type=int, default=None, help="Página inicial opcional (leitor); omitido = página 1")
     parser.add_argument("--fim", type=int, default=None, help="Página final opcional (leitor); omitido = última página")
     parser.add_argument("--offset", type=int, default=0, help="Deslocamento entre numeração do leitor e página física do PDF")
@@ -346,6 +376,7 @@ def main() -> None:
     resumo = extrair_imagens_pdf(
         pdf_path=args.pdf,
         out_dir=args.out_dir,
+        livro=args.livro,
         inicio=args.inicio,
         fim=args.fim,
         offset=args.offset,

@@ -1,4 +1,5 @@
 import copy
+import html as html_lib
 import json
 import re
 from pathlib import Path
@@ -16,6 +17,18 @@ from config import (
 )
 
 TIPOS_ATOR_FOUNDRY = {"npc", "simple", "character", "vehicle"}
+TIPOS_PODER_T20 = {
+    "geral",
+    "combate",
+    "destino",
+    "magia",
+    "tormenta",
+    "concedido",
+    "classe",
+    "raca",
+    "origem",
+    "distincao",
+}
 
 
 def _ler_texto_seguro(caminho: Path) -> str:
@@ -272,10 +285,93 @@ def _formatar_resumo_legivel(resumo_raw: Any) -> str:
     return texto
 
 
+SUBROTULOS_HTML_PATTERN = (
+    r"Benef[íi]cio|Penalidade|Conclus[ãa]o|Itens?|Efeito|"
+    r"Pr[ée]-requisitos?|Requisitos?|Uso|Restri[çc][ãa]o|Poderes|Per[íi]cias|Especial|Custo"
+)
+
+
+def _formatar_subrotulos_html(conteudo_html: str) -> str:
+    """
+    Garante que sub-rótulos estruturais (ex.: Benefício:, Penalidade:, Conclusão:, Itens:)
+    fiquem em parágrafos <p> próprios com o rótulo em <strong>Rótulo</strong>:.
+    """
+    html = conteudo_html
+    # 1. Remove <strong> redundante ao redor do rótulo para normalizar antes de formatar
+    html = re.sub(
+        rf"<strong>\s*({SUBROTULOS_HTML_PATTERN})\s*:?\s*</strong>\s*:?",
+        r"\1:",
+        html,
+        flags=re.IGNORECASE,
+    )
+    # 2. Se um sub-rótulo aparecer no meio de um parágrafo (após pontuação/espaço), abre novo <p>
+    html = re.sub(
+        rf"(?<=[.!?])\s+(?=(?:{SUBROTULOS_HTML_PATTERN})\s*[:.])",
+        "</p><p>",
+        html,
+        flags=re.IGNORECASE,
+    )
+    # 3. Aplica <strong>Rótulo</strong>: no início de cada parágrafo <p>
+    html = re.sub(
+        rf"(<p>\s*)({SUBROTULOS_HTML_PATTERN})\s*[:.]\s*",
+        r"\1<strong>\2</strong>: ",
+        html,
+        flags=re.IGNORECASE,
+    )
+    return html
+
+
+def _texto_limpo_para_html(texto_limpo: str) -> str:
+    """
+    Converte texto_limpo em HTML limpo, balanceado e 100% fiel ao texto extraído,
+    evitando que modelos pequenos (qwen2.5:3b) omitam parágrafos ou quebrem tags.
+    """
+    texto = str(texto_limpo or "").strip()
+    if not texto:
+        return ""
+
+    blocos = [b.strip() for b in re.split(r"\n\n+", texto) if b.strip()]
+    partes_html: list[str] = []
+    lista_itens: list[str] = []
+
+    def _descarregar_lista() -> None:
+        if lista_itens:
+            itens_li = "".join(f"<li>{item}</li>" for item in lista_itens)
+            partes_html.append(f"<ul>{itens_li}</ul>")
+            lista_itens.clear()
+
+    for bloco in blocos:
+        if bloco.startswith("## "):
+            _descarregar_lista()
+            titulo = html_lib.escape(bloco[3:].strip())
+            partes_html.append(f"<h2>{titulo}</h2>")
+            continue
+
+        if bloco.startswith("•"):
+            linhas_bullet = [ln.strip() for ln in bloco.splitlines() if ln.strip()]
+            for ln in linhas_bullet:
+                item_txt = ln.lstrip("•").strip()
+                if item_txt:
+                    lista_itens.append(html_lib.escape(item_txt))
+            continue
+
+        _descarregar_lista()
+        par = html_lib.escape(re.sub(r"\s+", " ", bloco).strip())
+        partes_html.append(f"<p>{par}</p>")
+
+    _descarregar_lista()
+    return _formatar_subrotulos_html("\n".join(partes_html))
+
+
 def _preencher_descricao_item(doc: dict[str, Any], entrada: dict[str, Any], ia: dict[str, Any]) -> None:
     system = doc.setdefault("system", {})
     desc = system.setdefault("description", {})
-    desc["value"] = ia.get("descricao_html", f"<p>{entrada.get('texto_limpo', '')}</p>")
+    texto_original = str(entrada.get("texto_limpo", "")).strip()
+    if texto_original:
+        desc["value"] = _texto_limpo_para_html(texto_original)
+    else:
+        html_raw = str(ia.get("descricao_html", ""))
+        desc["value"] = _formatar_subrotulos_html(html_raw)
     desc["chat"] = _formatar_resumo_legivel(ia.get("resumo_mecanico", ""))
     desc.setdefault("unidentified", "")
     if entrada.get("source_sugerido"):
@@ -300,6 +396,22 @@ def _anexar_html_tabelas(conteudo_html: str, tabelas: Any) -> str:
     return f"{base}\n{extra}".strip() if base else extra
 
 
+def _converter_marcadores_h2(conteudo_html: str) -> str:
+    """Converte linhas/parágrafos marcados com '## Subtítulo' em <h2>Subtítulo</h2>."""
+    html = re.sub(
+        r"<p>\s*##\s+([^<]+?)\s*</p>",
+        r"<h2>\1</h2>",
+        conteudo_html,
+        flags=re.IGNORECASE,
+    )
+    html = re.sub(
+        r"(?m)^##\s+([^\n<]+?)\s*$",
+        r"<h2>\1</h2>",
+        html,
+    )
+    return html
+
+
 def handle_journal_entry(
     doc: dict[str, Any],
     entrada: dict[str, Any],
@@ -311,8 +423,13 @@ def handle_journal_entry(
     doc["type"] = "JournalEntry"
     doc["name"] = normalizar_nome_registro(entrada.get("nome", doc.get("name", "")))
     tabelas = entrada.get("tabelas", []) if isinstance(entrada.get("tabelas"), list) else []
-    conteudo_html = ia.get("descricao_html", f"<p>{entrada.get('texto_limpo', '')}</p>")
-    conteudo_html = _anexar_html_tabelas(str(conteudo_html), tabelas)
+    texto_original = str(entrada.get("texto_limpo", "")).strip()
+    if texto_original:
+        conteudo_html = _texto_limpo_para_html(texto_original)
+    else:
+        conteudo_html = _converter_marcadores_h2(str(ia.get("descricao_html", "")))
+        conteudo_html = _formatar_subrotulos_html(conteudo_html)
+    conteudo_html = _anexar_html_tabelas(conteudo_html, tabelas)
     paginas = doc.get("pages")
     if isinstance(paginas, list) and paginas and isinstance(paginas[0], dict):
         paginas[0]["name"] = doc["name"]
@@ -413,8 +530,9 @@ def handle_poder(
     doc["type"] = "poder"
     _montar_item_padrao(doc, entrada, ia, icone_relativo, pack_valido, limpar_effects=True)
     system = doc.setdefault("system", {})
-    system.setdefault("tipo", "geral")
-    system.setdefault("subtipo", "")
+    system["tipo"] = system.get("tipo") or "geral"
+    # Limpa subtipo herdado de templates de exemplo (ex.: "Capangas")
+    system["subtipo"] = ""
     return doc
 
 
@@ -454,7 +572,8 @@ def handle_ator(
     system = doc.setdefault("system", {})
     detalhes = system.setdefault("detalhes", {})
     bio = detalhes.setdefault("biography", {})
-    bio["value"] = ia.get("descricao_html", f"<p>{entrada.get('texto_limpo', '')}</p>")
+    texto_original = str(entrada.get("texto_limpo", "")).strip()
+    bio["value"] = _texto_limpo_para_html(texto_original) if texto_original else ""
     doc.setdefault("flags", {})["t20-automatized"] = {
         "resumo_mecanico": _formatar_resumo_legivel(ia.get("resumo_mecanico", "")),
         "efeitos_sugeridos": sanear_efeitos_sugeridos(ia.get("efeitos_sugeridos", [])),
@@ -518,6 +637,16 @@ def montar_documento_foundry(
 
     handler = HANDLERS_POR_TIPO.get(tipo_escolhido.lower(), handle_journal_entry)
     doc = handler(doc, entrada, ia, icone_relativo, pack_valido)
+
+    if tipo_escolhido.lower() == "poder" and subtipo_caso and subtipo_caso.strip():
+        sub_limpo = subtipo_caso.strip()
+        system_poder = doc.setdefault("system", {})
+        if sub_limpo.lower() in TIPOS_PODER_T20:
+            system_poder["tipo"] = sub_limpo.lower()
+            system_poder["subtipo"] = ""
+        else:
+            system_poder["tipo"] = "geral"
+            system_poder["subtipo"] = sub_limpo
 
     flags_mod = doc.setdefault("flags", {}).setdefault("t20-automatized", {})
     if pasta_mundo:

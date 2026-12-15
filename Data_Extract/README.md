@@ -41,8 +41,9 @@ O fluxo foi dividido em duas etapas independentes para evitar reabrir o PDF a ca
 
 | Parâmetro | Tipo | Padrão | Descrição |
 | :--- | :--- | :--- | :--- |
-| `--inicio` | `int` | Obrigatório | Página inicial conforme a numeração do leitor |
-| `--fim` | `int` | Obrigatório | Página final conforme a numeração do leitor |
+| `--secao` | `str` | `None` | ID de seção em `pipeline_manifest.json` (carrega parâmetros e atualiza `status.extracao`) |
+| `--inicio` | `int` | Condicional* | Página inicial conforme a numeração do leitor (*obrigatório sem `--secao`) |
+| `--fim` | `int` | Condicional* | Página final conforme a numeração do leitor (*obrigatório sem `--secao`) |
 | `--offset` | `int` | `0` | Deslocamento entre a numeração do leitor e a página física do PDF |
 | `--categoria` | `str` | `""` | Categoria gravada nos registros e usada em `bruto_<categoria>.jsonl` |
 | `--livro` | `str` | `"Herois de Arton"` | Rótulo de origem usado em `source_sugerido` |
@@ -54,8 +55,9 @@ O fluxo foi dividido em duas etapas independentes para evitar reabrir o PDF a ca
 
 | Parâmetro | Tipo | Padrão | Descrição |
 | :--- | :--- | :--- | :--- |
-| `--bruto` | `Path` | Obrigatório | Caminho para o arquivo `.jsonl` em `database/bruto/` |
-| `--modo` | `itens` \| `titulos` \| `blocos` | Obrigatório | Estratégia genérica de segmentação aplicada ao bruto |
+| `--secao` | `str` | `None` | ID de seção em `pipeline_manifest.json` (carrega parâmetros e atualiza `status.segmentacao`) |
+| `--bruto` | `Path` | Condicional* | Caminho para o arquivo `.jsonl` em `database/bruto/` (*obrigatório sem `--secao`) |
+| `--modo` | `itens` \| `titulos` \| `blocos` | Condicional* | Estratégia genérica de segmentação aplicada ao bruto (*obrigatório sem `--secao`) |
 | `--separar-regras` | `flag` | `False` | No modo `blocos`, separa introdução/regras iniciais e quadros de destaque em `*_regras.jsonl` |
 | `--inicio-itens` | `str` | `None` | No modo `blocos` com `--separar-regras`, marca o primeiro título de item estruturado (tudo antes vai para regras) |
 | `--primeiro` | `str` | `None` | Primeiro título do intervalo a manter na saída |
@@ -108,10 +110,15 @@ python .\data_extract\segmentador.py `
   --saida-regras .\database\extraido_objetivos_heroicos_regras.jsonl
 
 # Papéis no Grupo: separa regras introdutórias e gera os 9 papéis
-python .\data_extract\segmentador.py `
-  --bruto .\database\bruto\bruto_papeis_no_grupo.jsonl `
-  --modo blocos `
-  --separar-regras `
-  --out .\database\extraido_papeis_no_grupo.jsonl `
-  --saida-regras .\database\extraido_papeis_no_grupo_regras.jsonl
+python .\Data_Extract\segmentador.py --secao papeis_no_grupo
+```
+
+### 3. Extração de Imagens do PDF (`extrator_imagens.py`)
+
+```powershell
+# Extrair imagens do PDF inteiro para assets/img/t20/<livro>/ (une páginas duplas e filtra em branco/repetidas)
+python .\Data_Extract\extrator_imagens.py --offset 2 --livro "Herois de Arton"
+
+# Extrair apenas de um intervalo de páginas (amostra rápida)
+python .\Data_Extract\extrator_imagens.py --inicio 292 --fim 295 --offset 2
 ```

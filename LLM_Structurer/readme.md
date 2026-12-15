@@ -20,8 +20,12 @@ database/extraido/extraido_*.jsonl
 ```
 
 ### Princípios Estruturais
-- **Orientação a Dados e Templates (`templates_e_regras/`):** A lógica de cada categoria foi removida do código Python e migrada para arquivos `.md` de instrução (`_base.md`, `_padrao.md` e regras específicas por pack/subpasta) combinados aos templates JSON do módulo.
-- **Fallback Padrão em `JournalEntry`:** Quando `--caso` e `--tipo-padrao` não são informados, o pipeline estrutura o registro como documento textual (`JournalEntry`) no pack `regras-efeitos-extras`, sem gerar efeitos mecânicos automáticos (`efeitos_sugeridos: []`) e sem enfileirar geração de ícone.
+- **HTML 100% Determinístico em Python:** `descricao_html` (`<p>`, `<h2>`, `<ul><li>`, sub-rótulos em `<strong>...</strong>:` e `<table>`) é gerada diretamente em Python a partir de `texto_limpo`, garantindo fidelidade absoluta ao texto original sem risco de truncamento pelo `qwen2.5:3b`.
+- **Bypass Automático do Ollama para `JournalEntry`:** Quando `tipo_padrao` é `JournalEntry` (tanto via `--entrada` quanto via `--secao`), o `structurer.py` monta os documentos **100% em CPU** sem acionar o Ollama/GPU — ideal para regras e tabelas longas.
+- **Foco Semântico da LLM (`qwen2.5:3b`):** Para Itens, Poderes, Magias e Atores, o modelo local é usado exclusivamente para `resumo_mecanico`, `efeitos_sugeridos`, `descricao_visual` e eventuais `--chaves`.
+- **Orientação a Dados e Templates (`templates_e_regras/`):** A lógica de cada categoria fica em arquivos `.md` de instrução (`_base.md`, `_padrao.md` e regras específicas por pack/subpasta) combinados aos templates JSON do módulo.
+- **Manifesto Central (`--secao`):** Ao executar com `--secao <id>`, o `structurer.py` lê todos os alvos de `pipeline_manifest.json` e atualiza automaticamente `status.estruturacao = "concluido"`.
+- **Fallback Padrão em `JournalEntry` (CPU):** Quando `--caso` e `--tipo-padrao` não são informados, o pipeline estrutura o registro como documento textual (`JournalEntry`) no pack `regras-efeitos-extras` **diretamente em CPU (sem enviar ao Ollama)**, preservando `<table>` HTML, sem efeitos mecânicos automáticos (`efeitos_sugeridos: []`) e sem enfileirar geração de ícone.
 - **Saneamento e Preservação Numérica:**
   - `effects` de itens equipáveis/consumíveis/armas são limpos (`[]`) para evitar herança acidental de efeitos de templates de exemplo.
   - Resumos mecânicos (`system.description.chat`) são saneados para texto/HTML legível em português, impedindo JSON serializado dentro de campos descritivos.

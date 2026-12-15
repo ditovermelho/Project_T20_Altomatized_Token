@@ -8,6 +8,7 @@ BASE_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BASE_DIR.parent
 DEFAULT_PDF = BASE_DIR / "data" / "T20-Herois-de-Arton-v1-1.pdf"
 DEFAULT_BRUTO_DIR = PROJECT_ROOT / "database" / "bruto"
+DEFAULT_MANIFEST_PATH = PROJECT_ROOT / "pipeline_manifest.json"
 
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
@@ -68,23 +69,77 @@ def montar_registros_brutos(
     return registros_brutos
 
 
+def _carregar_secao_manifesto(secao_id: str, manifest_path: Path = DEFAULT_MANIFEST_PATH) -> tuple[dict[str, Any], dict[str, Any]]:
+    if not manifest_path.exists():
+        raise FileNotFoundError(f"Manifesto não encontrado em: {manifest_path}")
+    dados = json.loads(manifest_path.read_text(encoding="utf-8"))
+    for sec in dados.get("secoes", []):
+        if str(sec.get("id", "")).strip() == secao_id.strip():
+            return dados, sec
+    raise ValueError(f"Seção '{secao_id}' não encontrada em {manifest_path}.")
+
+
+def _atualizar_status_manifesto(manifest_path: Path, secao_id: str, etapa: str, valor: str) -> None:
+    if not manifest_path.exists():
+        return
+    dados = json.loads(manifest_path.read_text(encoding="utf-8"))
+    for sec in dados.get("secoes", []):
+        if str(sec.get("id", "")).strip() == secao_id.strip():
+            sec.setdefault("status", {})[etapa] = valor
+            manifest_path.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"Manifesto atualizado: [{secao_id}] status.{etapa} = '{valor}'")
+            return
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Etapa 1 (CPU): Extração bruta de páginas, quadros de destaque e tabelas para database/bruto/"
     )
-    parser.add_argument("--pdf", type=Path, default=DEFAULT_PDF, help="Caminho para o arquivo PDF de origem")
+    parser.add_argument("--secao", type=str, default=None, help="ID de seção em pipeline_manifest.json (alternativa a --inicio/--fim)")
+    parser.add_argument("--manifesto", type=Path, default=DEFAULT_MANIFEST_PATH, help="Caminho para pipeline_manifest.json")
+    parser.add_argument("--pdf", type=Path, default=None, help="Caminho para o arquivo PDF de origem")
     parser.add_argument("--out", type=Path, default=None, help="Caminho explícito opcional do .jsonl bruto")
-    parser.add_argument("--inicio", type=int, required=True, help="Página inicial conforme numeração do leitor")
-    parser.add_argument("--fim", type=int, required=True, help="Página final conforme numeração do leitor")
-    parser.add_argument("--offset", type=int, default=0, help="Incremento aplicado às páginas de leitura do PDF")
-    parser.add_argument("--categoria", type=str, default="", help="Categoria da seção extraída")
-    parser.add_argument("--livro", type=str, default="Herois de Arton", help="Nome do livro para source_sugerido")
+    parser.add_argument("--inicio", type=int, default=None, help="Página inicial conforme numeração do leitor")
+    parser.add_argument("--fim", type=int, default=None, help="Página final conforme numeração do leitor")
+    parser.add_argument("--offset", type=int, default=None, help="Incremento aplicado às páginas de leitura do PDF")
+    parser.add_argument("--categoria", type=str, default=None, help="Categoria da seção extraída")
+    parser.add_argument("--livro", type=str, default=None, help="Nome do livro para source_sugerido")
     parser.add_argument(
         "--ignorar-tabelas",
         action="store_true",
         help="Desativa a extração estruturada de tabelas (por padrão, tabelas são extraídas sem poluir o texto corrido)",
     )
     args = parser.parse_args()
+
+    if args.secao:
+        dados_man, sec = _carregar_secao_manifesto(args.secao, args.manifesto)
+        ext_cfg = sec.get("extracao", {})
+        if args.pdf is None and dados_man.get("pdf_padrao"):
+            args.pdf = PROJECT_ROOT / dados_man["pdf_padrao"]
+        if args.livro is None and dados_man.get("livro_padrao"):
+            args.livro = str(dados_man["livro_padrao"])
+        if args.inicio is None and ext_cfg.get("inicio") is not None:
+            args.inicio = int(ext_cfg["inicio"])
+        if args.fim is None and ext_cfg.get("fim") is not None:
+            args.fim = int(ext_cfg["fim"])
+        if args.offset is None and ext_cfg.get("offset") is not None:
+            args.offset = int(ext_cfg["offset"])
+        if args.categoria is None and ext_cfg.get("categoria") is not None:
+            args.categoria = str(ext_cfg["categoria"])
+        if args.out is None and ext_cfg.get("bruto"):
+            args.out = PROJECT_ROOT / ext_cfg["bruto"]
+
+    if args.pdf is None:
+        args.pdf = DEFAULT_PDF
+    if args.offset is None:
+        args.offset = 0
+    if args.categoria is None:
+        args.categoria = ""
+    if args.livro is None:
+        args.livro = "Herois de Arton"
+
+    if args.inicio is None or args.fim is None:
+        parser.error("Informe --secao <id> OU os argumentos --inicio e --fim.")
 
     if not args.pdf.exists():
         print(f"PDF não encontrado em: {args.pdf}")
@@ -122,6 +177,8 @@ def main() -> None:
     print(f"Quadros de destaque isolados: {len(destaques)}")
     print(f"Tabelas estruturadas extraídas: {len(tabelas_geral)}")
     print(f"Arquivo bruto gerado: {out_path}")
+    if args.secao:
+        _atualizar_status_manifesto(args.manifesto, args.secao, "extracao", "concluido")
 
 
 if __name__ == "__main__":

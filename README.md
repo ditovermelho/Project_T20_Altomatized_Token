@@ -19,24 +19,28 @@ O fluxo é dividido em estágios desacoplados para evitar reprocessamento desnec
      - `titulos`: seções encabeçadas por títulos ou nomes próprios de bloco (ex.: artefatos e regras temáticas).
      - `blocos`: agrupa títulos curtos com seus parágrafos e sub-rótulos (`Benefício`, `Penalidade`, `Conclusão`, etc.), com opção de separar regras introdutórias para `JournalEntry`.
 3. **Estruturação para o Foundry VTT (`LLM_Structurer/`):**
-   - `structurer.py` e `item_handlers.py` montam os documentos JSON tipados conforme `templates_e_regras/resumo_templates.json` e as regras modulares em `templates_e_regras/regras/*.md` (sem `learning_store.py`).
+   - `item_handlers.py` gera `descricao_html` **100% em Python** (preservando parágrafos, `<h2>`, listas, sub-rótulos em negrito e `<table>`, sem risco de truncamento).
+   - **Bypass automático em CPU para `JournalEntry`:** Regras e tabelas são montadas instantaneamente em Python sem acionar o Ollama/GPU.
+   - Para Itens, Poderes, Magias e Atores, `structurer.py` usa o `qwen2.5:3b` (Ollama, 4 GB VRAM) focado apenas em `resumo_mecanico`, `efeitos_sugeridos`, `descricao_visual` e `--chaves`, guiado por `templates_e_regras/regras/*.md`.
    - Mantém `efeitos_sugeridos` em `flags.t20-automatized` para revisão/aplicação humana no Foundry.
    - Gera os JSONs finais em `foundrymodule/` e alimenta o manifesto de ícones em `image_queue/fila_imagens_*.json` (`nome`, `descricao_visual`, `arquivo_saida` em `.webp`).
-4. **QA, Assets e Importação no Foundry VTT (v12/v13):**
-   - Valida schema, HTML, tipos/packs e caminhos `img` dos JSONs em `foundrymodule/`.
-   - Pós-processa ícones gerados externamente para `670×670px` em `.webp`.
-   - Importa os documentos via macro/script JS no **Mundo** do Foundry VTT organizados em **pastas por categoria** (sem inserir diretamente em compêndios).
+4. **QA, Assets e Importação no Foundry VTT (v12 / v13 / v14):**
+   - `qa_assets/validar_foundry.py` valida schema, HTML, tipos/packs e caminhos `img` dos JSONs em `foundrymodule/`.
+   - `qa_assets/processar_icones.py` pós-processa ícones gerados externamente para `670×670px` em `.webp` (`assets/img/icones_webp/`).
+   - `foundry_macros/importar_t20_mundo.js` (`DialogV2`) importa os documentos no **Mundo** do Foundry VTT organizados em **pastas por categoria** (sem inserir diretamente em compêndios).
 
 ---
 
 ## Estrutura do Repositório
 
-- `data_extract/`: Scripts de extração e segmentação em Python (`extrator_bruto.py`, `segmentador.py`, `slicing.py`, `table_parser.py`, `text_cleaning.py`) e PDFs locais em `data_extract/data/` (fora do versionamento público).
+- `Data_Extract/`: Scripts de extração e segmentação em Python (`extrator_bruto.py`, `segmentador.py`, `extrator_imagens.py`, `slicing.py`, `table_parser.py`, `text_cleaning.py`) e PDFs locais em `Data_Extract/data/` (fora do versionamento público).
 - `LLM_Structurer/`: Orquestração da estruturação (`structurer.py`), handlers por tipo de item (`item_handlers.py`), cliente Ollama (`ollama_client.py`) e configurações (`config.py`).
 - `templates_e_regras/`: Gabaritos JSON por tipo/subtipo de documento, `module.json`, `resumo_templates.json` e regras específicas em Markdown (`templates_e_regras/regras/`).
 - `database/`: Arquivos `.jsonl` intermediários (`database/bruto/` e `database/extraido_*.jsonl`).
 - `foundrymodule/`: Documentos JSON consolidados prontos para validação e importação no Foundry VTT.
 - `image_queue/`: Manifestos `fila_imagens_*.json` em português para geração e pós-processamento de ícones `.webp` (`670×670px`).
+- `qa_assets/`: Validador Python de schema/HTML/packs/ícones (`validar_foundry.py`) e pós-processador de ícones `670×670 .webp` (`processar_icones.py`).
+- `foundry_macros/`: Macro JS para Foundry VTT v12/v13 (`importar_t20_mundo.js`) que importa `foundry_*.json` no Mundo em pastas por categoria, sem alterar compêndios.
 - `pipeline_manifest.json`: Manifesto central por seção registrando parâmetros e status de cada etapa do pipeline.
 
 ---
@@ -60,5 +64,35 @@ O fluxo é dividido em estágios desacoplados para evitar reprocessamento desnec
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-pip install PyMuPDF
+pip install PyMuPDF Pillow
 ```
+
+### 2. Executar o pipeline completo de uma seção (`pipeline_manifest.json`)
+
+Cada etapa com `--secao <id>` lê os parâmetros de `pipeline_manifest.json` e **atualiza automaticamente** o `status` da seção ao concluir:
+
+```powershell
+# Etapa 1 (opcional se o bruto já existir): Extração bruta do PDF -> database/bruto/
+python .\Data_Extract\extrator_bruto.py --secao objetivos_heroicos
+
+# Etapa 2: Segmentação -> database/extraido/
+python .\Data_Extract\segmentador.py --secao objetivos_heroicos
+
+# Etapa 3: Estruturação via Ollama -> foundrymodule/ e image_queue/
+python .\LLM_Structurer\structurer.py --secao objetivos_heroicos
+
+# Etapa 4: Validação QA -> confere schema, HTML, packs e campos obrigatórios
+python .\qa_assets\validar_foundry.py --secao objetivos_heroicos
+```
+
+### 3. Assets e Importação no Foundry VTT (v12 / v13 / v14)
+
+```powershell
+# (Opcional) Extrair ilustrações do PDF (unindo páginas duplas e filtrando em branco) -> assets/img/t20/<livro>/
+python .\Data_Extract\extrator_imagens.py --offset 2 --livro "Herois de Arton"
+
+# Pós-processar ícones gerados externamente para 670x670 .webp -> assets/img/icones_webp/
+python .\qa_assets\processar_icones.py --origem .\pasta_com_icones --fila .\image_queue\fila_imagens_tipos_de_objetivos_heroicos.json
+```
+
+Por fim, execute a macro [foundry_macros/importar_t20_mundo.js](foundry_macros/importar_t20_mundo.js) no Foundry VTT para importar os arquivos de `foundrymodule/` diretamente em **pastas por categoria no Mundo** (sem alterar compêndios).

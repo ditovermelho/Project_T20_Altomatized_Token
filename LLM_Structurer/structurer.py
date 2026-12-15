@@ -62,14 +62,14 @@ def construir_system_prompt(
             f"Inclua os valores correspondentes no JSON quando aplicável ao registro."
         )
 
-    return f"""Você é um estruturador de dados de Tormenta 20 para o Foundry VTT.
+    return f"""Você é um estruturador semântico de dados de Tormenta 20 para o Foundry VTT.
 Receberá um registro em JSON com nome, categoria, pagina, source_sugerido e texto_limpo.
+A formatação HTML da descrição é feita em Python; NÃO retorne descricao_html.
 Responda EXCLUSIVAMENTE com um objeto JSON válido contendo estas chaves:
 {{
   "tipo_foundry": "Tipo do documento no Foundry (padrão: {tipo_padrao})",
   "pack_sugerido": "Um dos packs do módulo [{packs_str}] (padrão: {pack_padrao})",
-  "descricao_html": "<p>HTML limpo preservando regras, valores e lore sem alterar números.</p>",
-  "resumo_mecanico": "Resumo objetivo em português de bônus, penalidades, custos em PM, CDs ou condições.",
+  "resumo_mecanico": "Resumo objetivo em português (1-2 frases) de bônus, penalidades, custos em PM, CDs ou condições.",
   "efeitos_sugeridos": [
     {{"chave": "caminho ou regra", "valor": "valor ou descrição", "modo": "add|override|manual"}}
   ],
@@ -215,6 +215,18 @@ def carregar_alvos_manifesto(secao_id: str, manifest_path: Path = MANIFEST_PATH)
     raise ValueError(f"Seção '{secao_id}' não encontrada em {manifest_path}.")
 
 
+def _atualizar_status_manifesto(manifest_path: Path, secao_id: str, etapa: str, valor: str) -> None:
+    if not manifest_path.exists():
+        return
+    dados = json.loads(manifest_path.read_text(encoding="utf-8"))
+    for sec in dados.get("secoes", []):
+        if str(sec.get("id", "")).strip() == secao_id.strip():
+            sec.setdefault("status", {})[etapa] = valor
+            manifest_path.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"Manifesto atualizado: [{secao_id}] status.{etapa} = '{valor}'")
+            return
+
+
 def processar_lote(
     arquivo_entrada: Path,
     model: str = DEFAULT_MODEL,
@@ -271,7 +283,8 @@ def processar_lote(
     else:
         out_fila_img = IMAGE_QUEUE_DIR / f"fila_imagens_{stem_limpo}{sufixo_fatia}.json"
 
-    cliente = OllamaClient(base_url=base_url, model=model)
+    usar_ollama = tipo_padrao.strip().lower() != "journalentry"
+    cliente = OllamaClient(base_url=base_url, model=model) if usar_ollama else None
     itens_foundry: list[dict[str, Any]] = []
     fila_imagens: list[dict[str, Any]] = []
 
@@ -285,25 +298,35 @@ def processar_lote(
             nome_arquivo_webp = f"{slug_item}.webp"
             caminho_icone_foundry = f"{pasta_icones_foundry}/{nome_arquivo_webp}"
 
-            print(f"[{indice_global}/{len(registros_todos)}] Processando: {nome}...")
-            user_prompt = json.dumps(
-                {
-                    "nome": nome,
-                    "categoria": categoria,
-                    "pagina": reg.get("pagina"),
-                    "source_sugerido": reg.get("source_sugerido"),
-                    "texto_limpo": reg.get("texto_limpo", ""),
-                },
-                ensure_ascii=False,
-            )
+            if usar_ollama and cliente is not None:
+                print(f"[{indice_global}/{len(registros_todos)}] Processando: {nome}...")
+                user_prompt = json.dumps(
+                    {
+                        "nome": nome,
+                        "categoria": categoria,
+                        "pagina": reg.get("pagina"),
+                        "source_sugerido": reg.get("source_sugerido"),
+                        "texto_limpo": reg.get("texto_limpo", ""),
+                    },
+                    ensure_ascii=False,
+                )
 
-            keep_alive = 0 if idx == total else "2m"
-            resposta_ia = gerar_com_retry(
-                cliente=cliente,
-                system_prompt=system_prompt,
-                user_prompt=user_prompt,
-                keep_alive=keep_alive,
-            )
+                keep_alive = 0 if idx == total else "2m"
+                resposta_ia = gerar_com_retry(
+                    cliente=cliente,
+                    system_prompt=system_prompt,
+                    user_prompt=user_prompt,
+                    keep_alive=keep_alive,
+                )
+            else:
+                print(f"[{indice_global}/{len(registros_todos)}] Processando (CPU / JournalEntry): {nome}...")
+                resposta_ia = {
+                    "tipo_foundry": "JournalEntry",
+                    "pack_sugerido": pack_padrao,
+                    "resumo_mecanico": "",
+                    "efeitos_sugeridos": [],
+                    "descricao_visual": "",
+                }
 
             doc_foundry = montar_documento_foundry(
                 entrada=reg,
@@ -330,9 +353,11 @@ def processar_lote(
                         "arquivo_saida": nome_arquivo_webp,
                     }
                 )
-            salvar_saidas(out_foundry, out_fila_img, itens_foundry, fila_imagens)
+            if usar_ollama:
+                salvar_saidas(out_foundry, out_fila_img, itens_foundry, fila_imagens)
     finally:
-        cliente.descarregar_vram()
+        if cliente is not None:
+            cliente.descarregar_vram()
 
     salvar_saidas(out_foundry, out_fila_img, itens_foundry, fila_imagens)
     if fatiado:
@@ -382,11 +407,15 @@ def main() -> None:
 
     if args.secao:
         pasta_icones_man, alvos = carregar_alvos_manifesto(args.secao, args.manifesto)
+        usou_ollama = False
         for alvo in alvos:
             entrada_path = ROOT_DIR / alvo["entrada"]
             out_foundry_path = ROOT_DIR / alvo["saida_foundry"] if alvo.get("saida_foundry") else None
             out_fila_path = ROOT_DIR / alvo["fila_imagens"] if alvo.get("fila_imagens") else None
-            print(f"\n=== Manifesto [{args.secao}] -> {entrada_path.name} ({alvo.get('tipo_padrao', DEFAULT_FOUNDRY_TYPE)}) ===")
+            tipo_alvo = str(alvo.get("tipo_padrao", DEFAULT_FOUNDRY_TYPE))
+            if tipo_alvo.strip().lower() != "journalentry":
+                usou_ollama = True
+            print(f"\n=== Manifesto [{args.secao}] -> {entrada_path.name} ({tipo_alvo}) ===")
             out_foundry, out_fila = processar_lote(
                 arquivo_entrada=entrada_path,
                 model=args.model,
@@ -395,7 +424,7 @@ def main() -> None:
                 pasta_templates=args.pasta_templates,
                 pasta_regras=args.pasta_regras,
                 caso=str(alvo.get("caso", DEFAULT_CASE)),
-                tipo_padrao=str(alvo.get("tipo_padrao", DEFAULT_FOUNDRY_TYPE)),
+                tipo_padrao=tipo_alvo,
                 pack_padrao=str(alvo.get("pack", DEFAULT_PACK)),
                 subtipo_caso=str(alvo.get("subtipo", "")),
                 chaves=args.chaves,
@@ -407,7 +436,12 @@ def main() -> None:
             )
             print(f"Foundry JSON: {out_foundry}")
             print(f"Fila de Imagens: {out_fila if out_fila else 'Nenhuma (JournalEntry)'}")
-        print("\nConcluído! VRAM liberada (keep_alive=0).")
+        if args.inicio == 0 and args.limite is None:
+            _atualizar_status_manifesto(args.manifesto, args.secao, "estruturacao", "concluido")
+        if usou_ollama:
+            print("\nConcluído! VRAM liberada (keep_alive=0).")
+        else:
+            print("\nConcluído em CPU (JournalEntry — Ollama não acionado).")
         return
 
     out_foundry, out_fila = processar_lote(
@@ -426,7 +460,10 @@ def main() -> None:
         limite=args.limite,
         pasta_mundo=args.pasta_mundo,
     )
-    print("\nConcluído! VRAM liberada (keep_alive=0).")
+    if args.tipo_padrao.strip().lower() != "journalentry":
+        print("\nConcluído! VRAM liberada (keep_alive=0).")
+    else:
+        print("\nConcluído em CPU (JournalEntry — Ollama não acionado).")
     print(f"Foundry JSON: {out_foundry}")
     print(f"Fila de Imagens: {out_fila if out_fila else 'Nenhuma (JournalEntry)'}")
 

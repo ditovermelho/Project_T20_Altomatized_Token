@@ -8,7 +8,8 @@ from typing import Any
 BASE_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BASE_DIR.parent
 DEFAULT_BRUTO_DIR = PROJECT_ROOT / "database" / "bruto"
-DEFAULT_OUT_DIR = PROJECT_ROOT / "database"
+DEFAULT_OUT_DIR = PROJECT_ROOT / "database" / "extraido"
+DEFAULT_MANIFEST_PATH = PROJECT_ROOT / "pipeline_manifest.json"
 
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
@@ -139,6 +140,8 @@ def _parece_titulo_curto_valido(bloco: str) -> bool:
     if len(limpo) < 2 or len(limpo) > 60:
         return False
     if limpo.endswith((".", "!", "?", ":", ";")):
+        return False
+    if any(ch in limpo for ch in ("/", "+")):
         return False
     palavras = limpo.split()
     if not (1 <= len(palavras) <= 6):
@@ -341,7 +344,7 @@ def segmentar_blocos(
 
         if idx_corte > 0:
             for grp in grupos[:idx_corte]:
-                regras_intro.append(grp["nome"])
+                regras_intro.append(f"## {grp['nome']}")
                 regras_intro.extend(grp["partes"])
             grupos_itens = grupos[idx_corte:]
 
@@ -372,6 +375,12 @@ def segmentar_blocos(
 
     regras_final: list[dict[str, Any]] = []
     if separar_regras:
+        for dest in destaques_formatados:
+            if dest["nome"]:
+                regras_intro.append(f"## {dest['nome']}")
+            if dest["texto_limpo"]:
+                regras_intro.append(dest["texto_limpo"])
+
         if regras_intro:
             pag_ini = marcadores[0][1] if marcadores else 0
             regras_final.append(
@@ -383,7 +392,6 @@ def segmentar_blocos(
                     "texto_limpo": "\n\n".join(regras_intro).strip(),
                 }
             )
-        regras_final.extend(destaques_formatados)
     else:
         itens_final.extend(destaques_formatados)
 
@@ -488,17 +496,42 @@ def _distribuir_tabelas(
     return segmentados, regras_segmentadas
 
 
+def _carregar_secao_manifesto(secao_id: str, manifest_path: Path = DEFAULT_MANIFEST_PATH) -> tuple[str, dict[str, Any]]:
+    if not manifest_path.exists():
+        raise FileNotFoundError(f"Manifesto não encontrado em: {manifest_path}")
+    dados = json.loads(manifest_path.read_text(encoding="utf-8"))
+    livro_padrao = str(dados.get("livro_padrao", "Herois de Arton")).strip() or "Herois de Arton"
+    for sec in dados.get("secoes", []):
+        if str(sec.get("id", "")).strip() == secao_id.strip():
+            return livro_padrao, sec
+    raise ValueError(f"Seção '{secao_id}' não encontrada em {manifest_path}.")
+
+
+def _atualizar_status_manifesto(manifest_path: Path, secao_id: str, etapa: str, valor: str) -> None:
+    if not manifest_path.exists():
+        return
+    dados = json.loads(manifest_path.read_text(encoding="utf-8"))
+    for sec in dados.get("secoes", []):
+        if str(sec.get("id", "")).strip() == secao_id.strip():
+            sec.setdefault("status", {})[etapa] = valor
+            manifest_path.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            print(f"Manifesto atualizado: [{secao_id}] status.{etapa} = '{valor}'")
+            return
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Etapa 2: Segmenta/agrupa um arquivo .jsonl de database/bruto/ sem reabrir o PDF"
     )
-    parser.add_argument("--bruto", type=Path, required=True, help="Caminho para o arquivo .jsonl em database/bruto/")
+    parser.add_argument("--bruto", type=Path, default=None, help="Caminho para o arquivo .jsonl em database/bruto/")
+    parser.add_argument("--secao", type=str, default=None, help="ID de seção em pipeline_manifest.json (alternativa a --bruto/--modo)")
+    parser.add_argument("--manifesto", type=Path, default=DEFAULT_MANIFEST_PATH, help="Caminho para pipeline_manifest.json")
     parser.add_argument("--out", type=Path, default=None, help="Caminho explícito opcional do .jsonl segmentado")
     parser.add_argument(
         "--modo",
         type=str,
         choices=["itens", "titulos", "blocos"],
-        required=True,
+        default=None,
         help="Estratégia genérica de segmentação aplicada ao bruto",
     )
     parser.add_argument(
@@ -530,6 +563,30 @@ def main() -> None:
     parser.add_argument("--categoria", type=str, default=None, help="Sobrescreve a categoria no arquivo de saída")
     parser.add_argument("--livro", type=str, default="Herois de Arton", help="Nome do livro para source_sugerido")
     args = parser.parse_args()
+
+    if args.secao:
+        livro_man, sec = _carregar_secao_manifesto(args.secao, args.manifesto)
+        ext_cfg = sec.get("extracao", {})
+        seg_cfg = sec.get("segmentacao", {})
+        if args.bruto is None and ext_cfg.get("bruto"):
+            args.bruto = PROJECT_ROOT / ext_cfg["bruto"]
+        if args.modo is None and seg_cfg.get("modo"):
+            args.modo = str(seg_cfg["modo"])
+        if not args.separar_regras and seg_cfg.get("separar_regras"):
+            args.separar_regras = True
+        if args.inicio_itens is None and seg_cfg.get("inicio_itens"):
+            args.inicio_itens = str(seg_cfg["inicio_itens"])
+        if args.categoria is None and seg_cfg.get("categoria_itens"):
+            args.categoria = str(seg_cfg["categoria_itens"])
+        if args.out is None and seg_cfg.get("saida_itens"):
+            args.out = PROJECT_ROOT / seg_cfg["saida_itens"]
+        if args.saida_regras is None and seg_cfg.get("saida_regras"):
+            args.saida_regras = PROJECT_ROOT / seg_cfg["saida_regras"]
+        if args.livro == "Herois de Arton":
+            args.livro = livro_man
+
+    if args.bruto is None or args.modo is None:
+        parser.error("Informe --secao <id> OU os argumentos --bruto <arquivo> e --modo <itens|titulos|blocos>.")
 
     if not args.bruto.exists():
         print(f"Arquivo bruto não encontrado em: {args.bruto}")
@@ -605,6 +662,9 @@ def main() -> None:
             for reg in regras_segmentadas:
                 f.write(json.dumps(reg, ensure_ascii=False) + "\n")
         print(f"Arquivo de regras gerado: {regras_path}")
+
+    if args.secao:
+        _atualizar_status_manifesto(args.manifesto, args.secao, "segmentacao", "concluido")
 
 
 if __name__ == "__main__":
