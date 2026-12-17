@@ -40,7 +40,8 @@ O fluxo é dividido em estágios desacoplados para evitar reprocessamento desnec
 - `foundrymodule/`: Documentos JSON consolidados prontos para validação e importação no Foundry VTT.
 - `image_queue/`: Manifestos `fila_imagens_*.json` em português para geração e pós-processamento de ícones `.webp` (`670×670px`).
 - `qa_assets/`: Validador Python de schema/HTML/packs/ícones (`validar_foundry.py`) e pós-processador de ícones `670×670 .webp` (`processar_icones.py`).
-- `foundry_macros/`: Macro JS para Foundry VTT v12/v13 (`importar_t20_mundo.js`) que importa `foundry_*.json` no Mundo em pastas por categoria, sem alterar compêndios.
+- `foundry_macros/`: Macro JS para Foundry VTT v12/v13/v14 (`importar_t20_mundo.js`) que importa `foundry_*.json` no Mundo em pastas por categoria, sem alterar compêndios.
+- `parasita_aleatorio/`: Assistente de Criação (Passo a Passo Guiado ou Modo Livre) e Subida de Nível/Multiclasse (`ApplicationV2`, Foundry v14) acoplado ao módulo `t20-extras`, com catálogos JSON completos (`divindades.json`, `origens.json`, `classes_progressao.json`).
 - `pipeline_manifest.json`: Manifesto central por seção registrando parâmetros e status de cada etapa do pipeline.
 
 ---

@@ -1,0 +1,135 @@
+<div class="parasita-container">
+  <div class="parasita-mode-bar">
+    <span><strong>Estilos de Jogo (Heróis p. 328):</strong></span>
+    <div class="parasita-mode-toggle">
+      <button type="button" data-action="aplicarPreset" data-preset="padrao">Padrão (Limpar)</button>
+      <button type="button" data-action="aplicarPreset" data-preset="tatica">Tática</button>
+      <button type="button" data-action="aplicarPreset" data-preset="epica">Épica</button>
+      <button type="button" data-action="aplicarPreset" data-preset="velha_guarda">Velha Guarda</button>
+    </div>
+  </div>
+
+  <div class="parasita-scroll">
+    <section class="parasita-card">
+      <h3>Geração de Atributos (p. 280–281)</h3>
+      <div class="form-group">
+        <label>Método Principal da Campanha</label>
+        <select name="geracaoAtributos">
+          {{#each metodosAtributos}}
+            <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <label class="parasita-check">
+        <input type="checkbox" name="liberarTodosMetodosAtributos" {{#if regras.liberarTodosMetodosAtributos}}checked{{/if}} />
+        Permitir que jogadores escolham livremente qualquer método de geração de atributos no Assistente T20+
+      </label>
+    </section>
+
+    <section class="parasita-card">
+      <h3>Personagens (Exibidas no Assistente T20+ quando ativas)</h3>
+      <div class="parasita-grid-2">
+        <label class="parasita-check">
+          <input type="checkbox" name="racasAbertas" {{#if regras.racasAbertas}}checked{{/if}} />
+          <span><strong>Raças Abertas</strong> <small class="parasita-muted">(sincroniza com Tormenta20)</small></span>
+        </label>
+        <label class="parasita-check">
+          <input type="checkbox" name="devocoesAbertas" {{#if regras.devocoesAbertas}}checked{{/if}} />
+          <strong>Devoções Abertas</strong>
+        </label>
+        <label class="parasita-check">
+          <input type="checkbox" name="complicacoes" {{#if regras.complicacoes}}checked{{/if}} />
+          <strong>Complicações</strong> (+1 Poder Geral extra)
+        </label>
+        <label class="parasita-check">
+          <input type="checkbox" name="idadesVariadas" {{#if regras.idadesVariadas}}checked{{/if}} />
+          <strong>Idades Variadas</strong> (7 faixas etárias)
+        </label>
+        <label class="parasita-check">
+          <input type="checkbox" name="mortePorVelhice" {{#if regras.mortePorVelhice}}checked{{/if}} />
+          Morte por Velhice
+        </label>
+        <label class="parasita-check">
+          <input type="checkbox" name="objetivosHeroicos" {{#if regras.objetivosHeroicos}}checked{{/if}} />
+          <strong>Objetivos Heroicos</strong>
+        </label>
+        <label class="parasita-check">
+          <input type="checkbox" name="papeisNoGrupo" {{#if regras.papeisNoGrupo}}checked{{/if}} />
+          <strong>Papéis no Grupo</strong>
+        </label>
+      </div>
+    </section>
+
+    <section class="parasita-card">
+      <h3>Combate Avançado (p. 296–304)</h3>
+      <p class="parasita-muted">As opções marcadas com "(Tormenta20)" sincronizam diretamente com as configurações nativas do sistema.</p>
+      <div class="parasita-grid-2">
+        <label class="parasita-check">
+          <input type="checkbox" name="armasLevesAgeis" {{#if regras.armasLevesAgeis}}checked{{/if}} />
+          <span><strong>Armas Leves e Ágeis</strong> <small class="parasita-muted">(Tormenta20)</small></span>
+        </label>
+        <label class="parasita-check">
+          <input type="checkbox" name="defesaEpica" {{#if regras.defesaEpica}}checked{{/if}} />
+          <span><strong>Defesa Épica</strong> <small class="parasita-muted">(Tormenta20)</small></span>
+        </label>
+        <label class="parasita-check">
+          <input type="checkbox" name="lancinanteRevisado" {{#if regras.lancinanteRevisado}}checked{{/if}} />
+          <span><strong>Lancinante Revisado</strong> <small class="parasita-muted">(Tormenta20)</small></span>
+        </label>
+        <label class="parasita-check">
+          <input type="checkbox" name="efeitosCriticos" {{#if regras.efeitosCriticos}}checked{{/if}} />
+          Efeitos Críticos
+        </label>
+        <label class="parasita-check">
+          <input type="checkbox" name="falhasCriticas" {{#if regras.falhasCriticas}}checked{{/if}} />
+          Falhas Críticas
+        </label>
+        <label class="parasita-check">
+          <input type="checkbox" name="morteAlternativa" {{#if regras.morteAlternativa}}checked{{/if}} />
+          Morte Alternativa
+        </label>
+        <label class="parasita-check">
+          <input type="checkbox" name="ferimentosPermanentes" {{#if regras.ferimentosPermanentes}}checked{{/if}} />
+          Ferimentos Permanentes
+        </label>
+        <label class="parasita-check">
+          <input type="checkbox" name="lesoes" {{#if regras.lesoes}}checked{{/if}} />
+          Lesões
+        </label>
+        <label class="parasita-check">
+          <input type="checkbox" name="maisArmasAgeis" {{#if regras.maisArmasAgeis}}checked{{/if}} />
+          Mais Armas Ágeis (azagaia, bordão, lança)
+        </label>
+        <label class="parasita-check">
+          <input type="checkbox" name="rdCombinada" {{#if regras.rdCombinada}}checked{{/if}} />
+          RD Combinada (armadura + escudo)
+        </label>
+      </div>
+    </section>
+
+    <section class="parasita-card">
+      <h3>Regras Gerais (p. 305–327)</h3>
+      <div class="parasita-grid-2">
+        <label class="parasita-check">
+          <input type="checkbox" name="culinariaAvancada" {{#if regras.culinariaAvancada}}checked{{/if}} />
+          Culinária Avançada (pratos e poderes)
+        </label>
+        <label class="parasita-check">
+          <input type="checkbox" name="exploracaoMasmorras" {{#if regras.exploracaoMasmorras}}checked{{/if}} />
+          Exploração de Masmorras
+        </label>
+        <label class="parasita-check">
+          <input type="checkbox" name="dominios" {{#if regras.dominios}}checked{{/if}} />
+          Domínios
+        </label>
+      </div>
+    </section>
+  </div>
+
+  <footer class="parasita-footer">
+    <span class="parasita-muted">Configuração exclusiva do Mestre (escopo do mundo).</span>
+    <button type="button" data-action="salvarRegras" class="primary">
+      <i class="fa-solid fa-floppy-disk"></i> Salvar Regras Opcionais
+    </button>
+  </footer>
+</div>

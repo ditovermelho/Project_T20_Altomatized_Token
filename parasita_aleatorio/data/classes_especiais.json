@@ -1,0 +1,168 @@
+{
+  "versao": "1.0",
+  "descricao": "Catálogo declarativo de regras de Magias para classes conjuradoras e escolhas obrigatórias de habilidades de classe (ex.: Caminho do Arcanista, Linhagem de Feiticeiro, Caminho do Cavaleiro).",
+  "escolas_magia": [
+    { "id": "abjur", "nome": "Abjuração" },
+    { "id": "adiv", "nome": "Adivinhação" },
+    { "id": "conv", "nome": "Convocação" },
+    { "id": "encan", "nome": "Encantamento" },
+    { "id": "evoc", "nome": "Evocação" },
+    { "id": "ilus", "nome": "Ilusão" },
+    { "id": "necro", "nome": "Necromancia" },
+    { "id": "trans", "nome": "Transmutação" }
+  ],
+  "classes": [
+    {
+      "nomes": ["Arcanista"],
+      "magias": {
+        "tipo": "arcana",
+        "magias_nv1": 3,
+        "magias_por_nivel": "todos",
+        "escolas_limite": 0,
+        "circulos": { "1": 1, "5": 2, "9": 3, "13": 4, "17": 5 },
+        "nota": "Arcanista: escolha 3 magias arcanas de 1º círculo no Nv 1 (Bruxo/Mago usam Int, Feiticeiro usa Car) e aprende +1 magia a cada nível subsequente (Mago recebe +1 magia extra ao desbloquear novo círculo)."
+      },
+      "escolhas_por_nivel": {
+        "1": [
+          {
+            "id": "caminho_arcanista",
+            "habilidade": "Caminho do Arcanista",
+            "label": "Caminho do Arcanista (escolha 1)",
+            "opcoes": [
+              "Caminho do Arcanista: Bruxo",
+              "Caminho do Arcanista: Feiticeiro",
+              "Caminho do Arcanista: Mago",
+              "Bruxo",
+              "Feiticeiro",
+              "Mago"
+            ],
+            "sub_escolha_por_opcao": {
+              "feiticeiro": {
+                "id": "linhagem_feiticeiro",
+                "label": "Linhagem Sobrenatural do Feiticeiro (escolha 1)",
+                "prefixo_nome": "Linhagem",
+                "opcoes_fallback": [
+                  "Linhagem Dracônica",
+                  "Linhagem Feérica",
+                  "Linhagem Rubra",
+                  "Linhagem Abençoada"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "nomes": ["Necromante"],
+      "magias": {
+        "tipo": "arcana",
+        "magias_nv1": 3,
+        "magias_por_nivel": "todos",
+        "escolas_limite": 0,
+        "escolas_divinas_permitidas": ["necro"],
+        "escolas_proibidas": ["encan"],
+        "escola_minima_metade": "necro",
+        "circulos": { "1": 1, "5": 2, "9": 3, "13": 4, "17": 5 },
+        "nota": "Caminho do Necromante (Int): escolha 3 magias de 1º círculo no Nv 1 (+1 por nível). Pode aprender magias divinas de Necromancia como arcanas, NÃO pode aprender Encantamento e pelo menos metade das magias aprendidas devem ser de Necromancia."
+      },
+      "escolhas_por_nivel": {}
+    },
+    {
+      "nomes": ["Bardo", "Magimarcialista"],
+      "magias": {
+        "tipo": "arcana",
+        "magias_nv1": 2,
+        "magias_por_nivel": "pares",
+        "escolas_limite": 3,
+        "circulos": { "1": 1, "6": 2, "10": 3, "14": 4 },
+        "nota": "Bardo / Magimarcialista: escolha 3 escolas de magia e 2 magias arcanas de 1º círculo dessas escolas no Nv 1; aprende +1 magia em cada nível par (2º, 4º, 6º...)."
+      },
+      "escolhas_por_nivel": {}
+    },
+    {
+      "nomes": ["Clérigo", "Usurpador"],
+      "magias": {
+        "tipo": "divina",
+        "magias_nv1": 3,
+        "magias_por_nivel": "todos",
+        "escolas_limite": 0,
+        "circulos": { "1": 1, "5": 2, "9": 3, "13": 4, "17": 5 },
+        "nota": "Clérigo / Usurpador: escolha 3 magias divinas de 1º círculo no Nv 1 e aprende +1 magia a cada nível subsequente."
+      },
+      "escolhas_por_nivel": {}
+    },
+    {
+      "nomes": ["Frade"],
+      "magias": {
+        "tipo": "divina",
+        "magias_nv1": 3,
+        "magias_por_nivel": "todos",
+        "escolas_limite": 0,
+        "circulos": { "1": 1, "5": 2, "9": 3, "13": 4, "17": 5 },
+        "nota": "Frade: escolha 3 magias divinas de 1º círculo no Nv 1 e aprende +1 magia a cada nível subsequente."
+      },
+      "escolhas_por_nivel": {}
+    },
+    {
+      "nomes": ["Druida", "Ermitão"],
+      "magias": {
+        "tipo": "divina",
+        "magias_nv1": 2,
+        "magias_por_nivel": "pares",
+        "escolas_limite": 3,
+        "circulos": { "1": 1, "6": 2, "10": 3, "14": 4 },
+        "nota": "Druida / Ermitão: escolha 3 escolas de magia e 2 magias divinas de 1º círculo dessas escolas no Nv 1; aprende +1 magia em cada nível par (2º, 4º, 6º...)."
+      },
+      "escolhas_por_nivel": {}
+    },
+    {
+      "nomes": ["Místico"],
+      "magias": {
+        "tipo": "ambas",
+        "magias_nv1": 2,
+        "magias_por_nivel": "pares",
+        "escolas_limite": 0,
+        "circulos": { "1": 1, "5": 2, "9": 3, "13": 4, "17": 5 },
+        "nota": "Místico: escolha 2 magias de 1º círculo no Nv 1 e aprende +1 magia em cada nível par."
+      },
+      "escolhas_por_nivel": {}
+    },
+    {
+      "nomes": ["Cavaleiro", "Vassalo"],
+      "magias": null,
+      "escolhas_por_nivel": {
+        "5": [
+          {
+            "id": "caminho_cavaleiro",
+            "habilidade": "Caminho do Cavaleiro",
+            "label": "Caminho do Cavaleiro — Nível 5 (escolha 1)",
+            "opcoes": [
+              "Bastião",
+              "Montaria",
+              "Caminho do Cavaleiro: Bastião",
+              "Caminho do Cavaleiro: Montaria"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nomes": ["Paladino", "Santo"],
+      "magias": null,
+      "escolhas_por_nivel": {
+        "5": [
+          {
+            "id": "bencao_justica",
+            "habilidade": "Bênção da Justiça",
+            "label": "Bênção da Justiça — Nível 5 (escolha 1)",
+            "opcoes": [
+              "Égide Sagrada",
+              "Montaria Sagrada"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

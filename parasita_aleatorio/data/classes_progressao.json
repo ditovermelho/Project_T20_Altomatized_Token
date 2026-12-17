@@ -1,0 +1,2697 @@
+{
+  "versao_schema": "1.0",
+  "nota": "Perícias obrigatórias/opcionais já existem no item de classe no Foundry (system.pericias.inatas). Este catálogo cobre proficiências, variantes e progressão de habilidades por nível (1..20).",
+  "fontes": [
+    "T20-Basico29092026-v1.3.pdf (p. 36-82: Arcanista..Paladino)",
+    "T20-Herois-de-Arton-v1-1.pdf (p. 16-45: Treinador..Ventanista)",
+    "T20-Deuses-de-Arton-v1-1.pdf (p. 38-40: Frade)",
+    "DB-233-20261124-U4B1N444-1-001.pdf (p. 24-25: Místico)"
+  ],
+  "total_classes": 31,
+  "classes": [
+    {
+      "nome": "Arcanista",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 36,
+      "variante_de": "",
+      "proficiencias": {
+        "texto": "Nenhuma.",
+        "armas": [],
+        "armaduras": [],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "Caminho do arcanista",
+          "magias (1º círculo)"
+        ],
+        "2": [
+          "Poder de arcanista"
+        ],
+        "3": [
+          "Poder de arcanista"
+        ],
+        "4": [
+          "Poder de arcanista"
+        ],
+        "5": [
+          "Magias (2º círculo)",
+          "poder de arcanista"
+        ],
+        "6": [
+          "Poder de arcanista"
+        ],
+        "7": [
+          "Poder de arcanista"
+        ],
+        "8": [
+          "Poder de arcanista"
+        ],
+        "9": [
+          "Magias (3º círculo)",
+          "poder de arcanista"
+        ],
+        "10": [
+          "Poder de arcanista"
+        ],
+        "11": [
+          "Poder de arcanista"
+        ],
+        "12": [
+          "Poder de arcanista"
+        ],
+        "13": [
+          "Magias (4º círculo)",
+          "poder de arcanista"
+        ],
+        "14": [
+          "Poder de arcanista"
+        ],
+        "15": [
+          "Poder de arcanista"
+        ],
+        "16": [
+          "Poder de arcanista"
+        ],
+        "17": [
+          "Magias (5º círculo)",
+          "poder de arcanista"
+        ],
+        "18": [
+          "Poder de arcanista"
+        ],
+        "19": [
+          "Poder de arcanista"
+        ],
+        "20": [
+          "Alta arcana",
+          "poder de arcanista"
+        ]
+      }
+    },
+    {
+      "nome": "Bárbaro",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 40,
+      "variante_de": "",
+      "proficiencias": {
+        "texto": "Armas marciais e escudos.",
+        "armas": [
+          "marciais"
+        ],
+        "armaduras": [
+          "escudos"
+        ],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "Fúria +2"
+        ],
+        "2": [
+          "Poder de bárbaro"
+        ],
+        "3": [
+          "Instinto selvagem +1",
+          "poder de bárbaro"
+        ],
+        "4": [
+          "Poder de bárbaro"
+        ],
+        "5": [
+          "Poder de bárbaro",
+          "redução de dano 2"
+        ],
+        "6": [
+          "Fúria +3",
+          "poder de bárbaro"
+        ],
+        "7": [
+          "Poder de bárbaro"
+        ],
+        "8": [
+          "Poder de bárbaro",
+          "redução de dano 4"
+        ],
+        "9": [
+          "Instinto selvagem +2",
+          "poder de bárbaro"
+        ],
+        "10": [
+          "Poder de bárbaro"
+        ],
+        "11": [
+          "Fúria +4",
+          "poder de bárbaro",
+          "redução de dano 6"
+        ],
+        "12": [
+          "Poder de bárbaro"
+        ],
+        "13": [
+          "Poder de bárbaro"
+        ],
+        "14": [
+          "Poder de bárbaro",
+          "redução de dano 8"
+        ],
+        "15": [
+          "Instinto selvagem +3",
+          "poder de bárbaro"
+        ],
+        "16": [
+          "Fúria +5",
+          "poder de bárbaro"
+        ],
+        "17": [
+          "Poder de bárbaro",
+          "redução de dano 10"
+        ],
+        "18": [
+          "Poder de bárbaro"
+        ],
+        "19": [
+          "Poder de bárbaro"
+        ],
+        "20": [
+          "Fúria titânica",
+          "poder de bárbaro"
+        ]
+      }
+    },
+    {
+      "nome": "Bardo",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 43,
+      "variante_de": "",
+      "proficiencias": {
+        "texto": "Armas marciais.",
+        "armas": [
+          "marciais"
+        ],
+        "armaduras": [],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "Inspiração +1",
+          "magias (1º círculo)"
+        ],
+        "2": [
+          "Poder de bardo",
+          "eclético"
+        ],
+        "3": [
+          "Poder de bardo"
+        ],
+        "4": [
+          "Poder de bardo"
+        ],
+        "5": [
+          "Inspiração +2",
+          "poder de bardo"
+        ],
+        "6": [
+          "Magias (2º círculo)",
+          "poder de bardo"
+        ],
+        "7": [
+          "Poder de bardo"
+        ],
+        "8": [
+          "Poder de bardo"
+        ],
+        "9": [
+          "Inspiração +3",
+          "poder de bardo"
+        ],
+        "10": [
+          "Magias (3º círculo)",
+          "poder de bardo"
+        ],
+        "11": [
+          "Poder de bardo"
+        ],
+        "12": [
+          "Poder de bardo"
+        ],
+        "13": [
+          "Inspiração +4",
+          "poder de bardo"
+        ],
+        "14": [
+          "Magias (4º círculo)",
+          "poder de bardo"
+        ],
+        "15": [
+          "Poder de bardo"
+        ],
+        "16": [
+          "Poder de bardo"
+        ],
+        "17": [
+          "Inspiração +5",
+          "poder de bardo"
+        ],
+        "18": [
+          "Poder de bardo"
+        ],
+        "19": [
+          "Poder de bardo"
+        ],
+        "20": [
+          "Artista completo",
+          "poder de bardo"
+        ]
+      }
+    },
+    {
+      "nome": "Bucaneiro",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 46,
+      "variante_de": "",
+      "proficiencias": {
+        "texto": "Armas marciais.",
+        "armas": [
+          "marciais"
+        ],
+        "armaduras": [],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "Audácia",
+          "insolência"
+        ],
+        "2": [
+          "Evasão",
+          "poder de bucaneiro"
+        ],
+        "3": [
+          "Esquiva sagaz +1",
+          "poder de bucaneiro"
+        ],
+        "4": [
+          "Poder de bucaneiro"
+        ],
+        "5": [
+          "Panache",
+          "poder de bucaneiro"
+        ],
+        "6": [
+          "Poder de bucaneiro"
+        ],
+        "7": [
+          "Esquiva sagaz +2",
+          "poder de bucaneiro"
+        ],
+        "8": [
+          "Poder de bucaneiro"
+        ],
+        "9": [
+          "Poder de bucaneiro"
+        ],
+        "10": [
+          "Evasão aprimorada",
+          "poder de bucaneiro"
+        ],
+        "11": [
+          "Esquiva sagaz +3",
+          "poder de bucaneiro"
+        ],
+        "12": [
+          "Poder de bucaneiro"
+        ],
+        "13": [
+          "Poder de bucaneiro"
+        ],
+        "14": [
+          "Poder de bucaneiro"
+        ],
+        "15": [
+          "Esquiva sagaz +4",
+          "poder de bucaneiro"
+        ],
+        "16": [
+          "Poder de bucaneiro"
+        ],
+        "17": [
+          "Poder de bucaneiro"
+        ],
+        "18": [
+          "Poder de bucaneiro"
+        ],
+        "19": [
+          "Esquiva sagaz +5",
+          "poder de bucaneiro"
+        ],
+        "20": [
+          "Poder de bucaneiro",
+          "sorte de Nimb"
+        ]
+      }
+    },
+    {
+      "nome": "Caçador",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 49,
+      "variante_de": "",
+      "proficiencias": {
+        "texto": "Armas marciais e escudos.",
+        "armas": [
+          "marciais"
+        ],
+        "armaduras": [
+          "escudos"
+        ],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "Marca da presa +1d4",
+          "rastreador"
+        ],
+        "2": [
+          "Poder de caçador"
+        ],
+        "3": [
+          "Explorador",
+          "poder de caçador"
+        ],
+        "4": [
+          "Poder de caçador"
+        ],
+        "5": [
+          "Caminho do explorador",
+          "marca da presa +1d8",
+          "poder de caçador"
+        ],
+        "6": [
+          "Poder de caçador"
+        ],
+        "7": [
+          "Explorador",
+          "poder de caçador"
+        ],
+        "8": [
+          "Poder de caçador"
+        ],
+        "9": [
+          "Marca da presa +1d12",
+          "poder de caçador"
+        ],
+        "10": [
+          "Poder de caçador"
+        ],
+        "11": [
+          "Explorador",
+          "poder de caçador"
+        ],
+        "12": [
+          "Poder de caçador"
+        ],
+        "13": [
+          "Marca da presa +2d8",
+          "poder de caçador"
+        ],
+        "14": [
+          "Poder de caçador"
+        ],
+        "15": [
+          "Explorador",
+          "poder de caçador"
+        ],
+        "16": [
+          "Poder de caçador"
+        ],
+        "17": [
+          "Marca da presa +2d10",
+          "poder de caçador"
+        ],
+        "18": [
+          "Poder de caçador"
+        ],
+        "19": [
+          "Explorador",
+          "poder de caçador"
+        ],
+        "20": [
+          "Mestre caçador",
+          "poder de caçador"
+        ]
+      }
+    },
+    {
+      "nome": "Cavaleiro",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 52,
+      "variante_de": "",
+      "proficiencias": {
+        "texto": "Armas marciais, armaduras pesadas e escudos.",
+        "armas": [
+          "marciais"
+        ],
+        "armaduras": [
+          "pesadas",
+          "escudos"
+        ],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "Baluarte +2",
+          "código de honra"
+        ],
+        "2": [
+          "Duelo +2",
+          "poder de cavaleiro"
+        ],
+        "3": [
+          "Poder de cavaleiro"
+        ],
+        "4": [
+          "Poder de cavaleiro"
+        ],
+        "5": [
+          "Caminho do cavaleiro",
+          "baluarte +4",
+          "poder de cavaleiro"
+        ],
+        "6": [
+          "Poder de cavaleiro"
+        ],
+        "7": [
+          "Baluarte (aliados adjacentes)",
+          "duelo +3 poder de cavaleiro"
+        ],
+        "8": [
+          "Poder de cavaleiro"
+        ],
+        "9": [
+          "Baluarte +6",
+          "poder de cavaleiro"
+        ],
+        "10": [
+          "Poder de cavaleiro"
+        ],
+        "11": [
+          "Poder de cavaleiro",
+          "resoluto"
+        ],
+        "12": [
+          "Duelo +4",
+          "poder de cavaleiro"
+        ],
+        "13": [
+          "Baluarte +8",
+          "poder de cavaleiro"
+        ],
+        "14": [
+          "Poder de cavaleiro"
+        ],
+        "15": [
+          "Baluarte (aliados em alcance curto)",
+          "poder de cavaleiro"
+        ],
+        "16": [
+          "Poder de cavaleiro"
+        ],
+        "17": [
+          "Baluarte +10",
+          "duelo +5",
+          "poder de cavaleiro"
+        ],
+        "18": [
+          "Poder de cavaleiro"
+        ],
+        "19": [
+          "Poder de cavaleiro"
+        ],
+        "20": [
+          "Bravura final",
+          "poder de cavaleiro"
+        ]
+      }
+    },
+    {
+      "nome": "Clérigo",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 56,
+      "variante_de": "",
+      "proficiencias": {
+        "texto": "Armaduras pesadas e escudos.",
+        "armas": [],
+        "armaduras": [
+          "pesadas",
+          "escudos"
+        ],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "Devoto fiel",
+          "magias (1º círculo)"
+        ],
+        "2": [
+          "Poder de clérigo"
+        ],
+        "3": [
+          "Poder de clérigo"
+        ],
+        "4": [
+          "Poder de clérigo"
+        ],
+        "5": [
+          "Magias (2º círculo)",
+          "poder de clérigo"
+        ],
+        "6": [
+          "Poder de clérigo"
+        ],
+        "7": [
+          "Poder de clérigo"
+        ],
+        "8": [
+          "Poder de clérigo"
+        ],
+        "9": [
+          "Magias (3º círculo)",
+          "poder de clérigo"
+        ],
+        "10": [
+          "Poder de clérigo"
+        ],
+        "11": [
+          "Poder de clérigo"
+        ],
+        "12": [
+          "Poder de clérigo"
+        ],
+        "13": [
+          "Magias (4º círculo)",
+          "poder de clérigo"
+        ],
+        "14": [
+          "Poder de clérigo"
+        ],
+        "15": [
+          "Poder de clérigo"
+        ],
+        "16": [
+          "Poder de clérigo"
+        ],
+        "17": [
+          "Magias (5º círculo)",
+          "poder de clérigo"
+        ],
+        "18": [
+          "Poder de clérigo"
+        ],
+        "19": [
+          "Poder de clérigo"
+        ],
+        "20": [
+          "Mão da divindade",
+          "poder de clérigo"
+        ]
+      }
+    },
+    {
+      "nome": "Druida",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 60,
+      "variante_de": "",
+      "proficiencias": {
+        "texto": "Escudos.",
+        "armas": [],
+        "armaduras": [
+          "escudos"
+        ],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "Devoto fiel",
+          "empatia selvagem",
+          "magias (1º círculo)"
+        ],
+        "2": [
+          "Caminho dos ermos",
+          "poder de druida"
+        ],
+        "3": [
+          "Poder de druida"
+        ],
+        "4": [
+          "Poder de druida"
+        ],
+        "5": [
+          "Poder de druida"
+        ],
+        "6": [
+          "Magias (2º círculo)",
+          "poder de druida"
+        ],
+        "7": [
+          "Poder de druida"
+        ],
+        "8": [
+          "Poder de druida"
+        ],
+        "9": [
+          "Poder de druida"
+        ],
+        "10": [
+          "Magias (3º círculo)",
+          "poder de druida"
+        ],
+        "11": [
+          "Poder de druida"
+        ],
+        "12": [
+          "Poder de druida"
+        ],
+        "13": [
+          "Poder de druida"
+        ],
+        "14": [
+          "Magias (4º círculo)",
+          "poder de druida"
+        ],
+        "15": [
+          "Poder de druida"
+        ],
+        "16": [
+          "Poder de druida"
+        ],
+        "17": [
+          "Poder de druida"
+        ],
+        "18": [
+          "Poder de druida"
+        ],
+        "19": [
+          "Poder de druida"
+        ],
+        "20": [
+          "Força da natureza",
+          "poder de druida"
+        ]
+      }
+    },
+    {
+      "nome": "Guerreiro",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 64,
+      "variante_de": "",
+      "proficiencias": {
+        "texto": "Armas marciais, armaduras pesadas e escudos.",
+        "armas": [
+          "marciais"
+        ],
+        "armaduras": [
+          "pesadas",
+          "escudos"
+        ],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "Ataque especial +4"
+        ],
+        "2": [
+          "Poder de guerreiro"
+        ],
+        "3": [
+          "Durão",
+          "poder de guerreiro"
+        ],
+        "4": [
+          "Poder de guerreiro"
+        ],
+        "5": [
+          "Ataque especial +8",
+          "poder de guerreiro"
+        ],
+        "6": [
+          "Ataque extra",
+          "poder de guerreiro"
+        ],
+        "7": [
+          "Poder de guerreiro"
+        ],
+        "8": [
+          "Poder de guerreiro"
+        ],
+        "9": [
+          "Ataque especial +12",
+          "poder de guerreiro"
+        ],
+        "10": [
+          "Poder de guerreiro"
+        ],
+        "11": [
+          "Poder de guerreiro"
+        ],
+        "12": [
+          "Poder de guerreiro"
+        ],
+        "13": [
+          "Ataque especial +16",
+          "poder de guerreiro"
+        ],
+        "14": [
+          "Poder de guerreiro"
+        ],
+        "15": [
+          "Poder de guerreiro"
+        ],
+        "16": [
+          "Poder de guerreiro"
+        ],
+        "17": [
+          "Ataque especial +20",
+          "poder de guerreiro"
+        ],
+        "18": [
+          "Poder de guerreiro"
+        ],
+        "19": [
+          "Poder de guerreiro"
+        ],
+        "20": [
+          "Campeão",
+          "poder de guerreiro"
+        ]
+      }
+    },
+    {
+      "nome": "Inventor",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 67,
+      "variante_de": "",
+      "proficiencias": {
+        "texto": "Nenhuma.",
+        "armas": [],
+        "armaduras": [],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "Engenhosidade",
+          "protótipo"
+        ],
+        "2": [
+          "Fabricar item superior (1 melhoria)",
+          "poder de inventor"
+        ],
+        "3": [
+          "Comerciante",
+          "poder de inventor"
+        ],
+        "4": [
+          "Poder de inventor"
+        ],
+        "5": [
+          "Fabricar item superior (2 melhorias)",
+          "poder de inventor"
+        ],
+        "6": [
+          "Poder de inventor"
+        ],
+        "7": [
+          "Encontrar fraqueza",
+          "poder de inventor"
+        ],
+        "8": [
+          "Fabricar item superior (3 melhorias)",
+          "poder de inventor"
+        ],
+        "9": [
+          "Fabricar item mágico (menor)",
+          "poder de inventor"
+        ],
+        "10": [
+          "Olho do dragão",
+          "poder de inventor"
+        ],
+        "11": [
+          "Fabricar item superior (4 melhorias)",
+          "poder de inventor"
+        ],
+        "12": [
+          "Poder de inventor"
+        ],
+        "13": [
+          "Fabricar item mágico (médio)",
+          "poder de inventor"
+        ],
+        "14": [
+          "Poder de inventor"
+        ],
+        "15": [
+          "Poder de inventor"
+        ],
+        "16": [
+          "Poder de inventor"
+        ],
+        "17": [
+          "Fabricar item mágico (maior)",
+          "poder de inventor"
+        ],
+        "18": [
+          "Poder de inventor"
+        ],
+        "19": [
+          "Poder de inventor"
+        ],
+        "20": [
+          "Obra-prima",
+          "poder de inventor"
+        ]
+      }
+    },
+    {
+      "nome": "Ladino",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 72,
+      "variante_de": "",
+      "proficiencias": {
+        "texto": "Nenhuma.",
+        "armas": [],
+        "armaduras": [],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "Ataque furtivo +1d6",
+          "especialista"
+        ],
+        "2": [
+          "Evasão",
+          "poder de ladino"
+        ],
+        "3": [
+          "Ataque furtivo +2d6",
+          "poder de ladino"
+        ],
+        "4": [
+          "Esquiva sobrenatural",
+          "poder de ladino"
+        ],
+        "5": [
+          "Ataque furtivo +3d6",
+          "poder de ladino"
+        ],
+        "6": [
+          "Poder de ladino"
+        ],
+        "7": [
+          "Ataque furtivo +4d6",
+          "poder de ladino"
+        ],
+        "8": [
+          "Olhos nas costas",
+          "poder de ladino"
+        ],
+        "9": [
+          "Ataque furtivo +5d6",
+          "poder de ladino"
+        ],
+        "10": [
+          "Evasão aprimorada",
+          "poder de ladino"
+        ],
+        "11": [
+          "Ataque furtivo +6d6",
+          "poder de ladino"
+        ],
+        "12": [
+          "Poder de ladino"
+        ],
+        "13": [
+          "Ataque furtivo +7d6",
+          "poder de ladino"
+        ],
+        "14": [
+          "Poder de ladino"
+        ],
+        "15": [
+          "Ataque furtivo +8d6",
+          "poder de ladino"
+        ],
+        "16": [
+          "Poder de ladino"
+        ],
+        "17": [
+          "Ataque furtivo +9d6",
+          "poder de ladino"
+        ],
+        "18": [
+          "Poder de ladino"
+        ],
+        "19": [
+          "Ataque furtivo +10d6",
+          "poder de ladino"
+        ],
+        "20": [
+          "A pessoa certa para o trabalho",
+          "poder de ladino"
+        ]
+      }
+    },
+    {
+      "nome": "Lutador",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 75,
+      "variante_de": "",
+      "proficiencias": {
+        "texto": "Nenhuma.",
+        "armas": [],
+        "armaduras": [],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "Briga (1d6)",
+          "golpe relâmpago"
+        ],
+        "2": [
+          "Poder de lutador"
+        ],
+        "3": [
+          "Casca grossa (Con)",
+          "poder de lutador"
+        ],
+        "4": [
+          "Poder de lutador"
+        ],
+        "5": [
+          "Briga (1d8)",
+          "golpe cruel",
+          "poder de lutador"
+        ],
+        "6": [
+          "Poder de lutador"
+        ],
+        "7": [
+          "Casca grossa (Con+1)",
+          "poder de lutador"
+        ],
+        "8": [
+          "Poder de lutador"
+        ],
+        "9": [
+          "Briga (1d10)",
+          "golpe violento",
+          "poder de lutador"
+        ],
+        "10": [
+          "Poder de lutador"
+        ],
+        "11": [
+          "Casca grossa (Con+2)",
+          "poder de lutador"
+        ],
+        "12": [
+          "Poder de lutador"
+        ],
+        "13": [
+          "Briga (2d6)",
+          "poder de lutador"
+        ],
+        "14": [
+          "Poder de lutador"
+        ],
+        "15": [
+          "Casca grossa (Con+3)",
+          "poder de lutador"
+        ],
+        "16": [
+          "Poder de lutador"
+        ],
+        "17": [
+          "Briga (2d8)",
+          "poder de lutador"
+        ],
+        "18": [
+          "Poder de lutador"
+        ],
+        "19": [
+          "Casca grossa (Con+4)",
+          "poder de lutador"
+        ],
+        "20": [
+          "Dono da rua (2d10)",
+          "poder de lutador"
+        ]
+      }
+    },
+    {
+      "nome": "Nobre",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 78,
+      "variante_de": "",
+      "proficiencias": {
+        "texto": "Armas marciais, armaduras pesadas e escudos.",
+        "armas": [
+          "marciais"
+        ],
+        "armaduras": [
+          "pesadas",
+          "escudos"
+        ],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "Autoconfiança",
+          "espólio",
+          "orgulho"
+        ],
+        "2": [
+          "Palavras afiadas (2d6)",
+          "poder de nobre"
+        ],
+        "3": [
+          "Poder de nobre",
+          "riqueza"
+        ],
+        "4": [
+          "Gritar ordens",
+          "poder de nobre"
+        ],
+        "5": [
+          "Poder de nobre",
+          "presença aristocrática"
+        ],
+        "6": [
+          "Palavras afiadas (4d6)",
+          "poder de nobre"
+        ],
+        "7": [
+          "Poder de nobre"
+        ],
+        "8": [
+          "Poder de nobre"
+        ],
+        "9": [
+          "Poder de nobre"
+        ],
+        "10": [
+          "Palavras afiadas (6d6)",
+          "poder de nobre"
+        ],
+        "11": [
+          "Poder de nobre"
+        ],
+        "12": [
+          "Poder de nobre"
+        ],
+        "13": [
+          "Poder de nobre"
+        ],
+        "14": [
+          "Palavras afiadas (8d6)",
+          "poder de nobre"
+        ],
+        "15": [
+          "Poder de nobre"
+        ],
+        "16": [
+          "Poder de nobre"
+        ],
+        "17": [
+          "Poder de nobre"
+        ],
+        "18": [
+          "Palavras afiadas (10d6)",
+          "poder de nobre"
+        ],
+        "19": [
+          "Poder de nobre"
+        ],
+        "20": [
+          "Realeza",
+          "poder de nobre"
+        ]
+      }
+    },
+    {
+      "nome": "Paladino",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 81,
+      "variante_de": "",
+      "proficiencias": {
+        "texto": "Armas marciais, armaduras pesadas e escudos.",
+        "armas": [
+          "marciais"
+        ],
+        "armaduras": [
+          "pesadas",
+          "escudos"
+        ],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "Abençoado",
+          "código do herói",
+          "golpe divino (+1d8)"
+        ],
+        "2": [
+          "Cura pelas mãos (1d8+1 PV)",
+          "poder de paladino"
+        ],
+        "3": [
+          "Aura sagrada",
+          "poder de paladino"
+        ],
+        "4": [
+          "Poder de paladino"
+        ],
+        "5": [
+          "Bênção da justiça",
+          "golpe divino (+2d8)",
+          "poder de paladino"
+        ],
+        "6": [
+          "Cura pelas mãos (2d8+2 PV)",
+          "poder de paladino"
+        ],
+        "7": [
+          "Poder de paladino"
+        ],
+        "8": [
+          "Poder de paladino"
+        ],
+        "9": [
+          "Golpe divino (+3d8)",
+          "poder de paladino"
+        ],
+        "10": [
+          "Cura pelas mãos (3d8+3 PV)",
+          "poder de paladino"
+        ],
+        "11": [
+          "Poder de paladino"
+        ],
+        "12": [
+          "Poder de paladino"
+        ],
+        "13": [
+          "Golpe divino (+4d8)",
+          "poder de paladino"
+        ],
+        "14": [
+          "Cura pelas mãos (4d8+4 PV)",
+          "poder de paladino"
+        ],
+        "15": [
+          "Poder de paladino"
+        ],
+        "16": [
+          "Poder de paladino"
+        ],
+        "17": [
+          "Golpe divino (+5d8)",
+          "poder de paladino"
+        ],
+        "18": [
+          "Cura pelas mãos (5d8+5 PV)",
+          "poder de paladino"
+        ],
+        "19": [
+          "Poder de paladino"
+        ],
+        "20": [
+          "Poder de paladino",
+          "vingador sagrado"
+        ]
+      }
+    },
+    {
+      "nome": "Treinador",
+      "fonte": "Heróis de Arton",
+      "pagina": 16,
+      "variante_de": "",
+      "proficiencias": {
+        "texto": "Nenhuma.",
+        "armas": [],
+        "armaduras": [],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "Direcionar",
+          "melhor amigo (2 truques)"
+        ],
+        "2": [
+          "Domar criatura (2d8)",
+          "poder de treinador"
+        ],
+        "3": [
+          "Poder de treinador"
+        ],
+        "4": [
+          "Melhor amigo (3 truques)",
+          "poder de treinador"
+        ],
+        "5": [
+          "treino especializado"
+        ],
+        "6": [
+          "Domar criatura (4d8)",
+          "poder de treinador",
+          "sincronia de combate"
+        ],
+        "7": [
+          "Melhor amigo (4 truques)",
+          "poder de treinador"
+        ],
+        "8": [
+          "Domar criatura (dia)",
+          "poder de treinador"
+        ],
+        "9": [
+          "Poder de treinador"
+        ],
+        "10": [
+          "Domar criatura (6d8)",
+          "melhor amigo (5 truques)",
+          "poder de treinador"
+        ],
+        "11": [
+          "Poder de treinador"
+        ],
+        "12": [
+          "Poder de treinador"
+        ],
+        "13": [
+          "Melhor amigo (6 truques)",
+          "poder de treinador"
+        ],
+        "14": [
+          "Domar criatura (8d8)",
+          "poder de treinador"
+        ],
+        "15": [
+          "Poder de treinador"
+        ],
+        "16": [
+          "Melhor amigo (7 truques)",
+          "poder de treinador"
+        ],
+        "17": [
+          "Poder de treinador"
+        ],
+        "18": [
+          "Domar criatura (10d8)",
+          "poder de treinador"
+        ],
+        "19": [
+          "Melhor amigo (8 truques)",
+          "poder de treinador"
+        ],
+        "20": [
+          "Poder de treinador",
+          "sincronia perfeita"
+        ]
+      }
+    },
+    {
+      "nome": "Alquimista",
+      "fonte": "Heróis de Arton",
+      "pagina": 22,
+      "variante_de": "Inventor",
+      "proficiencias": {
+        "texto": "Nenhuma.",
+        "armas": [],
+        "armaduras": [],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "Engenhosidade",
+          "laboratório pessoal"
+        ],
+        "2": [
+          "Alquimista iniciado",
+          "poder de inventor"
+        ],
+        "3": [
+          "Mistura básica",
+          "poder de inventor"
+        ],
+        "4": [
+          "Poder de inventor"
+        ],
+        "5": [
+          "Aplicação rápida",
+          "poder de inventor"
+        ],
+        "6": [
+          "Poder de inventor"
+        ],
+        "7": [
+          "Magia engarrafada",
+          "poder de inventor"
+        ],
+        "8": [
+          "Odores alquímicos",
+          "poder de inventor"
+        ],
+        "9": [
+          "poder de inventor"
+        ],
+        "10": [
+          "Mestre alquimista",
+          "poder de inventor"
+        ],
+        "11": [
+          "Bombardeio eficiente",
+          "poder de inventor"
+        ],
+        "12": [
+          "Poder de inventor"
+        ],
+        "13": [
+          "poder de inventor"
+        ],
+        "14": [
+          "Poder de inventor"
+        ],
+        "15": [
+          "Poder de inventor"
+        ],
+        "16": [
+          "Poder de inventor"
+        ],
+        "17": [
+          "poder de inventor"
+        ],
+        "18": [
+          "Poder de inventor"
+        ],
+        "19": [
+          "Poder de inventor"
+        ],
+        "20": [
+          "Pedra filosofal",
+          "poder de inventor"
+        ]
+      }
+    },
+    {
+      "nome": "Atleta",
+      "fonte": "Heróis de Arton",
+      "pagina": 24,
+      "variante_de": "Lutador",
+      "proficiencias": {
+        "texto": "Nenhuma.",
+        "armas": [],
+        "armaduras": [],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "Briga (1d6)",
+          "façanha atlética"
+        ],
+        "2": [
+          "Arremesso atlético",
+          "poder de lutador",
+          "poderio muscular"
+        ],
+        "3": [
+          "Casca grossa (Con)",
+          "poder de lutador"
+        ],
+        "4": [
+          "Poder de lutador"
+        ],
+        "5": [
+          "poder de lutador"
+        ],
+        "6": [
+          "Poder de lutador"
+        ],
+        "7": [
+          "Casca grossa (Con +1)",
+          "poder de lutador"
+        ],
+        "8": [
+          "Poder de lutador"
+        ],
+        "9": [
+          "poder de lutador"
+        ],
+        "10": [
+          "Poder de lutador"
+        ],
+        "11": [
+          "Casca grossa (Con +2)",
+          "poder de lutador"
+        ],
+        "12": [
+          "Poder de lutador"
+        ],
+        "13": [
+          "Briga (2d6)",
+          "poder de lutador"
+        ],
+        "14": [
+          "Poder de lutador"
+        ],
+        "15": [
+          "Casca grossa (Con +3)",
+          "poder de lutador"
+        ],
+        "16": [
+          "Poder de lutador"
+        ],
+        "17": [
+          "Briga (2d8)",
+          "poder de lutador"
+        ],
+        "18": [
+          "Poder de lutador"
+        ],
+        "19": [
+          "Casca grossa (Con +4)",
+          "poder de lutador"
+        ],
+        "20": [
+          "Corpo ideal (2d10)",
+          "poder de lutador"
+        ]
+      }
+    },
+    {
+      "nome": "Burguês",
+      "fonte": "Heróis de Arton",
+      "pagina": 25,
+      "variante_de": "Nobre",
+      "proficiencias": {
+        "texto": "Nenhuma.",
+        "armas": [],
+        "armaduras": [],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "Briga (1d6)",
+          "façanha atlética"
+        ],
+        "2": [
+          "Arremesso atlético",
+          "poder de lutador",
+          "poderio muscular"
+        ],
+        "3": [
+          "Casca grossa (Con)",
+          "poder de lutador"
+        ],
+        "4": [
+          "Poder de lutador"
+        ],
+        "5": [
+          "poder de lutador"
+        ],
+        "6": [
+          "Poder de lutador"
+        ],
+        "7": [
+          "Casca grossa (Con +1)",
+          "poder de lutador"
+        ],
+        "8": [
+          "Poder de lutador"
+        ],
+        "9": [
+          "poder de lutador"
+        ],
+        "10": [
+          "Poder de lutador"
+        ],
+        "11": [
+          "Casca grossa (Con +2)",
+          "poder de lutador"
+        ],
+        "12": [
+          "Poder de lutador"
+        ],
+        "13": [
+          "Briga (2d6)",
+          "poder de lutador"
+        ],
+        "14": [
+          "Poder de lutador"
+        ],
+        "15": [
+          "Casca grossa (Con +3)",
+          "poder de lutador"
+        ],
+        "16": [
+          "Poder de lutador"
+        ],
+        "17": [
+          "Briga (2d8)",
+          "poder de lutador"
+        ],
+        "18": [
+          "Poder de lutador"
+        ],
+        "19": [
+          "Casca grossa (Con +4)",
+          "poder de lutador"
+        ],
+        "20": [
+          "Corpo ideal (2d10)",
+          "poder de lutador"
+        ]
+      }
+    },
+    {
+      "nome": "Duelista",
+      "fonte": "Heróis de Arton",
+      "pagina": 27,
+      "variante_de": "Bucaneiro",
+      "proficiencias": {
+        "texto": "Como o bucaneiro básico.",
+        "armas": [
+          "marciais"
+        ],
+        "armaduras": [],
+        "herda_de": "Bucaneiro"
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "Duelo +2",
+          "insolência"
+        ],
+        "2": [
+          "Escola de duelo",
+          "poder de bucaneiro"
+        ],
+        "3": [
+          "Esquiva sagaz +1",
+          "poder de bucaneiro"
+        ],
+        "4": [
+          "Poder de bucaneiro",
+          "truques de capa"
+        ],
+        "5": [
+          "Poder de bucaneiro"
+        ],
+        "6": [
+          "Duelo +3",
+          "poder de bucaneiro"
+        ],
+        "7": [
+          "Esquiva sagaz +2",
+          "poder de bucaneiro"
+        ],
+        "8": [
+          "Poder de bucaneiro"
+        ],
+        "9": [
+          "Poder de bucaneiro"
+        ],
+        "10": [
+          "Poder de bucaneiro",
+          "técnica avançada"
+        ],
+        "11": [
+          "poder de bucaneiro"
+        ],
+        "12": [
+          "Poder de bucaneiro"
+        ],
+        "13": [
+          "Poder de bucaneiro"
+        ],
+        "14": [
+          "Poder de bucaneiro"
+        ],
+        "15": [
+          "Esquiva sagaz +4",
+          "poder de bucaneiro"
+        ],
+        "16": [
+          "Duelo +5",
+          "poder de bucaneiro"
+        ],
+        "17": [
+          "Poder de bucaneiro"
+        ],
+        "18": [
+          "Poder de bucaneiro"
+        ],
+        "19": [
+          "Esquiva sagaz +5",
+          "poder de bucaneiro"
+        ],
+        "20": [
+          "Duelista lendário",
+          "poder de bucaneiro"
+        ]
+      }
+    },
+    {
+      "nome": "Ermitão",
+      "fonte": "Heróis de Arton",
+      "pagina": 29,
+      "variante_de": "Druida",
+      "proficiencias": {
+        "texto": "Nenhuma.",
+        "armas": [],
+        "armaduras": [],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "magias (1º círculo)"
+        ],
+        "2": [
+          "Poder de druida"
+        ],
+        "3": [
+          "Poder de druida",
+          "sítio sagrado"
+        ],
+        "4": [
+          "Poder de druida"
+        ],
+        "5": [
+          "Poder de druida",
+          "vínculo com a terra"
+        ],
+        "6": [
+          "Magias (2º círculo)",
+          "poder de druida"
+        ],
+        "7": [
+          "Poder de druida"
+        ],
+        "8": [
+          "Poder de druida"
+        ],
+        "9": [
+          "Poder de druida"
+        ],
+        "10": [
+          "Magias (3º círculo)",
+          "poder de druida"
+        ],
+        "11": [
+          "Poder de druida",
+          "temperado pelo clima"
+        ],
+        "12": [
+          "Poder de druida"
+        ],
+        "13": [
+          "Poder de druida"
+        ],
+        "14": [
+          "Magias (4º círculo)",
+          "poder de druida"
+        ],
+        "15": [
+          "Poder de druida"
+        ],
+        "16": [
+          "Poder de druida"
+        ],
+        "17": [
+          "Poder de druida"
+        ],
+        "18": [
+          "Poder de druida"
+        ],
+        "19": [
+          "Poder de druida"
+        ],
+        "20": [
+          "Eixo de pedras",
+          "poder de druida"
+        ]
+      }
+    },
+    {
+      "nome": "Inovador",
+      "fonte": "Heróis de Arton",
+      "pagina": 30,
+      "variante_de": "Guerreiro",
+      "proficiencias": {
+        "texto": "Como o guerreiro básico.",
+        "armas": [
+          "marciais"
+        ],
+        "armaduras": [
+          "pesadas",
+          "escudos"
+        ],
+        "herda_de": "Guerreiro"
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "sequência especial + 2"
+        ],
+        "2": [
+          "Bombardeio sequencial",
+          "poder de guerreiro"
+        ],
+        "3": [
+          "poder de guerreiro"
+        ],
+        "4": [
+          "Domínio excêntrico",
+          "poder de guerreiro"
+        ],
+        "5": [
+          "Poder de guerreiro",
+          "sequência especial + 4"
+        ],
+        "6": [
+          "Poder de guerreiro"
+        ],
+        "7": [
+          "Poder de guerreiro",
+          "técnica excêntrica"
+        ],
+        "8": [
+          "Poder de guerreiro"
+        ],
+        "9": [
+          "Poder de guerreiro",
+          "sequência especial + 6"
+        ],
+        "10": [
+          "Poder de guerreiro"
+        ],
+        "11": [
+          "Poder de guerreiro"
+        ],
+        "12": [
+          "Poder de guerreiro"
+        ],
+        "13": [
+          "Poder de guerreiro",
+          "sequência especial + 8"
+        ],
+        "14": [
+          "Poder de guerreiro"
+        ],
+        "15": [
+          "Poder de guerreiro"
+        ],
+        "16": [
+          "Poder de guerreiro"
+        ],
+        "17": [
+          "Poder de guerreiro",
+          "sequência especial + 10"
+        ],
+        "18": [
+          "Poder de guerreiro"
+        ],
+        "19": [
+          "Poder de guerreiro"
+        ],
+        "20": [
+          "Estilo único",
+          "poder de guerreiro"
+        ]
+      }
+    },
+    {
+      "nome": "Machado de Pedra",
+      "fonte": "Heróis de Arton",
+      "pagina": 32,
+      "variante_de": "Bárbaro",
+      "proficiencias": {
+        "texto": "",
+        "armas": [],
+        "armaduras": [],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "tanga de peles (Con)"
+        ],
+        "2": [
+          "Fúria primitiva",
+          "poder de bárbaro"
+        ],
+        "3": [
+          "tanga de peles ( Def +1)"
+        ],
+        "4": [
+          "Poder de bárbaro"
+        ],
+        "5": [
+          "Poder de bárbaro",
+          "resiliência primal 3"
+        ],
+        "6": [
+          "Fúria +3",
+          "poder de bárbaro"
+        ],
+        "7": [
+          "Poder de bárbaro",
+          "tanga de peles ( Def +2)"
+        ],
+        "8": [
+          "Poder de bárbaro",
+          "resiliência primal 6"
+        ],
+        "9": [
+          "Instinto selvagem +2",
+          "poder de bárbaro"
+        ],
+        "10": [
+          "Poder de bárbaro"
+        ],
+        "11": [
+          "resiliência primal 9",
+          "tanga de peles ( Def +3)"
+        ],
+        "12": [
+          "Poder de bárbaro"
+        ],
+        "13": [
+          "Poder de bárbaro"
+        ],
+        "14": [
+          "Poder de bárbaro",
+          "resiliência primal 12"
+        ],
+        "15": [
+          "tanga de peles ( Def +4)"
+        ],
+        "16": [
+          "Fúria +5",
+          "poder de bárbaro"
+        ],
+        "17": [
+          "Poder de bárbaro",
+          "resiliência primal 15"
+        ],
+        "18": [
+          "Poder de bárbaro"
+        ],
+        "19": [
+          "Poder de bárbaro",
+          "tanga de peles ( Def +5)"
+        ],
+        "20": [
+          "Fúria rústica",
+          "poder de bárbaro"
+        ]
+      }
+    },
+    {
+      "nome": "Magimarcialista",
+      "fonte": "Heróis de Arton",
+      "pagina": 33,
+      "variante_de": "Bardo",
+      "proficiencias": {
+        "texto": "Escudos.",
+        "armas": [],
+        "armaduras": [
+          "escudos"
+        ],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "magias (1° círculo)"
+        ],
+        "2": [
+          "Bravado magimarcial",
+          "poder de bardo"
+        ],
+        "3": [
+          "Dança defensiva",
+          "poder de bardo"
+        ],
+        "4": [
+          "Poder de bardo"
+        ],
+        "5": [
+          "Poder de bardo"
+        ],
+        "6": [
+          "Magias (2° círculo)",
+          "magificação +3",
+          "poder de bardo"
+        ],
+        "7": [
+          "Arte sublime",
+          "poder de bardo"
+        ],
+        "8": [
+          "Poder de bardo"
+        ],
+        "9": [
+          "Poder de bardo"
+        ],
+        "10": [
+          "Magias (3° círculo)",
+          "poder de bardo"
+        ],
+        "11": [
+          "Magificação +4",
+          "poder de bardo"
+        ],
+        "12": [
+          "Poder de bardo"
+        ],
+        "13": [
+          "Poder de bardo"
+        ],
+        "14": [
+          "Magias (4° círculo)",
+          "poder de bardo"
+        ],
+        "15": [
+          "Poder de bardo"
+        ],
+        "16": [
+          "Magificação +5",
+          "poder de bardo"
+        ],
+        "17": [
+          "Poder de bardo"
+        ],
+        "18": [
+          "Poder de bardo"
+        ],
+        "19": [
+          "Poder de bardo"
+        ],
+        "20": [
+          "Crescendo vitorioso",
+          "poder de bardo"
+        ]
+      }
+    },
+    {
+      "nome": "Necromante",
+      "fonte": "Heróis de Arton",
+      "pagina": 34,
+      "variante_de": "Arcanista",
+      "proficiencias": {
+        "texto": "Como o arcanista básico.",
+        "armas": [],
+        "armaduras": [],
+        "herda_de": "Arcanista"
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "Caminho do necromante",
+          "Falar com Mortos",
+          "Magias (1º círculo)"
+        ],
+        "2": [
+          "Animar cadáver",
+          "poder de arcanista"
+        ],
+        "3": [
+          "Necrologia +2",
+          "poder de arcanista"
+        ],
+        "4": [
+          "Distorção necrótica",
+          "poder de arcanista"
+        ],
+        "5": [
+          "Magias (2º círculo)",
+          "Necropotência",
+          "Poder de arcanista"
+        ],
+        "6": [
+          "Poder de arcanista"
+        ],
+        "7": [
+          "Poder de arcanista"
+        ],
+        "8": [
+          "Necrologia +3",
+          "poder de arcanista"
+        ],
+        "9": [
+          "Magias (3° círculo)",
+          "poder de arcanista"
+        ],
+        "10": [
+          "Poder de arcanista"
+        ],
+        "11": [
+          "Poder de arcanista"
+        ],
+        "12": [
+          "Poder de arcanista"
+        ],
+        "13": [
+          "Magias (4º círculo)",
+          "Necrologia +4",
+          "Poder de arcanista"
+        ],
+        "14": [
+          "Poder de arcanista"
+        ],
+        "15": [
+          "Poder de arcanista"
+        ],
+        "16": [
+          "Poder de arcanista"
+        ],
+        "17": [
+          "Magias (5° círculo)",
+          "poder de arcanista"
+        ],
+        "18": [
+          "Necrologia +5",
+          "poder de arcanista"
+        ],
+        "19": [
+          "Poder de arcanista"
+        ],
+        "20": [
+          "Domínio sobre a morte",
+          "Poder de arcanista"
+        ]
+      }
+    },
+    {
+      "nome": "Santo",
+      "fonte": "Heróis de Arton",
+      "pagina": 37,
+      "variante_de": "Paladino",
+      "proficiencias": {
+        "texto": "Como o paladino básico.",
+        "armas": [
+          "marciais"
+        ],
+        "armaduras": [
+          "pesadas",
+          "escudos"
+        ],
+        "herda_de": "Paladino"
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "combate (+1)"
+        ],
+        "2": [
+          "Poder de paladino",
+          "santo curandeiro"
+        ],
+        "3": [
+          "Poder de paladino",
+          "vaso sagrado"
+        ],
+        "4": [
+          "Poder de paladino"
+        ],
+        "5": [
+          "poder de paladino"
+        ],
+        "6": [
+          "Mártir",
+          "poder de paladino"
+        ],
+        "7": [
+          "Poder de paladino"
+        ],
+        "8": [
+          "Pira santa",
+          "poder de paladino"
+        ],
+        "9": [
+          "poder de paladino"
+        ],
+        "10": [
+          "Poder de paladino"
+        ],
+        "11": [
+          "Poder de paladino"
+        ],
+        "12": [
+          "Poder de paladino"
+        ],
+        "13": [
+          "Ladainha de combate (+4)",
+          "poder de paladino"
+        ],
+        "14": [
+          "Poder de paladino"
+        ],
+        "15": [
+          "Poder de paladino"
+        ],
+        "16": [
+          "Poder de paladino"
+        ],
+        "17": [
+          "Ladainha de combate (+5)",
+          "poder de paladino"
+        ],
+        "18": [
+          "Poder de paladino"
+        ],
+        "19": [
+          "Poder de paladino"
+        ],
+        "20": [
+          "Poder de paladino",
+          "vingador santificado"
+        ]
+      }
+    },
+    {
+      "nome": "Seteiro",
+      "fonte": "Heróis de Arton",
+      "pagina": 38,
+      "variante_de": "Caçador",
+      "proficiencias": {
+        "texto": "Armas marciais.",
+        "armas": [
+          "marciais"
+        ],
+        "armaduras": [],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "marca da presa +1d4",
+          "tiro de supressão"
+        ],
+        "2": [
+          "Poder de caçador"
+        ],
+        "3": [
+          "Evasão",
+          "poder de caçador"
+        ],
+        "4": [
+          "Poder de caçador"
+        ],
+        "5": [
+          "marca da presa +1d8",
+          "poder de caçador"
+        ],
+        "6": [
+          "Poder de caçador"
+        ],
+        "7": [
+          "Poder de caçador"
+        ],
+        "8": [
+          "Poder de caçador"
+        ],
+        "9": [
+          "Marca da presa +1d12",
+          "poder de caçador"
+        ],
+        "10": [
+          "Poder de caçador",
+          "rajada de flechas"
+        ],
+        "11": [
+          "Poder de caçador"
+        ],
+        "12": [
+          "Poder de caçador"
+        ],
+        "13": [
+          "marca da presa +2d8",
+          "poder de caçador"
+        ],
+        "14": [
+          "Poder de caçador"
+        ],
+        "15": [
+          "Poder de caçador",
+          "sentinela"
+        ],
+        "16": [
+          "Poder de caçador"
+        ],
+        "17": [
+          "Marca da presa +2d10",
+          "poder de caçador"
+        ],
+        "18": [
+          "Poder de caçador"
+        ],
+        "19": [
+          "Poder de caçador"
+        ],
+        "20": [
+          "Poder de caçador",
+          "mestre do disparo"
+        ]
+      }
+    },
+    {
+      "nome": "Usurpador",
+      "fonte": "Heróis de Arton",
+      "pagina": 40,
+      "variante_de": "Clérigo",
+      "proficiencias": {
+        "texto": "Nenhuma.",
+        "armas": [],
+        "armaduras": [],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "magias (1º círculo)",
+          "usurpar"
+        ],
+        "2": [
+          "Canalização falsa",
+          "poder de clérigo"
+        ],
+        "3": [
+          "Discrição divina +1",
+          "poder de clérigo"
+        ],
+        "4": [
+          "Poder capturado",
+          "poder de clérigo"
+        ],
+        "5": [
+          "Magias (2º círculo)",
+          "poder de clérigo"
+        ],
+        "6": [
+          "Poder de clérigo"
+        ],
+        "7": [
+          "Poder de clérigo"
+        ],
+        "8": [
+          "Poder de clérigo"
+        ],
+        "9": [
+          "magias (3º círculo)",
+          "poder de clérigo"
+        ],
+        "10": [
+          "Poder de clérigo"
+        ],
+        "11": [
+          "Poder de clérigo"
+        ],
+        "12": [
+          "Poder de clérigo"
+        ],
+        "13": [
+          "Magias (4º círculo)",
+          "poder de clérigo"
+        ],
+        "14": [
+          "Poder de clérigo"
+        ],
+        "15": [
+          "Discrição divina +3",
+          "poder de clérigo"
+        ],
+        "16": [
+          "Poder de clérigo"
+        ],
+        "17": [
+          "Magias (5º círculo)",
+          "poder de clérigo"
+        ],
+        "18": [
+          "Poder de clérigo"
+        ],
+        "19": [
+          "Poder de clérigo"
+        ],
+        "20": [
+          "Poder de clérigo",
+          "roubo divino"
+        ]
+      }
+    },
+    {
+      "nome": "Vassalo",
+      "fonte": "Heróis de Arton",
+      "pagina": 41,
+      "variante_de": "Cavaleiro",
+      "proficiencias": {
+        "texto": "Armas marciais e escudos.",
+        "armas": [
+          "marciais"
+        ],
+        "armaduras": [
+          "escudos"
+        ],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "jovem pajem",
+          "suserano"
+        ],
+        "2": [
+          "Valete"
+        ],
+        "3": [
+          "Escudeiro aprendiz"
+        ],
+        "4": [
+          "Guarda do castelo"
+        ],
+        "5": [
+          "Baluarte +4",
+          "vigilante das estradas"
+        ],
+        "6": [
+          "Cavaleiro do reino"
+        ],
+        "7": [
+          "Sargento do reino"
+        ],
+        "8": [
+          "Capitão do reino"
+        ],
+        "9": [
+          "Baluarte +6",
+          "lorde"
+        ],
+        "10": [
+          "Barão"
+        ],
+        "11": [
+          "Visconde"
+        ],
+        "12": [
+          "Conde"
+        ],
+        "13": [
+          "Baluarte +8",
+          "marquês"
+        ],
+        "14": [
+          "Duque"
+        ],
+        "15": [
+          "Arquiduque"
+        ],
+        "16": [
+          "Conselheiro real"
+        ],
+        "17": [
+          "Baluarte +10",
+          "rei mercenário"
+        ],
+        "18": [
+          "Rei"
+        ],
+        "19": [
+          "Alto rei"
+        ],
+        "20": [
+          "Imperador"
+        ]
+      }
+    },
+    {
+      "nome": "Ventanista",
+      "fonte": "Heróis de Arton",
+      "pagina": 44,
+      "variante_de": "Ladino",
+      "proficiencias": {
+        "texto": "Como o ladino básico.",
+        "armas": [],
+        "armaduras": [],
+        "herda_de": "Ladino"
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "Charme",
+          "truques do ofício"
+        ],
+        "2": [
+          "Evasão",
+          "poder de ladino"
+        ],
+        "3": [
+          "Disfarce elaborado (1 poder)",
+          "poder de ladino"
+        ],
+        "4": [
+          "Esquiva sobrenatural",
+          "poder de ladino"
+        ],
+        "5": [
+          "Poder de ladino"
+        ],
+        "6": [
+          "Poder de ladino"
+        ],
+        "7": [
+          "Poder de ladino",
+          "virar a casaca"
+        ],
+        "8": [
+          "Olhos nas costas",
+          "poder de ladino"
+        ],
+        "9": [
+          "poder de ladino"
+        ],
+        "10": [
+          "Evasão aprimorada",
+          "poder de ladino"
+        ],
+        "11": [
+          "Poder de ladino",
+          "provocação ousada"
+        ],
+        "12": [
+          "Poder de ladino"
+        ],
+        "13": [
+          "Poder de ladino"
+        ],
+        "14": [
+          "Poder de ladino"
+        ],
+        "15": [
+          "poder de ladino"
+        ],
+        "16": [
+          "Poder de ladino"
+        ],
+        "17": [
+          "Poder de ladino"
+        ],
+        "18": [
+          "Poder de ladino"
+        ],
+        "19": [
+          "Poder de ladino"
+        ],
+        "20": [
+          "O grande golpe",
+          "poder de ladino"
+        ]
+      }
+    },
+    {
+      "nome": "Frade",
+      "fonte": "Deuses de Arton",
+      "pagina": 38,
+      "variante_de": "",
+      "proficiencias": {
+        "texto": "Nenhuma.",
+        "armas": [],
+        "armaduras": [],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "Devoto fiel",
+          "erudição",
+          "magias (1º círculo)"
+        ],
+        "2": [
+          "Poder de frade",
+          "versiculário"
+        ],
+        "3": [
+          "Poder de frade"
+        ],
+        "4": [
+          "Poder de frade"
+        ],
+        "5": [
+          "Dádiva da fé",
+          "magias (2º círculo)",
+          "poder de frade"
+        ],
+        "6": [
+          "Poder de frade"
+        ],
+        "7": [
+          "Poder de frade"
+        ],
+        "8": [
+          "Poder de frade"
+        ],
+        "9": [
+          "Magias (3º círculo)",
+          "poder de frade"
+        ],
+        "10": [
+          "Poder de frade"
+        ],
+        "11": [
+          "Poder de frade"
+        ],
+        "12": [
+          "Poder de frade"
+        ],
+        "13": [
+          "Magias (4º círculo)",
+          "poder de frade"
+        ],
+        "14": [
+          "Poder de frade"
+        ],
+        "15": [
+          "Poder de frade"
+        ],
+        "16": [
+          "Poder de frade"
+        ],
+        "17": [
+          "Magias (5º círculo)",
+          "poder de frade"
+        ],
+        "18": [
+          "Poder de frade"
+        ],
+        "19": [
+          "Poder de frade"
+        ],
+        "20": [
+          "Poder de frade",
+          "solo santificado"
+        ]
+      }
+    },
+    {
+      "nome": "Místico",
+      "fonte": "DB-233",
+      "pagina": 24,
+      "variante_de": "",
+      "proficiencias": {
+        "texto": "Armas marciais.",
+        "armas": [
+          "marciais"
+        ],
+        "armaduras": [],
+        "herda_de": ""
+      },
+      "habilidades_por_nivel": {
+        "1": [
+          "Afinidade elemental (redução 5)",
+          "magias (1º círculo)",
+          "combate elemental (+1d6)"
+        ],
+        "2": [
+          "Língua primordial",
+          "poder de místico"
+        ],
+        "3": [
+          "Moldar elemento (Grande, +1)",
+          "poder de místico",
+          "tradição oral"
+        ],
+        "4": [
+          "Poder de místico",
+          "sexto sentido"
+        ],
+        "5": [
+          "Poder de místico"
+        ],
+        "6": [
+          "Afinidade elemental (redução 10)",
+          "afinidade evoluída",
+          "combate elemental (+2d6)",
+          "magias (2º círculo)",
+          "poder de místico"
+        ],
+        "7": [
+          "Poder de místico"
+        ],
+        "8": [
+          "Moldar elemento (Médio, +2)",
+          "poder de místico"
+        ],
+        "9": [
+          "Poder de místico"
+        ],
+        "10": [
+          "Afinidade elemental (redução 15)",
+          "combate elemental (+3d6)",
+          "magias (3º círculo)",
+          "poder de místico"
+        ],
+        "11": [
+          "Poder de místico"
+        ],
+        "12": [
+          "Poder de místico"
+        ],
+        "13": [
+          "Poder de místico"
+        ],
+        "14": [
+          "Afinidade elemental (redução 20)",
+          "combate elemental (+4d6)",
+          "magias (4º círculo)",
+          "poder de místico"
+        ],
+        "15": [
+          "Moldar elemento (Pequeno, +3)",
+          "poder de místico"
+        ],
+        "16": [
+          "Poder de místico"
+        ],
+        "17": [
+          "Poder de místico"
+        ],
+        "18": [
+          "Poder de místico"
+        ],
+        "19": [
+          "Poder de místico"
+        ],
+        "20": [
+          "Comunhão suprema",
+          "poder de místico TABELA: O MÍSTICO LÍNGUA PRIMORDIAL. No 2º nível",
+          "você pode se comunicar com qualquer espírito com quem compartilhe Afinidade Elemental. Você recebe +5 em testes de Carisma e de perícias originalmente baseadas em Carisma com essas criaturas. PODER DE MÍSTICO. No 2º nível",
+          "e a cada nível seguinte",
+          "você escolhe um dos poderes a seguir. • Absorver Elemento. Uma vez por cena",
+          "quando está em contato com uma expressão natural do seu elemento de tamanho Médio ou maior",
+          "você pode gastar uma ação de movimento para absorver energia mágica. Você adquire uma quantidade de PM temporários igual ao seu círculo máximo de magias. Esses PM duram por uma cena e não são cumulativos. e • Afinidade Maior. Escolha um terceiro elemento para sua habilidade Afinidade Elemental. Você se torna treinado na perícia relacionada ao terceiro elemento e recebe todos os benefícios de Afinidade Elemental relativos a ele",
+          "incluindo redução de dano e acesso a sua escola associada. Para todos os sentidos",
+          "o terceiro elemento também é considerado seu elemento. Pré-requisitos: 12º nível de místico"
+        ]
+      }
+    }
+  ]
+}

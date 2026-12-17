@@ -1,0 +1,250 @@
+{
+  "versao": "1.0",
+  "descricao": "Catálogo declarativo de raças especiais (sub-escolhas de criação, poderes desbloqueados na subida de nível e magias raciais concedidas) para o ParasitaAleatório.",
+  "racas": [
+    {
+      "id": "golem",
+      "nomes": ["Golem", "Golem (Expandido)", "Golem Desperto"],
+      "grupos_somente_extras": true,
+      "remove_origem": true,
+      "aviso_origem": "Propósito de Criação: Golens não possuem direito a Origem, mas recebem 1 Poder Geral à escolha no lugar.",
+      "poder_geral_no_lugar_origem": true,
+      "regras_chassi": {
+        "chassi mashin": {
+          "tamanho_fixo": "Médio",
+          "atributos_livres": 2,
+          "pericias_livres": 2,
+          "permite_trocar_pericia_por_maravilha": true,
+          "nota": "Chassi Mashin: +1 em dois atributos à escolha, treinado em duas perícias à escolha (pode substituir 1 perícia por 1 Maravilha Mecânica). Você é sempre Médio."
+        }
+      },
+      "grupos_escolha": [
+        {
+          "id": "golem_chassi",
+          "label": "Chassi do Golem (escolha 1)",
+          "qtd": 1,
+          "obrigatorio": true,
+          "pasta_pai": "Golem",
+          "pasta": "Chassi",
+          "prefixo_nome": "Chassi",
+          "desbloqueia_por_opcao": {
+            "chassi mashin": {
+              "pasta_pai": "Golem",
+              "pasta": "Maravilha Mecânica",
+              "label": "Maravilha Mecânica (Chassi Mashin)"
+            }
+          }
+        },
+        {
+          "id": "golem_fonte_energia",
+          "label": "Fonte de Energia (escolha 1)",
+          "qtd": 1,
+          "obrigatorio": true,
+          "pasta_pai": "Golem",
+          "pasta": "Fonte de energia",
+          "opcoes_fallback": ["Alquímica", "Elemental", "Sagrada", "Vapor"]
+        },
+        {
+          "id": "golem_tamanho",
+          "label": "Tamanho do Golem (escolha 1)",
+          "qtd": 1,
+          "obrigatorio": true,
+          "pasta_pai": "Golem",
+          "pasta": "Tamanho",
+          "opcoes_fallback": ["Pequeno", "Médio", "Grande"]
+        }
+      ]
+    },
+    {
+      "id": "kallyanach",
+      "nomes": ["Kallyanach"],
+      "grupos_escolha": [
+        {
+          "id": "bencao_kallyadranoch",
+          "label": "Bênção de Kallyadranoch (escolha 2)",
+          "qtd": 2,
+          "obrigatorio": true,
+          "poder_lista": "Bênção de Kallyadranoch",
+          "pasta_pai": "Kallyanach",
+          "opcoes_fallback": [
+            "Asas Dracônicas",
+            "Armamento Kallyanach",
+            "Escamas Elementais",
+            "Prática Arcana",
+            "Sentidos Dracônicos",
+            "Sopro de Dragão"
+          ],
+          "desbloqueia_subida": true,
+          "nota_subida": "Uma vez por patamar, você pode escolher uma Bênção de Kallyadranoch no lugar de um poder de classe."
+        }
+      ]
+    },
+    {
+      "id": "kobolds",
+      "nomes": ["Kobolds", "Kobold"],
+      "grupos_escolha": [
+        {
+          "id": "talentos_bando",
+          "label": "Talentos do Bando (escolha 2)",
+          "qtd": 2,
+          "obrigatorio": true,
+          "poder_lista": "Talentos do Bando",
+          "pasta_pai": "Kobolds",
+          "opcoes_fallback": [
+            "Amontoados",
+            "Armadilha Terrível",
+            "Diferentão",
+            "Ex-Familiar",
+            "O Ousado",
+            "Os do Fundo",
+            "Organizadinhos",
+            "Pestes Oportunistas",
+            "Somos Explosivos"
+          ],
+          "desbloqueia_subida": true,
+          "nota_subida": "Uma vez por patamar, você pode escolher um Talento do Bando no lugar de um poder de classe."
+        }
+      ]
+    },
+    {
+      "id": "vampiro",
+      "nomes": ["Vampiro"],
+      "poderes_automaticos": [
+        "Chamado das Trevas",
+        "Sede de Sangue",
+        "Sensibilidade ao Sol"
+      ],
+      "poderes_automaticos_pasta": {
+        "pasta_pai": "Vampiro",
+        "pasta": "Perda da Humanidade"
+      },
+      "nota_automaticos": "Perda da Humanidade: concede automaticamente Chamado das Trevas, Sede de Sangue e Sensibilidade ao Sol.",
+      "grupos_escolha": [
+        {
+          "id": "bencaos_vampiricas",
+          "label": "Bênçãos Vampíricas (escolha 1)",
+          "qtd": 1,
+          "obrigatorio": true,
+          "poder_lista": "Bênçãos Vampíricas",
+          "pasta_pai": "Vampiro",
+          "pasta": "Bênçãos Vampíricas",
+          "opcoes_fallback": [
+            "Cura Acelerada",
+            "Dominação Vampírica",
+            "Drenar Sangue",
+            "Forma de Lobo",
+            "Forma de Morcego",
+            "Garras",
+            "Manto das Sombras",
+            "Passo Vampírico",
+            "Predador Sorrateiro"
+          ],
+          "desbloqueia_subida": true,
+          "nota_subida": "Você pode escolher Bênçãos Vampíricas adicionais no lugar de poderes de classe."
+        }
+      ]
+    },
+    {
+      "id": "duende",
+      "nomes": ["Duende"],
+      "dons_atributos": {
+        "qtd": 2,
+        "permite_rolagem_2d6": true,
+        "nota": "Passo 3 (Dons): +1 em dois atributos diferentes (configurado na raça; se sua Natureza for Animal, pode somar um desses +1 no mesmo atributo da Natureza). Use o botão 2d6 caso queira sortear os dois atributos aleatoriamente."
+      },
+      "poderes_automaticos_pasta": {
+        "pasta_pai": "Duende",
+        "pasta": "Limitações"
+      },
+      "nota_automaticos": "Passo 5 (Limitações): todas as habilidades da pasta Limitações são concedidas automaticamente.",
+      "grupos_escolha": [
+        {
+          "id": "duende_natureza",
+          "label": "Passo 1: Natureza (Animal, Vegetal ou Mineral)",
+          "qtd": 1,
+          "obrigatorio": true,
+          "pasta_pai": "Duende",
+          "pasta": "Natureza",
+          "opcoes_fallback": ["Animal", "Vegetal", "Mineral"]
+        },
+        {
+          "id": "duende_tamanho",
+          "label": "Passo 2: Tamanho (Minúsculo, Pequeno, Médio ou Grande)",
+          "qtd": 1,
+          "obrigatorio": true,
+          "pasta_pai": "Duende",
+          "pasta": "Tamanho",
+          "opcoes_fallback": ["Minúsculo", "Pequeno", "Médio", "Grande"]
+        },
+        {
+          "id": "duende_presentes",
+          "label": "Passo 4: Presentes de Magia e de Caos (escolha 3)",
+          "qtd": 3,
+          "obrigatorio": true,
+          "pasta_pai": "Duende",
+          "pasta": "Presentes de Magia e de Caos",
+          "desbloqueia_subida": true,
+          "nota_subida": "Uma vez por patamar, você pode escolher um Presente de Magia e de Caos no lugar de um poder de classe."
+        }
+      ]
+    },
+    {
+      "id": "qareen",
+      "nomes": ["Qareen"],
+      "magias_concedidas": {
+        "habilidade": "Tatuagem Mística",
+        "qtd": 1,
+        "circulo": 1,
+        "tipo_lista": "qualquer",
+        "atributo_chave": "car",
+        "nota": "Tatuagem Mística: escolha 1 magia de 1º círculo à sua escolha (atributo-chave Carisma)."
+      }
+    },
+    {
+      "id": "sereia_tritao",
+      "nomes": ["Sereia/Tritão", "Sereia", "Tritão"],
+      "magias_concedidas": {
+        "habilidade": "Canção dos Mares",
+        "qtd": 2,
+        "circulo": 1,
+        "tipo_lista": "lista",
+        "lista": [
+          "Amedrontar",
+          "Comando",
+          "Despedaçar",
+          "Enfeitiçar",
+          "Hipnotismo",
+          "Sono"
+        ],
+        "atributo_chave": "car",
+        "nota": "Canção dos Mares: escolha 2 magias da lista (atributo-chave Carisma)."
+      }
+    },
+    {
+      "id": "silfide",
+      "nomes": ["Sílfide"],
+      "magias_concedidas": {
+        "habilidade": "Magia das Fadas",
+        "qtd": 2,
+        "circulo": 1,
+        "tipo_lista": "lista",
+        "lista": ["Criar Ilusão", "Enfeitiçar", "Luz", "Sono"],
+        "atributo_chave": "car",
+        "nota": "Magia das Fadas: escolha 2 magias da lista (atributo-chave Carisma)."
+      }
+    },
+    {
+      "id": "dahllan",
+      "nomes": ["Dahllan"],
+      "magias_concedidas": {
+        "habilidade": "Amiga das Plantas",
+        "qtd": 1,
+        "circulo": 1,
+        "tipo_lista": "lista",
+        "lista": ["Controlar Plantas"],
+        "atributo_chave": "sab",
+        "nota": "Amiga das Plantas: concede a magia Controlar Plantas (atributo-chave Sabedoria)."
+      }
+    }
+  ]
+}

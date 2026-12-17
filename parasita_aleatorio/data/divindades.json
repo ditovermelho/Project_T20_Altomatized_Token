@@ -1,0 +1,582 @@
+{
+  "versao_schema": "1.1",
+  "fontes": [
+    "T20-Basico29092026-v1.3.pdf (p. 97, Tabela 1-20: Deuses)",
+    "T20-Deuses-de-Arton-v1-1.pdf (p. 43, Tabela 1-2: Novos Poderes Concedidos)"
+  ],
+  "total_divindades": 20,
+  "deuses_menores": [],
+  "deuses_antigos_mortos": [],
+  "divindades": [
+    {
+      "nome": "Aharadak",
+      "energia": "Negativa",
+      "poderes_concedidos": [
+        "Afinidade com a Tormenta",
+        "Êxtase da Loucura",
+        "Percepção Temporal",
+        "Rejeição Divina",
+        "Corromper Equipamento",
+        "Espalhar a Corrupção",
+        "Júbilo na Dor",
+        "Mediador da Tempestade"
+      ],
+      "fontes": {
+        "basico": [
+          "Afinidade com a Tormenta",
+          "Êxtase da Loucura",
+          "Percepção Temporal",
+          "Rejeição Divina"
+        ],
+        "deuses_de_arton": [
+          "Corromper Equipamento",
+          "Espalhar a Corrupção",
+          "Júbilo na Dor",
+          "Mediador da Tempestade"
+        ]
+      }
+    },
+    {
+      "nome": "Allihanna",
+      "energia": "Positiva",
+      "poderes_concedidos": [
+        "Compreender os Ermos",
+        "Dedo Verde",
+        "Descanso Natural",
+        "Voz da Natureza",
+        "Companheiro Silvestre",
+        "Espírito Animal",
+        "Estouro da Trobada",
+        "O Sol que nos Aquece",
+        "Trilha Desimpedida"
+      ],
+      "fontes": {
+        "basico": [
+          "Compreender os Ermos",
+          "Dedo Verde",
+          "Descanso Natural",
+          "Voz da Natureza"
+        ],
+        "deuses_de_arton": [
+          "Companheiro Silvestre",
+          "Espírito Animal",
+          "Estouro da Trobada",
+          "O Sol que nos Aquece",
+          "Trilha Desimpedida"
+        ]
+      }
+    },
+    {
+      "nome": "Arsenal",
+      "energia": "Qualquer",
+      "poderes_concedidos": [
+        "Conjurar Arma",
+        "Coragem Total",
+        "Fé Guerreira",
+        "Sangue de Ferro",
+        "Armas da Destruição",
+        "Expurgar a Derrota",
+        "Ferramentas da Guerra",
+        "Vitória a Qualquer Custo"
+      ],
+      "fontes": {
+        "basico": [
+          "Conjurar Arma",
+          "Coragem Total",
+          "Fé Guerreira",
+          "Sangue de Ferro"
+        ],
+        "deuses_de_arton": [
+          "Armas da Destruição",
+          "Expurgar a Derrota",
+          "Ferramentas da Guerra",
+          "Vitória a Qualquer Custo"
+        ]
+      }
+    },
+    {
+      "nome": "Azgher",
+      "energia": "Positiva",
+      "poderes_concedidos": [
+        "Espada Solar",
+        "Fulgor Solar",
+        "Habitante do Deserto",
+        "Inimigo de Tenebra",
+        "Imolação Sagrada",
+        "O Sol que nos Aquece",
+        "Proeminência Solar",
+        "Resplendor Divino"
+      ],
+      "fontes": {
+        "basico": [
+          "Espada Solar",
+          "Fulgor Solar",
+          "Habitante do Deserto",
+          "Inimigo de Tenebra"
+        ],
+        "deuses_de_arton": [
+          "Imolação Sagrada",
+          "O Sol que nos Aquece",
+          "Proeminência Solar",
+          "Resplendor Divino"
+        ]
+      }
+    },
+    {
+      "nome": "Hyninn",
+      "energia": "Qualquer",
+      "poderes_concedidos": [
+        "Apostar com o Trapaceiro",
+        "Farsa do Fingidor",
+        "Forma de Macaco",
+        "Golpista Divino",
+        "A Ferramenta Certa",
+        "Armadilha Divina",
+        "Dom da Furtividade",
+        "O Dobro ou Nada"
+      ],
+      "fontes": {
+        "basico": [
+          "Apostar com o Trapaceiro",
+          "Farsa do Fingidor",
+          "Forma de Macaco",
+          "Golpista Divino"
+        ],
+        "deuses_de_arton": [
+          "A Ferramenta Certa",
+          "Armadilha Divina",
+          "Dom da Furtividade",
+          "O Dobro ou Nada"
+        ]
+      }
+    },
+    {
+      "nome": "Kallyadranoch",
+      "energia": "Negativa",
+      "poderes_concedidos": [
+        "Aura de Medo",
+        "Escamas Dracônicas",
+        "Presas Primordiais",
+        "Servos do Dragão",
+        "Alimentar-se do Pavor",
+        "Baforada Dracônica",
+        "Poder sem Limites",
+        "Temor Arcano",
+        "Terror Profundo"
+      ],
+      "fontes": {
+        "basico": [
+          "Aura de Medo",
+          "Escamas Dracônicas",
+          "Presas Primordiais",
+          "Servos do Dragão"
+        ],
+        "deuses_de_arton": [
+          "Alimentar-se do Pavor",
+          "Baforada Dracônica",
+          "Poder sem Limites",
+          "Temor Arcano",
+          "Terror Profundo"
+        ]
+      }
+    },
+    {
+      "nome": "Khalmyr",
+      "energia": "Positiva",
+      "poderes_concedidos": [
+        "Coragem Total",
+        "Dom da Verdade",
+        "Espada Justiceira",
+        "Reparar Injustiça",
+        "Dom da Vontade",
+        "Jurista Divino",
+        "Pilar de Heredrimm",
+        "Quebrar Encanto"
+      ],
+      "fontes": {
+        "basico": [
+          "Coragem Total",
+          "Dom da Verdade",
+          "Espada Justiceira",
+          "Reparar Injustiça"
+        ],
+        "deuses_de_arton": [
+          "Dom da Vontade",
+          "Jurista Divino",
+          "Pilar de Heredrimm",
+          "Quebrar Encanto"
+        ]
+      }
+    },
+    {
+      "nome": "Lena",
+      "energia": "Positiva",
+      "poderes_concedidos": [
+        "Ataque Piedoso",
+        "Aura Restauradora",
+        "Cura Gentil",
+        "Curandeira Perfeita",
+        "Companheiro Celeste",
+        "Curar o Espírito",
+        "Magia Piedosa",
+        "Transbordar Cura"
+      ],
+      "fontes": {
+        "basico": [
+          "Ataque Piedoso",
+          "Aura Restauradora",
+          "Cura Gentil",
+          "Curandeira Perfeita"
+        ],
+        "deuses_de_arton": [
+          "Companheiro Celeste",
+          "Curar o Espírito",
+          "Magia Piedosa",
+          "Transbordar Cura"
+        ]
+      }
+    },
+    {
+      "nome": "Lin-Wu",
+      "energia": "Qualquer",
+      "poderes_concedidos": [
+        "Coragem Total",
+        "Kiai Divino",
+        "Mente Vazia",
+        "Tradição de Lin-Wu",
+        "Cerimonialista Divino",
+        "Exaltar Honra",
+        "Jurista Divino",
+        "Mestre de Si",
+        "Saque Celestial"
+      ],
+      "fontes": {
+        "basico": [
+          "Coragem Total",
+          "Kiai Divino",
+          "Mente Vazia",
+          "Tradição de Lin-Wu"
+        ],
+        "deuses_de_arton": [
+          "Cerimonialista Divino",
+          "Exaltar Honra",
+          "Jurista Divino",
+          "Mestre de Si",
+          "Saque Celestial"
+        ]
+      }
+    },
+    {
+      "nome": "Marah",
+      "energia": "Positiva",
+      "poderes_concedidos": [
+        "Aura de Paz",
+        "Dom da Esperança",
+        "Palavras de Bondade",
+        "Talento Artístico",
+        "Cancioneiro da Esperança",
+        "Companheiro Celeste",
+        "Discurso Conciliador",
+        "Remorso do Belicista"
+      ],
+      "fontes": {
+        "basico": [
+          "Aura de Paz",
+          "Dom da Esperança",
+          "Palavras de Bondade",
+          "Talento Artístico"
+        ],
+        "deuses_de_arton": [
+          "Cancioneiro da Esperança",
+          "Companheiro Celeste",
+          "Discurso Conciliador",
+          "Remorso do Belicista"
+        ]
+      }
+    },
+    {
+      "nome": "Megalokk",
+      "energia": "Negativa",
+      "poderes_concedidos": [
+        "Olhar Amedrontador",
+        "Presas Primordiais",
+        "Urro Divino",
+        "Voz dos Monstros",
+        "Alimentar-se do Pavor",
+        "Armas da Selvageria",
+        "Chamado Monstruoso",
+        "Terror Profundo"
+      ],
+      "fontes": {
+        "basico": [
+          "Olhar Amedrontador",
+          "Presas Primordiais",
+          "Urro Divino",
+          "Voz dos Monstros"
+        ],
+        "deuses_de_arton": [
+          "Alimentar-se do Pavor",
+          "Armas da Selvageria",
+          "Chamado Monstruoso",
+          "Terror Profundo"
+        ]
+      }
+    },
+    {
+      "nome": "Nimb",
+      "energia": "Qualquer",
+      "poderes_concedidos": [
+        "Êxtase da Loucura",
+        "Poder Oculto",
+        "Sorte dos Loucos",
+        "Transmissão da Loucura",
+        "Magia Caótica",
+        "Nimb",
+        "O Dobro ou Nada",
+        "Só os Loucos Sabem"
+      ],
+      "fontes": {
+        "basico": [
+          "Êxtase da Loucura",
+          "Poder Oculto",
+          "Sorte dos Loucos",
+          "Transmissão da Loucura"
+        ],
+        "deuses_de_arton": [
+          "Magia Caótica",
+          "Nimb",
+          "O Dobro ou Nada",
+          "Só os Loucos Sabem"
+        ]
+      }
+    },
+    {
+      "nome": "Oceano",
+      "energia": "Qualquer",
+      "poderes_concedidos": [
+        "Anfíbio",
+        "Arsenal das Profundezas",
+        "Mestre dos Mares",
+        "Sopro do Mar",
+        "Barreira de Coral",
+        "Égide dos Mares",
+        "Golpe Tempestuoso",
+        "Mar Revolto",
+        "Navegador Sagrado"
+      ],
+      "fontes": {
+        "basico": [
+          "Anfíbio",
+          "Arsenal das Profundezas",
+          "Mestre dos Mares",
+          "Sopro do Mar"
+        ],
+        "deuses_de_arton": [
+          "Barreira de Coral",
+          "Égide dos Mares",
+          "Golpe Tempestuoso",
+          "Mar Revolto",
+          "Navegador Sagrado"
+        ]
+      }
+    },
+    {
+      "nome": "Sszzaas",
+      "energia": "Negativa",
+      "poderes_concedidos": [
+        "Astúcia da Serpente",
+        "Familiar Ofídico",
+        "Presas Venenosas",
+        "Sangue Ofídico",
+        "Dom dos Segredos",
+        "Magia Venenosa",
+        "Manto Ardiloso",
+        "Mordida de Víbora"
+      ],
+      "fontes": {
+        "basico": [
+          "Astúcia da Serpente",
+          "Familiar Ofídico",
+          "Presas Venenosas",
+          "Sangue Ofídico"
+        ],
+        "deuses_de_arton": [
+          "Dom dos Segredos",
+          "Magia Venenosa",
+          "Manto Ardiloso",
+          "Mordida de Víbora"
+        ]
+      }
+    },
+    {
+      "nome": "Tanna-Toh",
+      "energia": "Qualquer",
+      "poderes_concedidos": [
+        "Conhecimento Enciclopédico",
+        "Mente Analítica",
+        "Pesquisa Abençoada",
+        "Voz da Civilização",
+        "Biblioteca Divina",
+        "Espírito do Conhecimento",
+        "Golpe Semântico",
+        "Palavra de Poder",
+        "Perceber Farsas"
+      ],
+      "fontes": {
+        "basico": [
+          "Conhecimento Enciclopédico",
+          "Mente Analítica",
+          "Pesquisa Abençoada",
+          "Voz da Civilização"
+        ],
+        "deuses_de_arton": [
+          "Biblioteca Divina",
+          "Espírito do Conhecimento",
+          "Golpe Semântico",
+          "Palavra de Poder",
+          "Perceber Farsas"
+        ]
+      }
+    },
+    {
+      "nome": "Tenebra",
+      "energia": "Negativa",
+      "poderes_concedidos": [
+        "Carícia Sombria",
+        "Manto da Penumbra",
+        "Visão nas Trevas",
+        "Zumbificar",
+        "Adaga Noturna",
+        "Armadura de Ossos",
+        "Passo Sombrio",
+        "Toque de Não Vida"
+      ],
+      "fontes": {
+        "basico": [
+          "Carícia Sombria",
+          "Manto da Penumbra",
+          "Visão nas Trevas",
+          "Zumbificar"
+        ],
+        "deuses_de_arton": [
+          "Adaga Noturna",
+          "Armadura de Ossos",
+          "Passo Sombrio",
+          "Toque de Não Vida"
+        ]
+      }
+    },
+    {
+      "nome": "Thwor",
+      "energia": "Qualquer",
+      "poderes_concedidos": [
+        "Almejar o Impossível",
+        "Fúria Divina",
+        "Olhar Amedrontador",
+        "Tropas Duyshidakk",
+        "Alma de Mudança",
+        "O Futuro que Vier Disso",
+        "Terror Profundo",
+        "Ushultt"
+      ],
+      "fontes": {
+        "basico": [
+          "Almejar o Impossível",
+          "Fúria Divina",
+          "Olhar Amedrontador",
+          "Tropas Duyshidakk"
+        ],
+        "deuses_de_arton": [
+          "Alma de Mudança",
+          "O Futuro que Vier Disso",
+          "Terror Profundo",
+          "Ushultt"
+        ]
+      }
+    },
+    {
+      "nome": "Thyatis",
+      "energia": "Positiva",
+      "poderes_concedidos": [
+        "Ataque Piedoso",
+        "Dom da Imortalidade",
+        "Dom da Profecia",
+        "Dom da Ressurreição",
+        "Abraço da Fênix",
+        "Imolação Sagrada",
+        "Magia Piedosa",
+        "Redirecionar Destino"
+      ],
+      "fontes": {
+        "basico": [
+          "Ataque Piedoso",
+          "Dom da Imortalidade",
+          "Dom da Profecia",
+          "Dom da Ressurreição"
+        ],
+        "deuses_de_arton": [
+          "Abraço da Fênix",
+          "Imolação Sagrada",
+          "Magia Piedosa",
+          "Redirecionar Destino"
+        ]
+      }
+    },
+    {
+      "nome": "Valkaria",
+      "energia": "Positiva",
+      "poderes_concedidos": [
+        "Almejar o Impossível",
+        "Armas da Ambição",
+        "Coragem Total",
+        "Liberdade Divina",
+        "Alma de Mudança",
+        "Andarilho Carregado",
+        "Aventureiro Inquieto",
+        "Convicção Ambiciosa"
+      ],
+      "fontes": {
+        "basico": [
+          "Almejar o Impossível",
+          "Armas da Ambição",
+          "Coragem Total",
+          "Liberdade Divina"
+        ],
+        "deuses_de_arton": [
+          "Alma de Mudança",
+          "Andarilho Carregado",
+          "Aventureiro Inquieto",
+          "Convicção Ambiciosa"
+        ]
+      }
+    },
+    {
+      "nome": "Wynna",
+      "energia": "Qualquer",
+      "poderes_concedidos": [
+        "Bênção do Mana",
+        "Centelha Mágica",
+        "Escudo Mágico",
+        "Teurgista Místico",
+        "Belo Presente",
+        "Familiar Elemental",
+        "Poder do Vínculo",
+        "Sorvo de Mana"
+      ],
+      "fontes": {
+        "basico": [
+          "Bênção do Mana",
+          "Centelha Mágica",
+          "Escudo Mágico",
+          "Teurgista Místico"
+        ],
+        "deuses_de_arton": [
+          "Belo Presente",
+          "Familiar Elemental",
+          "Poder do Vínculo",
+          "Sorvo de Mana"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,3022 @@
+{
+  "versao_schema": "1.0",
+  "fontes": [
+    "T20-Basico29092026-v1.3.pdf (p. 85-95: Acólito..Trabalhador)",
+    "T20-Herois-de-Arton-v1-1.pdf (p. 46-53: Bacharel..Suporte de Tropas)",
+    "Atlas-de-Arton-v1.0-17-11-2023.pdf (p. 470-479: Agricultor Sambur..Um com os Kami)",
+    "DB-233-20261124-U4B1N444-1-001.pdf (p. 20-21: Ajudante Nato..Verdugo da Morte)"
+  ],
+  "totais_por_fonte": {
+    "Tormenta20 Básico": 35,
+    "Heróis de Arton": 30,
+    "Atlas de Arton": 66,
+    "DB-233 (Ubani)": 4
+  },
+  "total_origens": 135,
+  "origens": [
+    {
+      "nome": "Acólito",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 85,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Símbolo sagrado",
+        "traje de sacerdote"
+      ],
+      "itens_texto": "Símbolo sagrado, traje de sacerdote.",
+      "pericias": [
+        "Cura",
+        "Religião",
+        "Vontade"
+      ],
+      "poderes": [
+        "Medicina",
+        "Membro da Igreja",
+        "Vontade de Ferro"
+      ],
+      "poder_unico": "Membro da Igreja",
+      "beneficio_texto": "Cura, Religião, Vontade (perícias); Medicina, Membro da Igreja, Vontade de Ferro (poderes)."
+    },
+    {
+      "nome": "Amigo dos Animais",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 85,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Cão de caça",
+        "cavalo",
+        "pônei ou trobo (escolha um)"
+      ],
+      "itens_texto": "Cão de caça, cavalo, pônei ou trobo (escolha um).",
+      "pericias": [
+        "Adestramento",
+        "Cavalgar"
+      ],
+      "poderes": [
+        "Amigo Especial"
+      ],
+      "poder_unico": "Amigo Especial",
+      "beneficio_texto": "Adestramento, Cavalgar (perícias); Amigo Especial (poder)."
+    },
+    {
+      "nome": "Amnésico",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 86,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Um ou mais itens (somando até T$ 500)",
+        "aprovados pelo mestre",
+        "que podem ser uma pista misteriosa do seu passado"
+      ],
+      "itens_texto": "Um ou mais itens (somando até T$ 500), aprovados pelo mestre, que podem ser uma pista misteriosa do seu passado.",
+      "pericias": [],
+      "poderes": [
+        "Lembranças Graduais"
+      ],
+      "poder_unico": "Lembranças Graduais",
+      "beneficio_texto": "Em vez de dois benefícios de uma lista, você recebe uma perícia e um poder escolhidos pelo mestre e o poder Lembranças Graduais."
+    },
+    {
+      "nome": "Aristocrata",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 86,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Joia de família no valor de T$ 300",
+        "traje da corte"
+      ],
+      "itens_texto": "Joia de família no valor de T$ 300, traje da corte.",
+      "pericias": [
+        "Diplomacia",
+        "Enganação",
+        "Nobreza"
+      ],
+      "poderes": [
+        "Comandar",
+        "Sangue Azul"
+      ],
+      "poder_unico": "Sangue Azul",
+      "beneficio_texto": "Diplomacia, Enganação, Nobreza (perícias); Comandar, Sangue Azul (poderes)."
+    },
+    {
+      "nome": "Artesão",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 86,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Instrumentos de ofício (qualquer)",
+        "um item que você possa fabricar de até T$ 50"
+      ],
+      "itens_texto": "Instrumentos de ofício (qualquer), um item que você possa fabricar de até T$ 50.",
+      "pericias": [
+        "Ofício",
+        "Vontade"
+      ],
+      "poderes": [
+        "Frutos do Trabalho",
+        "Sortudo"
+      ],
+      "poder_unico": "Frutos do Trabalho",
+      "beneficio_texto": "Ofício, Vontade (perícias); Frutos do Trabalho, Sortudo (poderes)."
+    },
+    {
+      "nome": "Artista",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 86,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Estojo de disfarces ou um instrumento musical a sua escolha"
+      ],
+      "itens_texto": "Estojo de disfarces ou um instrumento musical a sua escolha.",
+      "pericias": [
+        "Atuação",
+        "Enganação"
+      ],
+      "poderes": [
+        "Atraente",
+        "Dom Artístico",
+        "Sortudo",
+        "Torcida",
+        "Dom artístico"
+      ],
+      "poder_unico": "Dom artístico",
+      "beneficio_texto": "Atuação, Enganação (perícias); Atraente, Dom Artístico, Sortudo, Torcida (poderes)."
+    },
+    {
+      "nome": "Assistente de Laboratório",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 87,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Instrumentos de Ofício (alquimista)"
+      ],
+      "itens_texto": "Instrumentos de Ofício (alquimista).",
+      "pericias": [
+        "Ofício (alquimista)",
+        "Misticismo"
+      ],
+      "poderes": [
+        "Esse Cheiro...",
+        "Venefício",
+        "um poder da Tormenta a sua escolha"
+      ],
+      "poder_unico": "Esse Cheiro...",
+      "beneficio_texto": "Ofício (alquimista), Misticismo (perícias); Esse Cheiro..., Venefício, um poder da Tormenta a sua escolha (poderes)."
+    },
+    {
+      "nome": "Batedor",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 88,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Barraca",
+        "equipamento de viagem",
+        "uma arma simples ou marcial de ataque à distância"
+      ],
+      "itens_texto": "Barraca, equipamento de viagem, uma arma simples ou marcial de ataque à distância.",
+      "pericias": [
+        "Furtividade",
+        "Percepção",
+        "Sobrevivência"
+      ],
+      "poderes": [
+        "À Prova de Tudo",
+        "Estilo de Disparo",
+        "Sentidos Aguçados"
+      ],
+      "poder_unico": "À Prova de Tudo",
+      "beneficio_texto": "Furtividade, Percepção, Sobrevivência (perícias); À Prova de Tudo, Estilo de Disparo, Sentidos Aguçados (poderes)."
+    },
+    {
+      "nome": "Capanga",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 88,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Tatuagem ou outro adereço de sua gangue (+1 em Intimidação)",
+        "uma arma simples corpo a corpo"
+      ],
+      "itens_texto": "Tatuagem ou outro adereço de sua gangue (+1 em Intimidação), uma arma simples corpo a corpo.",
+      "pericias": [
+        "Luta",
+        "Intimidação"
+      ],
+      "poderes": [
+        "Confissão",
+        "um poder de combate a sua escolha"
+      ],
+      "poder_unico": "Confissão",
+      "beneficio_texto": "Luta, Intimidação (perícias); Confissão, um poder de combate a sua escolha (poderes)."
+    },
+    {
+      "nome": "Charlatão",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 88,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Estojo de disfarces",
+        "joia falsificada (valor aparente de T$ 100, sem valor real)"
+      ],
+      "itens_texto": "Estojo de disfarces, joia falsificada (valor aparente de T$ 100, sem valor real).",
+      "pericias": [
+        "Enganação",
+        "Jogatina"
+      ],
+      "poderes": [
+        "Alpinista Social",
+        "Aparência Inofensiva",
+        "Sortudo"
+      ],
+      "poder_unico": "Alpinista Social",
+      "beneficio_texto": "Enganação, Jogatina (perícias); Alpinista Social, Aparência Inofensiva, Sortudo (poderes)."
+    },
+    {
+      "nome": "Circense",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 89,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Três bolas coloridas para malabarismo (+1 em Atuação)"
+      ],
+      "itens_texto": "Três bolas coloridas para malabarismo (+1 em Atuação).",
+      "pericias": [
+        "Acrobacia",
+        "Atuação",
+        "Reflexos"
+      ],
+      "poderes": [
+        "Acrobático",
+        "Torcida",
+        "Truque de Mágica"
+      ],
+      "poder_unico": "Truque de Mágica",
+      "beneficio_texto": "Acrobacia, Atuação, Reflexos (perícias); Acrobático, Torcida, Truque de Mágica (poderes)."
+    },
+    {
+      "nome": "Criminoso",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 89,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Estojo de disfarces ou gazua"
+      ],
+      "itens_texto": "Estojo de disfarces ou gazua.",
+      "pericias": [
+        "Enganação",
+        "Furtividade",
+        "Ladinagem"
+      ],
+      "poderes": [
+        "Punguista",
+        "Venefício"
+      ],
+      "poder_unico": "Punguista",
+      "beneficio_texto": "Enganação, Furtividade, Ladinagem (perícias); Punguista, Venefício (poderes)."
+    },
+    {
+      "nome": "Curandeiro",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 89,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Bálsamo restaurador x2",
+        "maleta de medicamentos"
+      ],
+      "itens_texto": "Bálsamo restaurador x2, maleta de medicamentos.",
+      "pericias": [
+        "Cura",
+        "Vontade"
+      ],
+      "poderes": [
+        "Medicina",
+        "Médico de Campo",
+        "Venefício"
+      ],
+      "poder_unico": "Médico de Campo",
+      "beneficio_texto": "Cura, Vontade (perícias); Medicina, Médico de Campo, Venefício (poderes)."
+    },
+    {
+      "nome": "Eremita",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 89,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Barraca",
+        "equipamento de viagem"
+      ],
+      "itens_texto": "Barraca, equipamento de viagem.",
+      "pericias": [
+        "Misticismo",
+        "Religião",
+        "Sobrevivência"
+      ],
+      "poderes": [
+        "Busca Interior",
+        "Lobo Solitário"
+      ],
+      "poder_unico": "Busca Interior",
+      "beneficio_texto": "Misticismo, Religião, Sobrevivência (perícias); Busca Interior, Lobo Solitário (poderes)."
+    },
+    {
+      "nome": "Escravo",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 89,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Algemas",
+        "uma ferramenta pesada (mesmas estatísticas de uma maça)"
+      ],
+      "itens_texto": "Algemas, uma ferramenta pesada (mesmas estatísticas de uma maça).",
+      "pericias": [
+        "Atletismo",
+        "Fortitude",
+        "Furtividade"
+      ],
+      "poderes": [
+        "Desejo de Liberdade",
+        "Vitalidade"
+      ],
+      "poder_unico": "Desejo de Liberdade",
+      "beneficio_texto": "Atletismo, Fortitude, Furtividade (perícias); Desejo de Liberdade, Vitalidade (poderes)."
+    },
+    {
+      "nome": "Estudioso",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 90,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Coleção de livros (+1 em Conhecimento, Guerra, Misticismo ou Nobreza, a sua escolha)"
+      ],
+      "itens_texto": "Coleção de livros (+1 em Conhecimento, Guerra, Misticismo ou Nobreza, a sua escolha).",
+      "pericias": [
+        "Conhecimento",
+        "Guerra",
+        "Misticismo"
+      ],
+      "poderes": [
+        "Aparência Inofensiva",
+        "Palpite Fundamentado"
+      ],
+      "poder_unico": "Palpite Fundamentado",
+      "beneficio_texto": "Conhecimento, Guerra, Misticismo (perícias); Aparência Inofensiva, Palpite Fundamentado (poderes)."
+    },
+    {
+      "nome": "Fazendeiro",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 90,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Carroça",
+        "uma ferramenta agrícola (mesmas estatísticas de uma lança)",
+        "10 rações de viagem",
+        "um animal não combativo (como uma galinha, porco ou ovelha)"
+      ],
+      "itens_texto": "Carroça, uma ferramenta agrícola (mesmas estatísticas de uma lança), 10 rações de viagem, um animal não combativo (como uma galinha, porco ou ovelha).",
+      "pericias": [
+        "Adestramento",
+        "Cavalgar",
+        "Ofício",
+        "Sobrevivência"
+      ],
+      "poderes": [
+        "Água no Feijão",
+        "Ginete"
+      ],
+      "poder_unico": "Água no Feijão",
+      "beneficio_texto": "Adestramento, Cavalgar, Ofício, Sobrevivência (perícias); Água no Feijão, Ginete (poderes)."
+    },
+    {
+      "nome": "Forasteiro",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 90,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Equipamento de viagem",
+        "instrumento musical exótico (+1 em uma perícia de Carisma aprovada pelo mestre)",
+        "traje estrangeiro"
+      ],
+      "itens_texto": "Equipamento de viagem, instrumento musical exótico (+1 em uma perícia de Carisma aprovada pelo mestre), traje estrangeiro.",
+      "pericias": [
+        "Cavalgar",
+        "Pilotagem",
+        "Sobrevivência"
+      ],
+      "poderes": [
+        "Cultura Exótica",
+        "Lobo Solitário"
+      ],
+      "poder_unico": "Cultura Exótica",
+      "beneficio_texto": "Cavalgar, Pilotagem, Sobrevivência (perícias); Cultura Exótica, Lobo Solitário (poderes)."
+    },
+    {
+      "nome": "Gladiador",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 90,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Uma arma marcial ou exótica",
+        "um item sem valor recebido de um admirador"
+      ],
+      "itens_texto": "Uma arma marcial ou exótica, um item sem valor recebido de um admirador.",
+      "pericias": [
+        "Atuação",
+        "Luta"
+      ],
+      "poderes": [
+        "Atraente",
+        "Pão e Circo",
+        "Torcida",
+        "um poder de combate a sua escolha"
+      ],
+      "poder_unico": "Pão e Circo",
+      "beneficio_texto": "Atuação, Luta (perícias); Atraente, Pão e Circo, Torcida, um poder de combate a sua escolha (poderes)."
+    },
+    {
+      "nome": "Guarda",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 91,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Apito",
+        "insígnia da milícia",
+        "uma arma marcial"
+      ],
+      "itens_texto": "Apito, insígnia da milícia, uma arma marcial.",
+      "pericias": [
+        "Investigação",
+        "Luta",
+        "Percepção"
+      ],
+      "poderes": [
+        "Detetive",
+        "Investigador",
+        "um poder de combate a sua escolha"
+      ],
+      "poder_unico": "Detetive",
+      "beneficio_texto": "Investigação, Luta, Percepção (perícias); Detetive, Investigador, um poder de combate a sua escolha (poderes)."
+    },
+    {
+      "nome": "Herdeiro",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 91,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Um símbolo de sua herança",
+        "como um anel de sinete ou manto cerimonial. Enquanto estiver com esse item",
+        "você pode ser reconhecido por sua descendência",
+        "o que pode ser bom... ou não!"
+      ],
+      "itens_texto": "Um símbolo de sua herança, como um anel de sinete ou manto cerimonial. Enquanto estiver com esse item, você pode ser reconhecido por sua descendência, o que pode ser bom... ou não!",
+      "pericias": [
+        "Misticismo",
+        "Nobreza",
+        "Ofício"
+      ],
+      "poderes": [
+        "Comandar",
+        "Herança"
+      ],
+      "poder_unico": "Herança",
+      "beneficio_texto": "Misticismo, Nobreza, Ofício (perícias); Comandar, Herança (poderes)."
+    },
+    {
+      "nome": "Herói Camponês",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 91,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Instrumentos de ofício ou uma arma simples",
+        "traje de plebeu"
+      ],
+      "itens_texto": "Instrumentos de ofício ou uma arma simples, traje de plebeu.",
+      "pericias": [
+        "Adestramento",
+        "Ofício"
+      ],
+      "poderes": [
+        "Coração Heroico",
+        "Sortudo",
+        "Surto Heroico",
+        "Torcida"
+      ],
+      "poder_unico": "Coração Heroico",
+      "beneficio_texto": "Adestramento, Ofício (perícias); Coração Heroico, Sortudo, Surto Heroico, Torcida (poderes)."
+    },
+    {
+      "nome": "Marujo",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 92,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "T$ 2d6 (seu último salário)",
+        "corda"
+      ],
+      "itens_texto": "T$ 2d6 (seu último salário), corda.",
+      "pericias": [
+        "Atletismo",
+        "Jogatina",
+        "Pilotagem"
+      ],
+      "poderes": [
+        "Acrobático",
+        "Passagem de Navio"
+      ],
+      "poder_unico": "Passagem de Navio",
+      "beneficio_texto": "Atletismo, Jogatina, Pilotagem (perícias); Acrobático, Passagem de Navio (poderes). Ingram Brassbones. Ingram Brassbones. Uma guilda pode Uma guilda pode ser valiosa ou ser valiosa ou um estorvo um estorvo"
+    },
+    {
+      "nome": "Mateiro",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 92,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Arco curto",
+        "barraca",
+        "equipamento de viagem",
+        "20 flechas"
+      ],
+      "itens_texto": "Arco curto, barraca, equipamento de viagem, 20 flechas.",
+      "pericias": [
+        "Atletismo",
+        "Furtividade",
+        "Sobrevivência"
+      ],
+      "poderes": [
+        "Lobo Solitário",
+        "Sentidos Aguçados",
+        "Vendedor de Carcaças"
+      ],
+      "poder_unico": "Vendedor de Carcaças",
+      "beneficio_texto": "Atletismo, Furtividade, Sobrevivência (perícias); Lobo Solitário, Sentidos Aguçados, Vendedor de Carcaças (poderes)."
+    },
+    {
+      "nome": "Membro de Guilda",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 92,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Gazua ou instrumentos de ofício"
+      ],
+      "itens_texto": "Gazua ou instrumentos de ofício.",
+      "pericias": [
+        "Diplomacia",
+        "Enganação",
+        "Misticismo",
+        "Ofício"
+      ],
+      "poderes": [
+        "Foco em Perícia",
+        "Rede de Contatos"
+      ],
+      "poder_unico": "Rede de Contatos",
+      "beneficio_texto": "Diplomacia, Enganação, Misticismo, Ofício (perícias); Foco em Perícia, Rede de Contatos (poderes)."
+    },
+    {
+      "nome": "Mercador",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 93,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Carroça",
+        "trobo",
+        "mercadorias para vender no valor de T$ 100"
+      ],
+      "itens_texto": "Carroça, trobo, mercadorias para vender no valor de T$ 100.",
+      "pericias": [
+        "Diplomacia",
+        "Intuição",
+        "Ofício"
+      ],
+      "poderes": [
+        "Negociação",
+        "Proficiência",
+        "Sortudo"
+      ],
+      "poder_unico": "Negociação",
+      "beneficio_texto": "Diplomacia, Intuição, Ofício (perícias); Negociação, Proficiência, Sortudo (poderes)."
+    },
+    {
+      "nome": "Minerador",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 93,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Gemas preciosas no valor de T$ 100",
+        "picareta"
+      ],
+      "itens_texto": "Gemas preciosas no valor de T$ 100, picareta.",
+      "pericias": [
+        "Atletismo",
+        "Fortitude",
+        "Ofício (minerador)"
+      ],
+      "poderes": [
+        "Ataque Poderoso",
+        "Escavador",
+        "Sentidos Aguçados"
+      ],
+      "poder_unico": "Escavador",
+      "beneficio_texto": "Atletismo, Fortitude, Ofício (minerador) (perícias); Ataque Poderoso, Escavador, Sentidos Aguçados (poderes)."
+    },
+    {
+      "nome": "Nômade",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 93,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Bordão",
+        "equipamento de viagem"
+      ],
+      "itens_texto": "Bordão, equipamento de viagem.",
+      "pericias": [
+        "Cavalgar",
+        "Pilotagem",
+        "Sobrevivência"
+      ],
+      "poderes": [
+        "Lobo Solitário",
+        "Mochileiro",
+        "Sentidos Aguçados"
+      ],
+      "poder_unico": "Mochileiro",
+      "beneficio_texto": "Cavalgar, Pilotagem, Sobrevivência (perícias); Lobo Solitário, Mochileiro, Sentidos Aguçados (poderes)."
+    },
+    {
+      "nome": "Pivete",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 93,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Gazua",
+        "traje de plebeu",
+        "um animal urbano (como um cão, gato, rato ou pombo)"
+      ],
+      "itens_texto": "Gazua, traje de plebeu, um animal urbano (como um cão, gato, rato ou pombo).",
+      "pericias": [
+        "Furtividade",
+        "Iniciativa",
+        "Ladinagem"
+      ],
+      "poderes": [
+        "Acrobático",
+        "Aparência Inofensiva",
+        "Quebra-Galho",
+        "Quebra-galho"
+      ],
+      "poder_unico": "Quebra-galho",
+      "beneficio_texto": "Furtividade, Iniciativa, Ladinagem (perícias); Acrobático, Aparência Inofensiva, Quebra-Galho (poderes)."
+    },
+    {
+      "nome": "Refugiado",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 93,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Um item estrangeiro de até T$ 100"
+      ],
+      "itens_texto": "Um item estrangeiro de até T$ 100.",
+      "pericias": [
+        "Fortitude",
+        "Reflexos",
+        "Vontade"
+      ],
+      "poderes": [
+        "Estoico",
+        "Vontade de Ferro"
+      ],
+      "poder_unico": "Estoico",
+      "beneficio_texto": "Fortitude, Reflexos, Vontade (perícias); Estoico, Vontade de Ferro (poderes)."
+    },
+    {
+      "nome": "Seguidor",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 94,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Um item recebido de seu mestre de até T$ 100"
+      ],
+      "itens_texto": "Um item recebido de seu mestre de até T$ 100.",
+      "pericias": [
+        "Adestramento",
+        "Ofício"
+      ],
+      "poderes": [
+        "Antigo Mestre",
+        "Proficiência",
+        "Surto Heroico"
+      ],
+      "poder_unico": "Antigo Mestre",
+      "beneficio_texto": "Adestramento, Ofício (perícias); Antigo Mestre, Proficiência, Surto Heroico (poderes)."
+    },
+    {
+      "nome": "Selvagem",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 94,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Uma arma simples",
+        "um pequeno animal de estimação como um pássaro ou esquilo"
+      ],
+      "itens_texto": "Uma arma simples, um pequeno animal de estimação como um pássaro ou esquilo.",
+      "pericias": [
+        "Percepção",
+        "Reflexos",
+        "Sobrevivência"
+      ],
+      "poderes": [
+        "Lobo Solitário",
+        "Vida Rústica",
+        "Vitalidade"
+      ],
+      "poder_unico": "Vida Rústica",
+      "beneficio_texto": "Percepção, Reflexos, Sobrevivência (perícias); Lobo Solitário, Vida Rústica, Vitalidade (poderes)."
+    },
+    {
+      "nome": "Soldado",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 94,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Uma arma marcial",
+        "um uniforme militar",
+        "uma insígnia de seu exército"
+      ],
+      "itens_texto": "Uma arma marcial, um uniforme militar, uma insígnia de seu exército.",
+      "pericias": [
+        "Fortitude",
+        "Guerra",
+        "Luta",
+        "Pontaria"
+      ],
+      "poderes": [
+        "Influência Militar",
+        "um poder de combate a sua escolha"
+      ],
+      "poder_unico": "Influência Militar",
+      "beneficio_texto": "Fortitude, Guerra, Luta, Pontaria (perícias); Influência Militar, um poder de combate a sua escolha (poderes)."
+    },
+    {
+      "nome": "Taverneiro",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 94,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Rolo de macarrão ou martelo de carne (mesmas estatísticas de uma clava)",
+        "uma panela",
+        "um avental",
+        "uma caneca e um pano sujo"
+      ],
+      "itens_texto": "Rolo de macarrão ou martelo de carne (mesmas estatísticas de uma clava), uma panela, um avental, uma caneca e um pano sujo.",
+      "pericias": [
+        "Diplomacia",
+        "Jogatina",
+        "Ofício (cozinheiro)"
+      ],
+      "poderes": [
+        "Gororoba",
+        "Proficiência",
+        "Vitalidade"
+      ],
+      "poder_unico": "Gororoba",
+      "beneficio_texto": "Diplomacia, Jogatina, Ofício (cozinheiro) (perícias); Gororoba, Proficiência, Vitalidade (poderes)."
+    },
+    {
+      "nome": "Trabalhador",
+      "tipo": "basica",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 95,
+      "regiao": "",
+      "escolhas_beneficio": 2,
+      "itens": [
+        "Uma ferramenta pesada (mesmas estatísticas de uma maça ou lança, a sua escolha)"
+      ],
+      "itens_texto": "Uma ferramenta pesada (mesmas estatísticas de uma maça ou lança, a sua escolha).",
+      "pericias": [
+        "Atletismo",
+        "Fortitude"
+      ],
+      "poderes": [
+        "Atlético",
+        "Esforçado"
+      ],
+      "poder_unico": "Esforçado",
+      "beneficio_texto": "Atletismo, Fortitude (perícias); Atlético, Esforçado (poderes)."
+    },
+    {
+      "nome": "Bacharel",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 46,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Tabardo com o símbolo de Khalmyr",
+        "uma coleção de livros a sua escolha"
+      ],
+      "itens_texto": "Tabardo com o símbolo de Khalmyr, uma coleção de livros a sua escolha.",
+      "pericias": [
+        "Conhecimento",
+        "Diplomacia",
+        "Nobreza"
+      ],
+      "poderes": [
+        "Bacharel"
+      ],
+      "poder_unico": "Bacharel",
+      "beneficio_texto": "Você é treinado em Conhecimento, Diplomacia e Nobreza. Além disso, uma vez por cena pode usar Diplomacia para mudar atitude como uma ação livre."
+    },
+    {
+      "nome": "Boticário",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 47,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Bálsamo restaurador",
+        "instrumentos de Ofício (alquimista)",
+        "maleta de medicamentos"
+      ],
+      "itens_texto": "Bálsamo restaurador, instrumentos de Ofício (alquimista), maleta de medicamentos.",
+      "pericias": [
+        "Cura",
+        "Ofício"
+      ],
+      "poderes": [
+        "Boticário"
+      ],
+      "poder_unico": "Boticário",
+      "beneficio_texto": "Você é treinado em Cura e Ofício (alquimista). Além disso, pode fabricar poções de duas fórmulas de 1º círculo a sua escolha, como se tivesse o poder Alquimista Iniciado (Tormenta20, p. 68)."
+    },
+    {
+      "nome": "Caçador de Ratos",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 47,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Clava",
+        "um gato (um parceiro perseguidor iniciante)",
+        "T$ 50 (recompensa por sua última caçada)"
+      ],
+      "itens_texto": "Clava, um gato (um parceiro perseguidor iniciante), T$ 50 (recompensa por sua última caçada).",
+      "pericias": [
+        "Furtividade",
+        "Investigação",
+        "Sobrevivência"
+      ],
+      "poderes": [
+        "Caçador de Ratos"
+      ],
+      "poder_unico": "Caçador de Ratos",
+      "beneficio_texto": "Você é treinado em Furtividade, Investigação e Sobrevivência, e recebe +2 em testes de perícias contra criaturas de duas categorias de tamanho menor que a sua (mínimo Minúsculas)."
+    },
+    {
+      "nome": "Cão de Briga",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 48,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Manoplas ou uma arma marcial"
+      ],
+      "itens_texto": "Manoplas ou uma arma marcial.",
+      "pericias": [],
+      "poderes": [
+        "Cão de Briga"
+      ],
+      "poder_unico": "Cão de Briga",
+      "beneficio_texto": "Na primeira vez a cada cena em que você faz a ação agredir, pode fazer um ataque extra."
+    },
+    {
+      "nome": "Carcereiro",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 48,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Algemas",
+        "lampião",
+        "uma arma de até T$ 500 a sua escolha",
+        "que você pode ou não ter obtido de um detento"
+      ],
+      "itens_texto": "Algemas, lampião, uma arma de até T$ 500 a sua escolha, que você pode ou não ter obtido de um detento.",
+      "pericias": [],
+      "poderes": [
+        "Carcereiro"
+      ],
+      "poder_unico": "Carcereiro",
+      "beneficio_texto": "Você recebe +2 em testes contra efeitos mentais, Enganação, Furtividade e Intimidação."
+    },
+    {
+      "nome": "Carpinteiro de Guilda",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 48,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Instrumentos de Ofício (carpinteiro)",
+        "uma arma de corte a sua escolha"
+      ],
+      "itens_texto": "Instrumentos de Ofício (carpinteiro), uma arma de corte a sua escolha.",
+      "pericias": [
+        "Ofício"
+      ],
+      "poderes": [
+        "Carpinteiro de Guilda"
+      ],
+      "poder_unico": "Carpinteiro de Guilda",
+      "beneficio_texto": "Você é treinado em Ofício (artesão). Além disso, recebe redução de corte 2 e, em suas mãos, armas de corte ignoram 5 pontos de redução de dano."
+    },
+    {
+      "nome": "Catador da Catástrofe",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 48,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Dois equipamentos de aventura de até T$ 150 cada a sua escolha"
+      ],
+      "itens_texto": "Dois equipamentos de aventura de até T$ 150 cada a sua escolha.",
+      "pericias": [
+        "Fortitude",
+        "Percepção"
+      ],
+      "poderes": [
+        "Catador da Catástrofe"
+      ],
+      "poder_unico": "Catador da Catástrofe",
+      "beneficio_texto": "Você é treinado em Fortitude e Percepção. No início de cada aventura, pode fazer um teste de Percepção (CD 15 + metade do seu nível). Se passar, encontra um tesouro correspondente a seu próprio ND, escolhido pelo mestre ou rolado nas colunas Dinheiro e Itens da Tabela 8-1: Tesouro por Nível de Desafio (Tormenta20, p. 328)."
+    },
+    {
+      "nome": "Chef Hynne",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 48,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Cutelo (mesmas estatísticas de uma foice)",
+        "instrumentos de cozinheiro aprimorados"
+      ],
+      "itens_texto": "Cutelo (mesmas estatísticas de uma foice), instrumentos de cozinheiro aprimorados.",
+      "pericias": [
+        "Ofício"
+      ],
+      "poderes": [
+        "Chef Hynne"
+      ],
+      "poder_unico": "Chef Hynne",
+      "beneficio_texto": "Você é treinado em Ofício (cozinheiro). Quando prepara um prato especial, seu benefício dura mais 1 dia (se for um benefício com um uso diário, ele pode ser usado novamente nesse dia)."
+    },
+    {
+      "nome": "Cirurgião-Barbeiro",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 49,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Dente falso (p. 227)",
+        "instrumentos de barbeiro",
+        "maleta de medicamentos"
+      ],
+      "itens_texto": "Dente falso (p. 227), instrumentos de barbeiro, maleta de medicamentos.",
+      "pericias": [
+        "Cura",
+        "Ofício"
+      ],
+      "poderes": [
+        "Cirurgião-Barbeiro"
+      ],
+      "poder_unico": "Cirurgião-Barbeiro",
+      "beneficio_texto": "Você é treinado em Cura e Ofício (barbeiro). Além disso, pode gastar uma ação completa e 2 PM para remover uma das seguintes condições de uma criatura adjacente: abalado, alquebrado, apavorado, atordoado, cego, confuso, debilitado, enjoado, envenenado, esmorecido, exausto, fascinado, fatigado, fraco, frustrado, lento, ofuscado, paralisado, pasmo e surdo. Contudo, a criatura também perde 1d6 pontos de vida."
+    },
+    {
+      "nome": "Citadino Abastado",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 49,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Uma arma",
+        "armadura",
+        "ferramenta ou vestuário no valor de até T$ 500"
+      ],
+      "itens_texto": "Uma arma, armadura, ferramenta ou vestuário no valor de até T$ 500.",
+      "pericias": [
+        "Conhecimento",
+        "Nobreza",
+        "Ofício"
+      ],
+      "poderes": [
+        "Citadino Abastado"
+      ],
+      "poder_unico": "Citadino Abastado",
+      "beneficio_texto": "Você é treinado em Nobreza e em um Ofício a sua escolha. Se estiver em uma cidade grande (a critério do mestre), pode gastar tibares para aprender algum conhecimento local útil. O custo é T$ 10 x seu nível. Se fizer isso, escolha um poder de combate, de destino ou de uma de suas classes cujos pré-requisitos você cumpra (o mestre determina se Ofícios Variados Algumas das origens descritas aqui fornecem treinamento em Ofícios variados, como coureiro ou barbeiro. Assim como os Ofícios básicos descritos em Tormenta20, essas perícias também podem ser usadas para fabricar e consertar itens dos tipos apropriados. Por exemplo, Ofício (coureiro) pode ser usado para fabricar quaisquer itens feitos primariamente de couro, como um gibão de peles, uma bandoleira de poções, uma mochila de aventureiro ou um item feito de um material especial à base de couro (como o couro de bulette, descrito em Ameaças de Arton, p. 399). Em todos os casos, o mestre tem a palavra final sobre quais itens fazem parte desses Ofícios. um poder está disponível na cidade). Até o fim da aventura, ou até usar esta habilidade novamente, você pode usar o poder escolhido por uma cena."
+    },
+    {
+      "nome": "Cocheiro",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 49,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Cavalo ou trobo",
+        "carroça"
+      ],
+      "itens_texto": "Cavalo ou trobo, carroça.",
+      "pericias": [
+        "Adestramento",
+        "Pilotagem"
+      ],
+      "poderes": [
+        "Cocheiro"
+      ],
+      "poder_unico": "Cocheiro",
+      "beneficio_texto": "Você é treinado em Adestramento e Pilotagem e, quando está conduzindo um veículo, você e o veículo recebem +2 na Defesa e em testes de resistência."
+    },
+    {
+      "nome": "Construtor",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 49,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Instrumentos de pedreiro ou uma ferramenta pesada (mesmas estatísticas de uma maça ou lança, a sua escolha)"
+      ],
+      "itens_texto": "Instrumentos de pedreiro ou uma ferramenta pesada (mesmas estatísticas de uma maça ou lança, a sua escolha).",
+      "pericias": [
+        "Fortitude",
+        "Ofício"
+      ],
+      "poderes": [
+        "Construtor"
+      ],
+      "poder_unico": "Construtor",
+      "beneficio_texto": "Você é treinado em Fortitude e Ofício (pedreiro). Além disso, sabe encontrar pontos fracos em construções e estruturas. Pode pagar 2 PM para que você ou um aliado em alcance curto ignore 5 pontos da redução de dano de uma criatura ou objeto em alcance curto por uma cena."
+    },
+    {
+      "nome": "Contrabandista",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 50,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Uma arma de fogo",
+        "ou 10 doses de venenos",
+        "com preço total de até T$ 500"
+      ],
+      "itens_texto": "Uma arma de fogo, ou 10 doses de venenos, com preço total de até T$ 500.",
+      "pericias": [
+        "Enganação",
+        "Ladinagem"
+      ],
+      "poderes": [
+        "Contrabandista"
+      ],
+      "poder_unico": "Contrabandista",
+      "beneficio_texto": "Você é treinado em Enganação e Ladinagem, e recebe +5 em testes de Ladinagem para ocultar itens em si mesmo ou em veículos. Além disso, sua capacidade de carga aumenta em 2 espaços."
+    },
+    {
+      "nome": "Coureiro",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 50,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Faca de corte (como uma adaga, mas com dano de corte)",
+        "instrumentos de coureiro",
+        "T$ 100 em itens alquímicos"
+      ],
+      "itens_texto": "Faca de corte (como uma adaga, mas com dano de corte), instrumentos de coureiro, T$ 100 em itens alquímicos.",
+      "pericias": [
+        "Fortitude",
+        "Ofício"
+      ],
+      "poderes": [
+        "Coureiro"
+      ],
+      "poder_unico": "Coureiro",
+      "beneficio_texto": "Você é treinado em Fortitude e Ofício (coureiro). Além disso, pode gastar 10 minutos e T$ 10 para trabalhar em uma armadura de couro (incluindo couro batido, gibão de peles e brunea), aumentar a Defesa dela em +1 e reduzir sua penalidade de armadura em –2 por um dia."
+    },
+    {
+      "nome": "Escriba",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 50,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Instrumentos de escriba",
+        "organizador de pergaminhos",
+        "uma coleção de livros a sua escolha"
+      ],
+      "itens_texto": "Instrumentos de escriba, organizador de pergaminhos, uma coleção de livros a sua escolha.",
+      "pericias": [
+        "Conhecimento",
+        "Ofício"
+      ],
+      "poderes": [
+        "Escriba"
+      ],
+      "poder_unico": "Escriba",
+      "beneficio_texto": "Você é treinado em Conhecimento e Ofício (escriba) e recebe o poder de bardo Lendas e Histórias (Tormenta20, p. 45). Se receber esse poder novamente, em seu lugar recebe um bônus de +5 ao rolar novamente um teste usando seu efeito."
+    },
+    {
+      "nome": "Espião",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 50,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Estojo de disfarces",
+        "gazua",
+        "luneta",
+        "três doses de cosmético"
+      ],
+      "itens_texto": "Estojo de disfarces, gazua, luneta, três doses de cosmético.",
+      "pericias": [
+        "Enganação",
+        "Ladinagem",
+        "Luta",
+        "Pontaria"
+      ],
+      "poderes": [
+        "Espião"
+      ],
+      "poder_unico": "Espião",
+      "beneficio_texto": "Você é treinado em Enganação e Ladinagem. Além disso, escolha uma de suas perícias (exceto Luta ou Pontaria). Você pode usar Carisma como atributo-chave dessa perícia (em vez do atributo original)."
+    },
+    {
+      "nome": "Ferreiro Militar",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 51,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Instrumentos de armeiro",
+        "martelo leve (p. 221)"
+      ],
+      "itens_texto": "Instrumentos de armeiro, martelo leve (p. 221).",
+      "pericias": [
+        "Ofício"
+      ],
+      "poderes": [
+        "Ferreiro Militar"
+      ],
+      "poder_unico": "Ferreiro Militar",
+      "beneficio_texto": "Você é treinado em Ofício (armeiro). Além disso, recebe +2 em rolagens de dano com martelos e marretas de qualquer tipo."
+    },
+    {
+      "nome": "Freira",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 51,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Maleta de medicamentos",
+        "manto eclesiástico",
+        "símbolo sagrado"
+      ],
+      "itens_texto": "Maleta de medicamentos, manto eclesiástico, símbolo sagrado.",
+      "pericias": [
+        "Cura"
+      ],
+      "poderes": [
+        "Freira"
+      ],
+      "poder_unico": "Freira",
+      "beneficio_texto": "Você é treinada em Cura. Quando faz um teste para ajudar, você pode gastar 1 PM para aumentar o bônus da ajuda em +1d4 e, quando usa um efeito de cura, pode gastar 1 PM para aumentar esse efeito em +1 dado do mesmo tipo."
+    },
+    {
+      "nome": "Goradista",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 51,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Instrumentos de cozinheiro",
+        "T$ 36 em ingredientes para produzir gorad quente"
+      ],
+      "itens_texto": "Instrumentos de cozinheiro, T$ 36 em ingredientes para produzir gorad quente.",
+      "pericias": [
+        "Ofício"
+      ],
+      "poderes": [
+        "Goradista"
+      ],
+      "poder_unico": "Goradista",
+      "beneficio_texto": "Você é treinado em Ofício (cozinheiro) e, quando prepara um prato especial, pode gastar T$ 10 a mais para adicionar cobertura de gorad a ele. Além de seus benefícios normais, um prato especial com cobertura de gorad fornece 2 PM temporários por patamar do comensal."
+    },
+    {
+      "nome": "Insciente",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 51,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Uma arma simples ou ferramenta a sua escolha de até T$ 100"
+      ],
+      "itens_texto": "Uma arma simples ou ferramenta a sua escolha de até T$ 100.",
+      "pericias": [
+        "Sobrevivência"
+      ],
+      "poderes": [
+        "Insciente"
+      ],
+      "poder_unico": "Insciente",
+      "beneficio_texto": "Você é treinado em Sobrevivência e recebe resistência a magia +5."
+    },
+    {
+      "nome": "Interrogador",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 51,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Um ou mais itens somando T$ 100 que pertenciam a antigas vítim... ahem",
+        "interrogados"
+      ],
+      "itens_texto": "Um ou mais itens somando T$ 100 que pertenciam a antigas vítim... ahem, interrogados.",
+      "pericias": [
+        "Intimidação",
+        "Investigação"
+      ],
+      "poderes": [
+        "Interrogador"
+      ],
+      "poder_unico": "Interrogador",
+      "beneficio_texto": "Você é treinado em Intimidação e Investigação, e recebe +1 na margem de ameaça contra criaturas feridas (PV abaixo do total), pois aprendeu a bater onde mais dói."
+    },
+    {
+      "nome": "Ladrão de Túmulos",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 52,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Pá (mesmas estatísticas de uma lança)",
+        "pé de cabra"
+      ],
+      "itens_texto": "Pá (mesmas estatísticas de uma lança), pé de cabra.",
+      "pericias": [
+        "Ladinagem",
+        "Sobrevivência"
+      ],
+      "poderes": [
+        "Ladrão de Túmulos"
+      ],
+      "poder_unico": "Ladrão de Túmulos",
+      "beneficio_texto": "Você é treinado em Ladinagem e Sobrevivência, e recebe +2 na Defesa e em testes de perícia contra mortos-vivos. Além disso, recebe redução de trevas 5 (ou, se for um morto-vivo, recupera +1 PV por dado de dano de trevas)."
+    },
+    {
+      "nome": "Menestrel",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 52,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Um instrumento musical de até T$ 35 a sua escolha"
+      ],
+      "itens_texto": "Um instrumento musical de até T$ 35 a sua escolha.",
+      "pericias": [
+        "Atuação"
+      ],
+      "poderes": [
+        "Menestrel"
+      ],
+      "poder_unico": "Menestrel",
+      "beneficio_texto": "Você é treinado em Atuação e recebe um poder de Música de bardo, escolhido entre Balada Fascinante, Canção Assustadora e Melodia Curativa."
+    },
+    {
+      "nome": "Mensageiro",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 52,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Cavalo com sela",
+        "mochila de aventureiro",
+        "traje de viajante"
+      ],
+      "itens_texto": "Cavalo com sela, mochila de aventureiro, traje de viajante.",
+      "pericias": [],
+      "poderes": [
+        "Mensageiro"
+      ],
+      "poder_unico": "Mensageiro",
+      "beneficio_texto": "Você recebe +3m em seu deslocamento e +2 em testes de resistência."
+    },
+    {
+      "nome": "Náufrago",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 52,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Arco curto",
+        "20 flechas",
+        "uma bola (ou outro objeto simples) com uma cara pintada e nome de gente"
+      ],
+      "itens_texto": "Arco curto, 20 flechas, uma bola (ou outro objeto simples) com uma cara pintada e nome de gente.",
+      "pericias": [],
+      "poderes": [
+        "Náufrago"
+      ],
+      "poder_unico": "Náufrago",
+      "beneficio_texto": "Você recebe +5 PV e +2 PM. Além disso, uma vez por cena pode gastar 2 PM para receber um dos seguintes benefícios até o fim da cena: treinamento em uma perícia; proficiência com uma arma, armadura ou escudo; usar uma ferramenta no lugar de outra."
+    },
+    {
+      "nome": "Padeiro",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 52,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Instrumentos de Ofício (cozinheiro)",
+        "rolo de massa (mesmas estatísticas de uma clava)"
+      ],
+      "itens_texto": "Instrumentos de Ofício (cozinheiro), rolo de massa (mesmas estatísticas de uma clava).",
+      "pericias": [
+        "Atletismo",
+        "Ofício"
+      ],
+      "poderes": [
+        "Padeiro"
+      ],
+      "poder_unico": "Padeiro",
+      "beneficio_texto": "Você é treinado em Ofício (cozinheiro). Além disso, sua profissão fortificou seus braços! Você recebe +1 em rolagens de dano com armas de impacto e pode substituir testes de Atletismo por testes de Ofício (cozinheiro)."
+    },
+    {
+      "nome": "Pedinte",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 53,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Andrajos",
+        "esmolas que guardou (1 bálsamo restaurador e 1 essência de mana)"
+      ],
+      "itens_texto": "Andrajos, esmolas que guardou (1 bálsamo restaurador e 1 essência de mana).",
+      "pericias": [],
+      "poderes": [
+        "Pedinte"
+      ],
+      "poder_unico": "Pedinte",
+      "beneficio_texto": "Você é muito discreto, recebendo +2 em Enganação e Furtividade. Além disso, aprendeu a aproveitar o máximo de cada recurso e a partilhar do pouco que tinha com seus companheiros em dificuldades. Quando você usa um alimento, preparado alquímico ou poção, pode rolar seu efeito duas vezes e usar o melhor resultado (se o efeito for aleatório), ou pode dividir o item com um aliado adjacente (ele também gasta a ação para consumi-lo e recebe o benefício normal, mas você gasta apenas um item)."
+    },
+    {
+      "nome": "Pescador",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 53,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Bolsa cheia de minhocas",
+        "instrumentos de pescador"
+      ],
+      "itens_texto": "Bolsa cheia de minhocas, instrumentos de pescador.",
+      "pericias": [
+        "Iniciativa",
+        "Ofício",
+        "Sobrevivência"
+      ],
+      "poderes": [
+        "Pescador"
+      ],
+      "poder_unico": "Pescador",
+      "beneficio_texto": "Você é treinado em Ofício (pescador) e Sobrevivência. Além disso, você sabe aguardar o instante exato de puxar o anzol. Recebe +2 em Iniciativa e, sempre que prepara uma ação (Tormenta20, p. 234), recebe +2 em testes para executá-la."
+    },
+    {
+      "nome": "Servo",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 53,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Balde e vassoura (mesmas estatísticas de um bordão)",
+        "tabardo de seu patrono"
+      ],
+      "itens_texto": "Balde e vassoura (mesmas estatísticas de um bordão), tabardo de seu patrono.",
+      "pericias": [
+        "Diplomacia",
+        "Enganação",
+        "Nobreza",
+        "Ofício"
+      ],
+      "poderes": [
+        "Servo"
+      ],
+      "poder_unico": "Servo",
+      "beneficio_texto": "Você é treinado em Diplomacia e Ofício (serviçal). Além disso, recebe +2 em testes de Diplomacia e Enganação contra alvos que tenham status ou posição superior à sua (ou que acreditam ter), e pode substituir testes de Nobreza por testes de Ofício (serviçal)."
+    },
+    {
+      "nome": "Suporte de Tropas",
+      "tipo": "especial",
+      "fonte": "Heróis de Arton",
+      "pagina": 53,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Equipamento de viagem",
+        "instrumentos de ofício",
+        "maleta de medicamentos"
+      ],
+      "itens_texto": "Equipamento de viagem, instrumentos de ofício, maleta de medicamentos.",
+      "pericias": [],
+      "poderes": [
+        "Suporte de Tropas"
+      ],
+      "poder_unico": "Suporte de Tropas",
+      "beneficio_texto": "Sempre que você faz um teste para ajudar, o bônus que fornece aumenta em +2. Além disso, quando flanqueia um inimigo, o bônus que você e seus aliados recebem em testes de ataque aumenta para +4."
+    },
+    {
+      "nome": "Agricultor Sambur",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 470,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Ferramenta agrícola (mesmas estatísticas de uma lança)",
+        "T$ 100 (um presente de despedida da sua família)"
+      ],
+      "itens_texto": "Ferramenta agrícola (mesmas estatísticas de uma lança), T$ 100 (um presente de despedida da sua família).",
+      "pericias": [
+        "Adestramento",
+        "Sobrevivência"
+      ],
+      "poderes": [
+        "Agricultor Sambur"
+      ],
+      "poder_unico": "Agricultor Sambur",
+      "beneficio_texto": "Você é treinado em Adestramento e Sobrevivência e, uma vez por cena, pode gastar 1 PM para receber +1d6 em um teste de perícia."
+    },
+    {
+      "nome": "Amazona de Hippion",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 470,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Arma simples ou marcial",
+        "cavalo de guerra"
+      ],
+      "itens_texto": "Arma simples ou marcial, cavalo de guerra.",
+      "pericias": [
+        "Cavalgar"
+      ],
+      "poderes": [
+        "Amazona de Hippion"
+      ],
+      "poder_unico": "Amazona de Hippion",
+      "beneficio_texto": "Você é treinada em Cavalgar e, se não estiver usando armadura pesada, soma seu Carisma nos PM, limitado pelo seu nível (apenas após um dia)."
+    },
+    {
+      "nome": "Amoque Púrpura",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 470,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Arma simples",
+        "estandarte da sua tribo"
+      ],
+      "itens_texto": "Arma simples, estandarte da sua tribo.",
+      "pericias": [
+        "Intimidação"
+      ],
+      "poderes": [
+        "Amoque Púrpura"
+      ],
+      "poder_unico": "Amoque Púrpura",
+      "beneficio_texto": "Você é treinado em Intimidação e, quando está sob efeito de Fúria, Fúria Divina ou Poder Oculto, recebe +2 em rolagens de dano."
+    },
+    {
+      "nome": "Anão de Armas",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 470,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Arma marcial tradicional anã",
+        "instrumentos de Ofício (armeiro)"
+      ],
+      "itens_texto": "Arma marcial tradicional anã, instrumentos de Ofício (armeiro).",
+      "pericias": [
+        "Ofício"
+      ],
+      "poderes": [
+        "Anão de Armas"
+      ],
+      "poder_unico": "Anão de Armas",
+      "beneficio_texto": "Você é treinado em Ofício (armeiro) e recebe +2 em rolagens de dano com armas tradicionais anãs (machados, martelos, marretas e picaretas)."
+    },
+    {
+      "nome": "Andarilho Ubaneri",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 470,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Escudo pesado",
+        "lança"
+      ],
+      "itens_texto": "Escudo pesado, lança.",
+      "pericias": [],
+      "poderes": [
+        "Andarilho Ubaneri"
+      ],
+      "poder_unico": "Andarilho Ubaneri",
+      "beneficio_texto": "Você recebe um alikunhá, um parceiro iniciante que não conta em seu limite de parceiros (veja o quadro na página 471), e proficiência com escudos. Caso já tenha essa proficiência, o bônus na Defesa que seu escudo fornece aumenta em +1."
+    },
+    {
+      "nome": "Aprendiz de Dragoeiro",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 470,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Arma simples ou marcial à sua escolha",
+        "troféu de caça",
+        "treckod"
+      ],
+      "itens_texto": "Arma simples ou marcial à sua escolha, troféu de caça, treckod.",
+      "pericias": [],
+      "poderes": [
+        "Aprendiz de Dragoeiro"
+      ],
+      "poder_unico": "Aprendiz de Dragoeiro",
+      "beneficio_texto": "Você recebe +2 na Defesa contra criaturas maiores que você e +2 em Reflexos. Além disso, se passar em um teste de Reflexos, seus ataques contra a fonte do efeito causam +1d8 pontos de dano até o final da cena."
+    },
+    {
+      "nome": "Aprendiz de Drogadora",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 470,
+      "regiao": "Galrasia",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Bálsamo restaurador x2",
+        "poção de curar ferimentos x2",
+        "maleta de medicamentos"
+      ],
+      "itens_texto": "Bálsamo restaurador x2, poção de curar ferimentos x2, maleta de medicamentos.",
+      "pericias": [
+        "Cura",
+        "Ofício"
+      ],
+      "poderes": [
+        "Aprendiz de Drogadora"
+      ],
+      "poder_unico": "Aprendiz de Drogadora",
+      "beneficio_texto": "Você é treinada em Cura e Ofício (alquimista). Como usa partes de seu corpo para fabricar preparados alquímicos e poções, você gasta apenas 1/4 do preço dos itens em matérias-primas."
+    },
+    {
+      "nome": "Aristocrata Dai’zenshi",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 471,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Traje da corte",
+        "katana superior com uma melhoria (exceto material especial)"
+      ],
+      "itens_texto": "Traje da corte, katana superior com uma melhoria (exceto material especial).",
+      "pericias": [
+        "Enganação",
+        "Furtividade",
+        "Ladinagem",
+        "Nobreza"
+      ],
+      "poderes": [
+        "Aristocrata Dai’zenshi"
+      ],
+      "poder_unico": "Aristocrata Dai’zenshi",
+      "beneficio_texto": "Você é treinado em Nobreza. Além disso, ao completar um descanso, caso não tenha feito nenhum teste de Enganação, Furtividade ou Ladinagem desde seu último descanso, você recebe +1 PM temporário para cada dois níveis."
+    },
+    {
+      "nome": "Armeiro Armado",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 471,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Arma marcial",
+        "instrumentos de Ofício (armeiro)"
+      ],
+      "itens_texto": "Arma marcial, instrumentos de Ofício (armeiro).",
+      "pericias": [
+        "Ofício"
+      ],
+      "poderes": [
+        "Armeiro Armado"
+      ],
+      "poder_unico": "Armeiro Armado",
+      "beneficio_texto": "Você é treinado em Ofício (armeiro) e pode fabricar armas com uma melhoria. Se aprender a fabricar armas superiores por outra habilidade, gasta apenas 1/4 do preço das melhorias que aplica em armas."
+    },
+    {
+      "nome": "Aspirante a herói",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 471,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Essência de mana",
+        "mochila de aventureiro"
+      ],
+      "itens_texto": "Essência de mana, mochila de aventureiro.",
+      "pericias": [],
+      "poderes": [
+        "Aspirante a herói"
+      ],
+      "poder_unico": "Aspirante a herói",
+      "beneficio_texto": "Você recebe +1 em um atributo à sua escolha."
+    },
+    {
+      "nome": "Assistente Forense",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 471,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Lupa (conta como uma ferramenta que fornece +1 em Investigação)"
+      ],
+      "itens_texto": "Lupa (conta como uma ferramenta que fornece +1 em Investigação).",
+      "pericias": [
+        "Cura",
+        "Investigação",
+        "Ofício",
+        "Sobrevivência"
+      ],
+      "poderes": [
+        "Assistente Forense"
+      ],
+      "poder_unico": "Assistente Forense",
+      "beneficio_texto": "Você é treinado em Investigação e pode usar esta perícia para necropsia, identificar itens alquímicos e rastrear (veja as perícias Cura, Ofício e Sobrevivência, em Tormenta20). Além disso, pode identificar criaturas em uma cena de crime ou equivalente mesmo que elas não estejam mais presentes. Isso funciona como um teste de identificar criatura, com uma penalidade de –1 para cada dia decorrido. Se passar, além do normal, você identifica a raça da criatura. Alikunhá Os elementais que acompanham os ubaneri são conhecidos como alikunhá. Cada um desses espíritos é ligado a um elemento e conta como um parceiro iniciante de um tipo a sua escolha entre os associados ao seu elemento. Ar: assassino, perseguidor ou vigilante; água: ajudante, guardião ou médico; fogo: atirador, combatente ou fortão; terra: combatente, guardião ou montaria; luz: guardião, médico ou vigilante; trevas: assassino, magivocador ou perseguidor."
+    },
+    {
+      "nome": "Bandoleiro da Fortaleza",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 471,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Adaga",
+        "gazua",
+        "manto camuflado (urbano)"
+      ],
+      "itens_texto": "Adaga, gazua, manto camuflado (urbano).",
+      "pericias": [
+        "Furtividade",
+        "Intimidação"
+      ],
+      "poderes": [
+        "Bandoleiro da Fortaleza"
+      ],
+      "poder_unico": "Bandoleiro da Fortaleza",
+      "beneficio_texto": "Você é treinado em Furtividade e Intimidação, e recebe resistência a medo +5."
+    },
+    {
+      "nome": "Barão Arruinado",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 471,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Anel com símbolo da família (T$ 200)",
+        "títulos de terras expirados (+2 em Diplomacia com nobres e burocratas)",
+        "traje da corte"
+      ],
+      "itens_texto": "Anel com símbolo da família (T$ 200), títulos de terras expirados (+2 em Diplomacia com nobres e burocratas), traje da corte.",
+      "pericias": [
+        "Nobreza"
+      ],
+      "poderes": [
+        "Barão Arruinado"
+      ],
+      "poder_unico": "Barão Arruinado",
+      "beneficio_texto": "Você é treinado em Nobreza. Sempre que falha em um teste de perícia e a falha acarreta uma consequência negativa (gastar uma ação, perder PV, sofrer um efeito etc.), você recebe +2 em testes da mesma perícia até o final da cena."
+    },
+    {
+      "nome": "Catador da Cidade Velha",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 471,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Luneta",
+        "luvas de pelica",
+        "tranqueiras resgatadas do mar (2 espaços, valor de venda T$ 100)"
+      ],
+      "itens_texto": "Luneta, luvas de pelica, tranqueiras resgatadas do mar (2 espaços, valor de venda T$ 100).",
+      "pericias": [
+        "Fortitude",
+        "Percepção"
+      ],
+      "poderes": [
+        "Catador da Cidade Velha"
+      ],
+      "poder_unico": "Catador da Cidade Velha",
+      "beneficio_texto": "Você é treinado em Fortitude e Percepção e pode gastar 1 PM para receber deslocamento de natação igual ao seu deslocamento básico (se já tiver deslocamento de natação, em vez Personagens Puristas É possível jogar com um purista? A resposta para essa pergunta é simples: Não! Puristas não são uma opção para personagens, pois representam uma cultura de ódio, sendo vilões absolutos. Seu propósito no jogo é servir como alerta das consequências de regimes totalitários — além, é claro, de fornecer ao grupo inimigos nos quais bater sem remorso. A única maneira de jogar com um nativo da Supremacia Purista é escolher a origem Desertor da Supremacia, descrita a seguir. disso ele aumenta em +3m) por uma cena. Esse deslocamento não permite respirar debaixo d’água automaticamente, mas dobra o limite de tempo em que você pode segurar sua respiração."
+    },
+    {
+      "nome": "Cativo das Fadas",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 472,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Corda",
+        "ração de viagem x10",
+        "essência de mana"
+      ],
+      "itens_texto": "Corda, ração de viagem x10, essência de mana.",
+      "pericias": [],
+      "poderes": [
+        "Cativo das Fadas"
+      ],
+      "poder_unico": "Cativo das Fadas",
+      "beneficio_texto": "Você recebe resistência a espíritos e magia +2 e +1 PV por nível de personagem."
+    },
+    {
+      "nome": "Competidor do Circuito",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 472,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Arma marcial",
+        "T$ 100 (suas economias para comprar equipamentos de torneio)"
+      ],
+      "itens_texto": "Arma marcial, T$ 100 (suas economias para comprar equipamentos de torneio).",
+      "pericias": [],
+      "poderes": [
+        "Competidor do Circuito"
+      ],
+      "poder_unico": "Competidor do Circuito",
+      "beneficio_texto": "Você recebe o poder Torcida. Enquanto está sob efeito desse poder, sempre que reduz um inimigo a 0 PV com um ataque corpo a corpo, você recupera 1 PM."
+    },
+    {
+      "nome": "Cosmopolita",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 472,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Equipamento de viagem",
+        "traje de viajante",
+        "um item artístico de origem cultural indefinida (½ espaço, T$ 100)"
+      ],
+      "itens_texto": "Equipamento de viagem, traje de viajante, um item artístico de origem cultural indefinida (½ espaço, T$ 100).",
+      "pericias": [],
+      "poderes": [
+        "Cosmopolita"
+      ],
+      "poder_unico": "Cosmopolita",
+      "beneficio_texto": "Escolha um poder geral ou de uma classe na qual você tenha pelo menos dois níveis, e cujos requisitos você cumpra (exceto poderes concedidos ou da Tormenta). Você recebe esse poder. Uma vez por aventura, após concluir um descanso (oito horas de sono), pode trocar esse poder por outro."
+    },
+    {
+      "nome": "Cria da Favela",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 472,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Andrajos de aldeão",
+        "corda",
+        "vara de madeira"
+      ],
+      "itens_texto": "Andrajos de aldeão, corda, vara de madeira.",
+      "pericias": [],
+      "poderes": [
+        "Cria da Favela"
+      ],
+      "poder_unico": "Cria da Favela",
+      "beneficio_texto": "Você recebe +1 em Constituição e, por piores que sejam as condições de descanso, sua recuperação é sempre pelo menos normal."
+    },
+    {
+      "nome": "Criado pelas Voracis",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 472,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Arma simples",
+        "armadura leve",
+        "lança"
+      ],
+      "itens_texto": "Arma simples, armadura leve, lança.",
+      "pericias": [],
+      "poderes": [
+        "Criado pelas Voracis"
+      ],
+      "poder_unico": "Criado pelas Voracis",
+      "beneficio_texto": "Você recebe +2 na Defesa e Sobrevivência e +3m em seu deslocamento."
+    },
+    {
+      "nome": "De Outro Mundo",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 472,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Trajes exóticos",
+        "um item qualquer de até T$ 100 do seu mundo natal. Região Origens Academia Arcana Estudante da Academia",
+        "Turista da Academia Ahlen Descendente Colleniano",
+        "Trapaceiro Ahleniense Aslothia Querido Filho Bielefeld Escudeiro da Luz",
+        "Escudeiro Solitário Catacumbas de Leverick Prisioneiro das Catacumbas Conflagração do Aço Sucateiro de Batalhas Deheon Amazona de Hippion",
+        "Aspirante a Herói Doherimm Anão de Armas Ermos Púrpuras Amoque Púrpura",
+        "Estandarte Vivo Éter Divino De Outro Mundo Feudos de Trebuck Barão Arruinado",
+        "Competidor do Circuito Floresta de Tollon Lenhador de Tollon Galrasia Aprendiz de Drogadora",
+        "Criado pelas Voracis Halak-Tûr Nômade Sar-Allan",
+        "Sábio Matemático Império de Tauron Insurgente Tapistano",
+        "Legionário Khalifor Bandoleiro da Fortaleza Khubar Ginete de Tumarkhân",
+        "Pescador Parrudo",
+        "Tamalu Lamnor Filhote da Revoada",
+        "Liricista de Lenórienn",
+        "Profeta do Akzath Montanhas Sanguinárias Iniciado dos Caça-Monstros",
+        "Selvagem Sanguinário"
+      ],
+      "itens_texto": "Trajes exóticos, um item qualquer de até T$ 100 do seu mundo natal. Região Origens Academia Arcana Estudante da Academia, Turista da Academia Ahlen Descendente Colleniano, Trapaceiro Ahleniense Aslothia Querido Filho Bielefeld Escudeiro da Luz, Escudeiro Solitário Catacumbas de Leverick Prisioneiro das Catacumbas Conflagração do Aço Sucateiro de Batalhas Deheon Amazona de Hippion, Aspirante a Herói Doherimm Anão de Armas Ermos Púrpuras Amoque Púrpura, Estandarte Vivo Éter Divino De Outro Mundo Feudos de Trebuck Barão Arruinado, Competidor do Circuito Floresta de Tollon Lenhador de Tollon Galrasia Aprendiz de Drogadora, Criado pelas Voracis Halak-Tûr Nômade Sar-Allan, Sábio Matemático Império de Tauron Insurgente Tapistano, Legionário Khalifor Bandoleiro da Fortaleza Khubar Ginete de Tumarkhân, Pescador Parrudo, Tamalu Lamnor Filhote da Revoada, Liricista de Lenórienn, Profeta do Akzath Montanhas Sanguinárias Iniciado dos Caça-Monstros, Selvagem Sanguinário",
+      "pericias": [],
+      "poderes": [
+        "De Outro Mundo"
+      ],
+      "poder_unico": "De Outro Mundo",
+      "beneficio_texto": "Você possui uma habilidade ou tecnologia especial de seu mundo de origem. Para representar esse efeito, escolha uma magia de 1º círculo e um atributo-chave para ela. Se for uma habilidade, você pode lançar essa magia. Se for uma tecnologia, você recebe um item Minúsculo (RD 10, PV iguais à metade dos seus) que ocupa 1 espaço e deve ser empunhado para lançar a magia, mas seu limite de PM para ela aumenta em +2. Por fim, escolha se o efeito será mágico ou mundano (nesse caso, não contará como uma magia, exceto para fins de acúmulo). O mestre tem a palavra final sobre qualquer efeito e combinação."
+    },
+    {
+      "nome": "Descendente colleniano",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 473,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Arma simples",
+        "estojo de disfarces",
+        "ração de viagem x5. Tabela: Origens Regionais Região Origens Montanhas Uivantes Guardião Glacial Moreania Tocado pela Dama Altiva",
+        "Tocado pelo Indomável Namalkah Amazona de Hippion",
+        "Irmão sem Esporas Nova Malpetrim Catador da Cidade Velha",
+        "Futura Lenda Pondsmânia Cativo das Fadas",
+        "Duplo Feérico Repúblicas Agricultor Sambur",
+        "Livres de Sambúrdia Membro do Principado Ruínas de Tyrondir Duyshidakk Infiltrado",
+        "Explorador de Ruínas Salistick Assistente Forense",
+        "Estudante do Colégio Real Sckharshantallas Aprendiz de Dragoeiro",
+        "Rebelde Agitador Smokestone Procurado: Vivo ou Morto Supremacia Purista Desertor da Supremacia Svalas Tradicionalista Svalano Tamu-ra Aristocrata Dai’zenshi",
+        "Um com os Kami Três Mares Grumete Pirata Triunphus Recruta da Fênix Ubani Andarilho Ubaneri",
+        "Emissário Ubaneri Valkaria Cosmopolita",
+        "Cria da Favela",
+        "Nitamuraniano Vectora Receptador das Nuvens Wynlla Plebeu Arcano",
+        "Recruta Arcano Zakharov Armeiro Armado",
+        "Nobre Zakharoviano"
+      ],
+      "itens_texto": "Arma simples, estojo de disfarces, ração de viagem x5. Tabela: Origens Regionais Região Origens Montanhas Uivantes Guardião Glacial Moreania Tocado pela Dama Altiva, Tocado pelo Indomável Namalkah Amazona de Hippion, Irmão sem Esporas Nova Malpetrim Catador da Cidade Velha, Futura Lenda Pondsmânia Cativo das Fadas, Duplo Feérico Repúblicas Agricultor Sambur, Livres de Sambúrdia Membro do Principado Ruínas de Tyrondir Duyshidakk Infiltrado, Explorador de Ruínas Salistick Assistente Forense, Estudante do Colégio Real Sckharshantallas Aprendiz de Dragoeiro, Rebelde Agitador Smokestone Procurado: Vivo ou Morto Supremacia Purista Desertor da Supremacia Svalas Tradicionalista Svalano Tamu-ra Aristocrata Dai’zenshi, Um com os Kami Três Mares Grumete Pirata Triunphus Recruta da Fênix Ubani Andarilho Ubaneri, Emissário Ubaneri Valkaria Cosmopolita, Cria da Favela, Nitamuraniano Vectora Receptador das Nuvens Wynlla Plebeu Arcano, Recruta Arcano Zakharov Armeiro Armado, Nobre Zakharoviano",
+      "pericias": [],
+      "poderes": [
+        "Descendente colleniano"
+      ],
+      "poder_unico": "Descendente colleniano",
+      "beneficio_texto": "Você recebe +2 em Percepção e pode lançar a magia Visão Mística. Caso aprenda essa magia novamente, seu custo diminui em –1 PM. e"
+    },
+    {
+      "nome": "Desertor da Supremacia",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 473,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Brunea com símbolo purista raspado",
+        "escudo pesado",
+        "espada bastarda",
+        "ração de viagem x10. Encontrando-se Consigo Mesmo Quando um duplo encontra sua versão original",
+        "tem extrema dificuldade em lidar com o fato de ser uma cópia. Quando isso ocorre",
+        "deve passar em um teste de Vontade (CD seu próprio Car). Se falhar",
+        "o duplo entra em um frenesi homicida até o fim da cena",
+        "tendo como único propósito matar sua versão original. Caso uma das duas criaturas morra nesse encontro",
+        "a versão sobrevivente herda todas as lembranças do morto",
+        "incluindo uma de suas perícias treinadas",
+        "mas perde permanentemente 1 ponto de Carisma — já que",
+        "para o bem ou para o mal",
+        "perdeu uma parte de si para sempre"
+      ],
+      "itens_texto": "Brunea com símbolo purista raspado, escudo pesado, espada bastarda, ração de viagem x10. Encontrando-se Consigo Mesmo Quando um duplo encontra sua versão original, tem extrema dificuldade em lidar com o fato de ser uma cópia. Quando isso ocorre, deve passar em um teste de Vontade (CD seu próprio Car). Se falhar, o duplo entra em um frenesi homicida até o fim da cena, tendo como único propósito matar sua versão original. Caso uma das duas criaturas morra nesse encontro, a versão sobrevivente herda todas as lembranças do morto, incluindo uma de suas perícias treinadas, mas perde permanentemente 1 ponto de Carisma — já que, para o bem ou para o mal, perdeu uma parte de si para sempre.",
+      "pericias": [
+        "Guerra"
+      ],
+      "poderes": [
+        "Desertor da Supremacia"
+      ],
+      "poder_unico": "Desertor da Supremacia",
+      "beneficio_texto": "Você é treinado em Guerra e recebe proficiência com espadas bastardas e escudos. Se estiver empunhando uma espada bastarda e um escudo pesado, recebe +2 em testes de ataque."
+    },
+    {
+      "nome": "Duplo Feérico",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 474,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Essência de mana",
+        "marca no corpo ou característica física não possuída pela sua versão original"
+      ],
+      "itens_texto": "Essência de mana, marca no corpo ou característica física não possuída pela sua versão original.",
+      "pericias": [],
+      "poderes": [
+        "Duplo Feérico"
+      ],
+      "poder_unico": "Duplo Feérico",
+      "beneficio_texto": "Escolha uma habilidade de classe de 1º nível de uma classe que não seja a sua. Você recebe essa habilidade e pode usá-la como se tivesse 1 nível naquela classe (se escolher a habilidade Magias, você aprende uma única magia e recebe +1 ponto de mana, mas não soma o atributo-chave da habilidade em seu total de PM)."
+    },
+    {
+      "nome": "Duyshid akk Infiltrado",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 474,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Arma marcial",
+        "peças sobressalentes (T$ 100 para vender ou construir engenhocas)"
+      ],
+      "itens_texto": "Arma marcial, peças sobressalentes (T$ 100 para vender ou construir engenhocas).",
+      "pericias": [],
+      "poderes": [
+        "Duyshid akk Infiltrado"
+      ],
+      "poder_unico": "Duyshid akk Infiltrado",
+      "beneficio_texto": "Você recebe +2 em Furtividade e Vontade e pode usar Sabedoria como atributo-chave de Enganação (em vez de Carisma)."
+    },
+    {
+      "nome": "Emissár io Ubaneri",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 474,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Essência de mana",
+        "mochila de aventureiro"
+      ],
+      "itens_texto": "Essência de mana, mochila de aventureiro.",
+      "pericias": [],
+      "poderes": [
+        "Emissár io Ubaneri"
+      ],
+      "poder_unico": "Emissár io Ubaneri",
+      "beneficio_texto": "Você recebe um alikunhá, um parceiro iniciante que não conta em seu limite de parceiros (veja o quadro na página 471) e pode usar Sabedoria como atributo-chave de Misticismo (em vez de Inteligência)."
+    },
+    {
+      "nome": "Escudeiro da Luz",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 474,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Cota de malha ou escudo pesado",
+        "enfeite de elmo com o símbolo da Ordem da Luz"
+      ],
+      "itens_texto": "Cota de malha ou escudo pesado, enfeite de elmo com o símbolo da Ordem da Luz.",
+      "pericias": [
+        "Nobreza"
+      ],
+      "poderes": [
+        "Escudeiro da Luz"
+      ],
+      "poder_unico": "Escudeiro da Luz",
+      "beneficio_texto": "Você é treinado em Nobreza. Além disso, recebe +2 na Defesa e +3 PM."
+    },
+    {
+      "nome": "Escudeiro Solitário",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 474,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Cota de malha",
+        "escudo pesado",
+        "enfeite de elmo"
+      ],
+      "itens_texto": "Cota de malha, escudo pesado, enfeite de elmo.",
+      "pericias": [
+        "Enganação",
+        "Ladinagem"
+      ],
+      "poderes": [
+        "Escudeiro Solitário"
+      ],
+      "poder_unico": "Escudeiro Solitário",
+      "beneficio_texto": "Você é treinado em Enganação e Ladinagem e recebe +10 em testes de Enganação para se disfarçar como cavaleiro da Luz. Além disso, se tiver Código de Honra (ou outro semelhante), atacar pelas costas não faz com que você o viole."
+    },
+    {
+      "nome": "Estandarte Vivo",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 474,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Arma simples ou marcial",
+        "gibão de peles",
+        "fragmento do estandarte do seu povo (se vestido, fornece +1 em testes de Vontade)"
+      ],
+      "itens_texto": "Arma simples ou marcial, gibão de peles, fragmento do estandarte do seu povo (se vestido, fornece +1 em testes de Vontade).",
+      "pericias": [],
+      "poderes": [
+        "Estandarte Vivo"
+      ],
+      "poder_unico": "Estandarte Vivo",
+      "beneficio_texto": "Você recebe +2 em Sobrevivência e um poder de combate ou da Tormenta à sua escolha."
+    },
+    {
+      "nome": "Estudante da Academia",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 474,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Coleção de livros (uma qualquer)",
+        "essência de mana x2"
+      ],
+      "itens_texto": "Coleção de livros (uma qualquer), essência de mana x2.",
+      "pericias": [
+        "Misticismo"
+      ],
+      "poderes": [
+        "Estudante da Academia"
+      ],
+      "poder_unico": "Estudante da Academia",
+      "beneficio_texto": "Você aprende e pode lançar uma magia arcana de 1o círculo a sua escolha (atributo- -chave Inteligência). Além disso, pode fazer testes de Misticismo mesmo sem ser treinado nessa perícia. Se for treinado, recebe +2 em testes dela."
+    },
+    {
+      "nome": "Estudante do Colégio Real",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 475,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Bálsamo restaurador x3",
+        "maleta de medicamentos"
+      ],
+      "itens_texto": "Bálsamo restaurador x3, maleta de medicamentos.",
+      "pericias": [
+        "Cura"
+      ],
+      "poderes": [
+        "Estudante do Colégio Real"
+      ],
+      "poder_unico": "Estudante do Colégio Real",
+      "beneficio_texto": "Você é treinado em Cura. Além disso, seus efeitos de cura recuperam +2 PV por dado. Você perde esse benefício caso se torne um devoto de qualquer tipo."
+    },
+    {
+      "nome": "Explorador de Ruínas",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 475,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Mochila de aventureiro",
+        "tocha",
+        "vara de madeira (3m)"
+      ],
+      "itens_texto": "Mochila de aventureiro, tocha, vara de madeira (3m).",
+      "pericias": [],
+      "poderes": [
+        "Explorador de Ruínas"
+      ],
+      "poder_unico": "Explorador de Ruínas",
+      "beneficio_texto": "Você recebe +2 em Ladinagem, Percepção e Reflexos e +3m em seu deslocamento."
+    },
+    {
+      "nome": "Filhote da Revoada",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 475,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Instrumentos de Ofício (artesão)",
+        "T$ 100 (que você está juntando para fabricar seu primeiro veículo aéreo)"
+      ],
+      "itens_texto": "Instrumentos de Ofício (artesão), T$ 100 (que você está juntando para fabricar seu primeiro veículo aéreo).",
+      "pericias": [
+        "Acrobacia",
+        "Pilotagem"
+      ],
+      "poderes": [
+        "Filhote da Revoada"
+      ],
+      "poder_unico": "Filhote da Revoada",
+      "beneficio_texto": "Você é treinado em Acrobacia e Pilotagem. Quando faz um teste de uma dessas perícias, pode gastar 1 PM para rolar um dado adicional e usar o melhor resultado."
+    },
+    {
+      "nome": "Futura Lenda",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 475,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Arma simples ou marcial com nome pomposo (e nenhuma melhoria)",
+        "essência de mana x2"
+      ],
+      "itens_texto": "Arma simples ou marcial com nome pomposo (e nenhuma melhoria), essência de mana x2.",
+      "pericias": [],
+      "poderes": [
+        "Futura Lenda"
+      ],
+      "poder_unico": "Futura Lenda",
+      "beneficio_texto": "Escolha um dos poderes de sua classe, normalmente disponíveis a partir do 2º nível. Você recebe esse poder."
+    },
+    {
+      "nome": "Ginete de Tumarkhân",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 475,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Bálsamo restaurador",
+        "sela"
+      ],
+      "itens_texto": "Bálsamo restaurador, sela.",
+      "pericias": [
+        "Adestramento",
+        "Cavalgar"
+      ],
+      "poderes": [
+        "Ginete de Tumarkhân"
+      ],
+      "poder_unico": "Ginete de Tumarkhân",
+      "beneficio_texto": "Você é treinado em Cavalgar e possui um parceiro tumarkhân iniciante, com quem recebe +2 em testes de Adestramento e Cavalgar. Se receber outra montaria especial (como pelos poderes Montaria ou Montaria Sagrada), você pode usar seu tumarkhân como essa montaria, acumulando o bônus em perícias com os benefícios da montaria especial."
+    },
+    {
+      "nome": "Grumete Pirata",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 475,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Adaga",
+        "corda",
+        "tatuagem de sua antiga tripulação (+1 em Intimidação)"
+      ],
+      "itens_texto": "Adaga, corda, tatuagem de sua antiga tripulação (+1 em Intimidação).",
+      "pericias": [
+        "Acrobacia",
+        "Atletismo",
+        "Reflexos"
+      ],
+      "poderes": [
+        "Grumete Pirata"
+      ],
+      "poder_unico": "Grumete Pirata",
+      "beneficio_texto": "Você é treinado em Acrobacia, Atletismo e Reflexos e, se estiver se equilibrando, escalando ou nadando, só cai ou afunda se falhar no teste de perícia por 10 ou mais (em vez de 5 ou mais)."
+    },
+    {
+      "nome": "Guardião Glacial",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 475,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Casaco longo",
+        "cavalo glacial"
+      ],
+      "itens_texto": "Casaco longo, cavalo glacial.",
+      "pericias": [],
+      "poderes": [
+        "Guardião Glacial"
+      ],
+      "poder_unico": "Guardião Glacial",
+      "beneficio_texto": "Você recebe redução de frio 5 e proficiência em arco longo e machado de batalha. Caso já possua proficiência com essas armas, você recebe +2 em rolagens de dano com elas."
+    },
+    {
+      "nome": "Iniciado dos Caça-Monstros",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 475,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Arma simples ou marcial",
+        "gibão de peles"
+      ],
+      "itens_texto": "Arma simples ou marcial, gibão de peles.",
+      "pericias": [],
+      "poderes": [
+        "Iniciado dos Caça-Monstros"
+      ],
+      "poder_unico": "Iniciado dos Caça-Monstros",
+      "beneficio_texto": "Você pode fazer testes para identificar criaturas com uma ação de movimento e, quando acerta um ataque em uma criatura não humanoide, pode gastar 1 PM para causar +1d8 pontos de dano."
+    },
+    {
+      "nome": "Insurgen te Tapistano",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 475,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Amuleto com um símbolo da resistência reconhecível por outros rebeldes",
+        "arma simples"
+      ],
+      "itens_texto": "Amuleto com um símbolo da resistência reconhecível por outros rebeldes, arma simples.",
+      "pericias": [],
+      "poderes": [
+        "Insurgen te Tapistano"
+      ],
+      "poder_unico": "Insurgen te Tapistano",
+      "beneficio_texto": "Você recebe +1 em Fortitude, Reflexos e Vontade. Além disso, recebe +3 pontos de vida no 1º nível e +1 PV por nível seguinte."
+    },
+    {
+      "nome": "Irmão sem Esporas",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 476,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Bálsamo restaurador",
+        "sela"
+      ],
+      "itens_texto": "Bálsamo restaurador, sela.",
+      "pericias": [],
+      "poderes": [
+        "Irmão sem Esporas"
+      ],
+      "poder_unico": "Irmão sem Esporas",
+      "beneficio_texto": "Você possui um irmão cavalo, um cavalo de guerra parceiro iniciante que fornece +1 em testes de ataque e Reflexos. Se receber outra montaria especial (como aquela concedida pelos poderes Montaria ou Montaria Sagrada), você pode usar seu irmão cavalo como essa montaria, acumulando o bônus em perícias com os benefícios da montaria especial."
+    },
+    {
+      "nome": "Legionário",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 476,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Brunea com símbolo de sua legião",
+        "escudo pesado",
+        "gládio",
+        "ração de viagem x10"
+      ],
+      "itens_texto": "Brunea com símbolo de sua legião, escudo pesado, gládio, ração de viagem x10.",
+      "pericias": [
+        "Guerra"
+      ],
+      "poderes": [
+        "Legionário"
+      ],
+      "poder_unico": "Legionário",
+      "beneficio_texto": "Você é treinado em Guerra e recebe proficiência com gládios (veja Ameaças de Arton) e escudos. Se estiver empunhando um gládio e um escudo pesado, recebe +1 na margem de ameaça e +1 na Defesa."
+    },
+    {
+      "nome": "Lenhador de Tollon",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 476,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Item superior de madeira Tollon"
+      ],
+      "itens_texto": "Item superior de madeira Tollon.",
+      "pericias": [
+        "Ofício"
+      ],
+      "poderes": [
+        "Lenhador de Tollon"
+      ],
+      "poder_unico": "Lenhador de Tollon",
+      "beneficio_texto": "Você é treinado em Ofício (artesão) e recebe +5 em testes de perícias (exceto testes de ataque) relacionados a madeira. Além disso, você recebe proficiência com machadinhas e machados de batalha; caso já possua proficiência com essas armas, recebe +2 em rolagens de dano com elas."
+    },
+    {
+      "nome": "Liricista de Lenórienn",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 476,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Alaúde élfico",
+        "réplica de uma peça artística élfica (1 espaço, T$ 50)"
+      ],
+      "itens_texto": "Alaúde élfico, réplica de uma peça artística élfica (1 espaço, T$ 50).",
+      "pericias": [
+        "Atuação",
+        "Misticismo"
+      ],
+      "poderes": [
+        "Liricista de Lenórienn"
+      ],
+      "poder_unico": "Liricista de Lenórienn",
+      "beneficio_texto": "Você é treinado em Atuação e recebe +2 nessa perícia. Além disso, pode usar Carisma como atributo-chave de Misticismo (no lugar de Inteligência)."
+    },
+    {
+      "nome": "Membro do Principado",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 476,
+      "regiao": "Sambúrdia",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Carroça",
+        "mercadorias sortidas (8 espaços, T$ 400)"
+      ],
+      "itens_texto": "Carroça, mercadorias sortidas (8 espaços, T$ 400).",
+      "pericias": [
+        "Diplomacia",
+        "Intuição"
+      ],
+      "poderes": [
+        "Membro do Principado"
+      ],
+      "poder_unico": "Membro do Principado",
+      "beneficio_texto": "Você é treinado em Diplomacia e Intuição. Quando chega em uma cidade pela primeira vez em cada aventura, pode fazer um teste de Diplomacia (CD 20). Se passar, recebe 10% de desconto em todos os itens que comprar neste lugar (cumulativo com barganha)."
+    },
+    {
+      "nome": "Nitamuraniano",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 476,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Arco longo ou katana",
+        "camisa bufante ou traje de seda"
+      ],
+      "itens_texto": "Arco longo ou katana, camisa bufante ou traje de seda.",
+      "pericias": [],
+      "poderes": [
+        "Nitamuraniano"
+      ],
+      "poder_unico": "Nitamuraniano",
+      "beneficio_texto": "Você recebe proficiência em katana e arco longo. Caso receba proficiência nessas armas novamente, recebe +2 em rolagens de dano com elas. Além disso, quando falha em um teste de perícia originalmente baseada em Sabedoria, você pode gastar 2 PM para refazer esse teste (apenas uma vez por teste)."
+    },
+    {
+      "nome": "Nobre Zakharoviano",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 476,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Traje da corte"
+      ],
+      "itens_texto": "Traje da corte.",
+      "pericias": [
+        "Ofício"
+      ],
+      "poderes": [
+        "Nobre Zakharoviano"
+      ],
+      "poder_unico": "Nobre Zakharoviano",
+      "beneficio_texto": "Você é treinado em Ofício (armeiro) e recebe uma arma superior com uma melhoria (exceto material especial). Se estiver de posse dessa arma, recebe +2 PM por patamar (apenas após um dia)."
+    },
+    {
+      "nome": "Nômade Sar-Allan",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 476,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Arma simples ou marcial",
+        "corcel do deserto ou dromedário (veja Ameaças de Arton)",
+        "manto camuflado (deserto)"
+      ],
+      "itens_texto": "Arma simples ou marcial, corcel do deserto ou dromedário (veja Ameaças de Arton), manto camuflado (deserto).",
+      "pericias": [],
+      "poderes": [
+        "Nômade Sar-Allan"
+      ],
+      "poder_unico": "Nômade Sar-Allan",
+      "beneficio_texto": "Você recebe +2 em Fortitude e Sobrevivência e nas rolagens de dano com alfanges, arcos curtos e cimitarras."
+    },
+    {
+      "nome": "Pescador Parrudo",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 477,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Vara de pesca (pode usar Sobrevivência para sustento)",
+        "peixes raros salgados para revenda (1 espaço, T$ 50)"
+      ],
+      "itens_texto": "Vara de pesca (pode usar Sobrevivência para sustento), peixes raros salgados para revenda (1 espaço, T$ 50).",
+      "pericias": [],
+      "poderes": [
+        "Pescador Parrudo"
+      ],
+      "poder_unico": "Pescador Parrudo",
+      "beneficio_texto": "Você recebe +2 em Atletismo, Fortitude e Sobrevivência e +3 PV. Além disso, quando faz um teste de Atletismo para nadar você avança seu deslocamento (em vez de apenas a metade)."
+    },
+    {
+      "nome": "Plebeu Arcano",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 477,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Bandoleira de poções",
+        "gorro de ervas",
+        "poção arcana de 1o círculo"
+      ],
+      "itens_texto": "Bandoleira de poções, gorro de ervas, poção arcana de 1o círculo.",
+      "pericias": [],
+      "poderes": [
+        "Plebeu Arcano"
+      ],
+      "poder_unico": "Plebeu Arcano",
+      "beneficio_texto": "Você recebe +2 PM. Além disso, uma vez por rodada, quando falha em um teste de resistência contra um efeito mágico, você pode gastar 1 PM para rolar novamente esse teste."
+    },
+    {
+      "nome": "Prisioneiro das Catacumbas",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 477,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Arma marcial encontrada no corpo de alguém que não sobreviveu às Catacumbas"
+      ],
+      "itens_texto": "Arma marcial encontrada no corpo de alguém que não sobreviveu às Catacumbas.",
+      "pericias": [
+        "Percepção",
+        "Reflexos"
+      ],
+      "poderes": [
+        "Prisioneiro das Catacumbas"
+      ],
+      "poder_unico": "Prisioneiro das Catacumbas",
+      "beneficio_texto": "Você é treinado em Percepção e Reflexos e recebe resistência a armadilhas e efeitos de movimento +5."
+    },
+    {
+      "nome": "Procurado: Vivo ou Morto",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 477,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Pistola",
+        "balas cruéis (20). Por um Punhado de Tibares Personagens com a origem Procurado: Vivo ou Morto são caçados por pistoleiros e todo tipo de mercenários. Uma vez por aventura",
+        "a critério do mestre",
+        "você e seu grupo são atacados por caçadores de recompensa (um encontro de ND igual ou inferior ao do grupo). Cruéis e dispostos a qualquer coisa por uma recompensa",
+        "esses caçadores tendem a atacar nos momentos mais inconvenientes…"
+      ],
+      "itens_texto": "Pistola, balas cruéis (20). Por um Punhado de Tibares Personagens com a origem Procurado: Vivo ou Morto são caçados por pistoleiros e todo tipo de mercenários. Uma vez por aventura, a critério do mestre, você e seu grupo são atacados por caçadores de recompensa (um encontro de ND igual ou inferior ao do grupo). Cruéis e dispostos a qualquer coisa por uma recompensa, esses caçadores tendem a atacar nos momentos mais inconvenientes…",
+      "pericias": [],
+      "poderes": [
+        "Procurado: Vivo ou Morto"
+      ],
+      "poder_unico": "Procurado: Vivo ou Morto",
+      "beneficio_texto": "Você recebe proficiência com armas de fogo. Além disso, recebe +5 em testes de Intimidação e –5 em testes de Diplomacia contra qualquer um que, a critério do mestre, o reconheça e saiba de sua fama."
+    },
+    {
+      "nome": "Profeta do Akzath",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 477,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Arma simples ou marcial",
+        "bordão",
+        "pergaminho com diagrama do Akzath"
+      ],
+      "itens_texto": "Arma simples ou marcial, bordão, pergaminho com diagrama do Akzath.",
+      "pericias": [
+        "Religião"
+      ],
+      "poderes": [
+        "Profeta do Akzath"
+      ],
+      "poder_unico": "Profeta do Akzath",
+      "beneficio_texto": "Você é treinado em Religião e pode lançar magias mesmo sob o efeito de Fúria Divina."
+    },
+    {
+      "nome": "Querido Fi lho",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 477,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Essência de sombra",
+        "manto camuflado (urbano)"
+      ],
+      "itens_texto": "Essência de sombra, manto camuflado (urbano).",
+      "pericias": [],
+      "poderes": [
+        "Querido Fi lho"
+      ],
+      "poder_unico": "Querido Fi lho",
+      "beneficio_texto": "Você redução de frio e trevas 5 e visão no escuro. Se já possuir visão no escuro, em vez disso recebe +2 em Percepção."
+    },
+    {
+      "nome": "Rebelde Agitador",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 477,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Arma simples ou marcial",
+        "panfleto revolucionário",
+        "T$ 6d12 (impostos que você deixou de pagar)"
+      ],
+      "itens_texto": "Arma simples ou marcial, panfleto revolucionário, T$ 6d12 (impostos que você deixou de pagar).",
+      "pericias": [
+        "Diplomacia",
+        "Iniciativa"
+      ],
+      "poderes": [
+        "Rebelde Agitador"
+      ],
+      "poder_unico": "Rebelde Agitador",
+      "beneficio_texto": "Você é treinado em Iniciativa e, uma vez por aventura, pode gastar um dia para convencer pessoas comuns a ajudá-lo. Faça um teste de Diplomacia (CD 10). Se passar, você convence uma pessoa, mais uma para cada 10 pontos acima da CD (duas pessoas com resultado 20, três com resultado 30 e assim por diante). Cada pessoa pode ser usada como um parceiro iniciante de um tipo à sua escolha por uma cena. As pessoas não contam em seu limite de parceiros e ficam com você até serem usadas ou até o fim da aventura."
+    },
+    {
+      "nome": "Receptador das Nuvens",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 478,
+      "regiao": "Vectora",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Mercadorias raras e variadas (2 espaços, T$ 300)"
+      ],
+      "itens_texto": "Mercadorias raras e variadas (2 espaços, T$ 300).",
+      "pericias": [],
+      "poderes": [
+        "Receptador das Nuvens"
+      ],
+      "poder_unico": "Receptador das Nuvens",
+      "beneficio_texto": "Você possui contatos em Vectora que lhe dão acesso a mercadorias. Se estiver em uma cidade ou outro lugar em que, a critério do mestre, possa acessar seus contatos, você pode gastar 1 dia para obter um aparato mágico: um item de 1 espaço que você (e apenas você) pode empunhar para lançar uma magia de 1º círculo (atributo-chave Inteligência), escolhida ao obter o aparato. Você pode ter até 2 aparatos ao mesmo tempo. Os aparatos não têm valor comercial."
+    },
+    {
+      "nome": "Recruta Arcano",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 478,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Essência de mana x2",
+        "varinha arcana"
+      ],
+      "itens_texto": "Essência de mana x2, varinha arcana.",
+      "pericias": [],
+      "poderes": [
+        "Recruta Arcano"
+      ],
+      "poder_unico": "Recruta Arcano",
+      "beneficio_texto": "A CD para resistir a suas magias arcanas aumenta em +1 e elas causam +1 ponto de dano."
+    },
+    {
+      "nome": "Recruta da Fênix",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 478,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Arma marcial",
+        "brunea",
+        "grifo iniciante"
+      ],
+      "itens_texto": "Arma marcial, brunea, grifo iniciante.",
+      "pericias": [
+        "Cavalgar"
+      ],
+      "poderes": [
+        "Recruta da Fênix"
+      ],
+      "poder_unico": "Recruta da Fênix",
+      "beneficio_texto": "Você recebe +1 PV por nível e redução de fogo 5, e é treinado em Cavalgar."
+    },
+    {
+      "nome": "Sábio Matemático",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 478,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Coleção de livros",
+        "luneta"
+      ],
+      "itens_texto": "Coleção de livros, luneta.",
+      "pericias": [
+        "Conhecimento"
+      ],
+      "poderes": [
+        "Sábio Matemático"
+      ],
+      "poder_unico": "Sábio Matemático",
+      "beneficio_texto": "Você é treinado em Conhecimento. Além disso, aprende e pode lançar Concentração de Combate e Orientação. Estes efeitos não contam como magias (exceto para fins de acúmulo) e não são mágicos — eles provêm de sua habilidade de calcular resultados a partir de uma mistura de geometria, análise de probabilidades e outros campos da matemática."
+    },
+    {
+      "nome": "Selvagem Sanguinário",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 478,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Arma marcial",
+        "gibão de peles"
+      ],
+      "itens_texto": "Arma marcial, gibão de peles.",
+      "pericias": [
+        "Sobrevivência"
+      ],
+      "poderes": [
+        "Selvagem Sanguinário"
+      ],
+      "poder_unico": "Selvagem Sanguinário",
+      "beneficio_texto": "Você é treinado em Sobrevivência e, se não estiver usando armadura pesada, recebe +1 em rolagens de dano com armas e redução de dano 1."
+    },
+    {
+      "nome": "Sucateiro de Batalhas",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 478,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Arma simples ou marcial",
+        "bálsamo restaurador",
+        "escudo leve ou pesado",
+        "essência de mana",
+        "ração de viagem x5",
+        "T$ 4d6"
+      ],
+      "itens_texto": "Arma simples ou marcial, bálsamo restaurador, escudo leve ou pesado, essência de mana, ração de viagem x5, T$ 4d6.",
+      "pericias": [
+        "Guerra",
+        "Investigação"
+      ],
+      "poderes": [
+        "Sucateiro de Batalhas"
+      ],
+      "poder_unico": "Sucateiro de Batalhas",
+      "beneficio_texto": "Você é treinado em Guerra e Investigação. Além disso, quando rola na Tabela 8-1: Tesouro por Nível de Desafio (Tormenta20, p. 328), para cada tipo de tesouro (dinheiro ou item) você pode rolar novamente o resultado."
+    },
+    {
+      "nome": "Tamalu",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 478,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Traje da corte"
+      ],
+      "itens_texto": "Traje da corte.",
+      "pericias": [
+        "Diplomacia",
+        "Nobreza"
+      ],
+      "poderes": [
+        "Tamalu"
+      ],
+      "poder_unico": "Tamalu",
+      "beneficio_texto": "Você é treinado em Diplomacia e Nobreza e recebe uma tatuagem mística à sua escolha."
+    },
+    {
+      "nome": "Tocado pela Dama Altiva",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 478,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Bordão",
+        "ração de viagem x5"
+      ],
+      "itens_texto": "Bordão, ração de viagem x5.",
+      "pericias": [
+        "Adestramento"
+      ],
+      "poderes": [
+        "Tocado pela Dama Altiva"
+      ],
+      "poder_unico": "Tocado pela Dama Altiva",
+      "beneficio_texto": "Você é treinado em Adestramento e pode gastar 1 minuto e 1 PM para convocar um animal Minúsculo a sua escolha, como um falcão ou gato, em seu auxílio. A criatura convocada fornece +2 nos seus testes de uma perícia específica, adequada às suas capacidades, e permanece auxiliando-o até o fim da cena, quando então retorna para os ermos. Você pode ter um número de criaturas convocadas simultâneas igual à sua Sabedoria (mínimo de 1). O mestre tem a palavra final sobre quais criaturas estão disponíveis e em quais perícias elas podem prestar auxílio."
+    },
+    {
+      "nome": "Tocado pelo Indomável",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 479,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Trapos surrados",
+        "carcaça de couro de algum animal caçado por você (conta como um gibão de peles)"
+      ],
+      "itens_texto": "Trapos surrados, carcaça de couro de algum animal caçado por você (conta como um gibão de peles).",
+      "pericias": [
+        "Atletismo"
+      ],
+      "poderes": [
+        "Tocado pelo Indomável"
+      ],
+      "poder_unico": "Tocado pelo Indomável",
+      "beneficio_texto": "Você é treinado em Atletismo e recebe +2 em rolagens de dano com armas naturais e ataques desarmados."
+    },
+    {
+      "nome": "Tradicionalista Svalano",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 479,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Arma simples ou marcial",
+        "corda",
+        "mochila de aventureiro",
+        "vara de madeira (3 m)"
+      ],
+      "itens_texto": "Arma simples ou marcial, corda, mochila de aventureiro, vara de madeira (3 m).",
+      "pericias": [],
+      "poderes": [
+        "Tradicionalista Svalano"
+      ],
+      "poder_unico": "Tradicionalista Svalano",
+      "beneficio_texto": "Você pode usar Sabedoria como atributo-chave de Conhecimento e Nobreza e pode fazer testes dessas perícias mesmo sem treinamento. Além disso, recebe +1 em Fortitude e Vontade."
+    },
+    {
+      "nome": "Trapaceiro Ahleniense",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 479,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Essência de sombra",
+        "gazua",
+        "estojo de disfarces"
+      ],
+      "itens_texto": "Essência de sombra, gazua, estojo de disfarces.",
+      "pericias": [],
+      "poderes": [
+        "Trapaceiro Ahleniense"
+      ],
+      "poder_unico": "Trapaceiro Ahleniense",
+      "beneficio_texto": "Você recebe +2 em Enganação e Furtividade e pode usar Carisma como atributo-chave de Ladinagem (em vez de Destreza)."
+    },
+    {
+      "nome": "Turista da Academia",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 479,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Três pergaminhos de magias arcanas de 1º círculo à sua escolha. Tatuagem Mística Os tatuadores tamalus de Khubar podem criar tatuagens especiais com Ofício (tatuador). Essas tatuagens podem ter um entre três benefícios: +1 na Defesa",
+        "resistência a magia +2 ou a habilidade de lançar uma magia de 1o círculo (atributochave Sabedoria). Tatuagens precisam estar visíveis para funcionarem e",
+        "quando expostas",
+        "ocupam o espaço de um item vestido. Cada tatuagem custa T$ 1.000 x sua quantidade de tatuagens místicas (a primeira custa T$ 1.000, a segunda custa T$ 2.000 e assim progressivamente)"
+      ],
+      "itens_texto": "Três pergaminhos de magias arcanas de 1º círculo à sua escolha. Tatuagem Mística Os tatuadores tamalus de Khubar podem criar tatuagens especiais com Ofício (tatuador). Essas tatuagens podem ter um entre três benefícios: +1 na Defesa, resistência a magia +2 ou a habilidade de lançar uma magia de 1o círculo (atributochave Sabedoria). Tatuagens precisam estar visíveis para funcionarem e, quando expostas, ocupam o espaço de um item vestido. Cada tatuagem custa T$ 1.000 x sua quantidade de tatuagens místicas (a primeira custa T$ 1.000, a segunda custa T$ 2.000 e assim progressivamente).",
+      "pericias": [],
+      "poderes": [
+        "Turista da Academia"
+      ],
+      "poder_unico": "Turista da Academia",
+      "beneficio_texto": "Você recebe resistência a magia +2 e pode ativar pergaminhos de todas as magias arcanas de 1º círculo como se as conhecesse."
+    },
+    {
+      "nome": "Um com os Kami",
+      "tipo": "regional",
+      "fonte": "Atlas de Arton",
+      "pagina": 479,
+      "regiao": "",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Bálsamo restaurador",
+        "essência de mana"
+      ],
+      "itens_texto": "Bálsamo restaurador, essência de mana.",
+      "pericias": [],
+      "poderes": [
+        "Um com os Kami"
+      ],
+      "poder_unico": "Um com os Kami",
+      "beneficio_texto": "Você pode usar Sabedoria como atributo-chave de Misticismo (em vez de Inteligência). Além disso, é acompanhado por um kami incorpóreo e invisível. Ele é um parceiro especial, que permite que você veja criaturas incorpóreas invisíveis e afete criaturas com seus ataques e habilidades como se fossem mágicos, e não conta em seu limite de parceiros. Além disso, uma vez por rodada você pode gastar 1 PM para executar o equivalente a uma ação de movimento que só pode ser usada para manipular um objeto solto em alcance curto. O kami não pode se afastar além de alcance curto de você. Se for destruído por qualquer efeito, o kami desaparece, retornando no início da próxima cena."
+    },
+    {
+      "nome": "Ajudante Nato",
+      "tipo": "regional",
+      "fonte": "DB-233 (Ubani)",
+      "pagina": 20,
+      "regiao": "Ubani",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Essência de mana x2",
+        "pergaminho com magia de 1º círculo",
+        "lança. 20 ORIGENS REGIONAIS"
+      ],
+      "itens_texto": "Essência de mana x2, pergaminho com magia de 1º círculo, lança. 20 ORIGENS REGIONAIS",
+      "pericias": [],
+      "poderes": [
+        "Ajudante Nato"
+      ],
+      "poder_unico": "Ajudante Nato",
+      "beneficio_texto": "Você recebe +10 em testes de perícia para ajudar, e pode fazer testes para ajudar mesmo quando não é treinado na perícia. Além disso, você se torna treinado em uma perícia à sua escolha e recebe um alikunhá (ver Atlas de Arton, p. 471)."
+    },
+    {
+      "nome": "Bori Enredado",
+      "tipo": "regional",
+      "fonte": "DB-233 (Ubani)",
+      "pagina": 20,
+      "regiao": "Ubani",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Essência de mana",
+        "um esotérico a sua escolha (até T$ 500) ou uma zipana"
+      ],
+      "itens_texto": "Essência de mana, um esotérico a sua escolha (até T$ 500) ou uma zipana.",
+      "pericias": [],
+      "poderes": [
+        "Bori Enredado"
+      ],
+      "poder_unico": "Bori Enredado",
+      "beneficio_texto": "Você recebe +3 pontos de mana e +2 em Misticismo e a CD para resistir a suas magias aumenta em +1. Porém, quando faz um teste e o resultado do d20 é 2 ou 3, você falha automaticamente (como se tivesse tirado 1 natural)."
+    },
+    {
+      "nome": "Celebrante da Vida",
+      "tipo": "regional",
+      "fonte": "DB-233 (Ubani)",
+      "pagina": 20,
+      "regiao": "Ubani",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Pergaminho de Bênção",
+        "poção de Santuário",
+        "símbolo sagrado (Allihanna, Kallyadranoch, Megalokk ou Wynna)",
+        "traje da corte"
+      ],
+      "itens_texto": "Pergaminho de Bênção, poção de Santuário, símbolo sagrado (Allihanna, Kallyadranoch, Megalokk ou Wynna), traje da corte.",
+      "pericias": [
+        "Diplomacia",
+        "Religião"
+      ],
+      "poderes": [
+        "Celebrante da Vida"
+      ],
+      "poder_unico": "Celebrante da Vida",
+      "beneficio_texto": "Você se torna treinado em Diplomacia e Religião. Enquanto usa um traje da corte, recebe +5 em testes de Diplomacia para mudar atitude de ubaneris."
+    },
+    {
+      "nome": "Verdugo da Morte",
+      "tipo": "regional",
+      "fonte": "DB-233 (Ubani)",
+      "pagina": 21,
+      "regiao": "Ubani",
+      "escolhas_beneficio": 1,
+      "itens": [
+        "Água benta x2",
+        "cimitarra ou espada longa",
+        "símbolo sagrado (Allihanna, Kallyadranoch, Megalokk ou Wynna)",
+        "T$50 (pagamento por ritos fúnebres realizados). Osteons verdugos da morte são ainda mais implacáveis contra mortos-vivos"
+      ],
+      "itens_texto": "Água benta x2, cimitarra ou espada longa, símbolo sagrado (Allihanna, Kallyadranoch, Megalokk ou Wynna), T$50 (pagamento por ritos fúnebres realizados). Osteons verdugos da morte são ainda mais implacáveis contra mortos-vivos",
+      "pericias": [
+        "Religião"
+      ],
+      "poderes": [
+        "Verdugo da Morte"
+      ],
+      "poder_unico": "Verdugo da Morte",
+      "beneficio_texto": "Você se torna treinado em Religião e recebe proficiência com cimitarra e espada longa. Além disso, uma vez por rodada, quando acerta um alvo sangrando ou um morto-vivo com uma arma de corte, você pode gastar 1 PM para causar um dado de dano extra do mesmo tipo."
+    }
+  ]
+}

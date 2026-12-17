@@ -1,0 +1,948 @@
+<div class="parasita-container">
+  <header class="parasita-header">
+    <div class="parasita-header-top">
+      <div class="parasita-actor-banner">
+        <img src="{{actor.img}}" alt="{{actor.name}}" width="40" height="40" />
+        <div>
+          <strong>{{actor.name}}</strong>
+          <div class="parasita-muted">Nível {{actor.system.attributes.nivel.value}} · Compêndios: Base + t20-extras</div>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        data-action="limparFicha"
+        class="parasita-btn-clear"
+        title="Limpar alterações do Parasita ou zerar ficha completa (Reset Nv 0)"
+      >
+        <i class="fa-solid fa-broom"></i> Limpar (Clear)
+      </button>
+    </div>
+
+    <nav class="parasita-tabs">
+      <button type="button" data-action="trocarAba" data-aba="criacao" class="{{#if (eq estado.abaAtiva 'criacao')}}active{{/if}}">
+        <i class="fa-solid fa-user-plus"></i> Criação (Nível 1)
+      </button>
+      <button type="button" data-action="trocarAba" data-aba="subir" class="{{#if (eq estado.abaAtiva 'subir')}}active{{/if}}">
+        <i class="fa-solid fa-arrow-up-right-dots"></i> Subir de Nível / Multiclasse
+      </button>
+    </nav>
+  </header>
+
+  {{#if (eq estado.abaAtiva 'criacao')}}
+    <div class="parasita-mode-bar">
+      <span><strong>Formato da Criação:</strong></span>
+      <div class="parasita-mode-toggle">
+        <button type="button" data-action="alternarModoGuiado" data-modo="guiado" class="{{#if estado.modoGuiado}}active{{/if}}">
+          <i class="fa-solid fa-shoe-prints"></i> Passo a Passo Guiado
+        </button>
+        <button type="button" data-action="alternarModoGuiado" data-modo="livre" class="{{#unless estado.modoGuiado}}active{{/unless}}">
+          <i class="fa-solid fa-list"></i> Modo Livre (Tudo em uma tela)
+        </button>
+      </div>
+    </div>
+
+    {{#if estado.modoGuiado}}
+      <div class="parasita-stepper">
+        {{#each passos}}
+          <button type="button" data-action="irPasso" data-passo="{{id}}" class="step-pill {{#if ativo}}active{{/if}}">
+            {{label}}
+          </button>
+        {{/each}}
+      </div>
+    {{/if}}
+
+    <div class="parasita-scroll">
+      {{#if mostrarPasso1}}
+        <section class="parasita-card">
+          <h3>1. Definindo seus Atributos</h3>
+
+          <label class="parasita-check">
+            <input type="checkbox" name="aplicarAtributos" {{#if estado.aplicarAtributos}}checked{{/if}} />
+            <strong>Aplicar estes atributos base na ficha</strong> (desmarcado = mantém os atributos atuais da ficha)
+          </label>
+
+          <div class="form-group">
+            <label>Método de Geração de Atributos</label>
+            <select name="metodoAtributos">
+              {{#each metodosAtributos}}
+                <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+              {{/each}}
+            </select>
+          </div>
+
+          {{#if ehCompraPontos}}
+            <p class="parasita-badge {{#if pontosExcedidos}}parasita-badge-warn{{/if}}">
+              <strong>Compra por Pontos (Tabela 1-1):</strong>
+              Pontos restantes: <strong>{{pontosRestantes}}</strong> / {{metodoAtrAtual.orcamento}}
+              <span class="parasita-muted">(Custos: -1 = -1pt · 0 = 0 · 1 = 1pt · 2 = 2pts · 3 = 4pts · 4 = 7pts)</span>
+            </p>
+          {{else}}
+            {{#if metodoAtrAtual.regraSomaMinima6}}
+              <p class="parasita-badge">
+                <strong>Regra de rolagem:</strong> Caso seus atributos não somem pelo menos 6, role novamente o menor valor. Repita esse processo até seus atributos somarem 6 ou mais.
+              </p>
+            {{/if}}
+            <div class="parasita-ou-row">
+              <button type="button" data-action="rolarAtributos" class="primary">
+                <i class="fa-solid fa-dice-d20"></i> Rolar / Gerar Atributos (Enviar no Chat)
+              </button>
+              {{#if precisaRerolarMenor}}
+                <button type="button" data-action="rerolarMenorAtributo" class="primary">
+                  <i class="fa-solid fa-arrows-rotate"></i> Re-rolar menor valor (Soma atual: {{somaRolados}} &lt; 6)
+                </button>
+              {{/if}}
+              <button type="button" data-action="zerarAtributos">
+                <i class="fa-solid fa-rotate-left"></i> Zerar
+              </button>
+            </div>
+            {{#if estado.ultimosRoladosTexto}}
+              <p class="parasita-badge">{{estado.ultimosRoladosTexto}}</p>
+            {{/if}}
+
+            {{#if temValoresRolados}}
+              <div class="parasita-special-box">
+                <strong>Alocar valores rolados nos atributos (Soma: {{somaRolados}} — sem atributos duplicados):</strong>
+                <div class="parasita-grid-2">
+                  {{#each slotsRolados}}
+                    <div class="parasita-aloc-row">
+                      <span class="parasita-aloc-val">{{valorFmt}}</span>
+                      <select name="alocarRolado_{{idx}}">
+                        <option value="">(Escolher atributo...)</option>
+                        {{#each opcoes}}
+                          <option value="{{key}}" {{#if selected}}selected{{/if}} {{#if disabled}}disabled{{/if}}>{{label}}</option>
+                        {{/each}}
+                      </select>
+                    </div>
+                  {{/each}}
+                </div>
+              </div>
+            {{/if}}
+          {{/if}}
+
+          <div class="parasita-atr-grid">
+            {{#each atributosLista}}
+              <div class="parasita-atr-cell">
+                <strong>{{sigla}}</strong>
+                <small class="parasita-muted">{{label}}</small>
+                <div class="parasita-atr-controls">
+                  <button type="button" data-action="ajustarAtributo" data-atr="{{key}}" data-delta="-1">-</button>
+                  <input type="number" name="atr_{{key}}" value="{{valor}}" min="-3" max="5" />
+                  <button type="button" data-action="ajustarAtributo" data-atr="{{key}}" data-delta="1">+</button>
+                </div>
+                {{#if modIdade}}
+                  <small class="parasita-muted">Idade: {{modIdade}} → Final {{valorComIdade}}</small>
+                {{/if}}
+              </div>
+            {{/each}}
+          </div>
+        </section>
+      {{/if}}
+
+      {{#if mostrarPasso2}}
+        <section class="parasita-card">
+          <h3>2. Raça (Base + t20-extras)</h3>
+          {{#if regras.racasAbertas}}
+            <p class="parasita-badge">
+              <strong>Raças Abertas ativa (Tormenta20):</strong> você pode distribuir os modificadores de atributo da raça livremente em atributos diferentes (sem repetir o mesmo atributo).
+            </p>
+          {{/if}}
+          <input type="search" class="parasita-search" data-filter-target='select[name="racaUuid"]' placeholder="Pesquisar raça..." />
+          <div class="form-group">
+            <label>Escolha a Raça</label>
+            <select name="racaUuid">
+              <option value="">(Manter atual: {{actor.system.detalhes.raca}})</option>
+              {{#each racas}}
+                <option value="{{uuid}}" {{#if (eq uuid ../estado.racaUuid)}}selected{{/if}}>{{name}} [{{origem}}]</option>
+              {{/each}}
+            </select>
+          </div>
+
+          {{#if racaEspecialInfo}}
+            <div class="parasita-special-box">
+              <strong>Configurações Especiais da Raça:</strong>
+
+              {{#if racaEspecialInfo.aviso_origem}}
+                <p class="parasita-badge">{{racaEspecialInfo.aviso_origem}}</p>
+              {{/if}}
+
+              {{#if racaEspecialInfo.dons_atributos}}
+                <div class="parasita-ou-box">
+                  <p class="parasita-note">{{racaEspecialInfo.dons_atributos.nota}}</p>
+                  {{#if racaEspecialInfo.dons_atributos.permite_rolagem_2d6}}
+                    <div class="parasita-ou-row">
+                      <button type="button" data-action="rolarDonsDuende">
+                        <i class="fa-solid fa-dice"></i> Rolar 2d6 (Dons Aleatórios)
+                      </button>
+                      {{#if estado.donsDuendeRolagem}}
+                        <span class="parasita-badge">{{estado.donsDuendeRolagem}}</span>
+                      {{/if}}
+                    </div>
+                  {{/if}}
+                </div>
+              {{/if}}
+
+              {{#each racaEspecialInfo.grupos}}
+                {{#if opcoes.length}}
+                  <div class="parasita-skills-box">
+                    <label><strong>{{label}}:</strong></label>
+                    {{#if ehSelect}}
+                      {{#if travadoPorChassi}}
+                        <p class="parasita-badge">{{avisoTravado}}</p>
+                      {{else}}
+                        <input type="search" class="parasita-search" data-filter-target='select[name="racaGrupo_{{id}}"]' placeholder="Pesquisar {{label}}..." />
+                      {{/if}}
+                      <select name="racaGrupo_{{id}}" {{#if travadoPorChassi}}disabled{{/if}}>
+                        <option value="">(Selecione...)</option>
+                        {{#each opcoes}}
+                          <option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}} [{{origem}}]</option>
+                        {{/each}}
+                      </select>
+                    {{else}}
+                      <input type="search" class="parasita-search" data-filter-target="#parasita-raca-grupo-{{id}}" placeholder="Pesquisar {{label}}..." />
+                      <div id="parasita-raca-grupo-{{id}}" class="parasita-poderes-scroll">
+                        {{#each opcoes}}
+                          <label class="parasita-check" data-filter-item="1">
+                            <input type="checkbox" name="racaGrupo_{{../id}}" value="{{uuid}}" {{#if checked}}checked{{/if}} />
+                            <span>{{name}} <small class="parasita-muted">[{{origem}}]</small></span>
+                          </label>
+                        {{/each}}
+                      </div>
+                    {{/if}}
+                    {{#if nota_subida}}
+                      <p class="parasita-muted">{{nota_subida}}</p>
+                    {{/if}}
+                  </div>
+                {{/if}}
+              {{/each}}
+
+              {{#if racaEspecialInfo.mashinInfo}}
+                <div class="parasita-ou-box">
+                  <p class="parasita-badge"><strong>{{racaEspecialInfo.mashinInfo.nota}}</strong></p>
+
+                  <strong>Chassi Mashin — +1 em 2 Atributos à escolha:</strong>
+                  <div class="parasita-skills-grid">
+                    {{#each racaEspecialInfo.mashinInfo.atributos}}
+                      <label class="parasita-check">
+                        <input type="checkbox" name="mashinAtributos" value="{{key}}" {{#if checked}}checked{{/if}} {{#if disabled}}disabled{{/if}} />
+                        {{sigla}} ({{label}})
+                      </label>
+                    {{/each}}
+                  </div>
+
+                  <label class="parasita-check">
+                    <input type="checkbox" name="mashinTrocarPorMaravilha" {{#if estado.mashinTrocarPorMaravilha}}checked{{/if}} />
+                    Substituir 1 das 2 perícias por <strong>1 Maravilha Mecânica</strong>
+                  </label>
+
+                  {{#if estado.mashinTrocarPorMaravilha}}
+                    <div class="form-group">
+                      <label><strong>Maravilha Mecânica (escolha 1):</strong></label>
+                      <input type="search" class="parasita-search" data-filter-target='select[name="mashinMaravilhaUuid"]' placeholder="Pesquisar maravilha mecânica..." />
+                      <select name="mashinMaravilhaUuid">
+                        <option value="">(Selecione a Maravilha Mecânica)</option>
+                        {{#each racaEspecialInfo.mashinInfo.maravilhas}}
+                          <option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}} [{{origem}}]</option>
+                        {{/each}}
+                      </select>
+                    </div>
+                  {{/if}}
+
+                  <strong>Perícias do Chassi Mashin (escolha {{racaEspecialInfo.mashinInfo.qtdPericiasMashin}}):</strong>
+                  <input type="search" class="parasita-search" data-filter-target="#parasita-mashin-pericias" placeholder="Pesquisar perícia..." />
+                  <div id="parasita-mashin-pericias" class="parasita-poderes-scroll">
+                    {{#each racaEspecialInfo.mashinInfo.pericias}}
+                      <label class="parasita-check" data-filter-item="1">
+                        <input type="checkbox" name="mashinPericias" value="{{sigla}}" {{#if checked}}checked{{/if}} {{#if disabled}}disabled{{/if}} />
+                        {{nome}}
+                      </label>
+                    {{/each}}
+                  </div>
+                </div>
+              {{/if}}
+
+              {{#if racaEspecialInfo.nota_automaticos}}
+                <p class="parasita-note"><em>{{racaEspecialInfo.nota_automaticos}}</em></p>
+              {{/if}}
+
+              {{#if racaEspecialInfo.temMagias}}
+                <div class="parasita-skills-box">
+                  <p class="parasita-badge">{{racaEspecialInfo.magias_concedidas.nota}}</p>
+                  <div class="parasita-magia-filtros">
+                    <input type="search" class="parasita-search" data-filter-target="#parasita-magias-raciais" placeholder="Pesquisar magia racial..." />
+                    <select class="parasita-filter-escola" data-filter-target="#parasita-magias-raciais">
+                      <option value="">Todas as escolas</option>
+                      {{#each escolasMagiaCatalogo}}
+                        <option value="{{id}}">{{nome}}</option>
+                      {{/each}}
+                    </select>
+                  </div>
+                  <div id="parasita-magias-raciais" class="parasita-poderes-scroll">
+                    {{#each racaEspecialInfo.magiasOpcoes}}
+                      <label class="parasita-check" data-filter-item="1" data-escola="{{escola}}" data-circulo="{{circulo}}">
+                        <input type="checkbox" name="magiasRaciaisUuids" value="{{uuid}}" {{#if checked}}checked{{/if}} />
+                        <span>{{name}} <small class="parasita-muted">[{{circulo}}º · {{escola}} · {{origem}}]</small></span>
+                      </label>
+                    {{/each}}
+                  </div>
+                </div>
+              {{/if}}
+            </div>
+          {{/if}}
+          {{#if regras.idadesVariadas}}
+            <div class="parasita-special-box">
+              <strong>Idades Variadas (Regra Opcional — Tabela 4-2):</strong>
+              <div class="form-group">
+                <label>Faixa Etária</label>
+                <select name="faixaEtariaId">
+                  {{#each faixasEtarias}}
+                    <option value="{{id}}" {{#if selected}}selected{{/if}}>{{nome}}</option>
+                  {{/each}}
+                </select>
+              </div>
+              <p class="parasita-note"><strong>Efeitos:</strong> {{faixaEtariaSel.resumo}}</p>
+              {{#if regras.mortePorVelhice}}
+                <p class="parasita-muted"><em>Regra ativa: Morte por Velhice.</em></p>
+              {{/if}}
+            </div>
+          {{/if}}
+        </section>
+      {{/if}}
+
+      {{#if mostrarPasso3}}
+        <section class="parasita-card">
+          <h3>3. Origem (Básicas, Especiais e Regionais)</h3>
+
+          {{#if racaEspecialInfo.remove_origem}}
+            <p class="parasita-badge">
+              <strong>{{racaEspecialInfo.aviso_origem}}</strong>
+            </p>
+            <div class="form-group">
+              <label><strong>Poder Geral de Propósito de Criação (escolha 1):</strong></label>
+              <input type="search" class="parasita-search" data-filter-target='select[name="poderPropositoCriacaoUuid"]' placeholder="Pesquisar poder geral..." />
+              <select name="poderPropositoCriacaoUuid">
+                <option value="">(Escolher poder geral)</option>
+                {{#each poderesGerais}}
+                  <option value="{{uuid}}" {{#if (eq uuid ../estado.poderPropositoCriacaoUuid)}}selected{{/if}}>{{name}} [{{origem}}{{#if subtipo}} · {{subtipo}}{{/if}}]</option>
+                {{/each}}
+              </select>
+            </div>
+          {{else}}
+            <input type="search" class="parasita-search" data-filter-target='select[name="origemNome"]' placeholder="Pesquisar origem ou região..." />
+            <div class="form-group">
+              <label>Escolha a Origem</label>
+              <select name="origemNome">
+                <option value="">(Nenhuma / Manter atual)</option>
+                {{#each origens}}
+                  <option value="{{nome}}" {{#if (eq nome ../estado.origemNome)}}selected{{/if}}>
+                    {{nome}} — {{fonte}}{{#if regiao}} ({{regiao}}){{/if}}
+                  </option>
+                {{/each}}
+              </select>
+            </div>
+
+            {{#if origemSel}}
+              <p class="parasita-note"><strong>Benefício:</strong> {{origemSel.beneficio_texto}}</p>
+              <p class="parasita-note"><strong>Itens iniciais:</strong> {{origemSel.itens_texto}}</p>
+
+              {{#if origemSel.ehBasica}}
+                <p class="parasita-badge">
+                  <strong>Escolha até 2 benefícios no total</strong> (2 perícias, 2 poderes ou 1 perícia e 1 poder).
+                </p>
+                <div class="parasita-grid-2">
+                  <div>
+                    <strong>Perícias da Origem:</strong>
+                    {{#each origemSel.periciasMarcadas}}
+                      <label class="parasita-check">
+                        <input type="checkbox" name="periciasOrigem" value="{{nome}}" {{#if checked}}checked{{/if}} />
+                        {{nome}}
+                      </label>
+                    {{/each}}
+                  </div>
+                  <div>
+                    <strong>Poderes da Origem:</strong>
+                    {{#each origemSel.poderesMarcados}}
+                      <label class="parasita-check">
+                        <input type="checkbox" name="poderesOrigem" value="{{nome}}" {{#if checked}}checked{{/if}} />
+                        {{nome}}
+                      </label>
+                    {{/each}}
+                  </div>
+                </div>
+
+                {{#if origemSel.labelPoderLivre}}
+                  <div class="form-group">
+                    <label><strong>Poder à escolha ({{origemSel.labelPoderLivre}}):</strong></label>
+                    <input type="search" class="parasita-search" data-filter-target='select[name="poderEscolhaOrigemUuid"]' placeholder="Pesquisar poder..." />
+                    <select name="poderEscolhaOrigemUuid">
+                      <option value="">(Nenhum / Escolher depois)</option>
+                      {{#each origemSel.opcoesPoderLivre}}
+                        <option value="{{uuid}}" {{#if (eq uuid ../../estado.poderEscolhaOrigemUuid)}}selected{{/if}}>{{name}} [{{origem}}]</option>
+                      {{/each}}
+                    </select>
+                  </div>
+                {{/if}}
+              {{else}}
+                <p class="parasita-badge">Origem Especial/Regional: concede automaticamente o benefício único <strong>{{origemSel.poder_unico}}</strong>.</p>
+
+                {{#if origemSel.ehDuploFeerico}}
+                  <div class="parasita-special-box">
+                    <strong>Duplo Feérico — Habilidade de 1º Nível de outra classe:</strong>
+                    <div class="form-group">
+                      <label>Escolha a outra classe (diferente da sua)</label>
+                      <input type="search" class="parasita-search" data-filter-target='select[name="duploFeericoClasseNome"]' placeholder="Pesquisar classe..." />
+                      <select name="duploFeericoClasseNome">
+                        <option value="">(Selecione uma classe)</option>
+                        {{#each origemSel.duploFeericoInfo.classesDisponiveis}}
+                          <option value="{{nome}}" {{#if selected}}selected{{/if}}>{{nome}}</option>
+                        {{/each}}
+                      </select>
+                    </div>
+                    {{#if origemSel.duploFeericoInfo.habilidadesNv1Df.length}}
+                      <div class="form-group">
+                        <label>Habilidade obrigatória de 1º nível</label>
+                        <select name="duploFeericoHabilidadeNome">
+                          <option value="">(Selecione a habilidade de 1º nível)</option>
+                          {{#each origemSel.duploFeericoInfo.habilidadesNv1Df}}
+                            <option value="{{nome}}" {{#if selected}}selected{{/if}}>{{nome}}</option>
+                          {{/each}}
+                        </select>
+                      </div>
+                    {{/if}}
+                  </div>
+                {{/if}}
+              {{/if}}
+
+              {{#if origemSel.temArmaOrigem}}
+                <div class="form-group">
+                  <label><strong>Arma fornecida pela Origem:</strong></label>
+                  <input type="search" class="parasita-search" data-filter-target='select[name="armaOrigemUuid"]' placeholder="Pesquisar arma da origem..." />
+                  <select name="armaOrigemUuid">
+                    <option value="">(Escolher arma da origem)</option>
+                    {{#each origemSel.opcoesArmaOrigem}}
+                      <option value="{{uuid}}" {{#if (eq uuid ../../estado.armaOrigemUuid)}}selected{{/if}}>{{name}} [{{origem}}]</option>
+                    {{/each}}
+                  </select>
+                </div>
+              {{/if}}
+
+              <label class="parasita-check">
+                <input type="checkbox" name="adicionarItensOrigem" {{#if estado.adicionarItensOrigem}}checked{{/if}} />
+                Adicionar demais itens iniciais da origem automaticamente (soma +1 na quantidade se já possuir)
+              </label>
+            {{/if}}
+          {{/if}}
+          {{#if regras.complicacoes}}
+            <div class="parasita-special-box">
+              <strong>Complicação (Regra Opcional — concede +1 Poder Geral extra):</strong>
+              <div class="form-group">
+                <label>Escolha 1 Complicação (Opcional)</label>
+                <input type="search" class="parasita-search" data-filter-target='select[name="complicacaoUuid"]' placeholder="Pesquisar complicação..." />
+                <select name="complicacaoUuid">
+                  <option value="">(Sem Complicação)</option>
+                  {{#each complicacoesOpcoes}}
+                    <option value="{{uuid}}" {{#if (eq uuid ../estado.complicacaoUuid)}}selected{{/if}}>{{name}} [{{origem}}]</option>
+                  {{/each}}
+                </select>
+              </div>
+              {{#unless complicacoesOpcoes.length}}
+                <p class="parasita-muted"><em>Nenhuma complicação encontrada nos compêndios ainda (importe os itens de Complicações no t20-extras para listá-las aqui).</em></p>
+              {{/unless}}
+              <div class="form-group">
+                <label>Poder Geral Extra da Complicação</label>
+                <input type="search" class="parasita-search" data-filter-target='select[name="poderExtraComplicacaoUuid"]' placeholder="Pesquisar poder geral..." />
+                <select name="poderExtraComplicacaoUuid">
+                  <option value="">(Nenhum / Escolher depois)</option>
+                  {{#each poderesGerais}}
+                    <option value="{{uuid}}" {{#if (eq uuid ../estado.poderExtraComplicacaoUuid)}}selected{{/if}}>{{name}} [{{origem}}{{#if subtipo}} · {{subtipo}}{{/if}}]</option>
+                  {{/each}}
+                </select>
+              </div>
+            </div>
+          {{/if}}
+
+          {{#if regras.objetivosHeroicos}}
+            <div class="parasita-special-box">
+              <strong>Objetivo Heroico (Regra Opcional):</strong>
+              <select name="objetivoHeroicoUuid">
+                <option value="">(Nenhum / Escolher depois)</option>
+                {{#each objetivosHeroicosOpcoes}}
+                  <option value="{{uuid}}" {{#if (eq uuid ../estado.objetivoHeroicoUuid)}}selected{{/if}}>{{name}} [{{origem}}]</option>
+                {{/each}}
+              </select>
+            </div>
+          {{/if}}
+
+          {{#if regras.papeisNoGrupo}}
+            <div class="parasita-special-box">
+              <strong>Papel no Grupo (Regra Opcional):</strong>
+              <select name="papelGrupoUuid">
+                <option value="">(Nenhum / Escolher depois)</option>
+                {{#each papeisGrupoOpcoes}}
+                  <option value="{{uuid}}" {{#if (eq uuid ../estado.papelGrupoUuid)}}selected{{/if}}>{{name}} [{{origem}}]</option>
+                {{/each}}
+              </select>
+            </div>
+          {{/if}}
+        </section>
+      {{/if}}
+
+      {{#if mostrarPasso4}}
+        <section class="parasita-card">
+          <h3>4. Classe Inicial, Perícias &amp; Habilidades (Nível 1)</h3>
+          <input type="search" class="parasita-search" data-filter-target='select[name="classeUuid"]' placeholder="Pesquisar classe..." />
+          <div class="form-group">
+            <label>Escolha a Classe (Base + t20-extras)</label>
+            <select name="classeUuid">
+              <option value="">(Não adicionar classe agora)</option>
+              {{#each classesCompendio}}
+                <option value="{{uuid}}" {{#if (eq uuid ../estado.classeUuid)}}selected{{/if}}>{{name}} [{{origem}}]</option>
+              {{/each}}
+            </select>
+          </div>
+
+          {{#if classeCriacaoInfo}}
+            <p class="parasita-note"><strong>Proficiências:</strong> {{classeCriacaoInfo.proficienciasTexto}}</p>
+            <p class="parasita-note">
+              <strong>Habilidades obrigatórias (Nv 1):</strong>
+              {{#each classeCriacaoInfo.habilidadesNv1}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+            </p>
+
+            {{#if classeCriacaoInfo.obrigatorias.length}}
+              <label class="parasita-check">
+                <input type="checkbox" name="marcarPericiasObrigatorias" {{#if estado.marcarPericiasObrigatorias}}checked{{/if}} />
+                Marcar perícias obrigatórias automaticamente:
+                {{#each classeCriacaoInfo.obrigatorias}}<strong>{{nome}}</strong>{{#unless @last}}, {{/unless}}{{/each}}
+              </label>
+            {{/if}}
+
+            {{#each classeCriacaoInfo.gruposOu}}
+              <div class="parasita-ou-box">
+                <strong>{{label}}:</strong>
+                <div class="parasita-ou-row">
+                  {{#each opcoes}}
+                    <label class="parasita-check">
+                      <input type="radio" name="{{../chave}}" value="{{sigla}}" {{#if checked}}checked{{/if}} />
+                      {{nome}}
+                    </label>
+                  {{/each}}
+                </div>
+              </div>
+            {{/each}}
+
+            {{#if classeCriacaoInfo.opcionais.length}}
+              <div class="parasita-skills-box">
+                <strong>Perícias opcionais da classe (escolha {{classeCriacaoInfo.qtdEscolhas}}):</strong>
+                <div class="parasita-skills-grid">
+                  {{#each classeCriacaoInfo.opcionais}}
+                    <label class="parasita-check">
+                      <input type="checkbox" name="periciasOpcionais" value="{{sigla}}" {{#if checked}}checked{{/if}} />
+                      {{nome}}
+                    </label>
+                  {{/each}}
+                </div>
+              </div>
+            {{/if}}
+
+            {{#if classeCriacaoInfo.escolhasClasseNv1.length}}
+              <div class="parasita-special-box">
+                <strong>Escolhas Obrigatórias da Classe (Nível 1):</strong>
+                {{#each classeCriacaoInfo.escolhasClasseNv1}}
+                  <div class="form-group">
+                    <label><strong>{{label}}</strong></label>
+                    <select name="escolhaClasseCriacao_{{id}}">
+                      <option value="">(Selecione...)</option>
+                      {{#each opcoes}}
+                        <option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}} [{{origem}}]</option>
+                      {{/each}}
+                    </select>
+                  </div>
+                  {{#if subEscolha}}
+                    <div class="form-group">
+                      <label><strong>{{subEscolha.label}}</strong></label>
+                      <select name="escolhaClasseCriacao_{{subEscolha.id}}">
+                        <option value="">(Selecione...)</option>
+                        {{#each subEscolha.opcoes}}
+                          <option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}} [{{origem}}]</option>
+                        {{/each}}
+                      </select>
+                    </div>
+                  {{/if}}
+                {{/each}}
+              </div>
+            {{/if}}
+
+            {{#if classeCriacaoInfo.magiasCriacaoInfo}}
+              <div class="parasita-special-box">
+                <strong>Magias da Classe (Nível 1 — selecionadas: {{classeCriacaoInfo.magiasCriacaoInfo.qtdSelecionadas}} / {{classeCriacaoInfo.magiasCriacaoInfo.qtdPermitidas}}):</strong>
+                <p class="parasita-note">{{classeCriacaoInfo.magiasCriacaoInfo.nota}}</p>
+
+                {{#if classeCriacaoInfo.magiasCriacaoInfo.escolasLimite}}
+                  <div class="parasita-skills-box">
+                    <strong>Escolas de Magia (escolha {{classeCriacaoInfo.magiasCriacaoInfo.escolasLimite}}):</strong>
+                    <div class="parasita-skills-grid">
+                      {{#each classeCriacaoInfo.magiasCriacaoInfo.escolasOpcoes}}
+                        <label class="parasita-check">
+                          <input type="checkbox" name="escolasMagia" value="{{id}}" {{#if checked}}checked{{/if}} {{#if disabled}}disabled{{/if}} />
+                          {{nome}}
+                        </label>
+                      {{/each}}
+                    </div>
+                  </div>
+                {{/if}}
+
+                {{#if classeCriacaoInfo.magiasCriacaoInfo.avisoMetadeNecro}}
+                  <p class="parasita-badge parasita-badge-warn">{{classeCriacaoInfo.magiasCriacaoInfo.avisoMetadeNecro}}</p>
+                {{/if}}
+
+                <div class="parasita-magia-filtros">
+                  <input type="search" class="parasita-search" data-filter-target="#parasita-magias-classe-nv1" placeholder="Pesquisar magia de 1º círculo..." />
+                  <select class="parasita-filter-escola" data-filter-target="#parasita-magias-classe-nv1">
+                    <option value="">Todas as escolas</option>
+                    {{#each classeCriacaoInfo.magiasCriacaoInfo.escolasFiltroLista}}
+                      <option value="{{id}}">{{nome}}</option>
+                    {{/each}}
+                  </select>
+                </div>
+                <div id="parasita-magias-classe-nv1" class="parasita-poderes-scroll">
+                  {{#each classeCriacaoInfo.magiasCriacaoInfo.opcoesMagias}}
+                    <label class="parasita-check" data-filter-item="1" data-escola="{{escola}}" data-circulo="{{circulo}}">
+                      <input type="checkbox" name="magiasClasseCriacaoUuids" value="{{uuid}}" {{#if checked}}checked{{/if}} {{#if disabled}}disabled{{/if}} />
+                      <span>{{name}} <small class="parasita-muted">[{{circulo}}º · {{escola}} · {{origem}}]</small></span>
+                    </label>
+                  {{/each}}
+                </div>
+              </div>
+            {{/if}}
+          {{/if}}
+        </section>
+      {{/if}}
+
+      {{#if mostrarPasso5}}
+        <section class="parasita-card">
+          <h3>5. Divindade &amp; Poderes Concedidos</h3>
+          {{#if regras.devocoesAbertas}}
+            <p class="parasita-badge">
+              <strong>Devoções Abertas ativa:</strong> seu personagem pode ser devoto de qualquer divindade, independente de sua raça ou classe.
+            </p>
+          {{/if}}
+          <div class="form-group">
+            <label>Categoria de Divindade</label>
+            <select name="categoriaDivindade">
+              <option value="maior" {{#if (eq estado.categoriaDivindade 'maior')}}selected{{/if}}>Panteão (20 Deuses Maiores)</option>
+              <option value="menor" {{#if (eq estado.categoriaDivindade 'menor')}}selected{{/if}}>Deuses Menores</option>
+              <option value="antigo_morto" {{#if (eq estado.categoriaDivindade 'antigo_morto')}}selected{{/if}}>Deuses Antigos / Mortos</option>
+            </select>
+          </div>
+
+          <input type="search" class="parasita-search" data-filter-target='select[name="divindade"]' placeholder="Pesquisar divindade..." />
+          <div class="form-group">
+            <label>Divindade</label>
+            <select name="divindade">
+              <option value="">(Sem Divindade)</option>
+              {{#each listaDivindadesAtual}}
+                <option value="{{nome}}" {{#if (eq nome ../estado.divindade)}}selected{{/if}}>{{nome}}{{#if energia}} ({{energia}}){{/if}}</option>
+              {{/each}}
+            </select>
+          </div>
+
+          {{#if (eq estado.categoriaDivindade 'menor')}}
+            <p class="parasita-badge">
+              <strong>Regra de Deuses Menores:</strong> cada deus menor oferece <strong>1 único poder concedido</strong>. Devotos de classes divinas (que normalmente teriam 2 poderes) recebem em vez do 2º poder <strong>PM adicionais = 1 + status divino do deus</strong> (limitado pelo nível).
+            </p>
+          {{else if (eq estado.categoriaDivindade 'antigo_morto')}}
+            <p class="parasita-badge">
+              <strong>Regra de Deuses Antigos / Mortos:</strong> oferece poderes exclusivos e/ou compartilhados listados para seus devotos.
+            </p>
+          {{else}}
+            <p class="parasita-badge">
+              <strong>Regra de Poderes Concedidos:</strong> escolha <strong>apenas 1 poder</strong> para devotos normais, ou <strong>2 poderes</strong> se possuir <em>Abençoado</em> (ex.: Paladino, Santo) ou <em>Devoto Fiel</em> (ex.: Clérigo, Frade).
+            </p>
+          {{/if}}
+
+          {{#if divSel}}
+            <div class="parasita-skills-box">
+              <strong>Poderes Concedidos de {{divSel.nome}}:</strong>
+              <div class="parasita-skills-grid">
+                {{#each divSel.poderesMarcados}}
+                  <label class="parasita-check">
+                    <input type="checkbox" name="poderesDivindade" value="{{nome}}" {{#if checked}}checked{{/if}} />
+                    {{nome}}
+                  </label>
+                {{/each}}
+              </div>
+            </div>
+          {{/if}}
+        </section>
+      {{/if}}
+
+      {{#if mostrarPasso6}}
+        <section class="parasita-card">
+          <h3>6. Equipamento Inicial (1º Nível) &amp; Resumo</h3>
+
+          <label class="parasita-check">
+            <input type="checkbox" name="incluirEquipamentoInicial" {{#if estado.incluirEquipamentoInicial}}checked{{/if}} />
+            <strong>Incluir Equipamento Inicial de 1º Nível</strong> (Mochila, Saco de dormir e Traje de viajante)
+          </label>
+
+          {{#if estado.incluirEquipamentoInicial}}
+            <div class="form-group">
+              <label>Arma Simples Inicial (1 à escolha)</label>
+              <input type="search" class="parasita-search" data-filter-target='select[name="armaSimplesInicialUuid"]' placeholder="Pesquisar arma simples..." />
+              <select name="armaSimplesInicialUuid">
+                <option value="">(Escolher arma simples)</option>
+                {{#each armasSimples}}
+                  <option value="{{uuid}}" {{#if (eq uuid ../estado.armaSimplesInicialUuid)}}selected{{/if}}>{{name}} [{{origem}}]</option>
+                {{/each}}
+              </select>
+            </div>
+
+            {{#if proficienteMarciais}}
+              <div class="form-group">
+                <label>Arma Marcial Inicial (proficiência da classe)</label>
+                <input type="search" class="parasita-search" data-filter-target='select[name="armaMarcialInicialUuid"]' placeholder="Pesquisar arma marcial..." />
+                <select name="armaMarcialInicialUuid">
+                  <option value="">(Escolher arma marcial)</option>
+                  {{#each armasMarciais}}
+                    <option value="{{uuid}}" {{#if (eq uuid ../estado.armaMarcialInicialUuid)}}selected{{/if}}>{{name}} [{{origem}}]</option>
+                  {{/each}}
+                </select>
+              </div>
+            {{/if}}
+
+            {{#if ehArcanista}}
+              <p class="parasita-badge">Exceção T20: <strong>Arcanistas</strong> começam sem armadura.</p>
+            {{else}}
+              <div class="form-group">
+                <label>Armadura Inicial</label>
+                <select name="armaduraInicialNome">
+                  <option value="">(Sem armadura)</option>
+                  {{#each armadurasIniciais}}
+                    <option value="{{this}}" {{#if (eq this ../estado.armaduraInicialNome)}}selected{{/if}}>{{this}}</option>
+                  {{/each}}
+                </select>
+              </div>
+            {{/if}}
+
+            {{#if proficienteEscudos}}
+              <label class="parasita-check">
+                <input type="checkbox" name="incluirEscudoInicial" {{#if estado.incluirEscudoInicial}}checked{{/if}} />
+                Adicionar <strong>Escudo leve</strong> (proficiência da classe)
+              </label>
+            {{/if}}
+
+            <label class="parasita-check">
+              <input type="checkbox" name="rolarDinheiroInicial" {{#if estado.rolarDinheiroInicial}}checked{{/if}} />
+              Rolar dinheiro inicial (<strong>T$ 4d6</strong>) e somar aos Tibares da ficha
+            </label>
+          {{/if}}
+
+          <hr />
+          <ul class="parasita-summary">
+            <li><strong>Raça:</strong> {{racaNomeResumo}}</li>
+            <li><strong>Origem:</strong> {{#if estado.origemNome}}{{estado.origemNome}}{{else}}(Nenhuma){{/if}}</li>
+            <li><strong>Classe (Nv 1):</strong> {{classeNomeResumo}}</li>
+            <li><strong>Divindade:</strong> {{#if estado.divindade}}{{estado.divindade}}{{else}}(Sem Divindade){{/if}}</li>
+          </ul>
+          <p class="parasita-muted">
+            Poderes nunca são duplicados; itens físicos repetidos somam +1 na quantidade. Um resumo será enviado no chat para o Mestre.
+          </p>
+        </section>
+      {{/if}}
+    </div>
+
+    <footer class="parasita-footer">
+      {{#if estado.modoGuiado}}
+        <button type="button" data-action="passoAnterior" {{#if ehPrimeiroPasso}}disabled{{/if}}>
+          <i class="fa-solid fa-arrow-left"></i> Anterior
+        </button>
+        {{#unless ehUltimoPasso}}
+          <button type="button" data-action="passoProximo" class="primary">
+            Próximo <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        {{else}}
+          <button type="button" data-action="aplicarCriacao" class="primary">
+            <i class="fa-solid fa-check"></i> Aplicar Criação na Ficha
+          </button>
+        {{/unless}}
+      {{else}}
+        <span></span>
+        <button type="button" data-action="aplicarCriacao" class="primary">
+          <i class="fa-solid fa-check"></i> Aplicar Criação na Ficha
+        </button>
+      {{/if}}
+    </footer>
+  {{/if}}
+
+  {{#if (eq estado.abaAtiva 'subir')}}
+    <div class="parasita-scroll">
+      <section class="parasita-card">
+        <h3>Subir de Nível ou Multiclasse</h3>
+        <div class="parasita-grid-2">
+          <div class="form-group">
+            <label>Tipo de Evolução</label>
+            <select name="modoSubida">
+              <option value="evoluir" {{#if (eq estado.modoSubida 'evoluir')}}selected{{/if}}>Evoluir classe atual</option>
+              <option value="multiclasse" {{#if (eq estado.modoSubida 'multiclasse')}}selected{{/if}}>Multiclasse (nova classe — regra T20)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Quantos níveis subir?</label>
+            <input type="number" name="niveisASubir" min="1" max="20" value="{{estado.niveisASubir}}" />
+          </div>
+        </div>
+
+        {{#if (eq estado.modoSubida 'evoluir')}}
+          {{#if temClasseAtual}}
+            <div class="form-group">
+              <label>Classe a Evoluir</label>
+              <select name="classeItemId">
+                {{#each classesAtuais}}
+                  <option value="{{id}}" {{#if (eq id ../estado.classeItemId)}}selected{{/if}}>
+                    {{name}} (atual: Nível {{niveis}})
+                  </option>
+                {{/each}}
+              </select>
+            </div>
+          {{else}}
+            <p class="parasita-note">Esta ficha ainda não possui classe. Use a aba <strong>Criação (Nível 1)</strong> ou escolha <strong>Multiclasse</strong>.</p>
+          {{/if}}
+        {{else}}
+          <div class="form-group">
+            <label>Nova Classe (Multiclasse)</label>
+            <input type="search" class="parasita-search" data-filter-target='select[name="novaClasseUuid"]' placeholder="Pesquisar classe..." />
+            <select name="novaClasseUuid">
+              <option value="">(Selecione uma classe)</option>
+              {{#each classesCompendio}}
+                <option value="{{uuid}}" {{#if (eq uuid ../estado.novaClasseUuid)}}selected{{/if}}>{{name}} [{{origem}}]</option>
+              {{/each}}
+            </select>
+          </div>
+          <p class="parasita-badge">
+            Regra T20 de Multiclasse: grava <code>inicial = false</code> (PV de nível subsequente, PM somado, sem novas perícias treinadas ou proficiências).
+          </p>
+        {{/if}}
+
+        {{#if previewSubida.classeNome}}
+          <div class="parasita-skills-box">
+            <strong>Habilidades obrigatórias ({{previewSubida.classeNome}} — Nv {{previewSubida.nivelDe}} a {{previewSubida.nivelAte}}):</strong>
+            {{#each previewSubida.niveisLista}}
+              <p class="parasita-note">
+                <strong>Nível {{nivel}}:</strong>
+                {{#if habilidades.length}}
+                  {{#each habilidades}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+                {{else}}
+                  (Nenhuma habilidade listada)
+                {{/if}}
+              </p>
+            {{/each}}
+          </div>
+        {{/if}}
+
+        <hr />
+        <div class="form-group">
+          <label><strong>Distinção (Opcional — adiciona a Marca 🔖 automaticamente e libera os poderes da distinção):</strong></label>
+          <input type="search" class="parasita-search" data-filter-target='select[name="distincaoUuid"]' placeholder="Pesquisar distinção..." />
+          <select name="distincaoUuid">
+            <option value="">(Nenhuma / Manter distinções já na ficha)</option>
+            {{#each marcasDistincao}}
+              <option value="{{uuid}}" {{#if (eq uuid ../estado.distincaoUuid)}}selected{{/if}} title="Adiciona automaticamente: {{name}}">{{nomeDistincao}}</option>
+            {{/each}}
+          </select>
+        </div>
+
+        {{#if mostrarAlmaLivre}}
+          <div class="parasita-special-box">
+            <strong>Alma Livre — Classe Liberada:</strong>
+            <p class="parasita-muted">Os poderes da classe selecionada passam a aparecer na lista de poderes elegíveis abaixo.</p>
+            <input type="search" class="parasita-search" data-filter-target='select[name="almaLivreClasse"]' placeholder="Pesquisar classe para Alma Livre..." />
+            <select name="almaLivreClasse">
+              <option value="">(Selecione a classe de Alma Livre)</option>
+              {{#each classesAlmaLivre}}
+                <option value="{{nome}}" {{#if selected}}selected{{/if}}>{{nome}}</option>
+              {{/each}}
+            </select>
+          </div>
+        {{/if}}
+
+        {{#if escolhasClasseSubidaLista.length}}
+          <div class="parasita-special-box">
+            <strong>Escolhas Obrigatórias de Classe neste intervalo:</strong>
+            {{#each escolhasClasseSubidaLista}}
+              <div class="form-group">
+                <label><strong>{{label}}</strong></label>
+                <select name="escolhaClasseSubida_{{id}}">
+                  <option value="">(Selecione...)</option>
+                  {{#each opcoes}}
+                    <option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}} [{{origem}}]</option>
+                  {{/each}}
+                </select>
+              </div>
+              {{#if subEscolha}}
+                <div class="form-group">
+                  <label><strong>{{subEscolha.label}}</strong></label>
+                  <select name="escolhaClasseSubida_{{subEscolha.id}}">
+                    <option value="">(Selecione...)</option>
+                    {{#each subEscolha.opcoes}}
+                      <option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}} [{{origem}}]</option>
+                    {{/each}}
+                  </select>
+                </div>
+              {{/if}}
+            {{/each}}
+          </div>
+        {{/if}}
+
+        {{#if magiasSubidaInfo}}
+          <div class="parasita-special-box">
+            <strong>Novas Magias da Classe (até {{magiasSubidaInfo.circuloMax}}º círculo — selecionadas: {{magiasSubidaInfo.qtdSelecionadas}} / {{magiasSubidaInfo.qtdPermitidas}}):</strong>
+            <p class="parasita-note">{{magiasSubidaInfo.nota}}</p>
+            <div class="parasita-magia-filtros">
+              <input type="search" class="parasita-search" data-filter-target="#parasita-magias-subida" placeholder="Pesquisar nova magia..." />
+              <select class="parasita-filter-escola" data-filter-target="#parasita-magias-subida">
+                <option value="">Todas as escolas</option>
+                {{#each magiasSubidaInfo.escolasFiltroLista}}
+                  <option value="{{id}}">{{nome}}</option>
+                {{/each}}
+              </select>
+              <select class="parasita-filter-circulo" data-filter-target="#parasita-magias-subida">
+                <option value="">Todos os círculos</option>
+                {{#each magiasSubidaInfo.circulosFiltro}}
+                  <option value="{{this}}">{{this}}º Círculo</option>
+                {{/each}}
+              </select>
+            </div>
+            <div id="parasita-magias-subida" class="parasita-poderes-scroll">
+              {{#each magiasSubidaInfo.opcoesMagias}}
+                <label class="parasita-check" data-filter-item="1" data-escola="{{escola}}" data-circulo="{{circulo}}">
+                  <input type="checkbox" name="magiasSubidaUuids" value="{{uuid}}" {{#if checked}}checked{{/if}} {{#if disabled}}disabled{{/if}} />
+                  <span>{{name}} <small class="parasita-muted">[{{circulo}}º · {{escola}} · {{origem}}]</small></span>
+                </label>
+              {{/each}}
+            </div>
+          </div>
+        {{/if}}
+
+        <div class="parasita-skills-box">
+          <strong>Poderes Elegíveis para o Personagem (selecionados: {{qtdPoderesSelecionadosSubida}} / {{qtdPoderesPermitidosSubida}} permitidos · {{poderesElegiveis.length}} disponíveis, incluindo Concedidos da sua divindade):</strong>
+          <input type="search" class="parasita-search" data-filter-target="#parasita-poderes-subida" placeholder="Pesquisar poder elegível (ex.: 📜, combate, destino, concedido, classe)..." />
+          <div id="parasita-poderes-subida" class="parasita-poderes-scroll">
+            {{#each poderesElegiveis}}
+              <label class="parasita-check" data-filter-item="1">
+                <input type="checkbox" name="poderesEscolhidosUuids" value="{{uuid}}" data-poder-nome="{{name}}" {{#if checked}}checked{{/if}} {{#if disabled}}disabled{{/if}} />
+                <span>{{name}} <small class="parasita-muted">[{{origem}}{{#if subtipo}} · {{subtipo}}{{/if}}]</small></span>
+              </label>
+            {{/each}}
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="parasita-footer">
+      <span></span>
+      <button type="button" data-action="aplicarSubida" class="primary">
+        <i class="fa-solid fa-arrow-up"></i> Aplicar Subida de Nível
+      </button>
+    </footer>
+  {{/if}}
+</div>

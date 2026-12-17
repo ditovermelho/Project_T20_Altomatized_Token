@@ -501,7 +501,12 @@ def handle_consumivel(
 ) -> dict[str, Any]:
     doc["type"] = "consumivel"
     _montar_item_padrao(doc, entrada, ia, icone_relativo, pack_valido, limpar_effects=True)
-    doc.setdefault("system", {}).setdefault("tipo", "alchemy")
+    system = doc.setdefault("system", {})
+    system.setdefault("tipo", "alchemy")
+    if entrada.get("preco") is not None:
+        system["preco"] = entrada["preco"]
+    if entrada.get("espacos") is not None:
+        system["espacos"] = entrada["espacos"]
     return doc
 
 
