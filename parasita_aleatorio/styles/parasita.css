@@ -1,32 +1,109 @@
+/* ============================================================================
+ * ParasitaAleatório — Design System & Layout
+ * Escopado em .parasita-aleatorio para isolamento total no Foundry VTT
+ * ============================================================================ */
+
+.parasita-aleatorio {
+  --p-bg-surface: rgba(128, 128, 128, 0.08);
+  --p-bg-surface-hover: rgba(128, 128, 128, 0.14);
+  --p-bg-elevated: #1b1822;
+  --p-bg-accent-subtle: rgba(140, 47, 27, 0.12);
+  --p-border: var(--color-border-light-tertiary, rgba(128, 128, 128, 0.35));
+  --p-border-accent: rgba(140, 47, 27, 0.45);
+  --p-accent: var(--color-warm-2, #8c2f1b);
+  --p-accent-contrast: #ffffff;
+  --p-danger-bg: rgba(180, 38, 38, 0.18);
+  --p-danger-border: rgba(210, 60, 60, 0.55);
+  --p-warn-bg: rgba(185, 115, 20, 0.16);
+  --p-warn-border: rgba(185, 115, 20, 0.48);
+  --p-radius: 6px;
+  --p-radius-sm: 4px;
+  --p-gap: 10px;
+  --p-gap-sm: 6px;
+  --p-transition: 150ms cubic-bezier(0.2, 0, 0, 1);
+  max-height: 90vh;
+  max-width: 95vw;
+  min-width: 360px;
+}
+
+.parasita-aleatorio .window-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
 .parasita-aleatorio .parasita-container {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--p-gap);
   height: 100%;
-  padding: 6px;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  padding: 8px;
+  container-type: inline-size;
+  container-name: parasita;
 }
+
+.parasita-aleatorio select,
+.parasita-aleatorio input {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.parasita-aleatorio code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ── Header & Navegação ───────────────────────────────────────────────────── */
 
 .parasita-aleatorio .parasita-header {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  border-bottom: 1px solid var(--color-border-light-tertiary, #6664);
+  border-bottom: 1px solid var(--p-border);
   padding-bottom: 8px;
+  flex-shrink: 0;
 }
 
 .parasita-aleatorio .parasita-header-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--p-gap);
+  flex-wrap: wrap;
+}
+
+.parasita-aleatorio .parasita-actor-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--p-gap);
+  min-width: 0;
+}
+
+.parasita-aleatorio .parasita-actor-banner img {
+  border-radius: var(--p-radius);
+  object-fit: cover;
+  border: 1px solid var(--p-border);
+  flex-shrink: 0;
 }
 
 .parasita-aleatorio .parasita-btn-clear {
-  background: rgba(168, 36, 36, 0.22);
-  border: 1px solid rgba(200, 60, 60, 0.5);
+  background: var(--p-danger-bg);
+  border: 1px solid var(--p-danger-border);
+  border-radius: var(--p-radius-sm);
   font-size: 0.85em;
-  padding: 4px 10px;
+  padding: 5px 10px;
   white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--p-transition), border-color var(--p-transition);
+}
+
+.parasita-aleatorio .parasita-btn-clear:hover:not(:disabled) {
+  background: rgba(180, 38, 38, 0.28);
 }
 
 .parasita-aleatorio .parasita-btn-clear:disabled {
@@ -34,30 +111,9 @@
   cursor: not-allowed;
 }
 
-.parasita-aleatorio .parasita-special-box {
-  border: 1px solid rgba(140, 47, 27, 0.45);
-  border-radius: 6px;
-  padding: 8px 10px;
-  background: rgba(140, 47, 27, 0.06);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.parasita-aleatorio .parasita-actor-banner {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.parasita-aleatorio .parasita-actor-banner img {
-  border-radius: 6px;
-  object-fit: cover;
-}
-
 .parasita-aleatorio .parasita-muted {
-  opacity: 0.8;
-  font-size: 0.9em;
+  opacity: 0.78;
+  font-size: 0.88em;
 }
 
 .parasita-aleatorio .parasita-tabs,
@@ -65,15 +121,22 @@
 .parasita-aleatorio .parasita-stepper {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--p-gap-sm);
+}
+
+.parasita-aleatorio .parasita-tabs button,
+.parasita-aleatorio .parasita-mode-toggle button,
+.parasita-aleatorio .step-pill {
+  border-radius: var(--p-radius-sm);
+  transition: background var(--p-transition), color var(--p-transition), border-color var(--p-transition);
 }
 
 .parasita-aleatorio .parasita-tabs button.active,
 .parasita-aleatorio .parasita-mode-toggle button.active,
 .parasita-aleatorio .step-pill.active,
 .parasita-aleatorio button.primary {
-  background: var(--color-warm-2, #8c2f1b);
-  color: #fff;
+  background: var(--p-accent);
+  color: var(--p-accent-contrast);
   border-color: transparent;
 }
 
@@ -83,54 +146,188 @@
   justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
-  padding: 6px 8px;
-  border-radius: 6px;
-  background: rgba(128, 128, 128, 0.12);
+  padding: 6px 10px;
+  border-radius: var(--p-radius);
+  background: var(--p-bg-surface);
+  border: 1px solid var(--p-border);
 }
+
+/* ── Foco por teclado (WCAG) ──────────────────────────────────────────────── */
+
+.parasita-aleatorio button:focus-visible,
+.parasita-aleatorio select:focus-visible,
+.parasita-aleatorio input:focus-visible,
+.parasita-aleatorio summary:focus-visible {
+  outline: 2px solid var(--p-accent);
+  outline-offset: 1px;
+}
+
+/* ── Área Principal & Cards ───────────────────────────────────────────────── */
 
 .parasita-aleatorio .parasita-scroll {
   flex: 1;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--p-gap);
   padding-right: 4px;
 }
 
 .parasita-aleatorio .parasita-card {
-  border: 1px solid var(--color-border-light-tertiary, #6664);
-  border-radius: 6px;
-  padding: 10px 12px;
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius);
+  padding: 12px 14px;
+  background: var(--p-bg-surface);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--p-gap);
 }
 
 .parasita-aleatorio .parasita-card h3 {
   margin: 0;
-  font-size: 1.05em;
-  border-bottom: 1px solid var(--color-border-light-tertiary, #6663);
-  padding-bottom: 4px;
+  font-size: 1.06em;
+  font-weight: 700;
+  border-bottom: 1px solid var(--p-border);
+  padding-bottom: 6px;
 }
 
 .parasita-aleatorio .parasita-note {
   margin: 0;
   font-size: 0.92em;
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .parasita-aleatorio .parasita-badge {
   margin: 0;
-  padding: 6px 8px;
-  border-radius: 4px;
-  background: rgba(140, 47, 27, 0.14);
+  padding: 7px 10px;
+  border-radius: var(--p-radius-sm);
+  background: var(--p-bg-accent-subtle);
+  border-left: 3px solid var(--p-accent);
   font-size: 0.9em;
+  line-height: 1.38;
 }
 
 .parasita-aleatorio .parasita-badge-warn {
-  background: rgba(190, 40, 40, 0.25);
-  border: 1px solid rgba(220, 60, 60, 0.6);
+  background: var(--p-danger-bg);
+  border: 1px solid var(--p-danger-border);
+  border-left: 3px solid var(--p-danger-border);
 }
+
+/* ── Acordeões Nativos (<details> / <summary>) ────────────────────────────── */
+
+.parasita-aleatorio .parasita-accordion {
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius);
+  background: var(--p-bg-surface);
+  overflow: hidden;
+  transition: border-color var(--p-transition);
+}
+
+.parasita-aleatorio .parasita-accordion[open] {
+  border-color: var(--p-border-accent);
+  overflow: visible;
+}
+
+.parasita-aleatorio .parasita-accordion > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  user-select: none;
+  background: var(--p-bg-surface);
+  border-radius: var(--p-radius);
+  transition: background var(--p-transition);
+}
+
+.parasita-aleatorio .parasita-accordion > summary::-webkit-details-marker {
+  display: none;
+}
+
+.parasita-aleatorio .parasita-accordion > summary:hover {
+  background: var(--p-bg-surface-hover);
+}
+
+.parasita-aleatorio .parasita-accordion > summary::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 6px solid currentColor;
+  opacity: 0.78;
+  flex-shrink: 0;
+  transform: rotate(0deg);
+  transition: transform var(--p-transition);
+}
+
+.parasita-aleatorio .parasita-accordion[open] > summary::before {
+  transform: rotate(90deg);
+  opacity: 1;
+}
+
+.parasita-aleatorio .parasita-accordion-title {
+  flex: 1;
+  font-weight: 600;
+  font-size: 0.95em;
+  line-height: 1.25;
+}
+
+.parasita-aleatorio .parasita-accordion-count {
+  margin-left: auto;
+  font-size: 0.8em;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--p-bg-accent-subtle);
+  border: 1px solid var(--p-border-accent);
+  white-space: nowrap;
+}
+
+.parasita-aleatorio .parasita-accordion-body {
+  padding: 10px 12px;
+  border-top: 1px solid var(--p-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.parasita-aleatorio .parasita-accordion-nested {
+  border-style: dashed;
+  background: transparent;
+}
+
+/* ── Caixas Auxiliares ────────────────────────────────────────────────────── */
+
+.parasita-aleatorio .parasita-special-box {
+  border: 1px solid var(--p-border-accent);
+  border-radius: var(--p-radius);
+  padding: 8px 10px;
+  background: rgba(140, 47, 27, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.parasita-aleatorio .parasita-ou-box {
+  padding: 8px 10px;
+  border-radius: var(--p-radius-sm);
+  border: 1px dashed var(--p-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-gap-sm);
+}
+
+.parasita-aleatorio .parasita-ou-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ── Atributos & Grids ────────────────────────────────────────────────────── */
 
 .parasita-aleatorio .parasita-atr-grid {
   display: grid;
@@ -139,9 +336,10 @@
 }
 
 .parasita-aleatorio .parasita-atr-cell {
-  border: 1px solid var(--color-border-light-tertiary, #6664);
-  border-radius: 6px;
-  padding: 6px 8px;
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius);
+  padding: 8px;
+  background: var(--p-bg-surface);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -175,15 +373,36 @@
 .parasita-aleatorio .parasita-aloc-val {
   min-width: 34px;
   text-align: center;
-  font-weight: bold;
+  font-weight: 700;
   padding: 4px 6px;
-  border-radius: 4px;
-  background: rgba(140, 47, 27, 0.22);
+  border-radius: var(--p-radius-sm);
+  background: var(--p-bg-accent-subtle);
+  border: 1px solid var(--p-border-accent);
 }
+
+.parasita-aleatorio .parasita-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--p-gap);
+}
+
+.parasita-aleatorio .parasita-skills-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-gap-sm);
+}
+
+.parasita-aleatorio .parasita-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 8px;
+}
+
+/* ── Filtros, Busca & Listas Roláveis ─────────────────────────────────────── */
 
 .parasita-aleatorio .parasita-magia-filtros {
   display: flex;
-  gap: 6px;
+  gap: var(--p-gap-sm);
   align-items: center;
   flex-wrap: wrap;
 }
@@ -197,65 +416,89 @@
   flex: 0 1 165px;
 }
 
-.parasita-aleatorio .parasita-grid-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.parasita-aleatorio .parasita-skills-box {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.parasita-aleatorio .parasita-skills-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px 8px;
-}
-
-.parasita-aleatorio .parasita-ou-box {
-  padding: 6px 8px;
-  border-radius: 4px;
-  border: 1px dashed var(--color-border-light-tertiary, #8886);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.parasita-aleatorio .parasita-ou-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-
 .parasita-aleatorio input.parasita-search {
   width: 100%;
-  padding: 4px 8px;
+  padding: 5px 8px;
   font-size: 0.9em;
-  border-radius: 4px;
+  border-radius: var(--p-radius-sm);
   margin-bottom: 4px;
 }
 
 .parasita-aleatorio .parasita-poderes-scroll {
-  max-height: 200px;
+  max-height: 220px;
   overflow-y: auto;
-  border: 1px solid var(--color-border-light-tertiary, #6664);
-  border-radius: 4px;
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius-sm);
   padding: 6px 8px;
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
+/* ── Checkboxes & Pré-requisitos de Poderes ───────────────────────────────── */
+
 .parasita-aleatorio .parasita-check {
   display: flex;
-  align-items: center;
-  gap: 6px;
+  align-items: flex-start;
+  gap: 7px;
   font-size: 0.92em;
+  line-height: 1.35;
   cursor: pointer;
+  padding: 2px 4px;
+  border-radius: var(--p-radius-sm);
+  transition: background var(--p-transition);
 }
+
+.parasita-aleatorio .parasita-check:hover {
+  background: var(--p-bg-surface-hover);
+}
+
+.parasita-aleatorio .parasita-check input[type="checkbox"],
+.parasita-aleatorio .parasita-check input[type="radio"] {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.parasita-aleatorio .parasita-prereq-toggle {
+  padding: 5px 8px;
+  border-radius: var(--p-radius-sm);
+  background: var(--p-bg-surface);
+  border: 1px dashed var(--p-border);
+  font-size: 0.88em;
+}
+
+.parasita-aleatorio .parasita-prereq-locked {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.parasita-aleatorio .parasita-prereq-locked:hover {
+  background: transparent;
+}
+
+.parasita-aleatorio .parasita-power-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.parasita-aleatorio .parasita-power-main {
+  line-height: 1.3;
+}
+
+.parasita-aleatorio .parasita-prereq-miss {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.82em;
+  line-height: 1.25;
+  padding: 1px 6px;
+  border-radius: var(--p-radius-sm);
+  background: var(--p-warn-bg);
+  border: 1px solid var(--p-warn-border);
+}
+
+/* ── Resumo & Footer ──────────────────────────────────────────────────────── */
 
 .parasita-aleatorio .parasita-summary {
   margin: 0;
@@ -268,5 +511,290 @@
   justify-content: space-between;
   align-items: center;
   padding-top: 8px;
-  border-top: 1px solid var(--color-border-light-tertiary, #6664);
+  border-top: 1px solid var(--p-border);
+}
+
+/* ── Acessibilidade: Redução de Movimento ─────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .parasita-aleatorio *,
+  .parasita-aleatorio *::before,
+  .parasita-aleatorio *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+
+/* ── Ícone do Parasita na Barra Superior e Botões de Ação ─────────────────── */
+
+.parasita-aleatorio .window-header img.parasita-window-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  object-fit: contain;
+  margin-right: 6px;
+  flex-shrink: 0;
+  border: none;
+}
+
+.parasita-aleatorio .parasita-btn-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 5px;
+  border: none;
+}
+
+/* ── Autocomplete Dinâmico para Campos de Busca ───────────────────────────── */
+
+.parasita-aleatorio .parasita-ac-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.parasita-aleatorio .parasita-ac-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  max-height: 210px;
+  overflow-y: auto;
+  background: var(--p-bg-elevated, #1b1822);
+  border: 1px solid var(--p-border-accent, #c85a32);
+  border-radius: var(--p-radius-sm, 5px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  margin-top: 2px;
+}
+
+.parasita-aleatorio .parasita-ac-dropdown[hidden] {
+  display: none;
+}
+
+.parasita-aleatorio .parasita-ac-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: inherit;
+  padding: 6px 10px;
+  font-size: 0.88em;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.parasita-aleatorio .parasita-ac-item:hover,
+.parasita-aleatorio .parasita-ac-item:focus {
+  background: var(--p-bg-accent-subtle, rgba(200, 90, 50, 0.25));
+}
+
+.parasita-aleatorio .parasita-ac-empty {
+  padding: 6px 10px;
+  font-size: 0.85em;
+  opacity: 0.7;
+}
+
+/* ── Grids Responsivos, Tesouros e 4 Tipos de Active Effect ───────────────── */
+
+.parasita-aleatorio .parasita-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--p-gap-sm, 8px);
+}
+
+.parasita-aleatorio .parasita-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.9em;
+}
+
+.parasita-aleatorio .parasita-field > span {
+  font-weight: 600;
+  font-size: 0.85em;
+  opacity: 0.9;
+}
+
+.parasita-aleatorio .parasita-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.parasita-aleatorio .parasita-row-gap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.parasita-aleatorio .parasita-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.parasita-aleatorio .parasita-subpanel {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--p-border, rgba(255, 255, 255, 0.1));
+  border-radius: var(--p-radius-sm, 5px);
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.parasita-aleatorio .parasita-banner {
+  padding: 6px 10px;
+  border-radius: var(--p-radius-sm, 5px);
+  background: var(--p-bg-accent-subtle, rgba(200, 90, 50, 0.18));
+  border: 1px solid var(--p-border-accent, rgba(200, 90, 50, 0.45));
+  margin-bottom: 6px;
+  font-size: 0.9em;
+}
+
+.parasita-aleatorio .parasita-treasure-coins {
+  padding: 6px 10px;
+  border-radius: var(--p-radius-sm, 5px);
+  background: rgba(255, 215, 0, 0.08);
+  border: 1px solid rgba(255, 215, 0, 0.25);
+  margin: 6px 0;
+  font-size: 0.94em;
+}
+
+.parasita-aleatorio .parasita-compact-list {
+  margin: 4px 0 0 18px;
+  padding: 0;
+  font-size: 0.88em;
+}
+
+.parasita-aleatorio .parasita-treasure-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--p-border, rgba(255, 255, 255, 0.1));
+  padding-top: 8px;
+  flex-shrink: 0;
+}
+
+.parasita-aleatorio .parasita-scroll {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.parasita-aleatorio .parasita-mode-bar,
+.parasita-aleatorio .parasita-stepper,
+.parasita-aleatorio .parasita-footer {
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.parasita-aleatorio .parasita-aloc-row,
+.parasita-aleatorio .parasita-row-gap {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.parasita-aleatorio .parasita-flex-1 {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.parasita-aleatorio .parasita-effect-types-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 6px;
+}
+
+.parasita-aleatorio .parasita-type-pill {
+  border: 1px solid var(--p-border, rgba(255, 255, 255, 0.12));
+  border-radius: var(--p-radius-sm, 5px);
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.02);
+  align-items: center;
+}
+
+.parasita-aleatorio .parasita-type-pill.active {
+  border-color: var(--p-border-accent, #c85a32);
+  background: var(--p-bg-accent-subtle, rgba(200, 90, 50, 0.22));
+  font-weight: 600;
+}
+
+/* ── Container Queries (Responsividade Real em Janelas Foundry v14) ───────── */
+
+@container parasita (max-width: 600px) {
+  .parasita-aleatorio .parasita-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .parasita-aleatorio .parasita-skills-grid,
+  .parasita-aleatorio .parasita-atr-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container parasita (max-width: 440px) {
+  .parasita-aleatorio .parasita-grid-3,
+  .parasita-aleatorio .parasita-skills-grid,
+  .parasita-aleatorio .parasita-atr-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .parasita-aleatorio .parasita-grid-2,
+  .parasita-aleatorio .parasita-grid-3,
+  .parasita-aleatorio .parasita-skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ── Construtor de Active Effects: Valor Amplo, Textarea e Chips de Sugestão ─ */
+
+.parasita-aleatorio .parasita-valor-input {
+  flex: 1 1 155px;
+  min-width: 130px;
+}
+
+.parasita-aleatorio textarea {
+  width: 100%;
+  min-height: 54px;
+  resize: vertical;
+  padding: 6px 8px;
+  border-radius: var(--p-radius-sm, 4px);
+}
+
+.parasita-aleatorio .parasita-sugestoes-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.parasita-aleatorio .parasita-chip {
+  padding: 2px 8px;
+  font-size: 0.82em;
+  border-radius: 999px;
+  border: 1px solid var(--p-border-accent, #8c2f1b);
+  background: var(--p-bg-accent-subtle, rgba(140, 47, 27, 0.14));
+  cursor: pointer;
+}
+
+.parasita-aleatorio .parasita-chip:hover {
+  background: var(--p-accent, #8c2f1b);
+  color: var(--p-accent-contrast, #fff);
 }

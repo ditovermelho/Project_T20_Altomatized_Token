@@ -102,6 +102,9 @@ def indexar_templates(packs_dir: Path = TEMPLATES_PACKS_DIR) -> dict[tuple[str, 
         for doc in (dados if isinstance(dados, list) else [dados]):
             if not isinstance(doc, dict):
                 continue
+            # Ignora documentos de pasta (Folder) exportados junto com templates de compêndio
+            if "sorting" in doc and "color" in doc:
+                continue
             tipo = str(doc.get("type", "")).strip().lower()
             if not tipo:
                 continue
@@ -109,6 +112,9 @@ def indexar_templates(packs_dir: Path = TEMPLATES_PACKS_DIR) -> dict[tuple[str, 
             subtipo = str(system.get("tipo") or system.get("subtipo") or "").strip().lower()
             indice.setdefault((tipo, subtipo), copy.deepcopy(doc))
             indice.setdefault((tipo, ""), copy.deepcopy(doc))
+            if tipo == "base" and "changes" in system:
+                indice.setdefault(("activeeffect", subtipo), copy.deepcopy(doc))
+                indice.setdefault(("activeeffect", ""), copy.deepcopy(doc))
 
     return indice
 
@@ -587,10 +593,50 @@ def handle_ator(
     return doc
 
 
+def handle_active_effect(
+    doc: dict[str, Any],
+    entrada: dict[str, Any],
+    ia: dict[str, Any],
+    icone_relativo: str,
+    pack_valido: str,
+) -> dict[str, Any]:
+    """Monta ActiveEffect no schema nativo do Foundry VTT v14 (tormenta20 v1.6.7: type='base', system.changes)."""
+    doc["type"] = "base"
+    doc["img"] = icone_relativo or doc.get("img") or "icons/svg/aura.svg"
+    texto_original = str(entrada.get("texto_limpo", "")).strip()
+    html_desc = _anexar_html_tabelas(_texto_limpo_para_html(texto_original), entrada)
+    doc["description"] = html_desc
+
+    efeitos = sanear_efeitos_sugeridos(ia.get("efeitos_sugeridos", []))
+    changes_v14: list[dict[str, Any]] = []
+    for ef in efeitos:
+        if ef["modo"] in {"add", "override"} and ef["chave"] and ef["valor"]:
+            changes_v14.append({
+                "key": ef["chave"],
+                "type": ef["modo"],
+                "value": ef["valor"].replace(",", ".").lstrip("+"),
+                "phase": "initial",
+            })
+
+    system = doc.setdefault("system", {})
+    system["changes"] = changes_v14
+    doc.setdefault("transfer", True)
+    doc["disabled"] = False
+    doc.setdefault("flags", {})["t20-automatized"] = {
+        "resumo_mecanico": _formatar_resumo_legivel(ia.get("resumo_mecanico", "")),
+        "efeitos_sugeridos": efeitos,
+        "pack_sugerido": pack_valido,
+    }
+    return doc
+
+
 HandlerFn = Callable[[dict[str, Any], dict[str, Any], dict[str, Any], str, str], dict[str, Any]]
 
 HANDLERS_POR_TIPO: dict[str, HandlerFn] = {
     "journalentry": handle_journal_entry,
+    "activeeffect": handle_active_effect,
+    "efeito": handle_active_effect,
+    "base": handle_active_effect,
     "equipamento": handle_equipamento,
     "consumivel": handle_consumivel,
     "arma": handle_arma,

@@ -1,0 +1,7858 @@
+{
+  "meta": {
+    "agente": "t20-rules-architect",
+    "descricao": "Catálogo/memória completa de todos os 9 PDFs oficiais em Data_Extract/data/ e dos catálogos determinísticos de regras T20.",
+    "regra_uso": "Consulte este arquivo e os catálogos em parasita_aleatorio/data/ PRIMEIRO. Só abra os PDFs em Data_Extract/data/ em última instância, indo direto na pagina_pdf indexada."
+  },
+  "catalogos_deterministas": {
+    "classes_progressao.json": {
+      "caminho": "parasita_aleatorio/data/classes_progressao.json",
+      "chaves_raiz": [
+        "versao_schema",
+        "nota",
+        "fontes",
+        "total_classes",
+        "classes"
+      ],
+      "qtd_fontes": 4,
+      "qtd_classes": 31
+    },
+    "classes_especiais.json": {
+      "caminho": "parasita_aleatorio/data/classes_especiais.json",
+      "chaves_raiz": [
+        "versao",
+        "descricao",
+        "escolas_magia",
+        "classes"
+      ],
+      "qtd_escolas_magia": 8,
+      "qtd_classes": 9
+    },
+    "racas_especiais.json": {
+      "caminho": "parasita_aleatorio/data/racas_especiais.json",
+      "chaves_raiz": [
+        "versao",
+        "descricao",
+        "racas"
+      ],
+      "qtd_racas": 15
+    },
+    "origens.json": {
+      "caminho": "parasita_aleatorio/data/origens.json",
+      "chaves_raiz": [
+        "versao_schema",
+        "fontes",
+        "totais_por_fonte",
+        "total_origens",
+        "origens"
+      ],
+      "qtd_fontes": 4,
+      "qtd_totais_por_fonte": 4,
+      "qtd_origens": 135
+    },
+    "divindades.json": {
+      "caminho": "parasita_aleatorio/data/divindades.json",
+      "chaves_raiz": [
+        "versao_schema",
+        "fontes",
+        "total_divindades",
+        "deuses_menores",
+        "deuses_antigos_mortos",
+        "divindades"
+      ],
+      "qtd_fontes": 2,
+      "qtd_deuses_menores": 0,
+      "qtd_deuses_antigos_mortos": 0,
+      "qtd_divindades": 20
+    },
+    "prerequisitos_poderes.json": {
+      "caminho": "parasita_aleatorio/data/prerequisitos_poderes.json",
+      "chaves_raiz": [
+        "versao",
+        "total",
+        "poderes"
+      ],
+      "qtd_poderes": 971
+    },
+    "tesouros.json": {
+      "caminho": "parasita_aleatorio/data/tesouros.json",
+      "chaves_raiz": [
+        "meta",
+        "tabela_8_1_nd",
+        "tabela_8_2_riquezas",
+        "tabela_8_3_diversos",
+        "tabela_8_4_equipamentos",
+        "tabela_8_5_melhorias",
+        "tabela_8_6_tesouro_medio",
+        "encantos_armas",
+        "armas_especificas",
+        "encantos_armaduras",
+        "armaduras_especificas",
+        "pocoes",
+        "acessorios_menores",
+        "acessorios_medios",
+        "acessorios_maiores"
+      ],
+      "qtd_tabela_8_1_nd": 22,
+      "qtd_tabela_8_2_riquezas": 13,
+      "qtd_tabela_8_3_diversos": 49,
+      "qtd_tabela_8_4_equipamentos": 3,
+      "qtd_tabela_8_5_melhorias": 4,
+      "qtd_tabela_8_6_tesouro_medio": 20,
+      "qtd_encantos_armas": 29,
+      "qtd_armas_especificas": 18,
+      "qtd_encantos_armaduras": 26,
+      "qtd_armaduras_especificas": 13,
+      "qtd_pocoes": 38,
+      "qtd_acessorios_menores": 21,
+      "qtd_acessorios_medios": 22,
+      "qtd_acessorios_maiores": 22
+    },
+    "chaves_efeitos_t20.json": {
+      "caminho": "parasita_aleatorio/data/chaves_efeitos_t20.json",
+      "chaves_raiz": [
+        "versao",
+        "descricao",
+        "chaves",
+        "regras_superiores",
+        "regras_encantos"
+      ],
+      "qtd_chaves": 122,
+      "qtd_regras_superiores": 4,
+      "qtd_regras_encantos": 3
+    }
+  },
+  "livros": [
+    {
+      "arquivo": "Ameacas-de-Arton-v1.0-17-11-2023.pdf",
+      "caminho_relativo": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
+      "total_paginas": 436,
+      "total_toc": 413,
+      "total_tabelas": 17,
+      "toc": [
+        {
+          "nivel": 1,
+          "titulo": "Capa",
+          "pagina_pdf": 1
+        },
+        {
+          "nivel": 1,
+          "titulo": "Créditos",
+          "pagina_pdf": 4
+        },
+        {
+          "nivel": 1,
+          "titulo": "Sumário",
+          "pagina_pdf": 5
+        },
+        {
+          "nivel": 1,
+          "titulo": "Prefácio: Sonho Monstruoso",
+          "pagina_pdf": 8
+        },
+        {
+          "nivel": 1,
+          "titulo": "Introdução: Mundo Ameaçador",
+          "pagina_pdf": 10
+        },
+        {
+          "nivel": 2,
+          "titulo": "O Que É uma \"Ameaça\"?",
+          "pagina_pdf": 10
+        },
+        {
+          "nivel": 2,
+          "titulo": "Construindo Desafios",
+          "pagina_pdf": 10
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 1: Ameaças",
+          "pagina_pdf": 12
+        },
+        {
+          "nivel": 2,
+          "titulo": "Fichas de Criaturas",
+          "pagina_pdf": 14
+        },
+        {
+          "nivel": 2,
+          "titulo": "Tipos de Criaturas",
+          "pagina_pdf": 15
+        },
+        {
+          "nivel": 2,
+          "titulo": "Habilidades Gerais",
+          "pagina_pdf": 16
+        },
+        {
+          "nivel": 2,
+          "titulo": "Áreas de Tormenta",
+          "pagina_pdf": 20
+        },
+        {
+          "nivel": 3,
+          "titulo": "Alma Acorrentada",
+          "pagina_pdf": 20
+        },
+        {
+          "nivel": 3,
+          "titulo": "Armadilhas Vivas",
+          "pagina_pdf": 21
+        },
+        {
+          "nivel": 3,
+          "titulo": "Bruxo da Tormenta",
+          "pagina_pdf": 22
+        },
+        {
+          "nivel": 3,
+          "titulo": "Enxame Infernal",
+          "pagina_pdf": 23
+        },
+        {
+          "nivel": 3,
+          "titulo": "Esmagador Coletivo",
+          "pagina_pdf": 24
+        },
+        {
+          "nivel": 3,
+          "titulo": "Infecto",
+          "pagina_pdf": 24
+        },
+        {
+          "nivel": 3,
+          "titulo": "Lefeu",
+          "pagina_pdf": 26
+        },
+        {
+          "nivel": 4,
+          "titulo": "Veridak",
+          "pagina_pdf": 26
+        },
+        {
+          "nivel": 4,
+          "titulo": "Hurobakk",
+          "pagina_pdf": 26
+        },
+        {
+          "nivel": 4,
+          "titulo": "Burodron",
+          "pagina_pdf": 27
+        },
+        {
+          "nivel": 4,
+          "titulo": "Morgadrel",
+          "pagina_pdf": 28
+        },
+        {
+          "nivel": 4,
+          "titulo": "Ezzayn",
+          "pagina_pdf": 29
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gatzvalith, Lorde da Tormenta",
+          "pagina_pdf": 30
+        },
+        {
+          "nivel": 2,
+          "titulo": "Brutos & Indomáveis",
+          "pagina_pdf": 32
+        },
+        {
+          "nivel": 3,
+          "titulo": "Meio-Orc",
+          "pagina_pdf": 32
+        },
+        {
+          "nivel": 3,
+          "titulo": "Orc",
+          "pagina_pdf": 34
+        },
+        {
+          "nivel": 3,
+          "titulo": "Orc Mutante",
+          "pagina_pdf": 35
+        },
+        {
+          "nivel": 3,
+          "titulo": "Orc Xamã",
+          "pagina_pdf": 37
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sapo Atroz",
+          "pagina_pdf": 37
+        },
+        {
+          "nivel": 3,
+          "titulo": "Tabrachi",
+          "pagina_pdf": 38
+        },
+        {
+          "nivel": 3,
+          "titulo": "Trog",
+          "pagina_pdf": 39
+        },
+        {
+          "nivel": 3,
+          "titulo": "Trog Anão",
+          "pagina_pdf": 41
+        },
+        {
+          "nivel": 3,
+          "titulo": "Ogro",
+          "pagina_pdf": 42
+        },
+        {
+          "nivel": 2,
+          "titulo": "Capangas & Bandoleiros",
+          "pagina_pdf": 44
+        },
+        {
+          "nivel": 3,
+          "titulo": "Bandido",
+          "pagina_pdf": 44
+        },
+        {
+          "nivel": 3,
+          "titulo": "Capanga",
+          "pagina_pdf": 45
+        },
+        {
+          "nivel": 3,
+          "titulo": "Chefe do Crime",
+          "pagina_pdf": 46
+        },
+        {
+          "nivel": 3,
+          "titulo": "Clérigo de Hyninn",
+          "pagina_pdf": 47
+        },
+        {
+          "nivel": 3,
+          "titulo": "Devoto de Hyninn",
+          "pagina_pdf": 49
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gatuno",
+          "pagina_pdf": 50
+        },
+        {
+          "nivel": 3,
+          "titulo": "Duplo",
+          "pagina_pdf": 52
+        },
+        {
+          "nivel": 2,
+          "titulo": "Culto de Aharadak",
+          "pagina_pdf": 54
+        },
+        {
+          "nivel": 3,
+          "titulo": "Acólito da Agonia",
+          "pagina_pdf": 54
+        },
+        {
+          "nivel": 3,
+          "titulo": "Aspecto de Aharadak",
+          "pagina_pdf": 55
+        },
+        {
+          "nivel": 3,
+          "titulo": "Fanático Lefou",
+          "pagina_pdf": 57
+        },
+        {
+          "nivel": 3,
+          "titulo": "Reishid",
+          "pagina_pdf": 58
+        },
+        {
+          "nivel": 3,
+          "titulo": "Senhor do Gigante Rubro",
+          "pagina_pdf": 59
+        },
+        {
+          "nivel": 3,
+          "titulo": "Zyrrinaz",
+          "pagina_pdf": 60
+        },
+        {
+          "nivel": 3,
+          "titulo": "Templos de Aharadak",
+          "pagina_pdf": 62
+        },
+        {
+          "nivel": 4,
+          "titulo": "Dádivas de Aharadak",
+          "pagina_pdf": 62
+        },
+        {
+          "nivel": 3,
+          "titulo": "Avatar de Aharadak",
+          "pagina_pdf": 64
+        },
+        {
+          "nivel": 2,
+          "titulo": "Dragões",
+          "pagina_pdf": 66
+        },
+        {
+          "nivel": 3,
+          "titulo": "Dragão Menor",
+          "pagina_pdf": 66
+        },
+        {
+          "nivel": 3,
+          "titulo": "Dragão Adulto",
+          "pagina_pdf": 69
+        },
+        {
+          "nivel": 3,
+          "titulo": "Dragão Venerável",
+          "pagina_pdf": 71
+        },
+        {
+          "nivel": 3,
+          "titulo": "Dragão Feral",
+          "pagina_pdf": 74
+        },
+        {
+          "nivel": 3,
+          "titulo": "Dragão Bicéfalo",
+          "pagina_pdf": 74
+        },
+        {
+          "nivel": 3,
+          "titulo": "Dragão-Real",
+          "pagina_pdf": 76
+        },
+        {
+          "nivel": 3,
+          "titulo": "Modificando Dragões",
+          "pagina_pdf": 77
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sckhar, Dragão-Rei do Fogo",
+          "pagina_pdf": 78
+        },
+        {
+          "nivel": 2,
+          "titulo": "Duyshidakk",
+          "pagina_pdf": 80
+        },
+        {
+          "nivel": 3,
+          "titulo": "Bugbear",
+          "pagina_pdf": 80
+        },
+        {
+          "nivel": 3,
+          "titulo": "Bruxa Goblin",
+          "pagina_pdf": 81
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gangue Goblin￼",
+          "pagina_pdf": 82
+        },
+        {
+          "nivel": 3,
+          "titulo": "Goblin-Bomba",
+          "pagina_pdf": 83
+        },
+        {
+          "nivel": 3,
+          "titulo": "Goblin de Ferro",
+          "pagina_pdf": 84
+        },
+        {
+          "nivel": 3,
+          "titulo": "Hobgoblin Atirador",
+          "pagina_pdf": 85
+        },
+        {
+          "nivel": 3,
+          "titulo": "Hobgoblin Comandante Tático",
+          "pagina_pdf": 86
+        },
+        {
+          "nivel": 3,
+          "titulo": "Hobgoblin Gladiador",
+          "pagina_pdf": 87
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sangue do Ayrrak",
+          "pagina_pdf": 88
+        },
+        {
+          "nivel": 2,
+          "titulo": "Elementais",
+          "pagina_pdf": 90
+        },
+        {
+          "nivel": 3,
+          "titulo": "Elemental da Água",
+          "pagina_pdf": 90
+        },
+        {
+          "nivel": 4,
+          "titulo": "Aquin’ne",
+          "pagina_pdf": 90
+        },
+        {
+          "nivel": 4,
+          "titulo": "Corgann",
+          "pagina_pdf": 91
+        },
+        {
+          "nivel": 4,
+          "titulo": "Namasqall",
+          "pagina_pdf": 92
+        },
+        {
+          "nivel": 3,
+          "titulo": "Elemental do Ar",
+          "pagina_pdf": 93
+        },
+        {
+          "nivel": 4,
+          "titulo": "T’Peel",
+          "pagina_pdf": 93
+        },
+        {
+          "nivel": 4,
+          "titulo": "Rarvnaak",
+          "pagina_pdf": 94
+        },
+        {
+          "nivel": 4,
+          "titulo": "Hallus’tir",
+          "pagina_pdf": 95
+        },
+        {
+          "nivel": 3,
+          "titulo": "Elemental do Fogo",
+          "pagina_pdf": 96
+        },
+        {
+          "nivel": 4,
+          "titulo": "Pakk",
+          "pagina_pdf": 96
+        },
+        {
+          "nivel": 4,
+          "titulo": "Ber-baram",
+          "pagina_pdf": 97
+        },
+        {
+          "nivel": 4,
+          "titulo": "Serpentaar",
+          "pagina_pdf": 97
+        },
+        {
+          "nivel": 3,
+          "titulo": "Elemental da Terra",
+          "pagina_pdf": 98
+        },
+        {
+          "nivel": 4,
+          "titulo": "Terrier",
+          "pagina_pdf": 98
+        },
+        {
+          "nivel": 4,
+          "titulo": "Pamgra",
+          "pagina_pdf": 99
+        },
+        {
+          "nivel": 4,
+          "titulo": "Tanaloom",
+          "pagina_pdf": 100
+        },
+        {
+          "nivel": 3,
+          "titulo": "Elemental Corrompido",
+          "pagina_pdf": 102
+        },
+        {
+          "nivel": 2,
+          "titulo": "Ermos",
+          "pagina_pdf": 104
+        },
+        {
+          "nivel": 3,
+          "titulo": "Bulette",
+          "pagina_pdf": 104
+        },
+        {
+          "nivel": 3,
+          "titulo": "Carrasco de Lena",
+          "pagina_pdf": 105
+        },
+        {
+          "nivel": 3,
+          "titulo": "Centauro",
+          "pagina_pdf": 106
+        },
+        {
+          "nivel": 4,
+          "titulo": "Centauro Chefe",
+          "pagina_pdf": 106
+        },
+        {
+          "nivel": 4,
+          "titulo": "Centauro Xamã de Megalokk",
+          "pagina_pdf": 107
+        },
+        {
+          "nivel": 3,
+          "titulo": "Ente",
+          "pagina_pdf": 108
+        },
+        {
+          "nivel": 3,
+          "titulo": "Estirge",
+          "pagina_pdf": 109
+        },
+        {
+          "nivel": 3,
+          "titulo": "Fera-Cacto",
+          "pagina_pdf": 110
+        },
+        {
+          "nivel": 3,
+          "titulo": "Lagarto Perseguidor",
+          "pagina_pdf": 112
+        },
+        {
+          "nivel": 3,
+          "titulo": "Tendrículo",
+          "pagina_pdf": 113
+        },
+        {
+          "nivel": 3,
+          "titulo": "Rhandomm",
+          "pagina_pdf": 114
+        },
+        {
+          "nivel": 2,
+          "titulo": "Gnolls",
+          "pagina_pdf": 116
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gnoll Caçador de Cabeças",
+          "pagina_pdf": 116
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gnoll Capanga",
+          "pagina_pdf": 117
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gnoll Líder de Alcateia",
+          "pagina_pdf": 118
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gnoll Xamã",
+          "pagina_pdf": 120
+        },
+        {
+          "nivel": 3,
+          "titulo": "Hiena",
+          "pagina_pdf": 121
+        },
+        {
+          "nivel": 3,
+          "titulo": "Matrona Gnoll",
+          "pagina_pdf": 122
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gnoll Vuul'rak",
+          "pagina_pdf": 124
+        },
+        {
+          "nivel": 2,
+          "titulo": "Golens",
+          "pagina_pdf": 126
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gárgula",
+          "pagina_pdf": 126
+        },
+        {
+          "nivel": 3,
+          "titulo": "Golem de Barro",
+          "pagina_pdf": 127
+        },
+        {
+          "nivel": 3,
+          "titulo": "Golem de Bronze",
+          "pagina_pdf": 128
+        },
+        {
+          "nivel": 3,
+          "titulo": "Golem de Carne",
+          "pagina_pdf": 129
+        },
+        {
+          "nivel": 3,
+          "titulo": "Golem de Espelhos",
+          "pagina_pdf": 130
+        },
+        {
+          "nivel": 3,
+          "titulo": "Golem de Ferro",
+          "pagina_pdf": 131
+        },
+        {
+          "nivel": 3,
+          "titulo": "Golem de Matéria Vermelha",
+          "pagina_pdf": 132
+        },
+        {
+          "nivel": 3,
+          "titulo": "Golem de Pedra",
+          "pagina_pdf": 133
+        },
+        {
+          "nivel": 3,
+          "titulo": "Instrumento Divino",
+          "pagina_pdf": 134
+        },
+        {
+          "nivel": 3,
+          "titulo": "Soldado Mecânico",
+          "pagina_pdf": 135
+        },
+        {
+          "nivel": 3,
+          "titulo": "Golens Despertos",
+          "pagina_pdf": 136
+        },
+        {
+          "nivel": 2,
+          "titulo": "Igreja de Arsenal",
+          "pagina_pdf": 138
+        },
+        {
+          "nivel": 3,
+          "titulo": "Coletor de Arsenal",
+          "pagina_pdf": 138
+        },
+        {
+          "nivel": 3,
+          "titulo": "Forjador Litúrgico",
+          "pagina_pdf": 139
+        },
+        {
+          "nivel": 3,
+          "titulo": "Guerreiro Perpétuo",
+          "pagina_pdf": 141
+        },
+        {
+          "nivel": 3,
+          "titulo": "Kishin",
+          "pagina_pdf": 141
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sacerdote de Guerra",
+          "pagina_pdf": 142
+        },
+        {
+          "nivel": 3,
+          "titulo": "Kishinauros",
+          "pagina_pdf": 144
+        },
+        {
+          "nivel": 2,
+          "titulo": "Igreja de Kallyadranoch",
+          "pagina_pdf": 146
+        },
+        {
+          "nivel": 3,
+          "titulo": "Cavaleiro de Kallyadranoch",
+          "pagina_pdf": 146
+        },
+        {
+          "nivel": 3,
+          "titulo": "Clérigo de Kally",
+          "pagina_pdf": 147
+        },
+        {
+          "nivel": 3,
+          "titulo": "Corcel de Kally",
+          "pagina_pdf": 149
+        },
+        {
+          "nivel": 3,
+          "titulo": "Dracomante",
+          "pagina_pdf": 150
+        },
+        {
+          "nivel": 3,
+          "titulo": "Kallyanach",
+          "pagina_pdf": 152
+        },
+        {
+          "nivel": 3,
+          "titulo": "Avatar de Kallyadranach",
+          "pagina_pdf": 154
+        },
+        {
+          "nivel": 2,
+          "titulo": "Império de Jade",
+          "pagina_pdf": 156
+        },
+        {
+          "nivel": 3,
+          "titulo": "Kabuto",
+          "pagina_pdf": 156
+        },
+        {
+          "nivel": 3,
+          "titulo": "Kaijin",
+          "pagina_pdf": 158
+        },
+        {
+          "nivel": 3,
+          "titulo": "Kappa",
+          "pagina_pdf": 160
+        },
+        {
+          "nivel": 3,
+          "titulo": "Mashin",
+          "pagina_pdf": 161
+        },
+        {
+          "nivel": 3,
+          "titulo": "Nezumi",
+          "pagina_pdf": 162
+        },
+        {
+          "nivel": 3,
+          "titulo": "Oni",
+          "pagina_pdf": 164
+        },
+        {
+          "nivel": 3,
+          "titulo": "Tengu",
+          "pagina_pdf": 165
+        },
+        {
+          "nivel": 3,
+          "titulo": "Dragão Celestial",
+          "pagina_pdf": 167
+        },
+        {
+          "nivel": 2,
+          "titulo": "Império de Tauron",
+          "pagina_pdf": 170
+        },
+        {
+          "nivel": 3,
+          "titulo": "Arqueiro Escravo",
+          "pagina_pdf": 170
+        },
+        {
+          "nivel": 3,
+          "titulo": "Centurião",
+          "pagina_pdf": 171
+        },
+        {
+          "nivel": 3,
+          "titulo": "Fúria de Tauron",
+          "pagina_pdf": 172
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gladiador Táurico",
+          "pagina_pdf": 173
+        },
+        {
+          "nivel": 3,
+          "titulo": "Legionário",
+          "pagina_pdf": 174
+        },
+        {
+          "nivel": 3,
+          "titulo": "Legionário Insano",
+          "pagina_pdf": 175
+        },
+        {
+          "nivel": 3,
+          "titulo": "Minauro",
+          "pagina_pdf": 176
+        },
+        {
+          "nivel": 3,
+          "titulo": "Governador Corrupto",
+          "pagina_pdf": 178
+        },
+        {
+          "nivel": 2,
+          "titulo": "Kobolds",
+          "pagina_pdf": 180
+        },
+        {
+          "nivel": 3,
+          "titulo": "Armadilhas Kobolds",
+          "pagina_pdf": 180
+        },
+        {
+          "nivel": 3,
+          "titulo": "Cão de Kally",
+          "pagina_pdf": 181
+        },
+        {
+          "nivel": 3,
+          "titulo": "Enxame Larval",
+          "pagina_pdf": 182
+        },
+        {
+          "nivel": 3,
+          "titulo": "Kobold",
+          "pagina_pdf": 182
+        },
+        {
+          "nivel": 3,
+          "titulo": "Kobold Bruto",
+          "pagina_pdf": 186
+        },
+        {
+          "nivel": 3,
+          "titulo": "Kobold Explosivo",
+          "pagina_pdf": 186
+        },
+        {
+          "nivel": 3,
+          "titulo": "Kobold Xamã",
+          "pagina_pdf": 187
+        },
+        {
+          "nivel": 3,
+          "titulo": "Kobold-Mãe",
+          "pagina_pdf": 188
+        },
+        {
+          "nivel": 3,
+          "titulo": "Vagalhão Kobold",
+          "pagina_pdf": 190
+        },
+        {
+          "nivel": 2,
+          "titulo": "Mascotes & Familiares",
+          "pagina_pdf": 192
+        },
+        {
+          "nivel": 3,
+          "titulo": "Bogum",
+          "pagina_pdf": 192
+        },
+        {
+          "nivel": 3,
+          "titulo": "Escudeiro",
+          "pagina_pdf": 193
+        },
+        {
+          "nivel": 3,
+          "titulo": "Fofo",
+          "pagina_pdf": 194
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gambá",
+          "pagina_pdf": 194
+        },
+        {
+          "nivel": 3,
+          "titulo": "Homúnculo",
+          "pagina_pdf": 195
+        },
+        {
+          "nivel": 3,
+          "titulo": "Kill’Bone",
+          "pagina_pdf": 196
+        },
+        {
+          "nivel": 3,
+          "titulo": "Tentacute",
+          "pagina_pdf": 196
+        },
+        {
+          "nivel": 3,
+          "titulo": "Verilêmur & Malafex",
+          "pagina_pdf": 198
+        },
+        {
+          "nivel": 2,
+          "titulo": "Masmorras",
+          "pagina_pdf": 200
+        },
+        {
+          "nivel": 3,
+          "titulo": "Asa-Assassina",
+          "pagina_pdf": 200
+        },
+        {
+          "nivel": 3,
+          "titulo": "Cocatriz",
+          "pagina_pdf": 201
+        },
+        {
+          "nivel": 3,
+          "titulo": "Harpia",
+          "pagina_pdf": 202
+        },
+        {
+          "nivel": 3,
+          "titulo": "Glop",
+          "pagina_pdf": 203
+        },
+        {
+          "nivel": 4,
+          "titulo": "Glop",
+          "pagina_pdf": 203
+        },
+        {
+          "nivel": 4,
+          "titulo": "Glooop",
+          "pagina_pdf": 203
+        },
+        {
+          "nivel": 4,
+          "titulo": "Mamãe Glop",
+          "pagina_pdf": 204
+        },
+        {
+          "nivel": 3,
+          "titulo": "Mantor",
+          "pagina_pdf": 205
+        },
+        {
+          "nivel": 3,
+          "titulo": "Mímico",
+          "pagina_pdf": 205
+        },
+        {
+          "nivel": 3,
+          "titulo": "Quimera",
+          "pagina_pdf": 206
+        },
+        {
+          "nivel": 3,
+          "titulo": "Slark",
+          "pagina_pdf": 207
+        },
+        {
+          "nivel": 3,
+          "titulo": "Tigre-de-Hyninn",
+          "pagina_pdf": 208
+        },
+        {
+          "nivel": 3,
+          "titulo": "Brawar",
+          "pagina_pdf": 210
+        },
+        {
+          "nivel": 2,
+          "titulo": "Montarias",
+          "pagina_pdf": 212
+        },
+        {
+          "nivel": 3,
+          "titulo": "Baleote",
+          "pagina_pdf": 212
+        },
+        {
+          "nivel": 3,
+          "titulo": "Capivara",
+          "pagina_pdf": 213
+        },
+        {
+          "nivel": 3,
+          "titulo": "Cavalo",
+          "pagina_pdf": 214
+        },
+        {
+          "nivel": 4,
+          "titulo": "Cavalo de Carga",
+          "pagina_pdf": 214
+        },
+        {
+          "nivel": 4,
+          "titulo": "Cavalo de Montaria",
+          "pagina_pdf": 214
+        },
+        {
+          "nivel": 4,
+          "titulo": "Cavalo de Guerra",
+          "pagina_pdf": 214
+        },
+        {
+          "nivel": 4,
+          "titulo": "Cavalo de Namalkah",
+          "pagina_pdf": 215
+        },
+        {
+          "nivel": 3,
+          "titulo": "Cavalo Glacial",
+          "pagina_pdf": 215
+        },
+        {
+          "nivel": 3,
+          "titulo": "Corcel do Deserto",
+          "pagina_pdf": 216
+        },
+        {
+          "nivel": 3,
+          "titulo": "Dromedário",
+          "pagina_pdf": 217
+        },
+        {
+          "nivel": 3,
+          "titulo": "Elefante",
+          "pagina_pdf": 218
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gorlogg",
+          "pagina_pdf": 218
+        },
+        {
+          "nivel": 3,
+          "titulo": "Grandes Felinos",
+          "pagina_pdf": 219
+        },
+        {
+          "nivel": 4,
+          "titulo": "Leão",
+          "pagina_pdf": 219
+        },
+        {
+          "nivel": 4,
+          "titulo": "Pantera",
+          "pagina_pdf": 220
+        },
+        {
+          "nivel": 4,
+          "titulo": "Tigre",
+          "pagina_pdf": 220
+        },
+        {
+          "nivel": 3,
+          "titulo": "Rinoceronte",
+          "pagina_pdf": 221
+        },
+        {
+          "nivel": 3,
+          "titulo": "Tatu-Montanha",
+          "pagina_pdf": 222
+        },
+        {
+          "nivel": 3,
+          "titulo": "Trobo",
+          "pagina_pdf": 222
+        },
+        {
+          "nivel": 3,
+          "titulo": "Tumarkhân",
+          "pagina_pdf": 223
+        },
+        {
+          "nivel": 3,
+          "titulo": "Urso",
+          "pagina_pdf": 224
+        },
+        {
+          "nivel": 4,
+          "titulo": "Urso Panda",
+          "pagina_pdf": 225
+        },
+        {
+          "nivel": 4,
+          "titulo": "Urso Pardo",
+          "pagina_pdf": 225
+        },
+        {
+          "nivel": 4,
+          "titulo": "Urso das Cavernas",
+          "pagina_pdf": 226
+        },
+        {
+          "nivel": 3,
+          "titulo": "Warg",
+          "pagina_pdf": 226
+        },
+        {
+          "nivel": 3,
+          "titulo": "Unicórnio",
+          "pagina_pdf": 228
+        },
+        {
+          "nivel": 2,
+          "titulo": "Mortos-Vivos",
+          "pagina_pdf": 230
+        },
+        {
+          "nivel": 3,
+          "titulo": "Carniçal",
+          "pagina_pdf": 230
+        },
+        {
+          "nivel": 3,
+          "titulo": "Esqueleto",
+          "pagina_pdf": 231
+        },
+        {
+          "nivel": 3,
+          "titulo": "Fantasma",
+          "pagina_pdf": 233
+        },
+        {
+          "nivel": 3,
+          "titulo": "Garra-Zumbi",
+          "pagina_pdf": 235
+        },
+        {
+          "nivel": 3,
+          "titulo": "Lívido",
+          "pagina_pdf": 236
+        },
+        {
+          "nivel": 3,
+          "titulo": "Mortalha",
+          "pagina_pdf": 237
+        },
+        {
+          "nivel": 3,
+          "titulo": "Múmia",
+          "pagina_pdf": 238
+        },
+        {
+          "nivel": 3,
+          "titulo": "Senhor das Múmias",
+          "pagina_pdf": 238
+        },
+        {
+          "nivel": 3,
+          "titulo": "Necrodraco",
+          "pagina_pdf": 240
+        },
+        {
+          "nivel": 3,
+          "titulo": "Tarso, Dragão-Rei dos Mortos",
+          "pagina_pdf": 242
+        },
+        {
+          "nivel": 2,
+          "titulo": "Mundo Perdido",
+          "pagina_pdf": 244
+        },
+        {
+          "nivel": 3,
+          "titulo": "Árvore-Matilha",
+          "pagina_pdf": 244
+        },
+        {
+          "nivel": 3,
+          "titulo": "Burafonte",
+          "pagina_pdf": 244
+        },
+        {
+          "nivel": 3,
+          "titulo": "Deinonico",
+          "pagina_pdf": 246
+        },
+        {
+          "nivel": 3,
+          "titulo": "Espada-da-Floresta",
+          "pagina_pdf": 247
+        },
+        {
+          "nivel": 3,
+          "titulo": "Galhada",
+          "pagina_pdf": 248
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gali-Gali",
+          "pagina_pdf": 249
+        },
+        {
+          "nivel": 3,
+          "titulo": "Grande Battham",
+          "pagina_pdf": 249
+        },
+        {
+          "nivel": 3,
+          "titulo": "Raagoran",
+          "pagina_pdf": 250
+        },
+        {
+          "nivel": 3,
+          "titulo": "Tuntram",
+          "pagina_pdf": 251
+        },
+        {
+          "nivel": 3,
+          "titulo": "Rei Tirano",
+          "pagina_pdf": 252
+        },
+        {
+          "nivel": 2,
+          "titulo": "Piratas & Pistoleiros",
+          "pagina_pdf": 254
+        },
+        {
+          "nivel": 3,
+          "titulo": "Afogado",
+          "pagina_pdf": 254
+        },
+        {
+          "nivel": 3,
+          "titulo": "Armeiro de Tenebra",
+          "pagina_pdf": 255
+        },
+        {
+          "nivel": 3,
+          "titulo": "Demônio da Pólvora",
+          "pagina_pdf": 257
+        },
+        {
+          "nivel": 3,
+          "titulo": "Goblin de Sombreiro",
+          "pagina_pdf": 258
+        },
+        {
+          "nivel": 3,
+          "titulo": "Homem-Piranha",
+          "pagina_pdf": 258
+        },
+        {
+          "nivel": 3,
+          "titulo": "Pirata",
+          "pagina_pdf": 260
+        },
+        {
+          "nivel": 3,
+          "titulo": "Pistoleiro de Smokestone",
+          "pagina_pdf": 262
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sahuagin",
+          "pagina_pdf": 263
+        },
+        {
+          "nivel": 3,
+          "titulo": "Chapéu-Preto",
+          "pagina_pdf": 264
+        },
+        {
+          "nivel": 3,
+          "titulo": "Lobo do Mar",
+          "pagina_pdf": 265
+        },
+        {
+          "nivel": 2,
+          "titulo": "Povos-Trovão",
+          "pagina_pdf": 266
+        },
+        {
+          "nivel": 3,
+          "titulo": "Ceratops",
+          "pagina_pdf": 266
+        },
+        {
+          "nivel": 3,
+          "titulo": "Pteros",
+          "pagina_pdf": 267
+        },
+        {
+          "nivel": 3,
+          "titulo": "Velocis",
+          "pagina_pdf": 269
+        },
+        {
+          "nivel": 3,
+          "titulo": "Voracis",
+          "pagina_pdf": 271
+        },
+        {
+          "nivel": 3,
+          "titulo": "Totens do Trovão",
+          "pagina_pdf": 273
+        },
+        {
+          "nivel": 2,
+          "titulo": "Puristas",
+          "pagina_pdf": 276
+        },
+        {
+          "nivel": 3,
+          "titulo": "Arcano de Guerra",
+          "pagina_pdf": 276
+        },
+        {
+          "nivel": 3,
+          "titulo": "Caçador de Impuros",
+          "pagina_pdf": 277
+        },
+        {
+          "nivel": 3,
+          "titulo": "Carruagem de Comando",
+          "pagina_pdf": 278
+        },
+        {
+          "nivel": 3,
+          "titulo": "Dançarino de Guerra",
+          "pagina_pdf": 280
+        },
+        {
+          "nivel": 3,
+          "titulo": "Purificado",
+          "pagina_pdf": 281
+        },
+        {
+          "nivel": 3,
+          "titulo": "Soldado Blindado",
+          "pagina_pdf": 282
+        },
+        {
+          "nivel": 3,
+          "titulo": "O Exército Purista",
+          "pagina_pdf": 283
+        },
+        {
+          "nivel": 4,
+          "titulo": "Comandante",
+          "pagina_pdf": 283
+        },
+        {
+          "nivel": 3,
+          "titulo": "Soldado Superior",
+          "pagina_pdf": 284
+        },
+        {
+          "nivel": 2,
+          "titulo": "Reino dos Mortos",
+          "pagina_pdf": 286
+        },
+        {
+          "nivel": 3,
+          "titulo": "Alzeras",
+          "pagina_pdf": 286
+        },
+        {
+          "nivel": 3,
+          "titulo": "Cemitério Vivo",
+          "pagina_pdf": 287
+        },
+        {
+          "nivel": 3,
+          "titulo": "Chacal-Zumbi",
+          "pagina_pdf": 288
+        },
+        {
+          "nivel": 3,
+          "titulo": "Mercenário de Aslothia",
+          "pagina_pdf": 290
+        },
+        {
+          "nivel": 3,
+          "titulo": "Morgue’raz",
+          "pagina_pdf": 291
+        },
+        {
+          "nivel": 3,
+          "titulo": "Wisphago",
+          "pagina_pdf": 292
+        },
+        {
+          "nivel": 3,
+          "titulo": "Lich",
+          "pagina_pdf": 293
+        },
+        {
+          "nivel": 3,
+          "titulo": "Arquilich Ferren Asloth",
+          "pagina_pdf": 296
+        },
+        {
+          "nivel": 2,
+          "titulo": "Reinos de Moreania",
+          "pagina_pdf": 298
+        },
+        {
+          "nivel": 3,
+          "titulo": "Búfalo-de-Guerra",
+          "pagina_pdf": 298
+        },
+        {
+          "nivel": 3,
+          "titulo": "Hippossauro",
+          "pagina_pdf": 299
+        },
+        {
+          "nivel": 3,
+          "titulo": "Mantícora",
+          "pagina_pdf": 300
+        },
+        {
+          "nivel": 3,
+          "titulo": "Otyugh",
+          "pagina_pdf": 301
+        },
+        {
+          "nivel": 3,
+          "titulo": "Yidishan",
+          "pagina_pdf": 301
+        },
+        {
+          "nivel": 3,
+          "titulo": "Moreau",
+          "pagina_pdf": 303
+        },
+        {
+          "nivel": 4,
+          "titulo": "Habilidades de Raça",
+          "pagina_pdf": 305
+        },
+        {
+          "nivel": 2,
+          "titulo": "Sanguinárias",
+          "pagina_pdf": 308
+        },
+        {
+          "nivel": 3,
+          "titulo": "Cerianthar",
+          "pagina_pdf": 308
+        },
+        {
+          "nivel": 3,
+          "titulo": "Grande Tachygloss",
+          "pagina_pdf": 309
+        },
+        {
+          "nivel": 3,
+          "titulo": "Oxxdon",
+          "pagina_pdf": 310
+        },
+        {
+          "nivel": 3,
+          "titulo": "Razza’Kham",
+          "pagina_pdf": 311
+        },
+        {
+          "nivel": 3,
+          "titulo": "Serpe",
+          "pagina_pdf": 312
+        },
+        {
+          "nivel": 3,
+          "titulo": "Uraghian",
+          "pagina_pdf": 313
+        },
+        {
+          "nivel": 3,
+          "titulo": "Kaiju",
+          "pagina_pdf": 314
+        },
+        {
+          "nivel": 2,
+          "titulo": "Sob as Ondas",
+          "pagina_pdf": 316
+        },
+        {
+          "nivel": 3,
+          "titulo": "Canceronte",
+          "pagina_pdf": 316
+        },
+        {
+          "nivel": 3,
+          "titulo": "Elfo-do-Mar",
+          "pagina_pdf": 317
+        },
+        {
+          "nivel": 3,
+          "titulo": "Enguia Rainha",
+          "pagina_pdf": 319
+        },
+        {
+          "nivel": 3,
+          "titulo": "Irukanjin",
+          "pagina_pdf": 320
+        },
+        {
+          "nivel": 3,
+          "titulo": "Nereida",
+          "pagina_pdf": 322
+        },
+        {
+          "nivel": 3,
+          "titulo": "Peixe-Recife",
+          "pagina_pdf": 323
+        },
+        {
+          "nivel": 3,
+          "titulo": "Platan",
+          "pagina_pdf": 324
+        },
+        {
+          "nivel": 3,
+          "titulo": "Selako",
+          "pagina_pdf": 324
+        },
+        {
+          "nivel": 3,
+          "titulo": "Kraken",
+          "pagina_pdf": 326
+        },
+        {
+          "nivel": 3,
+          "titulo": "Pliorex",
+          "pagina_pdf": 327
+        },
+        {
+          "nivel": 2,
+          "titulo": "Sszzaazitas",
+          "pagina_pdf": 328
+        },
+        {
+          "nivel": 3,
+          "titulo": "Adorador de Sszzaas",
+          "pagina_pdf": 328
+        },
+        {
+          "nivel": 3,
+          "titulo": "Elemental do Veneno",
+          "pagina_pdf": 330
+        },
+        {
+          "nivel": 3,
+          "titulo": "Górgona",
+          "pagina_pdf": 331
+        },
+        {
+          "nivel": 3,
+          "titulo": "Nagah Arcanista",
+          "pagina_pdf": 332
+        },
+        {
+          "nivel": 3,
+          "titulo": "Nagah Dormente",
+          "pagina_pdf": 333
+        },
+        {
+          "nivel": 3,
+          "titulo": "Nagah Defensor",
+          "pagina_pdf": 334
+        },
+        {
+          "nivel": 3,
+          "titulo": "Nagah Retalhador",
+          "pagina_pdf": 334
+        },
+        {
+          "nivel": 3,
+          "titulo": "Nagah Sacerdotisa",
+          "pagina_pdf": 336
+        },
+        {
+          "nivel": 3,
+          "titulo": "Rival Espelho",
+          "pagina_pdf": 336
+        },
+        {
+          "nivel": 3,
+          "titulo": "Zumbi Peçonha",
+          "pagina_pdf": 337
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sszzaazita Celebrante & Nastarrath",
+          "pagina_pdf": 338
+        },
+        {
+          "nivel": 2,
+          "titulo": "Trolls Nobres",
+          "pagina_pdf": 340
+        },
+        {
+          "nivel": 3,
+          "titulo": "Arcanista Finntroll",
+          "pagina_pdf": 340
+        },
+        {
+          "nivel": 3,
+          "titulo": "Defeituoso",
+          "pagina_pdf": 341
+        },
+        {
+          "nivel": 3,
+          "titulo": "Mycotann",
+          "pagina_pdf": 342
+        },
+        {
+          "nivel": 3,
+          "titulo": "Opressor Finntroll",
+          "pagina_pdf": 343
+        },
+        {
+          "nivel": 3,
+          "titulo": "Perdigueiro Troll",
+          "pagina_pdf": 345
+        },
+        {
+          "nivel": 3,
+          "titulo": "Protetor-Refém",
+          "pagina_pdf": 346
+        },
+        {
+          "nivel": 3,
+          "titulo": "Cavaleiro Finntroll",
+          "pagina_pdf": 346
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sacerdote Finntroll",
+          "pagina_pdf": 348
+        },
+        {
+          "nivel": 2,
+          "titulo": "Uivantes",
+          "pagina_pdf": 350
+        },
+        {
+          "nivel": 3,
+          "titulo": "Carcaju",
+          "pagina_pdf": 350
+        },
+        {
+          "nivel": 3,
+          "titulo": "Golem de Nor",
+          "pagina_pdf": 350
+        },
+        {
+          "nivel": 3,
+          "titulo": "Mamute",
+          "pagina_pdf": 352
+        },
+        {
+          "nivel": 3,
+          "titulo": "Minotauro da Manada",
+          "pagina_pdf": 353
+        },
+        {
+          "nivel": 3,
+          "titulo": "Ogro Furioso",
+          "pagina_pdf": 354
+        },
+        {
+          "nivel": 3,
+          "titulo": "Soterrado",
+          "pagina_pdf": 355
+        },
+        {
+          "nivel": 3,
+          "titulo": "Stagh",
+          "pagina_pdf": 356
+        },
+        {
+          "nivel": 3,
+          "titulo": "Urso das Neves",
+          "pagina_pdf": 356
+        },
+        {
+          "nivel": 3,
+          "titulo": "Verme do Gelo",
+          "pagina_pdf": 358
+        },
+        {
+          "nivel": 2,
+          "titulo": "Novos Perigos",
+          "pagina_pdf": 360
+        },
+        {
+          "nivel": 3,
+          "titulo": "Ar Saturado",
+          "pagina_pdf": 360
+        },
+        {
+          "nivel": 3,
+          "titulo": "Área Desencantada",
+          "pagina_pdf": 360
+        },
+        {
+          "nivel": 3,
+          "titulo": "Areia Movediça",
+          "pagina_pdf": 360
+        },
+        {
+          "nivel": 3,
+          "titulo": "Armadilhas",
+          "pagina_pdf": 360
+        },
+        {
+          "nivel": 3,
+          "titulo": "Dejetos Alquímicos",
+          "pagina_pdf": 361
+        },
+        {
+          "nivel": 3,
+          "titulo": "Doenças",
+          "pagina_pdf": 361
+        },
+        {
+          "nivel": 3,
+          "titulo": "Eletricidade",
+          "pagina_pdf": 362
+        },
+        {
+          "nivel": 3,
+          "titulo": "Fenômenos Rubros",
+          "pagina_pdf": 362
+        },
+        {
+          "nivel": 3,
+          "titulo": "Lodo Negro",
+          "pagina_pdf": 363
+        },
+        {
+          "nivel": 3,
+          "titulo": "Maldições",
+          "pagina_pdf": 363
+        },
+        {
+          "nivel": 3,
+          "titulo": "Rio Congelado",
+          "pagina_pdf": 364
+        },
+        {
+          "nivel": 3,
+          "titulo": "Perigos Complexos",
+          "pagina_pdf": 364
+        },
+        {
+          "nivel": 2,
+          "titulo": "Chefe Final",
+          "pagina_pdf": 370
+        },
+        {
+          "nivel": 3,
+          "titulo": "Criando um Chefe Final",
+          "pagina_pdf": 370
+        },
+        {
+          "nivel": 3,
+          "titulo": "Rei da Arena",
+          "pagina_pdf": 370
+        },
+        {
+          "nivel": 4,
+          "titulo": "Arenas",
+          "pagina_pdf": 371
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 2: Regras Avançadas de Ameaças",
+          "pagina_pdf": 374
+        },
+        {
+          "nivel": 2,
+          "titulo": "Regras Adicionais",
+          "pagina_pdf": 376
+        },
+        {
+          "nivel": 3,
+          "titulo": "Criaturas e Ataques",
+          "pagina_pdf": 376
+        },
+        {
+          "nivel": 3,
+          "titulo": "CD de Habilidades",
+          "pagina_pdf": 377
+        },
+        {
+          "nivel": 3,
+          "titulo": "Ameaças e Morte",
+          "pagina_pdf": 377
+        },
+        {
+          "nivel": 3,
+          "titulo": "Condições de Itens",
+          "pagina_pdf": 377
+        },
+        {
+          "nivel": 3,
+          "titulo": "Parceiros de Ameaças",
+          "pagina_pdf": 377
+        },
+        {
+          "nivel": 3,
+          "titulo": "Recompensas por Vários Inimigos",
+          "pagina_pdf": 378
+        },
+        {
+          "nivel": 3,
+          "titulo": "Criaturas S e S+",
+          "pagina_pdf": 378
+        },
+        {
+          "nivel": 3,
+          "titulo": "Magias sem Custo",
+          "pagina_pdf": 378
+        },
+        {
+          "nivel": 3,
+          "titulo": "Magias Simuladas",
+          "pagina_pdf": 378
+        },
+        {
+          "nivel": 2,
+          "titulo": "Manual de Criação de Ameaças",
+          "pagina_pdf": 379
+        },
+        {
+          "nivel": 3,
+          "titulo": "Como Modificar Criaturas",
+          "pagina_pdf": 389
+        },
+        {
+          "nivel": 3,
+          "titulo": "Como Criar Bandos",
+          "pagina_pdf": 390
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 3: Bazar Monstruoso",
+          "pagina_pdf": 392
+        },
+        {
+          "nivel": 2,
+          "titulo": "Armas",
+          "pagina_pdf": 394
+        },
+        {
+          "nivel": 2,
+          "titulo": "Armaduras e Escudos",
+          "pagina_pdf": 397
+        },
+        {
+          "nivel": 2,
+          "titulo": "Itens Gerais",
+          "pagina_pdf": 398
+        },
+        {
+          "nivel": 2,
+          "titulo": "Itens Superiores",
+          "pagina_pdf": 401
+        },
+        {
+          "nivel": 3,
+          "titulo": "Novas Melhorias",
+          "pagina_pdf": 401
+        },
+        {
+          "nivel": 3,
+          "titulo": "Materiais Especiais",
+          "pagina_pdf": 401
+        },
+        {
+          "nivel": 2,
+          "titulo": "Recursos Naturais",
+          "pagina_pdf": 403
+        },
+        {
+          "nivel": 3,
+          "titulo": "Tipos de Recursos",
+          "pagina_pdf": 403
+        },
+        {
+          "nivel": 2,
+          "titulo": "Novos Itens Mágicos",
+          "pagina_pdf": 404
+        },
+        {
+          "nivel": 3,
+          "titulo": "Chifre de Unicórnio",
+          "pagina_pdf": 404
+        },
+        {
+          "nivel": 3,
+          "titulo": "Fragmento de Filactério",
+          "pagina_pdf": 404
+        },
+        {
+          "nivel": 3,
+          "titulo": "Grilhão de Descrença",
+          "pagina_pdf": 404
+        },
+        {
+          "nivel": 3,
+          "titulo": "Pilão Conspurcado",
+          "pagina_pdf": 405
+        },
+        {
+          "nivel": 3,
+          "titulo": "Pistola Demoníaca",
+          "pagina_pdf": 405
+        },
+        {
+          "nivel": 3,
+          "titulo": "Uyzrrak da'Ukthra",
+          "pagina_pdf": 405
+        },
+        {
+          "nivel": 2,
+          "titulo": "Novos Artefatos",
+          "pagina_pdf": 405
+        },
+        {
+          "nivel": 3,
+          "titulo": "Amuleto do Abutre",
+          "pagina_pdf": 405
+        },
+        {
+          "nivel": 3,
+          "titulo": "Rompedor da Realidade",
+          "pagina_pdf": 405
+        },
+        {
+          "nivel": 2,
+          "titulo": "Novas Magias",
+          "pagina_pdf": 406
+        },
+        {
+          "nivel": 3,
+          "titulo": "Açoite Flamejante",
+          "pagina_pdf": 406
+        },
+        {
+          "nivel": 3,
+          "titulo": "Dardo Gélido",
+          "pagina_pdf": 406
+        },
+        {
+          "nivel": 3,
+          "titulo": "Invocar Fagulha Elemental",
+          "pagina_pdf": 406
+        },
+        {
+          "nivel": 3,
+          "titulo": "Jato Corrosivo",
+          "pagina_pdf": 406
+        },
+        {
+          "nivel": 3,
+          "titulo": "Katana Celestial",
+          "pagina_pdf": 406
+        },
+        {
+          "nivel": 3,
+          "titulo": "Momento de Tormenta",
+          "pagina_pdf": 406
+        },
+        {
+          "nivel": 3,
+          "titulo": "Transformação em Dragão",
+          "pagina_pdf": 407
+        },
+        {
+          "nivel": 1,
+          "titulo": "Lista de Apoiadores",
+          "pagina_pdf": 408
+        },
+        {
+          "nivel": 1,
+          "titulo": "Apêndice A: Raças e Parceiros",
+          "pagina_pdf": 418
+        },
+        {
+          "nivel": 1,
+          "titulo": "Apêndice B: Criaturas por Ordem Alfabética",
+          "pagina_pdf": 420
+        },
+        {
+          "nivel": 1,
+          "titulo": "Apêndice C: Criaturas por ND",
+          "pagina_pdf": 422
+        },
+        {
+          "nivel": 1,
+          "titulo": "Apêndice D: Encontros Aleatórios",
+          "pagina_pdf": 424
+        },
+        {
+          "nivel": 2,
+          "titulo": "Terreno: Aquático",
+          "pagina_pdf": 425
+        },
+        {
+          "nivel": 2,
+          "titulo": "Terreno: Ártico",
+          "pagina_pdf": 425
+        },
+        {
+          "nivel": 2,
+          "titulo": "Terreno: Área de Tormenta",
+          "pagina_pdf": 426
+        },
+        {
+          "nivel": 2,
+          "titulo": "Terreno: Colina",
+          "pagina_pdf": 426
+        },
+        {
+          "nivel": 2,
+          "titulo": "Terreno: Deserto",
+          "pagina_pdf": 427
+        },
+        {
+          "nivel": 2,
+          "titulo": "Terreno: Floresta",
+          "pagina_pdf": 427
+        },
+        {
+          "nivel": 2,
+          "titulo": "Terreno: Montanha",
+          "pagina_pdf": 428
+        },
+        {
+          "nivel": 2,
+          "titulo": "Terreno: Pântano",
+          "pagina_pdf": 428
+        },
+        {
+          "nivel": 2,
+          "titulo": "Terreno: Planície",
+          "pagina_pdf": 429
+        },
+        {
+          "nivel": 2,
+          "titulo": "Terreno: Subterrâneo",
+          "pagina_pdf": 429
+        },
+        {
+          "nivel": 2,
+          "titulo": "Terreno: Urbano",
+          "pagina_pdf": 430
+        },
+        {
+          "nivel": 2,
+          "titulo": "Aslothia",
+          "pagina_pdf": 430
+        },
+        {
+          "nivel": 2,
+          "titulo": "Estradas do Reinado",
+          "pagina_pdf": 431
+        },
+        {
+          "nivel": 2,
+          "titulo": "Galrasia",
+          "pagina_pdf": 431
+        },
+        {
+          "nivel": 2,
+          "titulo": "Império de Tauron",
+          "pagina_pdf": 432
+        },
+        {
+          "nivel": 2,
+          "titulo": "Sanguinárias",
+          "pagina_pdf": 432
+        },
+        {
+          "nivel": 2,
+          "titulo": "Supremacia Purista",
+          "pagina_pdf": 433
+        },
+        {
+          "nivel": 2,
+          "titulo": "Ruínas de Tyrondir/Lamnor",
+          "pagina_pdf": 433
+        },
+        {
+          "nivel": 2,
+          "titulo": "Encontros por Região",
+          "pagina_pdf": 434
+        },
+        {
+          "nivel": 1,
+          "titulo": "4ª Capa",
+          "pagina_pdf": 436
+        }
+      ],
+      "tabelas": [
+        {
+          "pagina_pdf": 15,
+          "titulo": "Tabela 1-1: Tamanho de Criaturas"
+        },
+        {
+          "pagina_pdf": 77,
+          "titulo": "Tabela 1-2: Energia Dracônica"
+        },
+        {
+          "pagina_pdf": 376,
+          "titulo": "Tabela 2-1: Armas Naturais"
+        },
+        {
+          "pagina_pdf": 381,
+          "titulo": "Tabela 2-2: Deslocamentos de Criaturas"
+        },
+        {
+          "pagina_pdf": 384,
+          "titulo": "Tabela 2-3 A: Parâmetros de Criaturas"
+        },
+        {
+          "pagina_pdf": 385,
+          "titulo": "Tabela 2-3 B: Parâmetros de Criaturas"
+        },
+        {
+          "pagina_pdf": 386,
+          "titulo": "Tabela 2-3 C: Parâmetros de Criaturas"
+        },
+        {
+          "pagina_pdf": 387,
+          "titulo": "Tabela 2-4: Categorias"
+        },
+        {
+          "pagina_pdf": 388,
+          "titulo": "Tabela 2-3. Por sua composição química e mágica,"
+        },
+        {
+          "pagina_pdf": 396,
+          "titulo": "Tabela 3-1: Novas Armas"
+        },
+        {
+          "pagina_pdf": 397,
+          "titulo": "Tabela 3-2: Novas Armaduras e Escudos"
+        },
+        {
+          "pagina_pdf": 400,
+          "titulo": "Tabela 3-3: Novos Itens Gerais"
+        },
+        {
+          "pagina_pdf": 402,
+          "titulo": "Tabela 3-4: Novos Materiais Especiais"
+        },
+        {
+          "pagina_pdf": 403,
+          "titulo": "Tabela 3-5: Recursos Naturais"
+        },
+        {
+          "pagina_pdf": 404,
+          "titulo": "Tabela 3-6: Tipos de"
+        },
+        {
+          "pagina_pdf": 418,
+          "titulo": "Tabela A-1:"
+        },
+        {
+          "pagina_pdf": 419,
+          "titulo": "Tabela A-2: Parceiros"
+        }
+      ]
+    },
+    {
+      "arquivo": "Atlas-de-Arton-v1.0-17-11-2023.pdf",
+      "caminho_relativo": "Data_Extract/data/Atlas-de-Arton-v1.0-17-11-2023.pdf",
+      "total_paginas": 484,
+      "total_toc": 70,
+      "total_tabelas": 0,
+      "toc": [
+        {
+          "nivel": 1,
+          "titulo": "Capa",
+          "pagina_pdf": 1
+        },
+        {
+          "nivel": 1,
+          "titulo": "Folha de Rosto",
+          "pagina_pdf": 4
+        },
+        {
+          "nivel": 1,
+          "titulo": "Créditos",
+          "pagina_pdf": 8
+        },
+        {
+          "nivel": 1,
+          "titulo": "Sumário",
+          "pagina_pdf": 9
+        },
+        {
+          "nivel": 1,
+          "titulo": "Prefácio: A Primeira Lição",
+          "pagina_pdf": 10
+        },
+        {
+          "nivel": 1,
+          "titulo": "Introdução: Boas-vindas a Arton",
+          "pagina_pdf": 12
+        },
+        {
+          "nivel": 2,
+          "titulo": "Uma Breve História de Arton",
+          "pagina_pdf": 14
+        },
+        {
+          "nivel": 3,
+          "titulo": "O Início de Tudo",
+          "pagina_pdf": 14
+        },
+        {
+          "nivel": 3,
+          "titulo": "História Antiga",
+          "pagina_pdf": 22
+        },
+        {
+          "nivel": 3,
+          "titulo": "História Recente",
+          "pagina_pdf": 27
+        },
+        {
+          "nivel": 2,
+          "titulo": "Tempo & Calendário",
+          "pagina_pdf": 32
+        },
+        {
+          "nivel": 2,
+          "titulo": "Linha do Tempo",
+          "pagina_pdf": 36
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 1: O Reinado",
+          "pagina_pdf": 46
+        },
+        {
+          "nivel": 2,
+          "titulo": "O Que É o Reinado?",
+          "pagina_pdf": 48
+        },
+        {
+          "nivel": 2,
+          "titulo": "Deheon",
+          "pagina_pdf": 54
+        },
+        {
+          "nivel": 2,
+          "titulo": "Valkaria",
+          "pagina_pdf": 70
+        },
+        {
+          "nivel": 2,
+          "titulo": "Bielefeld",
+          "pagina_pdf": 80
+        },
+        {
+          "nivel": 2,
+          "titulo": "Namalkah",
+          "pagina_pdf": 96
+        },
+        {
+          "nivel": 2,
+          "titulo": "Wynlla",
+          "pagina_pdf": 108
+        },
+        {
+          "nivel": 2,
+          "titulo": "Ahlen",
+          "pagina_pdf": 120
+        },
+        {
+          "nivel": 2,
+          "titulo": "Zakharov",
+          "pagina_pdf": 136
+        },
+        {
+          "nivel": 2,
+          "titulo": "Pondsmânia",
+          "pagina_pdf": 148
+        },
+        {
+          "nivel": 2,
+          "titulo": "Academia Arcana",
+          "pagina_pdf": 162
+        },
+        {
+          "nivel": 2,
+          "titulo": "Vectora",
+          "pagina_pdf": 167
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 2: Além do Reinado",
+          "pagina_pdf": 172
+        },
+        {
+          "nivel": 2,
+          "titulo": "Supremacia Purista",
+          "pagina_pdf": 176
+        },
+        {
+          "nivel": 2,
+          "titulo": "Conflagração do Aço",
+          "pagina_pdf": 188
+        },
+        {
+          "nivel": 2,
+          "titulo": "Aslothia",
+          "pagina_pdf": 194
+        },
+        {
+          "nivel": 2,
+          "titulo": "Repúblicas Livres de Sambúrdia",
+          "pagina_pdf": 208
+        },
+        {
+          "nivel": 2,
+          "titulo": "Salistick",
+          "pagina_pdf": 220
+        },
+        {
+          "nivel": 2,
+          "titulo": "Svalas",
+          "pagina_pdf": 232
+        },
+        {
+          "nivel": 2,
+          "titulo": "Feudos de Trebuck",
+          "pagina_pdf": 237
+        },
+        {
+          "nivel": 2,
+          "titulo": "Triunphus",
+          "pagina_pdf": 248
+        },
+        {
+          "nivel": 2,
+          "titulo": "Sckharshantallas",
+          "pagina_pdf": 253
+        },
+        {
+          "nivel": 2,
+          "titulo": "Montanhas Sanguinárias",
+          "pagina_pdf": 264
+        },
+        {
+          "nivel": 2,
+          "titulo": "Montanhas Uivantes",
+          "pagina_pdf": 269
+        },
+        {
+          "nivel": 2,
+          "titulo": "Ermos Púrpuras",
+          "pagina_pdf": 274
+        },
+        {
+          "nivel": 2,
+          "titulo": "Floresta de Tollon",
+          "pagina_pdf": 279
+        },
+        {
+          "nivel": 2,
+          "titulo": "Império de Tauron",
+          "pagina_pdf": 284
+        },
+        {
+          "nivel": 2,
+          "titulo": "Nova Malpetrim",
+          "pagina_pdf": 302
+        },
+        {
+          "nivel": 2,
+          "titulo": "Smokestone",
+          "pagina_pdf": 308
+        },
+        {
+          "nivel": 2,
+          "titulo": "Ruínas de Tyrondir",
+          "pagina_pdf": 314
+        },
+        {
+          "nivel": 2,
+          "titulo": "Catacumbas de Leverick",
+          "pagina_pdf": 319
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 3: Além de Arton",
+          "pagina_pdf": 324
+        },
+        {
+          "nivel": 2,
+          "titulo": "Lamnor",
+          "pagina_pdf": 328
+        },
+        {
+          "nivel": 2,
+          "titulo": "Khalifor",
+          "pagina_pdf": 340
+        },
+        {
+          "nivel": 2,
+          "titulo": "Khubar",
+          "pagina_pdf": 344
+        },
+        {
+          "nivel": 2,
+          "titulo": "Galrasia",
+          "pagina_pdf": 352
+        },
+        {
+          "nivel": 2,
+          "titulo": "Os Três Mares",
+          "pagina_pdf": 357
+        },
+        {
+          "nivel": 2,
+          "titulo": "Ubani",
+          "pagina_pdf": 364
+        },
+        {
+          "nivel": 2,
+          "titulo": "Halak-Tûr",
+          "pagina_pdf": 374
+        },
+        {
+          "nivel": 2,
+          "titulo": "Tamu-ra",
+          "pagina_pdf": 386
+        },
+        {
+          "nivel": 2,
+          "titulo": "Moreania",
+          "pagina_pdf": 396
+        },
+        {
+          "nivel": 2,
+          "titulo": "Doherimm",
+          "pagina_pdf": 408
+        },
+        {
+          "nivel": 2,
+          "titulo": "Éter Divino",
+          "pagina_pdf": 420
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 4: Organizações",
+          "pagina_pdf": 424
+        },
+        {
+          "nivel": 2,
+          "titulo": "Exércitos & Mercenários",
+          "pagina_pdf": 426
+        },
+        {
+          "nivel": 2,
+          "titulo": "Igrejas & Ordens",
+          "pagina_pdf": 433
+        },
+        {
+          "nivel": 2,
+          "titulo": "Guildas & Irmandades",
+          "pagina_pdf": 441
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 5: Vida em Arton",
+          "pagina_pdf": 448
+        },
+        {
+          "nivel": 2,
+          "titulo": "A Sociedade Artoniana",
+          "pagina_pdf": 450
+        },
+        {
+          "nivel": 2,
+          "titulo": "Viagens & Estradas",
+          "pagina_pdf": 452
+        },
+        {
+          "nivel": 2,
+          "titulo": "Dinheiro & Comércio",
+          "pagina_pdf": 453
+        },
+        {
+          "nivel": 2,
+          "titulo": "Um Dia Típico de um Camponês no Reinado",
+          "pagina_pdf": 456
+        },
+        {
+          "nivel": 2,
+          "titulo": "Arte & Cultura",
+          "pagina_pdf": 458
+        },
+        {
+          "nivel": 2,
+          "titulo": "Lei & Ordem",
+          "pagina_pdf": 467
+        },
+        {
+          "nivel": 2,
+          "titulo": "Vida de Aventureiro",
+          "pagina_pdf": 470
+        },
+        {
+          "nivel": 1,
+          "titulo": "Apêndice: Origens Regionais",
+          "pagina_pdf": 472
+        },
+        {
+          "nivel": 2,
+          "titulo": "Tabela: Origens Regionais",
+          "pagina_pdf": 475
+        },
+        {
+          "nivel": 1,
+          "titulo": "4ª Capa",
+          "pagina_pdf": 484
+        }
+      ],
+      "tabelas": []
+    },
+    {
+      "arquivo": "DB-233-20261124-U4B1N444-1-001.pdf",
+      "caminho_relativo": "Data_Extract/data/DB-233-20261124-U4B1N444-1-001.pdf",
+      "total_paginas": 97,
+      "total_toc": 15,
+      "total_tabelas": 0,
+      "toc": [
+        {
+          "nivel": 1,
+          "titulo": "Capa",
+          "pagina_pdf": 1
+        },
+        {
+          "nivel": 1,
+          "titulo": "Editorial",
+          "pagina_pdf": 2
+        },
+        {
+          "nivel": 1,
+          "titulo": "Sumário",
+          "pagina_pdf": 3
+        },
+        {
+          "nivel": 1,
+          "titulo": "Dicas de Mestre",
+          "pagina_pdf": 4
+        },
+        {
+          "nivel": 1,
+          "titulo": "Tormenta20",
+          "pagina_pdf": 10
+        },
+        {
+          "nivel": 2,
+          "titulo": "Ancestral Ubani",
+          "pagina_pdf": 10
+        },
+        {
+          "nivel": 2,
+          "titulo": "Supremo Tribunal Regreiro",
+          "pagina_pdf": 44
+        },
+        {
+          "nivel": 2,
+          "titulo": "Breves Jornadas",
+          "pagina_pdf": 50
+        },
+        {
+          "nivel": 2,
+          "titulo": "Gazeta do Reinado",
+          "pagina_pdf": 60
+        },
+        {
+          "nivel": 1,
+          "titulo": "3DeT Victory",
+          "pagina_pdf": 62
+        },
+        {
+          "nivel": 1,
+          "titulo": "Daggerheart Compatible",
+          "pagina_pdf": 76
+        },
+        {
+          "nivel": 1,
+          "titulo": "Fabula Ultima MOD",
+          "pagina_pdf": 86
+        },
+        {
+          "nivel": 1,
+          "titulo": "Mural dos Conselheiros",
+          "pagina_pdf": 96
+        },
+        {
+          "nivel": 1,
+          "titulo": "DB 233-p32.pdf",
+          "pagina_pdf": 1
+        },
+        {
+          "nivel": 1,
+          "titulo": "DB 233_p24-25.pdf",
+          "pagina_pdf": 1
+        }
+      ],
+      "tabelas": []
+    },
+    {
+      "arquivo": "jamboeditora-t20-guia-de-npcs-1.1.pdf",
+      "caminho_relativo": "Data_Extract/data/jamboeditora-t20-guia-de-npcs-1.1.pdf",
+      "total_paginas": 25,
+      "total_toc": 25,
+      "total_tabelas": 0,
+      "toc": [
+        {
+          "nivel": 1,
+          "titulo": "Mais de 40 fichas prontas para o maior RPG do Brasil",
+          "pagina_pdf": 1
+        },
+        {
+          "nivel": 1,
+          "titulo": "Introdução",
+          "pagina_pdf": 2
+        },
+        {
+          "nivel": 1,
+          "titulo": "Guia de NPCs",
+          "pagina_pdf": 3
+        },
+        {
+          "nivel": 1,
+          "titulo": "Guia de NPCs",
+          "pagina_pdf": 4
+        },
+        {
+          "nivel": 1,
+          "titulo": "Guia de NPCs",
+          "pagina_pdf": 5
+        },
+        {
+          "nivel": 1,
+          "titulo": "Guia de NPCs",
+          "pagina_pdf": 6
+        },
+        {
+          "nivel": 1,
+          "titulo": "Guia de NPCs",
+          "pagina_pdf": 7
+        },
+        {
+          "nivel": 1,
+          "titulo": "Guia de NPCs",
+          "pagina_pdf": 8
+        },
+        {
+          "nivel": 1,
+          "titulo": "Guia de NPCs",
+          "pagina_pdf": 9
+        },
+        {
+          "nivel": 1,
+          "titulo": "Guia de NPCs",
+          "pagina_pdf": 10
+        },
+        {
+          "nivel": 1,
+          "titulo": "Guia de NPCs",
+          "pagina_pdf": 11
+        },
+        {
+          "nivel": 1,
+          "titulo": "Guia de NPCs",
+          "pagina_pdf": 12
+        },
+        {
+          "nivel": 1,
+          "titulo": "Guia de NPCs",
+          "pagina_pdf": 13
+        },
+        {
+          "nivel": 1,
+          "titulo": "Guia de NPCs",
+          "pagina_pdf": 14
+        },
+        {
+          "nivel": 1,
+          "titulo": "Guia de NPCs",
+          "pagina_pdf": 15
+        },
+        {
+          "nivel": 1,
+          "titulo": "Guia de NPCs",
+          "pagina_pdf": 16
+        },
+        {
+          "nivel": 1,
+          "titulo": "Guia de NPCs",
+          "pagina_pdf": 17
+        },
+        {
+          "nivel": 1,
+          "titulo": "Guia de NPCs",
+          "pagina_pdf": 18
+        },
+        {
+          "nivel": 1,
+          "titulo": "Guia de NPCs",
+          "pagina_pdf": 19
+        },
+        {
+          "nivel": 1,
+          "titulo": "Guia de NPCs",
+          "pagina_pdf": 20
+        },
+        {
+          "nivel": 1,
+          "titulo": "Guia de NPCs",
+          "pagina_pdf": 21
+        },
+        {
+          "nivel": 1,
+          "titulo": "Guia de NPCs",
+          "pagina_pdf": 22
+        },
+        {
+          "nivel": 1,
+          "titulo": "Guia de NPCs",
+          "pagina_pdf": 23
+        },
+        {
+          "nivel": 1,
+          "titulo": "Guia de NPCs",
+          "pagina_pdf": 24
+        },
+        {
+          "nivel": 1,
+          "titulo": "Open Game License",
+          "pagina_pdf": 25
+        }
+      ],
+      "tabelas": []
+    },
+    {
+      "arquivo": "T20-Basico29092026-v1.3.pdf",
+      "caminho_relativo": "Data_Extract/data/T20-Basico29092026-v1.3.pdf",
+      "total_paginas": 407,
+      "total_toc": 278,
+      "total_tabelas": 67,
+      "toc": [
+        {
+          "nivel": 1,
+          "titulo": "Sobrecapa",
+          "pagina_pdf": 1
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capa",
+          "pagina_pdf": 3
+        },
+        {
+          "nivel": 1,
+          "titulo": "Mapa de Arton",
+          "pagina_pdf": 4
+        },
+        {
+          "nivel": 1,
+          "titulo": "Sobre os Autores",
+          "pagina_pdf": 6
+        },
+        {
+          "nivel": 1,
+          "titulo": "Folha de rosto",
+          "pagina_pdf": 7
+        },
+        {
+          "nivel": 1,
+          "titulo": "Créditos",
+          "pagina_pdf": 8
+        },
+        {
+          "nivel": 1,
+          "titulo": "Sumário",
+          "pagina_pdf": 9
+        },
+        {
+          "nivel": 1,
+          "titulo": "Prefácio",
+          "pagina_pdf": 10
+        },
+        {
+          "nivel": 1,
+          "titulo": "Introdução",
+          "pagina_pdf": 12
+        },
+        {
+          "nivel": 2,
+          "titulo": "O que é Tormenta20?",
+          "pagina_pdf": 14
+        },
+        {
+          "nivel": 3,
+          "titulo": "Mecânica básica",
+          "pagina_pdf": 15
+        },
+        {
+          "nivel": 3,
+          "titulo": "Começando",
+          "pagina_pdf": 15
+        },
+        {
+          "nivel": 2,
+          "titulo": "Termos Importantes",
+          "pagina_pdf": 17
+        },
+        {
+          "nivel": 2,
+          "titulo": "20 Coisas a Saber",
+          "pagina_pdf": 18
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 1: Construção de Personagem",
+          "pagina_pdf": 20
+        },
+        {
+          "nivel": 2,
+          "titulo": "Conceito de Personagem",
+          "pagina_pdf": 22
+        },
+        {
+          "nivel": 2,
+          "titulo": "Atributos Básicos",
+          "pagina_pdf": 23
+        },
+        {
+          "nivel": 2,
+          "titulo": "Raças",
+          "pagina_pdf": 24
+        },
+        {
+          "nivel": 3,
+          "titulo": "Humano",
+          "pagina_pdf": 25
+        },
+        {
+          "nivel": 3,
+          "titulo": "Anão",
+          "pagina_pdf": 26
+        },
+        {
+          "nivel": 3,
+          "titulo": "Dahllan",
+          "pagina_pdf": 27
+        },
+        {
+          "nivel": 3,
+          "titulo": "Elfo",
+          "pagina_pdf": 28
+        },
+        {
+          "nivel": 3,
+          "titulo": "Goblin",
+          "pagina_pdf": 29
+        },
+        {
+          "nivel": 3,
+          "titulo": "Lefou",
+          "pagina_pdf": 30
+        },
+        {
+          "nivel": 3,
+          "titulo": "Minotauro",
+          "pagina_pdf": 31
+        },
+        {
+          "nivel": 3,
+          "titulo": "Qareen",
+          "pagina_pdf": 32
+        },
+        {
+          "nivel": 3,
+          "titulo": "Suraggel",
+          "pagina_pdf": 36
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sílfide",
+          "pagina_pdf": 36
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sereia/tritão",
+          "pagina_pdf": 35
+        },
+        {
+          "nivel": 3,
+          "titulo": "Osteon",
+          "pagina_pdf": 35
+        },
+        {
+          "nivel": 3,
+          "titulo": "Medusa",
+          "pagina_pdf": 34
+        },
+        {
+          "nivel": 3,
+          "titulo": "Kliren",
+          "pagina_pdf": 34
+        },
+        {
+          "nivel": 3,
+          "titulo": "Hynne",
+          "pagina_pdf": 33
+        },
+        {
+          "nivel": 3,
+          "titulo": "Golem",
+          "pagina_pdf": 33
+        },
+        {
+          "nivel": 3,
+          "titulo": "Trog",
+          "pagina_pdf": 37
+        },
+        {
+          "nivel": 2,
+          "titulo": "Classes",
+          "pagina_pdf": 38
+        },
+        {
+          "nivel": 3,
+          "titulo": "Arcanista",
+          "pagina_pdf": 42
+        },
+        {
+          "nivel": 3,
+          "titulo": "Bárbaro",
+          "pagina_pdf": 46
+        },
+        {
+          "nivel": 3,
+          "titulo": "Bardo",
+          "pagina_pdf": 49
+        },
+        {
+          "nivel": 3,
+          "titulo": "Bucaneiro",
+          "pagina_pdf": 52
+        },
+        {
+          "nivel": 3,
+          "titulo": "Caçador",
+          "pagina_pdf": 55
+        },
+        {
+          "nivel": 3,
+          "titulo": "Cavaleiro",
+          "pagina_pdf": 58
+        },
+        {
+          "nivel": 3,
+          "titulo": "Clérigo",
+          "pagina_pdf": 62
+        },
+        {
+          "nivel": 3,
+          "titulo": "Druida",
+          "pagina_pdf": 66
+        },
+        {
+          "nivel": 3,
+          "titulo": "Guerreiro",
+          "pagina_pdf": 70
+        },
+        {
+          "nivel": 3,
+          "titulo": "Inventor",
+          "pagina_pdf": 73
+        },
+        {
+          "nivel": 3,
+          "titulo": "Ladino",
+          "pagina_pdf": 78
+        },
+        {
+          "nivel": 3,
+          "titulo": "Lutador",
+          "pagina_pdf": 81
+        },
+        {
+          "nivel": 3,
+          "titulo": "Nobre",
+          "pagina_pdf": 84
+        },
+        {
+          "nivel": 3,
+          "titulo": "Paladino",
+          "pagina_pdf": 87
+        },
+        {
+          "nivel": 2,
+          "titulo": "Origens",
+          "pagina_pdf": 91
+        },
+        {
+          "nivel": 3,
+          "titulo": "Acólito",
+          "pagina_pdf": 91
+        },
+        {
+          "nivel": 3,
+          "titulo": "Amigo dos Animais",
+          "pagina_pdf": 91
+        },
+        {
+          "nivel": 3,
+          "titulo": "Amnésico",
+          "pagina_pdf": 92
+        },
+        {
+          "nivel": 3,
+          "titulo": "Aristocrata",
+          "pagina_pdf": 92
+        },
+        {
+          "nivel": 3,
+          "titulo": "Artesão",
+          "pagina_pdf": 92
+        },
+        {
+          "nivel": 3,
+          "titulo": "Artista",
+          "pagina_pdf": 92
+        },
+        {
+          "nivel": 3,
+          "titulo": "Assistente de Laboratório",
+          "pagina_pdf": 93
+        },
+        {
+          "nivel": 3,
+          "titulo": "Batedor",
+          "pagina_pdf": 94
+        },
+        {
+          "nivel": 3,
+          "titulo": "Capanga",
+          "pagina_pdf": 94
+        },
+        {
+          "nivel": 3,
+          "titulo": "Charlatão",
+          "pagina_pdf": 94
+        },
+        {
+          "nivel": 3,
+          "titulo": "Circense",
+          "pagina_pdf": 95
+        },
+        {
+          "nivel": 3,
+          "titulo": "Criminoso",
+          "pagina_pdf": 95
+        },
+        {
+          "nivel": 3,
+          "titulo": "Curandeiro",
+          "pagina_pdf": 95
+        },
+        {
+          "nivel": 3,
+          "titulo": "Eremita",
+          "pagina_pdf": 95
+        },
+        {
+          "nivel": 3,
+          "titulo": "Escravo",
+          "pagina_pdf": 95
+        },
+        {
+          "nivel": 3,
+          "titulo": "Estudioso",
+          "pagina_pdf": 96
+        },
+        {
+          "nivel": 3,
+          "titulo": "Fazendeiro",
+          "pagina_pdf": 96
+        },
+        {
+          "nivel": 3,
+          "titulo": "Forasteiro",
+          "pagina_pdf": 96
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gladiador",
+          "pagina_pdf": 96
+        },
+        {
+          "nivel": 3,
+          "titulo": "Guarda",
+          "pagina_pdf": 97
+        },
+        {
+          "nivel": 3,
+          "titulo": "Herdeiro",
+          "pagina_pdf": 97
+        },
+        {
+          "nivel": 3,
+          "titulo": "Herói Camponês",
+          "pagina_pdf": 97
+        },
+        {
+          "nivel": 3,
+          "titulo": "Marujo",
+          "pagina_pdf": 98
+        },
+        {
+          "nivel": 3,
+          "titulo": "Mateiro",
+          "pagina_pdf": 98
+        },
+        {
+          "nivel": 3,
+          "titulo": "Membro de Guilda",
+          "pagina_pdf": 98
+        },
+        {
+          "nivel": 3,
+          "titulo": "Mercador",
+          "pagina_pdf": 99
+        },
+        {
+          "nivel": 3,
+          "titulo": "Minerador",
+          "pagina_pdf": 99
+        },
+        {
+          "nivel": 3,
+          "titulo": "Nômade",
+          "pagina_pdf": 99
+        },
+        {
+          "nivel": 3,
+          "titulo": "Pivete",
+          "pagina_pdf": 99
+        },
+        {
+          "nivel": 3,
+          "titulo": "Refugiado",
+          "pagina_pdf": 99
+        },
+        {
+          "nivel": 3,
+          "titulo": "Seguidor",
+          "pagina_pdf": 100
+        },
+        {
+          "nivel": 3,
+          "titulo": "Selvagem",
+          "pagina_pdf": 100
+        },
+        {
+          "nivel": 3,
+          "titulo": "Soldado",
+          "pagina_pdf": 100
+        },
+        {
+          "nivel": 3,
+          "titulo": "Taverneiro",
+          "pagina_pdf": 100
+        },
+        {
+          "nivel": 3,
+          "titulo": "Trabalhador",
+          "pagina_pdf": 101
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sua Própria Origem",
+          "pagina_pdf": 101
+        },
+        {
+          "nivel": 2,
+          "titulo": "Deuses",
+          "pagina_pdf": 102
+        },
+        {
+          "nivel": 3,
+          "titulo": "Escolhendo seu deus",
+          "pagina_pdf": 102
+        },
+        {
+          "nivel": 3,
+          "titulo": "Características dos deuses",
+          "pagina_pdf": 102
+        },
+        {
+          "nivel": 3,
+          "titulo": "Aharadak",
+          "pagina_pdf": 102
+        },
+        {
+          "nivel": 3,
+          "titulo": "Allihanna",
+          "pagina_pdf": 103
+        },
+        {
+          "nivel": 3,
+          "titulo": "Arsenal",
+          "pagina_pdf": 104
+        },
+        {
+          "nivel": 3,
+          "titulo": "Azgher",
+          "pagina_pdf": 104
+        },
+        {
+          "nivel": 3,
+          "titulo": "Hyninn",
+          "pagina_pdf": 104
+        },
+        {
+          "nivel": 3,
+          "titulo": "Kallyadranoch",
+          "pagina_pdf": 105
+        },
+        {
+          "nivel": 3,
+          "titulo": "Khalmyr",
+          "pagina_pdf": 105
+        },
+        {
+          "nivel": 3,
+          "titulo": "Lena",
+          "pagina_pdf": 105
+        },
+        {
+          "nivel": 3,
+          "titulo": "Lin-Wu",
+          "pagina_pdf": 106
+        },
+        {
+          "nivel": 3,
+          "titulo": "Marah",
+          "pagina_pdf": 107
+        },
+        {
+          "nivel": 3,
+          "titulo": "Megalokk",
+          "pagina_pdf": 107
+        },
+        {
+          "nivel": 3,
+          "titulo": "Nimb",
+          "pagina_pdf": 108
+        },
+        {
+          "nivel": 3,
+          "titulo": "Oceano",
+          "pagina_pdf": 108
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sszzaas",
+          "pagina_pdf": 109
+        },
+        {
+          "nivel": 3,
+          "titulo": "Tanna-Toh",
+          "pagina_pdf": 109
+        },
+        {
+          "nivel": 3,
+          "titulo": "Tenebra",
+          "pagina_pdf": 110
+        },
+        {
+          "nivel": 3,
+          "titulo": "Thwor",
+          "pagina_pdf": 110
+        },
+        {
+          "nivel": 3,
+          "titulo": "Thyatis",
+          "pagina_pdf": 110
+        },
+        {
+          "nivel": 3,
+          "titulo": "Valkaria",
+          "pagina_pdf": 111
+        },
+        {
+          "nivel": 3,
+          "titulo": "Wynna",
+          "pagina_pdf": 111
+        },
+        {
+          "nivel": 2,
+          "titulo": "Toques finais",
+          "pagina_pdf": 112
+        },
+        {
+          "nivel": 3,
+          "titulo": "Características derivadas",
+          "pagina_pdf": 112
+        },
+        {
+          "nivel": 3,
+          "titulo": "Descrição",
+          "pagina_pdf": 113
+        },
+        {
+          "nivel": 3,
+          "titulo": "Alinhamento",
+          "pagina_pdf": 115
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 2: Perícias & Poderes",
+          "pagina_pdf": 118
+        },
+        {
+          "nivel": 2,
+          "titulo": "Perícias",
+          "pagina_pdf": 120
+        },
+        {
+          "nivel": 3,
+          "titulo": "Acrobacia",
+          "pagina_pdf": 121
+        },
+        {
+          "nivel": 3,
+          "titulo": "Adestramento",
+          "pagina_pdf": 121
+        },
+        {
+          "nivel": 3,
+          "titulo": "Atletismo",
+          "pagina_pdf": 122
+        },
+        {
+          "nivel": 3,
+          "titulo": "Atuação",
+          "pagina_pdf": 122
+        },
+        {
+          "nivel": 3,
+          "titulo": "Cavalgar",
+          "pagina_pdf": 122
+        },
+        {
+          "nivel": 3,
+          "titulo": "Conhecimento",
+          "pagina_pdf": 123
+        },
+        {
+          "nivel": 3,
+          "titulo": "Cura",
+          "pagina_pdf": 123
+        },
+        {
+          "nivel": 3,
+          "titulo": "Diplomacia",
+          "pagina_pdf": 124
+        },
+        {
+          "nivel": 3,
+          "titulo": "Enganação",
+          "pagina_pdf": 124
+        },
+        {
+          "nivel": 3,
+          "titulo": "Fortitude",
+          "pagina_pdf": 125
+        },
+        {
+          "nivel": 3,
+          "titulo": "Furtividade",
+          "pagina_pdf": 125
+        },
+        {
+          "nivel": 3,
+          "titulo": "Guerra",
+          "pagina_pdf": 125
+        },
+        {
+          "nivel": 3,
+          "titulo": "Iniciativa",
+          "pagina_pdf": 125
+        },
+        {
+          "nivel": 3,
+          "titulo": "Intimidação",
+          "pagina_pdf": 126
+        },
+        {
+          "nivel": 3,
+          "titulo": "Intuição",
+          "pagina_pdf": 126
+        },
+        {
+          "nivel": 3,
+          "titulo": "Investigação",
+          "pagina_pdf": 126
+        },
+        {
+          "nivel": 3,
+          "titulo": "Jogatina",
+          "pagina_pdf": 126
+        },
+        {
+          "nivel": 3,
+          "titulo": "Ladinagem",
+          "pagina_pdf": 126
+        },
+        {
+          "nivel": 3,
+          "titulo": "Luta",
+          "pagina_pdf": 127
+        },
+        {
+          "nivel": 3,
+          "titulo": "Misticismo",
+          "pagina_pdf": 127
+        },
+        {
+          "nivel": 3,
+          "titulo": "Nobreza",
+          "pagina_pdf": 127
+        },
+        {
+          "nivel": 3,
+          "titulo": "Ofício",
+          "pagina_pdf": 127
+        },
+        {
+          "nivel": 3,
+          "titulo": "Percepção",
+          "pagina_pdf": 128
+        },
+        {
+          "nivel": 3,
+          "titulo": "Pilotagem",
+          "pagina_pdf": 128
+        },
+        {
+          "nivel": 3,
+          "titulo": "Pontaria",
+          "pagina_pdf": 128
+        },
+        {
+          "nivel": 3,
+          "titulo": "Reflexos",
+          "pagina_pdf": 128
+        },
+        {
+          "nivel": 3,
+          "titulo": "Religião",
+          "pagina_pdf": 128
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sobrevivência",
+          "pagina_pdf": 129
+        },
+        {
+          "nivel": 3,
+          "titulo": "Vontade",
+          "pagina_pdf": 129
+        },
+        {
+          "nivel": 2,
+          "titulo": "Poderes Gerais",
+          "pagina_pdf": 130
+        },
+        {
+          "nivel": 3,
+          "titulo": "Poderes de Combate",
+          "pagina_pdf": 130
+        },
+        {
+          "nivel": 3,
+          "titulo": "Poderes de Destino",
+          "pagina_pdf": 135
+        },
+        {
+          "nivel": 3,
+          "titulo": "Poderes de Magia",
+          "pagina_pdf": 137
+        },
+        {
+          "nivel": 3,
+          "titulo": "Poderes Concedidos",
+          "pagina_pdf": 138
+        },
+        {
+          "nivel": 3,
+          "titulo": "Poderes da Tormenta",
+          "pagina_pdf": 142
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 3: Equipamento",
+          "pagina_pdf": 144
+        },
+        {
+          "nivel": 2,
+          "titulo": "Equipamento Inicial",
+          "pagina_pdf": 146
+        },
+        {
+          "nivel": 2,
+          "titulo": "Riqueza & Moedas",
+          "pagina_pdf": 146
+        },
+        {
+          "nivel": 2,
+          "titulo": "Usando & Carregando",
+          "pagina_pdf": 147
+        },
+        {
+          "nivel": 2,
+          "titulo": "Armas",
+          "pagina_pdf": 148
+        },
+        {
+          "nivel": 2,
+          "titulo": "Armaduras & Escudos",
+          "pagina_pdf": 158
+        },
+        {
+          "nivel": 2,
+          "titulo": "Itens Gerais",
+          "pagina_pdf": 161
+        },
+        {
+          "nivel": 3,
+          "titulo": "Equipamento de aventura",
+          "pagina_pdf": 161
+        },
+        {
+          "nivel": 3,
+          "titulo": "Ferramentas",
+          "pagina_pdf": 164
+        },
+        {
+          "nivel": 3,
+          "titulo": "Vestuário",
+          "pagina_pdf": 165
+        },
+        {
+          "nivel": 3,
+          "titulo": "Esotéricos",
+          "pagina_pdf": 165
+        },
+        {
+          "nivel": 3,
+          "titulo": "Alquímicos",
+          "pagina_pdf": 166
+        },
+        {
+          "nivel": 3,
+          "titulo": "Alimentação",
+          "pagina_pdf": 168
+        },
+        {
+          "nivel": 3,
+          "titulo": "Animais",
+          "pagina_pdf": 168
+        },
+        {
+          "nivel": 3,
+          "titulo": "Veículos",
+          "pagina_pdf": 169
+        },
+        {
+          "nivel": 3,
+          "titulo": "Serviços",
+          "pagina_pdf": 169
+        },
+        {
+          "nivel": 2,
+          "titulo": "Itens Superiores",
+          "pagina_pdf": 170
+        },
+        {
+          "nivel": 3,
+          "titulo": "Melhorias",
+          "pagina_pdf": 170
+        },
+        {
+          "nivel": 3,
+          "titulo": "Materiais Especiais",
+          "pagina_pdf": 172
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 4: Magia",
+          "pagina_pdf": 174
+        },
+        {
+          "nivel": 2,
+          "titulo": "Classificação",
+          "pagina_pdf": 176
+        },
+        {
+          "nivel": 2,
+          "titulo": "Aprendendo Magias",
+          "pagina_pdf": 176
+        },
+        {
+          "nivel": 2,
+          "titulo": "Lançando Magias",
+          "pagina_pdf": 176
+        },
+        {
+          "nivel": 2,
+          "titulo": "Características de magias",
+          "pagina_pdf": 178
+        },
+        {
+          "nivel": 2,
+          "titulo": "Anulando Magias",
+          "pagina_pdf": 179
+        },
+        {
+          "nivel": 2,
+          "titulo": "Lista de Magias Arcanas",
+          "pagina_pdf": 180
+        },
+        {
+          "nivel": 2,
+          "titulo": "Lista de Magias Divinas",
+          "pagina_pdf": 182
+        },
+        {
+          "nivel": 2,
+          "titulo": "Descrição das Magias",
+          "pagina_pdf": 184
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 5: Jogando",
+          "pagina_pdf": 218
+        },
+        {
+          "nivel": 2,
+          "titulo": "O Papel do Jogador",
+          "pagina_pdf": 220
+        },
+        {
+          "nivel": 2,
+          "titulo": "Regras do jogo",
+          "pagina_pdf": 226
+        },
+        {
+          "nivel": 3,
+          "titulo": "Testes",
+          "pagina_pdf": 226
+        },
+        {
+          "nivel": 3,
+          "titulo": "Testes Estendidos",
+          "pagina_pdf": 228
+        },
+        {
+          "nivel": 3,
+          "titulo": "Habilidades",
+          "pagina_pdf": 230
+        },
+        {
+          "nivel": 3,
+          "titulo": "Habilidades Gerais",
+          "pagina_pdf": 234
+        },
+        {
+          "nivel": 2,
+          "titulo": "Combate",
+          "pagina_pdf": 236
+        },
+        {
+          "nivel": 3,
+          "titulo": "Estatísticas de combate",
+          "pagina_pdf": 236
+        },
+        {
+          "nivel": 3,
+          "titulo": "A Rodada de Combate",
+          "pagina_pdf": 239
+        },
+        {
+          "nivel": 3,
+          "titulo": "Ferimentos & Morte",
+          "pagina_pdf": 242
+        },
+        {
+          "nivel": 3,
+          "titulo": "Movimentação",
+          "pagina_pdf": 244
+        },
+        {
+          "nivel": 3,
+          "titulo": "Situações Especiais",
+          "pagina_pdf": 244
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 6: O Mestre",
+          "pagina_pdf": 246
+        },
+        {
+          "nivel": 2,
+          "titulo": "Como Mestrar",
+          "pagina_pdf": 248
+        },
+        {
+          "nivel": 2,
+          "titulo": "Sessões, Aventuras e Campanhas",
+          "pagina_pdf": 254
+        },
+        {
+          "nivel": 3,
+          "titulo": "Estruturando uma Aventura",
+          "pagina_pdf": 254
+        },
+        {
+          "nivel": 3,
+          "titulo": "Cenas",
+          "pagina_pdf": 258
+        },
+        {
+          "nivel": 3,
+          "titulo": "Estruturando uma Campanha",
+          "pagina_pdf": 260
+        },
+        {
+          "nivel": 2,
+          "titulo": "NPCs",
+          "pagina_pdf": 263
+        },
+        {
+          "nivel": 3,
+          "titulo": "Regras para NPCs",
+          "pagina_pdf": 265
+        },
+        {
+          "nivel": 3,
+          "titulo": "Parceiros",
+          "pagina_pdf": 266
+        },
+        {
+          "nivel": 2,
+          "titulo": "Ambientes de aventura",
+          "pagina_pdf": 269
+        },
+        {
+          "nivel": 3,
+          "titulo": "Masmorras",
+          "pagina_pdf": 269
+        },
+        {
+          "nivel": 3,
+          "titulo": "Os Ermos",
+          "pagina_pdf": 272
+        },
+        {
+          "nivel": 3,
+          "titulo": "Ambientes Urbanos",
+          "pagina_pdf": 276
+        },
+        {
+          "nivel": 2,
+          "titulo": "Tempo Entre Aventuras",
+          "pagina_pdf": 282
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sumários",
+          "pagina_pdf": 282
+        },
+        {
+          "nivel": 3,
+          "titulo": "Jogando Solos",
+          "pagina_pdf": 282
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 7: Ameaças",
+          "pagina_pdf": 286
+        },
+        {
+          "nivel": 2,
+          "titulo": "Construindo Combates",
+          "pagina_pdf": 288
+        },
+        {
+          "nivel": 3,
+          "titulo": "Criaturas",
+          "pagina_pdf": 288
+        },
+        {
+          "nivel": 2,
+          "titulo": "Masmorras",
+          "pagina_pdf": 292
+        },
+        {
+          "nivel": 2,
+          "titulo": "Ermos",
+          "pagina_pdf": 295
+        },
+        {
+          "nivel": 2,
+          "titulo": "Os puristas",
+          "pagina_pdf": 300
+        },
+        {
+          "nivel": 2,
+          "titulo": "Reinos dos Mortos",
+          "pagina_pdf": 303
+        },
+        {
+          "nivel": 2,
+          "titulo": "Os Duyshidakk",
+          "pagina_pdf": 306
+        },
+        {
+          "nivel": 2,
+          "titulo": "Os Sszzaazitas",
+          "pagina_pdf": 310
+        },
+        {
+          "nivel": 2,
+          "titulo": "Os Trolls Nobres",
+          "pagina_pdf": 312
+        },
+        {
+          "nivel": 2,
+          "titulo": "Os Dragões",
+          "pagina_pdf": 316
+        },
+        {
+          "nivel": 2,
+          "titulo": "A Tormenta",
+          "pagina_pdf": 320
+        },
+        {
+          "nivel": 2,
+          "titulo": "Perigos",
+          "pagina_pdf": 323
+        },
+        {
+          "nivel": 3,
+          "titulo": "Perigos Complexos",
+          "pagina_pdf": 326
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 8: Recompensas",
+          "pagina_pdf": 330
+        },
+        {
+          "nivel": 2,
+          "titulo": "Pontos de Experiência",
+          "pagina_pdf": 332
+        },
+        {
+          "nivel": 2,
+          "titulo": "Tesouros",
+          "pagina_pdf": 333
+        },
+        {
+          "nivel": 3,
+          "titulo": "Tesouro em Combate",
+          "pagina_pdf": 333
+        },
+        {
+          "nivel": 3,
+          "titulo": "Tesouro em Outras Situações",
+          "pagina_pdf": 338
+        },
+        {
+          "nivel": 3,
+          "titulo": "Controlando a Riqueza",
+          "pagina_pdf": 338
+        },
+        {
+          "nivel": 2,
+          "titulo": "Itens Mágicos",
+          "pagina_pdf": 339
+        },
+        {
+          "nivel": 3,
+          "titulo": "Usando Itens Mágicos",
+          "pagina_pdf": 339
+        },
+        {
+          "nivel": 3,
+          "titulo": "Fabricando Itens Mágicos",
+          "pagina_pdf": 339
+        },
+        {
+          "nivel": 3,
+          "titulo": "Destruindo Itens Mágicos",
+          "pagina_pdf": 340
+        },
+        {
+          "nivel": 3,
+          "titulo": "Armas",
+          "pagina_pdf": 341
+        },
+        {
+          "nivel": 3,
+          "titulo": "Armadura & Escudos",
+          "pagina_pdf": 344
+        },
+        {
+          "nivel": 3,
+          "titulo": "Poções & Pergaminhos",
+          "pagina_pdf": 347
+        },
+        {
+          "nivel": 3,
+          "titulo": "Acessórios",
+          "pagina_pdf": 348
+        },
+        {
+          "nivel": 2,
+          "titulo": "Artefatos",
+          "pagina_pdf": 352
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 9: Mundo de Arton",
+          "pagina_pdf": 356
+        },
+        {
+          "nivel": 2,
+          "titulo": "História Parcial",
+          "pagina_pdf": 358
+        },
+        {
+          "nivel": 2,
+          "titulo": "O Reinado",
+          "pagina_pdf": 364
+        },
+        {
+          "nivel": 3,
+          "titulo": "Deheon, o Reino Capital",
+          "pagina_pdf": 364
+        },
+        {
+          "nivel": 3,
+          "titulo": "Bielefeld, o Reino dos Cavaleiros",
+          "pagina_pdf": 366
+        },
+        {
+          "nivel": 3,
+          "titulo": "Wynlla, o Reino da Magia",
+          "pagina_pdf": 368
+        },
+        {
+          "nivel": 3,
+          "titulo": "Namalkah, o Reino dos Cavalos",
+          "pagina_pdf": 369
+        },
+        {
+          "nivel": 3,
+          "titulo": "Ahlen, o Reino da Intriga",
+          "pagina_pdf": 370
+        },
+        {
+          "nivel": 3,
+          "titulo": "Zakharov, o Reino das Armas",
+          "pagina_pdf": 371
+        },
+        {
+          "nivel": 3,
+          "titulo": "Pondsmânia, o Reino das Fadas",
+          "pagina_pdf": 372
+        },
+        {
+          "nivel": 3,
+          "titulo": "A Academia Arcana",
+          "pagina_pdf": 373
+        },
+        {
+          "nivel": 3,
+          "titulo": "Vectora, o Mercado nas Nuvens",
+          "pagina_pdf": 374
+        },
+        {
+          "nivel": 2,
+          "titulo": "Além do Reinado",
+          "pagina_pdf": 376
+        },
+        {
+          "nivel": 3,
+          "titulo": "A Supremacia Purista",
+          "pagina_pdf": 376
+        },
+        {
+          "nivel": 3,
+          "titulo": "A Conflagração do Aço",
+          "pagina_pdf": 377
+        },
+        {
+          "nivel": 3,
+          "titulo": "O Reino dos Mortos",
+          "pagina_pdf": 377
+        },
+        {
+          "nivel": 3,
+          "titulo": "Repúblicas Livres de sambúrdia",
+          "pagina_pdf": 377
+        },
+        {
+          "nivel": 3,
+          "titulo": "Os Feudos de Trebuck",
+          "pagina_pdf": 378
+        },
+        {
+          "nivel": 3,
+          "titulo": "O Reino do Dragão",
+          "pagina_pdf": 378
+        },
+        {
+          "nivel": 3,
+          "titulo": "As Sanguinárias",
+          "pagina_pdf": 379
+        },
+        {
+          "nivel": 3,
+          "titulo": "As Uivantes",
+          "pagina_pdf": 380
+        },
+        {
+          "nivel": 3,
+          "titulo": "Ermos Púrpuras",
+          "pagina_pdf": 381
+        },
+        {
+          "nivel": 3,
+          "titulo": "O Império de Tauron",
+          "pagina_pdf": 382
+        },
+        {
+          "nivel": 3,
+          "titulo": "As Ruínas de Tyrondir",
+          "pagina_pdf": 384
+        },
+        {
+          "nivel": 3,
+          "titulo": "Salistick",
+          "pagina_pdf": 386
+        },
+        {
+          "nivel": 3,
+          "titulo": "Svalas",
+          "pagina_pdf": 387
+        },
+        {
+          "nivel": 3,
+          "titulo": "As Catacumbas de Leverick",
+          "pagina_pdf": 387
+        },
+        {
+          "nivel": 3,
+          "titulo": "Doherimm, o Reino dos Anões",
+          "pagina_pdf": 388
+        },
+        {
+          "nivel": 3,
+          "titulo": "A Tragédia Élfica",
+          "pagina_pdf": 389
+        },
+        {
+          "nivel": 3,
+          "titulo": "Os Três Mares",
+          "pagina_pdf": 390
+        },
+        {
+          "nivel": 3,
+          "titulo": "Khubar",
+          "pagina_pdf": 390
+        },
+        {
+          "nivel": 3,
+          "titulo": "Galrasia, o Mundo Perdido",
+          "pagina_pdf": 391
+        },
+        {
+          "nivel": 3,
+          "titulo": "Lamnor, o Continente Bestial",
+          "pagina_pdf": 392
+        },
+        {
+          "nivel": 3,
+          "titulo": "O Império de Jade",
+          "pagina_pdf": 394
+        },
+        {
+          "nivel": 3,
+          "titulo": "Moreania",
+          "pagina_pdf": 395
+        },
+        {
+          "nivel": 3,
+          "titulo": "A Tormenta",
+          "pagina_pdf": 396
+        },
+        {
+          "nivel": 1,
+          "titulo": "Playtesters",
+          "pagina_pdf": 398
+        },
+        {
+          "nivel": 1,
+          "titulo": "Apêndice: Lista de Condições",
+          "pagina_pdf": 400
+        },
+        {
+          "nivel": 1,
+          "titulo": "Índice Remissivo",
+          "pagina_pdf": 402
+        },
+        {
+          "nivel": 1,
+          "titulo": "Ficha de Personagem",
+          "pagina_pdf": 406
+        },
+        {
+          "nivel": 1,
+          "titulo": "4ª Capa",
+          "pagina_pdf": 407
+        }
+      ],
+      "tabelas": [
+        {
+          "pagina_pdf": 23,
+          "titulo": "Tabela 1-1: Atributos"
+        },
+        {
+          "pagina_pdf": 24,
+          "titulo": "Tabela 1-2: Raças"
+        },
+        {
+          "pagina_pdf": 38,
+          "titulo": "Tabela 1-3: Classes"
+        },
+        {
+          "pagina_pdf": 41,
+          "titulo": "Tabela 1-4:"
+        },
+        {
+          "pagina_pdf": 43,
+          "titulo": "Tabela 1-5: O Arcanista"
+        },
+        {
+          "pagina_pdf": 47,
+          "titulo": "Tabela 1-6: O Bárbaro"
+        },
+        {
+          "pagina_pdf": 50,
+          "titulo": "Tabela 1-7: O Bardo"
+        },
+        {
+          "pagina_pdf": 53,
+          "titulo": "Tabela 1-8: O Bucaneiro"
+        },
+        {
+          "pagina_pdf": 56,
+          "titulo": "Tabela 1-9: O Caçador"
+        },
+        {
+          "pagina_pdf": 59,
+          "titulo": "Tabela 1-10: O Cavaleiro"
+        },
+        {
+          "pagina_pdf": 63,
+          "titulo": "Tabela 1-11: O Clérigo"
+        },
+        {
+          "pagina_pdf": 67,
+          "titulo": "Tabela 1-12: O Druida"
+        },
+        {
+          "pagina_pdf": 71,
+          "titulo": "Tabela 1-13: O Guerreiro"
+        },
+        {
+          "pagina_pdf": 74,
+          "titulo": "Tabela 1-14: O Inventor"
+        },
+        {
+          "pagina_pdf": 79,
+          "titulo": "Tabela 1-15: O Ladino"
+        },
+        {
+          "pagina_pdf": 82,
+          "titulo": "Tabela 1-16: O Lutador"
+        },
+        {
+          "pagina_pdf": 85,
+          "titulo": "Tabela 1-17: O Nobre"
+        },
+        {
+          "pagina_pdf": 88,
+          "titulo": "Tabela 1-18: O Paladino"
+        },
+        {
+          "pagina_pdf": 93,
+          "titulo": "Tabela 1-19: Origens"
+        },
+        {
+          "pagina_pdf": 103,
+          "titulo": "Tabela 1-20: Deuses"
+        },
+        {
+          "pagina_pdf": 113,
+          "titulo": "Tabela 1-21: Tamanho de Criaturas"
+        },
+        {
+          "pagina_pdf": 121,
+          "titulo": "Tabela 2-1: Perícias"
+        },
+        {
+          "pagina_pdf": 146,
+          "titulo": "Tabela 3-1: Dinheiro Inicial"
+        },
+        {
+          "pagina_pdf": 149,
+          "titulo": "Tabela 3-2: Dano de Armas"
+        },
+        {
+          "pagina_pdf": 150,
+          "titulo": "Tabela 3-3: Armas"
+        },
+        {
+          "pagina_pdf": 151,
+          "titulo": "Tabela 3-3: Armas (Continuação)"
+        },
+        {
+          "pagina_pdf": 157,
+          "titulo": "Tabela 3-4: Munições"
+        },
+        {
+          "pagina_pdf": 159,
+          "titulo": "Tabela 3-5: Armaduras & Escudos"
+        },
+        {
+          "pagina_pdf": 162,
+          "titulo": "Tabela 3-6: Itens Gerais"
+        },
+        {
+          "pagina_pdf": 163,
+          "titulo": "Tabela 3-6: Itens Gerais (Continuação)"
+        },
+        {
+          "pagina_pdf": 170,
+          "titulo": "Tabela 3-7: Preço de Melhorias"
+        },
+        {
+          "pagina_pdf": 171,
+          "titulo": "Tabela 3-8: Melhorias"
+        },
+        {
+          "pagina_pdf": 173,
+          "titulo": "Tabela 3-9: Preço Adicional de Materiais Especiais"
+        },
+        {
+          "pagina_pdf": 173,
+          "titulo": "Tabela 3-7)."
+        },
+        {
+          "pagina_pdf": 176,
+          "titulo": "Tabela 4-1: Custo de Magias"
+        },
+        {
+          "pagina_pdf": 226,
+          "titulo": "Tabela 5-1: Dificuldades para exemplos."
+        },
+        {
+          "pagina_pdf": 226,
+          "titulo": "Tabela 5-1: Dificuldades"
+        },
+        {
+          "pagina_pdf": 229,
+          "titulo": "Tabela 5-2:"
+        },
+        {
+          "pagina_pdf": 245,
+          "titulo": "Tabela 5-3: Situações Especiais"
+        },
+        {
+          "pagina_pdf": 245,
+          "titulo": "Tabela 5-4:"
+        },
+        {
+          "pagina_pdf": 265,
+          "titulo": "Tabela 6-1: Estatísticas de NPCs"
+        },
+        {
+          "pagina_pdf": 269,
+          "titulo": "Tabela 6-2: Ideias de Masmorras"
+        },
+        {
+          "pagina_pdf": 271,
+          "titulo": "Tabela 6-3: Portas"
+        },
+        {
+          "pagina_pdf": 276,
+          "titulo": "Tabela 6-4: Viagens"
+        },
+        {
+          "pagina_pdf": 280,
+          "titulo": "Tabela 6-5: Eventos de Perseguições"
+        },
+        {
+          "pagina_pdf": 285,
+          "titulo": "Tabela 6-7:"
+        },
+        {
+          "pagina_pdf": 285,
+          "titulo": "Tabela 6-6: Desafios de Buscas"
+        },
+        {
+          "pagina_pdf": 291,
+          "titulo": "Tabela 7-1: Criaturas por Nível de Desafio"
+        },
+        {
+          "pagina_pdf": 329,
+          "titulo": "Tabela 7-2: Estatísticas de NPC"
+        },
+        {
+          "pagina_pdf": 334,
+          "titulo": "Tabela 8-1: Tesouro por Nível de Desafio"
+        },
+        {
+          "pagina_pdf": 335,
+          "titulo": "Tabela 8-1: Tesouro por Nível de Desafio (Continuação)"
+        },
+        {
+          "pagina_pdf": 336,
+          "titulo": "Tabela 8-2: Riquezas"
+        },
+        {
+          "pagina_pdf": 337,
+          "titulo": "Tabela 8-3: Itens Diversos"
+        },
+        {
+          "pagina_pdf": 337,
+          "titulo": "Tabela 8-4: Equipamento"
+        },
+        {
+          "pagina_pdf": 338,
+          "titulo": "Tabela 8-5: Itens Superiores"
+        },
+        {
+          "pagina_pdf": 338,
+          "titulo": "Tabela 8-6:"
+        },
+        {
+          "pagina_pdf": 340,
+          "titulo": "Tabela 8-7: Preço de Encantos"
+        },
+        {
+          "pagina_pdf": 342,
+          "titulo": "Tabela 8-8: Armas Mágicas"
+        },
+        {
+          "pagina_pdf": 343,
+          "titulo": "Tabela 8-9: Armas Específicas"
+        },
+        {
+          "pagina_pdf": 344,
+          "titulo": "Tabela 8-11 (nesse caso, o item perderá quaisquer"
+        },
+        {
+          "pagina_pdf": 345,
+          "titulo": "Tabela 8-10:"
+        },
+        {
+          "pagina_pdf": 346,
+          "titulo": "Tabela 8-11: Armaduras"
+        },
+        {
+          "pagina_pdf": 347,
+          "titulo": "Tabela 8-12: Poções"
+        },
+        {
+          "pagina_pdf": 348,
+          "titulo": "Tabela 8-13: Acessórios Menores"
+        },
+        {
+          "pagina_pdf": 349,
+          "titulo": "Tabela 8-14: Acessórios Médios"
+        },
+        {
+          "pagina_pdf": 349,
+          "titulo": "Tabela 8-15: Acessórios Maiores"
+        },
+        {
+          "pagina_pdf": 354,
+          "titulo": "Tabela 8-2: Riquezas."
+        }
+      ]
+    },
+    {
+      "arquivo": "T20-Bestiario-de-Arton-v1.1.pdf",
+      "caminho_relativo": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
+      "total_paginas": 194,
+      "total_toc": 146,
+      "total_tabelas": 6,
+      "toc": [
+        {
+          "nivel": 1,
+          "titulo": "Capa",
+          "pagina_pdf": 1
+        },
+        {
+          "nivel": 1,
+          "titulo": "Guarda",
+          "pagina_pdf": 2
+        },
+        {
+          "nivel": 1,
+          "titulo": "Folha de Rosto",
+          "pagina_pdf": 5
+        },
+        {
+          "nivel": 1,
+          "titulo": "Créditos",
+          "pagina_pdf": 6
+        },
+        {
+          "nivel": 1,
+          "titulo": "Sumário",
+          "pagina_pdf": 7
+        },
+        {
+          "nivel": 1,
+          "titulo": "Regras de Criaturas",
+          "pagina_pdf": 11
+        },
+        {
+          "nivel": 2,
+          "titulo": "Fichas",
+          "pagina_pdf": 11
+        },
+        {
+          "nivel": 2,
+          "titulo": "Tipos",
+          "pagina_pdf": 12
+        },
+        {
+          "nivel": 2,
+          "titulo": "Habilidades Gerais",
+          "pagina_pdf": 13
+        },
+        {
+          "nivel": 2,
+          "titulo": "Regras Adicionais",
+          "pagina_pdf": 16
+        },
+        {
+          "nivel": 2,
+          "titulo": "Criaturas em Jogo",
+          "pagina_pdf": 18
+        },
+        {
+          "nivel": 1,
+          "titulo": "Criaturas",
+          "pagina_pdf": 23
+        },
+        {
+          "nivel": 2,
+          "titulo": "Abelha-Grifo",
+          "pagina_pdf": 23
+        },
+        {
+          "nivel": 2,
+          "titulo": "Agelfeld",
+          "pagina_pdf": 24
+        },
+        {
+          "nivel": 2,
+          "titulo": "Alce",
+          "pagina_pdf": 25
+        },
+        {
+          "nivel": 2,
+          "titulo": "Alghari",
+          "pagina_pdf": 26
+        },
+        {
+          "nivel": 2,
+          "titulo": "Ameba Gigante",
+          "pagina_pdf": 26
+        },
+        {
+          "nivel": 2,
+          "titulo": "Ancião das Rochas",
+          "pagina_pdf": 27
+        },
+        {
+          "nivel": 2,
+          "titulo": "Ankthyr",
+          "pagina_pdf": 28
+        },
+        {
+          "nivel": 2,
+          "titulo": "Aranha-Óssea",
+          "pagina_pdf": 30
+        },
+        {
+          "nivel": 2,
+          "titulo": "Aspecto de Azgher",
+          "pagina_pdf": 31
+        },
+        {
+          "nivel": 2,
+          "titulo": "Aspecto de Hyninn",
+          "pagina_pdf": 31
+        },
+        {
+          "nivel": 2,
+          "titulo": "Aspecto de Megalokk",
+          "pagina_pdf": 32
+        },
+        {
+          "nivel": 2,
+          "titulo": "Aspecto de Sszzaas",
+          "pagina_pdf": 36
+        },
+        {
+          "nivel": 2,
+          "titulo": "Aspecto de Tenebra",
+          "pagina_pdf": 37
+        },
+        {
+          "nivel": 2,
+          "titulo": "Aspecto de Thwor",
+          "pagina_pdf": 37
+        },
+        {
+          "nivel": 2,
+          "titulo": "Bhargaal",
+          "pagina_pdf": 38
+        },
+        {
+          "nivel": 2,
+          "titulo": "Bruxo Rural",
+          "pagina_pdf": 40
+        },
+        {
+          "nivel": 2,
+          "titulo": "Bugbear Conquistador",
+          "pagina_pdf": 40
+        },
+        {
+          "nivel": 2,
+          "titulo": "Camaleão Feral",
+          "pagina_pdf": 41
+        },
+        {
+          "nivel": 2,
+          "titulo": "Campeão de Mitral",
+          "pagina_pdf": 42
+        },
+        {
+          "nivel": 2,
+          "titulo": "Canifado",
+          "pagina_pdf": 43
+        },
+        {
+          "nivel": 2,
+          "titulo": "Cariátide Mecânica",
+          "pagina_pdf": 43
+        },
+        {
+          "nivel": 2,
+          "titulo": "Carniceiro Acorrentado",
+          "pagina_pdf": 44
+        },
+        {
+          "nivel": 2,
+          "titulo": "Carrasco Oco",
+          "pagina_pdf": 45
+        },
+        {
+          "nivel": 2,
+          "titulo": "Carrasco Yudennach",
+          "pagina_pdf": 46
+        },
+        {
+          "nivel": 2,
+          "titulo": "Catóblepa",
+          "pagina_pdf": 46
+        },
+        {
+          "nivel": 2,
+          "titulo": "Cavaleiro Desonrado",
+          "pagina_pdf": 48
+        },
+        {
+          "nivel": 2,
+          "titulo": "Ceifeiros Sombrios",
+          "pagina_pdf": 49
+        },
+        {
+          "nivel": 2,
+          "titulo": "Chacais",
+          "pagina_pdf": 51
+        },
+        {
+          "nivel": 2,
+          "titulo": "Cipó Assassino",
+          "pagina_pdf": 52
+        },
+        {
+          "nivel": 2,
+          "titulo": "Come-Sonhos",
+          "pagina_pdf": 53
+        },
+        {
+          "nivel": 2,
+          "titulo": "Corcel das Trevas",
+          "pagina_pdf": 54
+        },
+        {
+          "nivel": 2,
+          "titulo": "Coruja-Gigante",
+          "pagina_pdf": 55
+        },
+        {
+          "nivel": 2,
+          "titulo": "Couatl",
+          "pagina_pdf": 56
+        },
+        {
+          "nivel": 2,
+          "titulo": "Crocodilo",
+          "pagina_pdf": 58
+        },
+        {
+          "nivel": 2,
+          "titulo": "Defensor Rochoso",
+          "pagina_pdf": 58
+        },
+        {
+          "nivel": 2,
+          "titulo": "Devolvidos",
+          "pagina_pdf": 59
+        },
+        {
+          "nivel": 2,
+          "titulo": "Diabrete Explosivo",
+          "pagina_pdf": 60
+        },
+        {
+          "nivel": 2,
+          "titulo": "Drachnir",
+          "pagina_pdf": 61
+        },
+        {
+          "nivel": 2,
+          "titulo": "Dragão-de-Aço",
+          "pagina_pdf": 62
+        },
+        {
+          "nivel": 2,
+          "titulo": "Dragotauro",
+          "pagina_pdf": 64
+        },
+        {
+          "nivel": 2,
+          "titulo": "Driggs",
+          "pagina_pdf": 65
+        },
+        {
+          "nivel": 2,
+          "titulo": "Elfos-do-Gelo",
+          "pagina_pdf": 65
+        },
+        {
+          "nivel": 2,
+          "titulo": "Elfos Mercenários",
+          "pagina_pdf": 67
+        },
+        {
+          "nivel": 2,
+          "titulo": "Empalhados",
+          "pagina_pdf": 68
+        },
+        {
+          "nivel": 2,
+          "titulo": "Encantador de Pragas",
+          "pagina_pdf": 70
+        },
+        {
+          "nivel": 2,
+          "titulo": "Engenhômatos",
+          "pagina_pdf": 71
+        },
+        {
+          "nivel": 2,
+          "titulo": "Enlouquecido Rubro",
+          "pagina_pdf": 73
+        },
+        {
+          "nivel": 2,
+          "titulo": "Ensandecidos",
+          "pagina_pdf": 74
+        },
+        {
+          "nivel": 2,
+          "titulo": "Entessombras",
+          "pagina_pdf": 76
+        },
+        {
+          "nivel": 2,
+          "titulo": "Enxame Taturana",
+          "pagina_pdf": 77
+        },
+        {
+          "nivel": 2,
+          "titulo": "Esqueletos",
+          "pagina_pdf": 78
+        },
+        {
+          "nivel": 2,
+          "titulo": "Euríades",
+          "pagina_pdf": 79
+        },
+        {
+          "nivel": 2,
+          "titulo": "Feiticeiros Rubros",
+          "pagina_pdf": 80
+        },
+        {
+          "nivel": 2,
+          "titulo": "Fênix",
+          "pagina_pdf": 82
+        },
+        {
+          "nivel": 2,
+          "titulo": "Fera-da-Desgraça",
+          "pagina_pdf": 83
+        },
+        {
+          "nivel": 2,
+          "titulo": "Feranis",
+          "pagina_pdf": 84
+        },
+        {
+          "nivel": 2,
+          "titulo": "Feras-Reais",
+          "pagina_pdf": 85
+        },
+        {
+          "nivel": 2,
+          "titulo": "Fobossuco",
+          "pagina_pdf": 87
+        },
+        {
+          "nivel": 2,
+          "titulo": "Gárgulas de Topiária",
+          "pagina_pdf": 87
+        },
+        {
+          "nivel": 2,
+          "titulo": "Ginete do Pavor",
+          "pagina_pdf": 89
+        },
+        {
+          "nivel": 2,
+          "titulo": "Giralon",
+          "pagina_pdf": 89
+        },
+        {
+          "nivel": 2,
+          "titulo": "Golfinho",
+          "pagina_pdf": 90
+        },
+        {
+          "nivel": 2,
+          "titulo": "Grick",
+          "pagina_pdf": 91
+        },
+        {
+          "nivel": 2,
+          "titulo": "Grifilho",
+          "pagina_pdf": 92
+        },
+        {
+          "nivel": 2,
+          "titulo": "Grifo Celestial",
+          "pagina_pdf": 92
+        },
+        {
+          "nivel": 2,
+          "titulo": "Guardião de Palha",
+          "pagina_pdf": 94
+        },
+        {
+          "nivel": 2,
+          "titulo": "Guardião do Equilíbrio",
+          "pagina_pdf": 94
+        },
+        {
+          "nivel": 2,
+          "titulo": "Havorarr",
+          "pagina_pdf": 96
+        },
+        {
+          "nivel": 2,
+          "titulo": "Hipogrifos",
+          "pagina_pdf": 97
+        },
+        {
+          "nivel": 2,
+          "titulo": "Hipopótamo",
+          "pagina_pdf": 99
+        },
+        {
+          "nivel": 2,
+          "titulo": "Inumanos",
+          "pagina_pdf": 100
+        },
+        {
+          "nivel": 2,
+          "titulo": "Javali",
+          "pagina_pdf": 101
+        },
+        {
+          "nivel": 2,
+          "titulo": "Khelk’kar",
+          "pagina_pdf": 101
+        },
+        {
+          "nivel": 2,
+          "titulo": "Khovantir",
+          "pagina_pdf": 102
+        },
+        {
+          "nivel": 2,
+          "titulo": "Lagartos-Elétricos",
+          "pagina_pdf": 104
+        },
+        {
+          "nivel": 2,
+          "titulo": "Lâmias",
+          "pagina_pdf": 105
+        },
+        {
+          "nivel": 3,
+          "titulo": "Ankhenaten",
+          "pagina_pdf": 107
+        },
+        {
+          "nivel": 2,
+          "titulo": "Leão-de-Keen",
+          "pagina_pdf": 108
+        },
+        {
+          "nivel": 2,
+          "titulo": "Legio Precita",
+          "pagina_pdf": 109
+        },
+        {
+          "nivel": 3,
+          "titulo": "Saedius Caecilianus",
+          "pagina_pdf": 111
+        },
+        {
+          "nivel": 2,
+          "titulo": "Limpa-túneis",
+          "pagina_pdf": 112
+        },
+        {
+          "nivel": 2,
+          "titulo": "Lobisomens",
+          "pagina_pdf": 113
+        },
+        {
+          "nivel": 2,
+          "titulo": "Lula Gigante",
+          "pagina_pdf": 116
+        },
+        {
+          "nivel": 2,
+          "titulo": "Manotauro Selvagem",
+          "pagina_pdf": 116
+        },
+        {
+          "nivel": 2,
+          "titulo": "Mastim-das-Sombras",
+          "pagina_pdf": 118
+        },
+        {
+          "nivel": 2,
+          "titulo": "Mecanófago",
+          "pagina_pdf": 118
+        },
+        {
+          "nivel": 2,
+          "titulo": "Medicômato Enlouquecido",
+          "pagina_pdf": 120
+        },
+        {
+          "nivel": 2,
+          "titulo": "Megalontes",
+          "pagina_pdf": 121
+        },
+        {
+          "nivel": 2,
+          "titulo": "Megapeia",
+          "pagina_pdf": 123
+        },
+        {
+          "nivel": 2,
+          "titulo": "Nagah Pugilista",
+          "pagina_pdf": 124
+        },
+        {
+          "nivel": 2,
+          "titulo": "Navios Fantasmas",
+          "pagina_pdf": 124
+        },
+        {
+          "nivel": 3,
+          "titulo": "O Profano",
+          "pagina_pdf": 126
+        },
+        {
+          "nivel": 2,
+          "titulo": "Necro-hidra",
+          "pagina_pdf": 129
+        },
+        {
+          "nivel": 2,
+          "titulo": "Nogg",
+          "pagina_pdf": 130
+        },
+        {
+          "nivel": 2,
+          "titulo": "Ogro das Sanguinárias",
+          "pagina_pdf": 131
+        },
+        {
+          "nivel": 2,
+          "titulo": "Orquídea-Carnívora",
+          "pagina_pdf": 131
+        },
+        {
+          "nivel": 2,
+          "titulo": "Perigos da Taverna",
+          "pagina_pdf": 132
+        },
+        {
+          "nivel": 2,
+          "titulo": "Pileus",
+          "pagina_pdf": 134
+        },
+        {
+          "nivel": 2,
+          "titulo": "Pistoleiro Mecânico",
+          "pagina_pdf": 138
+        },
+        {
+          "nivel": 2,
+          "titulo": "Príncipe Centauro",
+          "pagina_pdf": 139
+        },
+        {
+          "nivel": 2,
+          "titulo": "Protetor das Matas",
+          "pagina_pdf": 140
+        },
+        {
+          "nivel": 2,
+          "titulo": "Rafeiro Putrefato",
+          "pagina_pdf": 141
+        },
+        {
+          "nivel": 2,
+          "titulo": "O Reino dos Pesadelos",
+          "pagina_pdf": 142
+        },
+        {
+          "nivel": 3,
+          "titulo": "Judara",
+          "pagina_pdf": 150
+        },
+        {
+          "nivel": 2,
+          "titulo": "Rhayrachay",
+          "pagina_pdf": 152
+        },
+        {
+          "nivel": 2,
+          "titulo": "Roca",
+          "pagina_pdf": 152
+        },
+        {
+          "nivel": 2,
+          "titulo": "Rodrocentar",
+          "pagina_pdf": 154
+        },
+        {
+          "nivel": 2,
+          "titulo": "Salamandra",
+          "pagina_pdf": 155
+        },
+        {
+          "nivel": 2,
+          "titulo": "Saqueadores das Sanguinárias",
+          "pagina_pdf": 157
+        },
+        {
+          "nivel": 2,
+          "titulo": "Sarcodio",
+          "pagina_pdf": 158
+        },
+        {
+          "nivel": 2,
+          "titulo": "Tausideros",
+          "pagina_pdf": 158
+        },
+        {
+          "nivel": 2,
+          "titulo": "Texugo",
+          "pagina_pdf": 159
+        },
+        {
+          "nivel": 2,
+          "titulo": "Tirano Ocular",
+          "pagina_pdf": 160
+        },
+        {
+          "nivel": 2,
+          "titulo": "Troll da Ponte",
+          "pagina_pdf": 161
+        },
+        {
+          "nivel": 2,
+          "titulo": "Troll Kirtryoll",
+          "pagina_pdf": 163
+        },
+        {
+          "nivel": 2,
+          "titulo": "Troll Xamã",
+          "pagina_pdf": 163
+        },
+        {
+          "nivel": 2,
+          "titulo": "Vampiros",
+          "pagina_pdf": 164
+        },
+        {
+          "nivel": 2,
+          "titulo": "Varghar",
+          "pagina_pdf": 169
+        },
+        {
+          "nivel": 2,
+          "titulo": "Vestígios Feéricos",
+          "pagina_pdf": 170
+        },
+        {
+          "nivel": 2,
+          "titulo": "Vórtice de Mana",
+          "pagina_pdf": 172
+        },
+        {
+          "nivel": 2,
+          "titulo": "Vultos Noturnos",
+          "pagina_pdf": 172
+        },
+        {
+          "nivel": 2,
+          "titulo": "Zumbi Fantasmagórico",
+          "pagina_pdf": 175
+        },
+        {
+          "nivel": 2,
+          "titulo": "Zumbis Monstruosos",
+          "pagina_pdf": 176
+        },
+        {
+          "nivel": 1,
+          "titulo": "Chefes Finais",
+          "pagina_pdf": 179
+        },
+        {
+          "nivel": 2,
+          "titulo": "Criando um Chefe Final",
+          "pagina_pdf": 179
+        },
+        {
+          "nivel": 2,
+          "titulo": "Mestre da Fonte",
+          "pagina_pdf": 179
+        },
+        {
+          "nivel": 3,
+          "titulo": "Fontes de Poder",
+          "pagina_pdf": 180
+        },
+        {
+          "nivel": 3,
+          "titulo": "Emanações",
+          "pagina_pdf": 181
+        },
+        {
+          "nivel": 2,
+          "titulo": "Vilão Modular",
+          "pagina_pdf": 183
+        },
+        {
+          "nivel": 3,
+          "titulo": "Partes do Vilão Modular",
+          "pagina_pdf": 184
+        },
+        {
+          "nivel": 1,
+          "titulo": "Apêndice A: Raças e Parceiros",
+          "pagina_pdf": 187
+        },
+        {
+          "nivel": 1,
+          "titulo": "Apêndice B: Criaturas por ND",
+          "pagina_pdf": 188
+        },
+        {
+          "nivel": 1,
+          "titulo": "4ª Capa",
+          "pagina_pdf": 190
+        },
+        {
+          "nivel": 1,
+          "titulo": "Extra digital: Baú Secreto dos Monstros",
+          "pagina_pdf": 191
+        }
+      ],
+      "tabelas": [
+        {
+          "pagina_pdf": 11,
+          "titulo": "Tabela 1-1: Tamanho de Criaturas"
+        },
+        {
+          "pagina_pdf": 16,
+          "titulo": "Tabela 1-2: Armas Naturais"
+        },
+        {
+          "pagina_pdf": 187,
+          "titulo": "Tabela a-1:"
+        },
+        {
+          "pagina_pdf": 187,
+          "titulo": "Tabela a-2: Parceiros"
+        },
+        {
+          "pagina_pdf": 194,
+          "titulo": "Tabela A-1: Raças para"
+        },
+        {
+          "pagina_pdf": 194,
+          "titulo": "Tabela A-2: Parceiros (p. 183). Em Chacal,"
+        }
+      ]
+    },
+    {
+      "arquivo": "T20-Deuses-de-Arton-v1-1.pdf",
+      "caminho_relativo": "Data_Extract/data/T20-Deuses-de-Arton-v1-1.pdf",
+      "total_paginas": 324,
+      "total_toc": 195,
+      "total_tabelas": 5,
+      "toc": [
+        {
+          "nivel": 1,
+          "titulo": "Capa",
+          "pagina_pdf": 1
+        },
+        {
+          "nivel": 1,
+          "titulo": "Créditos",
+          "pagina_pdf": 4
+        },
+        {
+          "nivel": 1,
+          "titulo": "Sumário",
+          "pagina_pdf": 5
+        },
+        {
+          "nivel": 1,
+          "titulo": "Introdução",
+          "pagina_pdf": 7
+        },
+        {
+          "nivel": 2,
+          "titulo": "Sobre Este Livro",
+          "pagina_pdf": 6
+        },
+        {
+          "nivel": 2,
+          "titulo": "O Panteão",
+          "pagina_pdf": 7
+        },
+        {
+          "nivel": 2,
+          "titulo": "A Segunda Lição",
+          "pagina_pdf": 8
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 1: Campeões dos Deuses",
+          "pagina_pdf": 11
+        },
+        {
+          "nivel": 2,
+          "titulo": "Ser Devoto",
+          "pagina_pdf": 12
+        },
+        {
+          "nivel": 2,
+          "titulo": "Classes Divinas",
+          "pagina_pdf": 13
+        },
+        {
+          "nivel": 2,
+          "titulo": "Clérigos & Frades",
+          "pagina_pdf": 14
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sacerdote de Aharadak",
+          "pagina_pdf": 14
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sacerdote de Allihanna",
+          "pagina_pdf": 14
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sacerdote de Arsenal",
+          "pagina_pdf": 15
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sacerdote de Azgher",
+          "pagina_pdf": 15
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sacerdote de Hyninn",
+          "pagina_pdf": 16
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sacerdote de Kallyadranoch",
+          "pagina_pdf": 16
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sacerdote de Khalmyr",
+          "pagina_pdf": 16
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sacerdote de Lena",
+          "pagina_pdf": 17
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sacerdote de Lin-Wu",
+          "pagina_pdf": 17
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sacerdote de Marah",
+          "pagina_pdf": 18
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sacerdote de Megalokk",
+          "pagina_pdf": 18
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sacerdote de Nimb",
+          "pagina_pdf": 19
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sacerdote de Oceano",
+          "pagina_pdf": 19
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sacerdote de Sszzaas",
+          "pagina_pdf": 20
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sacerdote de Tanna-Toh",
+          "pagina_pdf": 20
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sacerdote de Tenebra",
+          "pagina_pdf": 21
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sacerdote de Thyatis",
+          "pagina_pdf": 21
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sacerdote de Thwor",
+          "pagina_pdf": 22
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sacerdote de Valkaria",
+          "pagina_pdf": 22
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sacerdote de Wynna",
+          "pagina_pdf": 23
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sacerdote do Panteão",
+          "pagina_pdf": 23
+        },
+        {
+          "nivel": 2,
+          "titulo": "Autoridades Divinas",
+          "pagina_pdf": 24
+        },
+        {
+          "nivel": 3,
+          "titulo": "Autoridade Eclesiástica",
+          "pagina_pdf": 24
+        },
+        {
+          "nivel": 4,
+          "titulo": "Aharadak",
+          "pagina_pdf": 24
+        },
+        {
+          "nivel": 4,
+          "titulo": "Allihanna",
+          "pagina_pdf": 24
+        },
+        {
+          "nivel": 4,
+          "titulo": "Arsenal",
+          "pagina_pdf": 24
+        },
+        {
+          "nivel": 4,
+          "titulo": "Azgher",
+          "pagina_pdf": 24
+        },
+        {
+          "nivel": 4,
+          "titulo": "Hyninn",
+          "pagina_pdf": 24
+        },
+        {
+          "nivel": 4,
+          "titulo": "Kallyadranoch",
+          "pagina_pdf": 24
+        },
+        {
+          "nivel": 4,
+          "titulo": "Khalmyr",
+          "pagina_pdf": 24
+        },
+        {
+          "nivel": 4,
+          "titulo": "Lena",
+          "pagina_pdf": 24
+        },
+        {
+          "nivel": 4,
+          "titulo": "Lin-Wu",
+          "pagina_pdf": 24
+        },
+        {
+          "nivel": 4,
+          "titulo": "Marah",
+          "pagina_pdf": 25
+        },
+        {
+          "nivel": 4,
+          "titulo": "Megalokk",
+          "pagina_pdf": 25
+        },
+        {
+          "nivel": 4,
+          "titulo": "Nimb",
+          "pagina_pdf": 25
+        },
+        {
+          "nivel": 4,
+          "titulo": "Oceano",
+          "pagina_pdf": 25
+        },
+        {
+          "nivel": 4,
+          "titulo": "Sszzaas",
+          "pagina_pdf": 25
+        },
+        {
+          "nivel": 4,
+          "titulo": "Tanna-Toh",
+          "pagina_pdf": 25
+        },
+        {
+          "nivel": 4,
+          "titulo": "Tenebra",
+          "pagina_pdf": 25
+        },
+        {
+          "nivel": 4,
+          "titulo": "Thwor",
+          "pagina_pdf": 25
+        },
+        {
+          "nivel": 4,
+          "titulo": "Thyatis",
+          "pagina_pdf": 25
+        },
+        {
+          "nivel": 4,
+          "titulo": "Valkaria",
+          "pagina_pdf": 25
+        },
+        {
+          "nivel": 4,
+          "titulo": "Wynna",
+          "pagina_pdf": 25
+        },
+        {
+          "nivel": 2,
+          "titulo": "Druidas",
+          "pagina_pdf": 26
+        },
+        {
+          "nivel": 3,
+          "titulo": "Druida de Aharadak",
+          "pagina_pdf": 26
+        },
+        {
+          "nivel": 3,
+          "titulo": "Druida de Allihanna",
+          "pagina_pdf": 26
+        },
+        {
+          "nivel": 3,
+          "titulo": "Druida de Megalokk",
+          "pagina_pdf": 27
+        },
+        {
+          "nivel": 3,
+          "titulo": "Druida do Oceano",
+          "pagina_pdf": 27
+        },
+        {
+          "nivel": 3,
+          "titulo": "Druida de Tenebra",
+          "pagina_pdf": 28
+        },
+        {
+          "nivel": 3,
+          "titulo": "Druida de Arton",
+          "pagina_pdf": 28
+        },
+        {
+          "nivel": 2,
+          "titulo": "Paladinos",
+          "pagina_pdf": 30
+        },
+        {
+          "nivel": 3,
+          "titulo": "Paladino de Azgher",
+          "pagina_pdf": 30
+        },
+        {
+          "nivel": 3,
+          "titulo": "Paladino de Khalmyr",
+          "pagina_pdf": 30
+        },
+        {
+          "nivel": 3,
+          "titulo": "Paladino de Lena",
+          "pagina_pdf": 31
+        },
+        {
+          "nivel": 3,
+          "titulo": "Paladino de Lin-Wu",
+          "pagina_pdf": 31
+        },
+        {
+          "nivel": 3,
+          "titulo": "Paladino de Marah",
+          "pagina_pdf": 32
+        },
+        {
+          "nivel": 3,
+          "titulo": "Paladino de Tanna-Toh",
+          "pagina_pdf": 32
+        },
+        {
+          "nivel": 3,
+          "titulo": "Paladino de Thyatis",
+          "pagina_pdf": 33
+        },
+        {
+          "nivel": 3,
+          "titulo": "Paladino de Valkaria",
+          "pagina_pdf": 33
+        },
+        {
+          "nivel": 3,
+          "titulo": "Paladino do Bem",
+          "pagina_pdf": 34
+        },
+        {
+          "nivel": 2,
+          "titulo": "Nova Linhagem: Abençoada",
+          "pagina_pdf": 35
+        },
+        {
+          "nivel": 2,
+          "titulo": "Outros Devotos",
+          "pagina_pdf": 36
+        },
+        {
+          "nivel": 2,
+          "titulo": "Suraggel Variantes",
+          "pagina_pdf": 38
+        },
+        {
+          "nivel": 2,
+          "titulo": "Nova Classe: Frade",
+          "pagina_pdf": 40
+        },
+        {
+          "nivel": 2,
+          "titulo": "Novos Poderes Concedidos",
+          "pagina_pdf": 44
+        },
+        {
+          "nivel": 2,
+          "titulo": "Equipamentos Religiosos",
+          "pagina_pdf": 50
+        },
+        {
+          "nivel": 3,
+          "titulo": "Equipamento de Aventura",
+          "pagina_pdf": 50
+        },
+        {
+          "nivel": 3,
+          "titulo": "Ferramentas",
+          "pagina_pdf": 51
+        },
+        {
+          "nivel": 3,
+          "titulo": "Vestuário",
+          "pagina_pdf": 51
+        },
+        {
+          "nivel": 3,
+          "titulo": "Esotéricos",
+          "pagina_pdf": 53
+        },
+        {
+          "nivel": 3,
+          "titulo": "Alquímicos",
+          "pagina_pdf": 54
+        },
+        {
+          "nivel": 4,
+          "titulo": "Preparados",
+          "pagina_pdf": 54
+        },
+        {
+          "nivel": 4,
+          "titulo": "Catalisadores",
+          "pagina_pdf": 54
+        },
+        {
+          "nivel": 3,
+          "titulo": "Alimentação",
+          "pagina_pdf": 54
+        },
+        {
+          "nivel": 3,
+          "titulo": "Serviços",
+          "pagina_pdf": 56
+        },
+        {
+          "nivel": 3,
+          "titulo": "Itens Superiores",
+          "pagina_pdf": 56
+        },
+        {
+          "nivel": 2,
+          "titulo": "Itens Litúrgicos",
+          "pagina_pdf": 57
+        },
+        {
+          "nivel": 2,
+          "titulo": "Magias Divinas",
+          "pagina_pdf": 62
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 2: Distinções",
+          "pagina_pdf": 69
+        },
+        {
+          "nivel": 2,
+          "titulo": "Distinções em Jogo",
+          "pagina_pdf": 70
+        },
+        {
+          "nivel": 2,
+          "titulo": "Usando Distinções",
+          "pagina_pdf": 70
+        },
+        {
+          "nivel": 2,
+          "titulo": "Bufão de Hyninn",
+          "pagina_pdf": 72
+        },
+        {
+          "nivel": 2,
+          "titulo": "Cavaleiro da Luz",
+          "pagina_pdf": 75
+        },
+        {
+          "nivel": 2,
+          "titulo": "Cavaleiro de Khalmyr",
+          "pagina_pdf": 78
+        },
+        {
+          "nivel": 2,
+          "titulo": "Colecionador Monstruoso",
+          "pagina_pdf": 81
+        },
+        {
+          "nivel": 2,
+          "titulo": "Dançarina de Marah",
+          "pagina_pdf": 84
+        },
+        {
+          "nivel": 2,
+          "titulo": "Detetive de Tanna-Toh",
+          "pagina_pdf": 87
+        },
+        {
+          "nivel": 2,
+          "titulo": "Exegeta do Akzath",
+          "pagina_pdf": 90
+        },
+        {
+          "nivel": 2,
+          "titulo": "Forjador Litúrgico",
+          "pagina_pdf": 94
+        },
+        {
+          "nivel": 2,
+          "titulo": "Guardião da Realidade",
+          "pagina_pdf": 97
+        },
+        {
+          "nivel": 2,
+          "titulo": "Herói Henshin",
+          "pagina_pdf": 100
+        },
+        {
+          "nivel": 2,
+          "titulo": "Improvisador de Lena",
+          "pagina_pdf": 104
+        },
+        {
+          "nivel": 2,
+          "titulo": "Inquisidor de Wynna",
+          "pagina_pdf": 107
+        },
+        {
+          "nivel": 2,
+          "titulo": "Mestre de Armearia",
+          "pagina_pdf": 110
+        },
+        {
+          "nivel": 2,
+          "titulo": "Numeromante",
+          "pagina_pdf": 114
+        },
+        {
+          "nivel": 2,
+          "titulo": "Pacificador",
+          "pagina_pdf": 117
+        },
+        {
+          "nivel": 2,
+          "titulo": "Pregador",
+          "pagina_pdf": 120
+        },
+        {
+          "nivel": 2,
+          "titulo": "Sombra de Tenebra",
+          "pagina_pdf": 123
+        },
+        {
+          "nivel": 2,
+          "titulo": "Sortudo de Nimb",
+          "pagina_pdf": 126
+        },
+        {
+          "nivel": 2,
+          "titulo": "Sumo-Sacerdote",
+          "pagina_pdf": 129
+        },
+        {
+          "nivel": 2,
+          "titulo": "Taumaturgista",
+          "pagina_pdf": 132
+        },
+        {
+          "nivel": 2,
+          "titulo": "Teurgista Hermético",
+          "pagina_pdf": 134
+        },
+        {
+          "nivel": 2,
+          "titulo": "Tibarita",
+          "pagina_pdf": 138
+        },
+        {
+          "nivel": 2,
+          "titulo": "Tirano do Terceiro",
+          "pagina_pdf": 141
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 3: Deuses e Avatares",
+          "pagina_pdf": 145
+        },
+        {
+          "nivel": 2,
+          "titulo": "História do Panteão",
+          "pagina_pdf": 146
+        },
+        {
+          "nivel": 2,
+          "titulo": "Aharadak, Deus da Tormenta",
+          "pagina_pdf": 150
+        },
+        {
+          "nivel": 2,
+          "titulo": "Allihanna, Deusa da Natureza",
+          "pagina_pdf": 154
+        },
+        {
+          "nivel": 2,
+          "titulo": "Arsenal, Deus da Guerra",
+          "pagina_pdf": 158
+        },
+        {
+          "nivel": 2,
+          "titulo": "Azgher, Deus-Sol",
+          "pagina_pdf": 162
+        },
+        {
+          "nivel": 2,
+          "titulo": "Hyninn, Deus da Trapaça",
+          "pagina_pdf": 166
+        },
+        {
+          "nivel": 2,
+          "titulo": "Kallyadranoch, Deus dos Dragões",
+          "pagina_pdf": 170
+        },
+        {
+          "nivel": 2,
+          "titulo": "Khalmyr, Deus da Justiça",
+          "pagina_pdf": 174
+        },
+        {
+          "nivel": 2,
+          "titulo": "Lena, Deusa da Vida",
+          "pagina_pdf": 178
+        },
+        {
+          "nivel": 2,
+          "titulo": "Lin-Wu, Deus da Honra",
+          "pagina_pdf": 182
+        },
+        {
+          "nivel": 2,
+          "titulo": "Marah, Deusa da Paz e do Amor",
+          "pagina_pdf": 186
+        },
+        {
+          "nivel": 2,
+          "titulo": "Megalokk, Deus dos Monstros",
+          "pagina_pdf": 190
+        },
+        {
+          "nivel": 2,
+          "titulo": "Nimb, DEuS do CaOS",
+          "pagina_pdf": 194
+        },
+        {
+          "nivel": 2,
+          "titulo": "Oceano, Deus dos Mares",
+          "pagina_pdf": 198
+        },
+        {
+          "nivel": 2,
+          "titulo": "Sszzaas, Deus da Traição",
+          "pagina_pdf": 202
+        },
+        {
+          "nivel": 2,
+          "titulo": "Tanna-Toh, Deusa do Conhecimento",
+          "pagina_pdf": 206
+        },
+        {
+          "nivel": 2,
+          "titulo": "Tenebra, Deusa das Trevas",
+          "pagina_pdf": 210
+        },
+        {
+          "nivel": 2,
+          "titulo": "Thwor, Deus dos Goblinoides",
+          "pagina_pdf": 214
+        },
+        {
+          "nivel": 2,
+          "titulo": "Thyatis, Deus da Ressurreição e da Profecia",
+          "pagina_pdf": 218
+        },
+        {
+          "nivel": 2,
+          "titulo": "Valkaria, Deusa da Aventura",
+          "pagina_pdf": 222
+        },
+        {
+          "nivel": 2,
+          "titulo": "Wynna, Deusa da Magia",
+          "pagina_pdf": 226
+        },
+        {
+          "nivel": 2,
+          "titulo": "Deuses Menores",
+          "pagina_pdf": 230
+        },
+        {
+          "nivel": 2,
+          "titulo": "Os Antigos Deuses",
+          "pagina_pdf": 240
+        },
+        {
+          "nivel": 2,
+          "titulo": "Artefatos Divinos",
+          "pagina_pdf": 248
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 4: Ameaças Divinas",
+          "pagina_pdf": 253
+        },
+        {
+          "nivel": 2,
+          "titulo": "Abissais",
+          "pagina_pdf": 254
+        },
+        {
+          "nivel": 3,
+          "titulo": "Aucharai",
+          "pagina_pdf": 254
+        },
+        {
+          "nivel": 3,
+          "titulo": "Carvarel",
+          "pagina_pdf": 255
+        },
+        {
+          "nivel": 3,
+          "titulo": "Diabrete",
+          "pagina_pdf": 256
+        },
+        {
+          "nivel": 3,
+          "titulo": "Jhumariel",
+          "pagina_pdf": 257
+        },
+        {
+          "nivel": 3,
+          "titulo": "Margharon",
+          "pagina_pdf": 258
+        },
+        {
+          "nivel": 3,
+          "titulo": "Rhayrivel",
+          "pagina_pdf": 260
+        },
+        {
+          "nivel": 3,
+          "titulo": "Súcubo",
+          "pagina_pdf": 260
+        },
+        {
+          "nivel": 3,
+          "titulo": "Abahddon, Lorde das Profundezas",
+          "pagina_pdf": 262
+        },
+        {
+          "nivel": 3,
+          "titulo": "Lamashtu, Rainha dos Massacres",
+          "pagina_pdf": 263
+        },
+        {
+          "nivel": 2,
+          "titulo": "Aspectos dos Deuses",
+          "pagina_pdf": 266
+        },
+        {
+          "nivel": 3,
+          "titulo": "Aspecto de Allihanna",
+          "pagina_pdf": 266
+        },
+        {
+          "nivel": 3,
+          "titulo": "Aspecto de Kallyadranoch",
+          "pagina_pdf": 268
+        },
+        {
+          "nivel": 3,
+          "titulo": "Aspecto de Khalmyr",
+          "pagina_pdf": 270
+        },
+        {
+          "nivel": 3,
+          "titulo": "Aspecto de Lin-Wu",
+          "pagina_pdf": 271
+        },
+        {
+          "nivel": 3,
+          "titulo": "Aspecto de Marah",
+          "pagina_pdf": 273
+        },
+        {
+          "nivel": 3,
+          "titulo": "Aspecto de Valkaria",
+          "pagina_pdf": 274
+        },
+        {
+          "nivel": 2,
+          "titulo": "Celestiais",
+          "pagina_pdf": 276
+        },
+        {
+          "nivel": 3,
+          "titulo": "Pilly",
+          "pagina_pdf": 276
+        },
+        {
+          "nivel": 3,
+          "titulo": "Luminar",
+          "pagina_pdf": 277
+        },
+        {
+          "nivel": 3,
+          "titulo": "Protetor",
+          "pagina_pdf": 278
+        },
+        {
+          "nivel": 3,
+          "titulo": "Shiradi",
+          "pagina_pdf": 278
+        },
+        {
+          "nivel": 3,
+          "titulo": "Inevitável",
+          "pagina_pdf": 280
+        },
+        {
+          "nivel": 3,
+          "titulo": "Pégaso",
+          "pagina_pdf": 282
+        },
+        {
+          "nivel": 3,
+          "titulo": "Muhir",
+          "pagina_pdf": 283
+        },
+        {
+          "nivel": 3,
+          "titulo": "Orel",
+          "pagina_pdf": 285
+        },
+        {
+          "nivel": 3,
+          "titulo": "Fúria Extrema",
+          "pagina_pdf": 286
+        },
+        {
+          "nivel": 2,
+          "titulo": "Fadas",
+          "pagina_pdf": 288
+        },
+        {
+          "nivel": 3,
+          "titulo": "Dríade",
+          "pagina_pdf": 288
+        },
+        {
+          "nivel": 3,
+          "titulo": "Duende",
+          "pagina_pdf": 289
+        },
+        {
+          "nivel": 3,
+          "titulo": "Dragonete",
+          "pagina_pdf": 290
+        },
+        {
+          "nivel": 3,
+          "titulo": "Náiade",
+          "pagina_pdf": 292
+        },
+        {
+          "nivel": 3,
+          "titulo": "Ninfa",
+          "pagina_pdf": 293
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sátiro",
+          "pagina_pdf": 294
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sílfide",
+          "pagina_pdf": 295
+        },
+        {
+          "nivel": 3,
+          "titulo": "Velha Bruxa",
+          "pagina_pdf": 296
+        },
+        {
+          "nivel": 3,
+          "titulo": "Eiradaan",
+          "pagina_pdf": 298
+        },
+        {
+          "nivel": 2,
+          "titulo": "Gênios",
+          "pagina_pdf": 300
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gênio da Água",
+          "pagina_pdf": 300
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gênio do Ar",
+          "pagina_pdf": 302
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gênio do Fogo",
+          "pagina_pdf": 303
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gênio da Luz",
+          "pagina_pdf": 304
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gênio da Terra",
+          "pagina_pdf": 305
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gênio das Trevas",
+          "pagina_pdf": 306
+        },
+        {
+          "nivel": 2,
+          "titulo": "Gigantes",
+          "pagina_pdf": 308
+        },
+        {
+          "nivel": 3,
+          "titulo": "Galokk",
+          "pagina_pdf": 308
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gigante Bicéfalo",
+          "pagina_pdf": 309
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gigante das Colinas",
+          "pagina_pdf": 310
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gigante do Fogo",
+          "pagina_pdf": 311
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gigante das Rochas",
+          "pagina_pdf": 312
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gigante Real",
+          "pagina_pdf": 314
+        },
+        {
+          "nivel": 3,
+          "titulo": "Gigante Máximo",
+          "pagina_pdf": 316
+        },
+        {
+          "nivel": 2,
+          "titulo": "Perigos Complexos",
+          "pagina_pdf": 318
+        },
+        {
+          "nivel": 2,
+          "titulo": "Tabela de Ameaças por Nível de Desafio",
+          "pagina_pdf": 321
+        }
+      ],
+      "tabelas": [
+        {
+          "pagina_pdf": 42,
+          "titulo": "Tabela 1-1: O Frade"
+        },
+        {
+          "pagina_pdf": 45,
+          "titulo": "Tabela 1-2: Novos Poderes Concedidos"
+        },
+        {
+          "pagina_pdf": 52,
+          "titulo": "Tabela 1-3: Itens Gerais"
+        },
+        {
+          "pagina_pdf": 56,
+          "titulo": "Tabela 1-4: Melhorias"
+        },
+        {
+          "pagina_pdf": 321,
+          "titulo": "Tabela 4-1: Ameaças por Nível de Desafio"
+        }
+      ]
+    },
+    {
+      "arquivo": "T20-Guia-de-Deuses-Menores-v1-1.pdf",
+      "caminho_relativo": "Data_Extract/data/T20-Guia-de-Deuses-Menores-v1-1.pdf",
+      "total_paginas": 68,
+      "total_toc": 75,
+      "total_tabelas": 0,
+      "toc": [
+        {
+          "nivel": 1,
+          "titulo": "Capa",
+          "pagina_pdf": 1
+        },
+        {
+          "nivel": 1,
+          "titulo": "Sumário",
+          "pagina_pdf": 3
+        },
+        {
+          "nivel": 1,
+          "titulo": "Introdução",
+          "pagina_pdf": 4
+        },
+        {
+          "nivel": 2,
+          "titulo": "Usando Este Livro",
+          "pagina_pdf": 4
+        },
+        {
+          "nivel": 2,
+          "titulo": "Características de Deuses Menores",
+          "pagina_pdf": 5
+        },
+        {
+          "nivel": 3,
+          "titulo": "Natureza",
+          "pagina_pdf": 5
+        },
+        {
+          "nivel": 3,
+          "titulo": "Status Divino",
+          "pagina_pdf": 5
+        },
+        {
+          "nivel": 2,
+          "titulo": "Devotos de Deuses Menores",
+          "pagina_pdf": 6
+        },
+        {
+          "nivel": 1,
+          "titulo": "Deuses Menores de Arton",
+          "pagina_pdf": 7
+        },
+        {
+          "nivel": 2,
+          "titulo": "A Espada-Deus",
+          "pagina_pdf": 7
+        },
+        {
+          "nivel": 2,
+          "titulo": "Akok, o Deus dos Lobos",
+          "pagina_pdf": 7
+        },
+        {
+          "nivel": 2,
+          "titulo": "Altair, o Deus das Montanhas",
+          "pagina_pdf": 8
+        },
+        {
+          "nivel": 2,
+          "titulo": "Anilatir, a Deusa da Inspiração",
+          "pagina_pdf": 9
+        },
+        {
+          "nivel": 2,
+          "titulo": "Apis, a Deusa das Abelhas",
+          "pagina_pdf": 10
+        },
+        {
+          "nivel": 2,
+          "titulo": "Artaphan, o Deus da Amizade",
+          "pagina_pdf": 10
+        },
+        {
+          "nivel": 2,
+          "titulo": "Ayllana, a Deusa das Sereias",
+          "pagina_pdf": 11
+        },
+        {
+          "nivel": 2,
+          "titulo": "Beluhga, a Dragoa-Rainha do Gelo",
+          "pagina_pdf": 12
+        },
+        {
+          "nivel": 2,
+          "titulo": "Benthos, o Dragão-Rei dos Mares",
+          "pagina_pdf": 13
+        },
+        {
+          "nivel": 2,
+          "titulo": "Betsumial, o Deus dos Vigias",
+          "pagina_pdf": 13
+        },
+        {
+          "nivel": 2,
+          "titulo": "Canora, a Deusa da Canção",
+          "pagina_pdf": 16
+        },
+        {
+          "nivel": 2,
+          "titulo": "Cette, o Deus dos Arqueiros",
+          "pagina_pdf": 16
+        },
+        {
+          "nivel": 2,
+          "titulo": "Champarr, o Deus dos Jogos",
+          "pagina_pdf": 17
+        },
+        {
+          "nivel": 2,
+          "titulo": "Dahriol, o Deus dos Selos",
+          "pagina_pdf": 18
+        },
+        {
+          "nivel": 2,
+          "titulo": "Drumak, o Deus do Duelo",
+          "pagina_pdf": 18
+        },
+        {
+          "nivel": 2,
+          "titulo": "Dunsark, o Deus dos Mercenários",
+          "pagina_pdf": 19
+        },
+        {
+          "nivel": 2,
+          "titulo": "Elrophin, o Deus da Vaidade",
+          "pagina_pdf": 20
+        },
+        {
+          "nivel": 2,
+          "titulo": "Escamandra, a Deusa da Permanência",
+          "pagina_pdf": 21
+        },
+        {
+          "nivel": 2,
+          "titulo": "Esmeralda, a Deusa das Joias",
+          "pagina_pdf": 21
+        },
+        {
+          "nivel": 2,
+          "titulo": "Garanaam, o Deus das Charadas",
+          "pagina_pdf": 22
+        },
+        {
+          "nivel": 2,
+          "titulo": "Garth, o Deus da Pólvora",
+          "pagina_pdf": 22
+        },
+        {
+          "nivel": 2,
+          "titulo": "Goharom, o Deus dos Machados",
+          "pagina_pdf": 23
+        },
+        {
+          "nivel": 2,
+          "titulo": "Granto, o Deus dos Escultores",
+          "pagina_pdf": 24
+        },
+        {
+          "nivel": 2,
+          "titulo": "Gratissa, a Deusa da Hospitalidade",
+          "pagina_pdf": 25
+        },
+        {
+          "nivel": 2,
+          "titulo": "Hippion, o Deus dos Cavalos",
+          "pagina_pdf": 26
+        },
+        {
+          "nivel": 2,
+          "titulo": "Hurlaagh, o Deus dos Hobgoblins",
+          "pagina_pdf": 27
+        },
+        {
+          "nivel": 2,
+          "titulo": "Hydora, o Dragão-Rei das Nuvens",
+          "pagina_pdf": 28
+        },
+        {
+          "nivel": 2,
+          "titulo": "Inghlblhpholstgt, a Grande Divindade Anfíbia",
+          "pagina_pdf": 29
+        },
+        {
+          "nivel": 2,
+          "titulo": "Irione, o Deus da Sedução",
+          "pagina_pdf": 30
+        },
+        {
+          "nivel": 2,
+          "titulo": "Jandra, a Deusa das Boas Maneiras",
+          "pagina_pdf": 31
+        },
+        {
+          "nivel": 2,
+          "titulo": "Klangor, o Deus das Armaduras",
+          "pagina_pdf": 31
+        },
+        {
+          "nivel": 2,
+          "titulo": "Kurur Lianth, o Deus Vulcão de Khubar",
+          "pagina_pdf": 32
+        },
+        {
+          "nivel": 2,
+          "titulo": "Laan, o Deus das Viagens",
+          "pagina_pdf": 33
+        },
+        {
+          "nivel": 2,
+          "titulo": "Lamashtu, a Deusa da Matança",
+          "pagina_pdf": 34
+        },
+        {
+          "nivel": 2,
+          "titulo": "Lupan, o Deus dos Caçadores",
+          "pagina_pdf": 35
+        },
+        {
+          "nivel": 2,
+          "titulo": "Luvithy, a Deusa da Peste",
+          "pagina_pdf": 35
+        },
+        {
+          "nivel": 2,
+          "titulo": "Marina, a Deusa dos Marinheiros",
+          "pagina_pdf": 36
+        },
+        {
+          "nivel": 2,
+          "titulo": "Mzzileyn, o Dragão-Rei das Trevas",
+          "pagina_pdf": 36
+        },
+        {
+          "nivel": 2,
+          "titulo": "Nerelim, a Deusa da Água Doce",
+          "pagina_pdf": 37
+        },
+        {
+          "nivel": 2,
+          "titulo": "Neruíte, a Deusa do Sono",
+          "pagina_pdf": 38
+        },
+        {
+          "nivel": 2,
+          "titulo": "O Deus Cristal de Urielka",
+          "pagina_pdf": 39
+        },
+        {
+          "nivel": 2,
+          "titulo": "O Deus das Cidades",
+          "pagina_pdf": 39
+        },
+        {
+          "nivel": 2,
+          "titulo": "O Deus do Medo",
+          "pagina_pdf": 40
+        },
+        {
+          "nivel": 2,
+          "titulo": "Piscigeros, o Deus dos Homens-Peixes",
+          "pagina_pdf": 41
+        },
+        {
+          "nivel": 2,
+          "titulo": "Rhond, o Deus das Armas",
+          "pagina_pdf": 41
+        },
+        {
+          "nivel": 2,
+          "titulo": "Sartan, o Deus da Desolação",
+          "pagina_pdf": 43
+        },
+        {
+          "nivel": 2,
+          "titulo": "Sckhar, o Dragão-Rei do Fogo",
+          "pagina_pdf": 44
+        },
+        {
+          "nivel": 2,
+          "titulo": "Sunnary, a Deusa da Culinária",
+          "pagina_pdf": 45
+        },
+        {
+          "nivel": 2,
+          "titulo": "Tamagrah, o Deus da Ilha Viva",
+          "pagina_pdf": 46
+        },
+        {
+          "nivel": 2,
+          "titulo": "Teldiskan, o Gigante Máximo",
+          "pagina_pdf": 46
+        },
+        {
+          "nivel": 2,
+          "titulo": "Tessalus, o Deus dos Elfos-do-Mar",
+          "pagina_pdf": 48
+        },
+        {
+          "nivel": 2,
+          "titulo": "Toris, a Deusa de Jallar",
+          "pagina_pdf": 48
+        },
+        {
+          "nivel": 2,
+          "titulo": "Tukala, a Deusa dos Texugos Alados",
+          "pagina_pdf": 49
+        },
+        {
+          "nivel": 2,
+          "titulo": "Ur, o Deus dos Carvalhos",
+          "pagina_pdf": 50
+        },
+        {
+          "nivel": 2,
+          "titulo": "Yasshara, a Deusa da Opressão",
+          "pagina_pdf": 51
+        },
+        {
+          "nivel": 2,
+          "titulo": "Zadbblein, a Dragoa-Rainha das Florestas",
+          "pagina_pdf": 52
+        },
+        {
+          "nivel": 2,
+          "titulo": "Zakharov, o Deus da Bravura",
+          "pagina_pdf": 53
+        },
+        {
+          "nivel": 1,
+          "titulo": "Deuses Mortos e Renascidos",
+          "pagina_pdf": 54
+        },
+        {
+          "nivel": 1,
+          "titulo": "Apêndice: Resumo dos Deuses",
+          "pagina_pdf": 56
+        },
+        {
+          "nivel": 1,
+          "titulo": "Lista de Apoiadores",
+          "pagina_pdf": 58
+        },
+        {
+          "nivel": 2,
+          "titulo": "Nível 1",
+          "pagina_pdf": 58
+        },
+        {
+          "nivel": 2,
+          "titulo": "Nível 2",
+          "pagina_pdf": 60
+        },
+        {
+          "nivel": 2,
+          "titulo": "Nível 3",
+          "pagina_pdf": 61
+        },
+        {
+          "nivel": 2,
+          "titulo": "Nível 4",
+          "pagina_pdf": 63
+        },
+        {
+          "nivel": 2,
+          "titulo": "Nível 5",
+          "pagina_pdf": 65
+        },
+        {
+          "nivel": 1,
+          "titulo": "4ª Capa",
+          "pagina_pdf": 68
+        }
+      ],
+      "tabelas": []
+    },
+    {
+      "arquivo": "T20-Herois-de-Arton-v1-1.pdf",
+      "caminho_relativo": "Data_Extract/data/T20-Herois-de-Arton-v1-1.pdf",
+      "total_paginas": 332,
+      "total_toc": 183,
+      "total_tabelas": 64,
+      "toc": [
+        {
+          "nivel": 1,
+          "titulo": "Capa",
+          "pagina_pdf": 1
+        },
+        {
+          "nivel": 1,
+          "titulo": "Créditos",
+          "pagina_pdf": 4
+        },
+        {
+          "nivel": 1,
+          "titulo": "Sumário",
+          "pagina_pdf": 5
+        },
+        {
+          "nivel": 1,
+          "titulo": "Prefácio",
+          "pagina_pdf": 6
+        },
+        {
+          "nivel": 1,
+          "titulo": "Sobre este Livro",
+          "pagina_pdf": 7
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 1: Campeões de Arton",
+          "pagina_pdf": 8
+        },
+        {
+          "nivel": 2,
+          "titulo": "Novas Raças",
+          "pagina_pdf": 10
+        },
+        {
+          "nivel": 3,
+          "titulo": "Duende",
+          "pagina_pdf": 10
+        },
+        {
+          "nivel": 3,
+          "titulo": "Eiradaan",
+          "pagina_pdf": 14
+        },
+        {
+          "nivel": 3,
+          "titulo": "Galokk",
+          "pagina_pdf": 15
+        },
+        {
+          "nivel": 3,
+          "titulo": "Meio-Elfo",
+          "pagina_pdf": 16
+        },
+        {
+          "nivel": 3,
+          "titulo": "Sátiro",
+          "pagina_pdf": 17
+        },
+        {
+          "nivel": 2,
+          "titulo": "Nova Classe: Treinador",
+          "pagina_pdf": 18
+        },
+        {
+          "nivel": 3,
+          "titulo": "O Melhor Amigo",
+          "pagina_pdf": 22
+        },
+        {
+          "nivel": 2,
+          "titulo": "Classes Variantes",
+          "pagina_pdf": 24
+        },
+        {
+          "nivel": 3,
+          "titulo": "Alquimista",
+          "pagina_pdf": 24
+        },
+        {
+          "nivel": 3,
+          "titulo": "Atleta",
+          "pagina_pdf": 26
+        },
+        {
+          "nivel": 3,
+          "titulo": "Burguês",
+          "pagina_pdf": 27
+        },
+        {
+          "nivel": 3,
+          "titulo": "Duelista",
+          "pagina_pdf": 29
+        },
+        {
+          "nivel": 3,
+          "titulo": "Ermitão",
+          "pagina_pdf": 31
+        },
+        {
+          "nivel": 3,
+          "titulo": "Inovador",
+          "pagina_pdf": 32
+        },
+        {
+          "nivel": 3,
+          "titulo": "Machado de Pedra",
+          "pagina_pdf": 34
+        },
+        {
+          "nivel": 3,
+          "titulo": "Magimarcialista",
+          "pagina_pdf": 35
+        },
+        {
+          "nivel": 3,
+          "titulo": "Necromante",
+          "pagina_pdf": 36
+        },
+        {
+          "nivel": 3,
+          "titulo": "Santo",
+          "pagina_pdf": 39
+        },
+        {
+          "nivel": 3,
+          "titulo": "Seteiro",
+          "pagina_pdf": 40
+        },
+        {
+          "nivel": 3,
+          "titulo": "Usurpador",
+          "pagina_pdf": 42
+        },
+        {
+          "nivel": 3,
+          "titulo": "Vassalo",
+          "pagina_pdf": 43
+        },
+        {
+          "nivel": 3,
+          "titulo": "Ventanista",
+          "pagina_pdf": 46
+        },
+        {
+          "nivel": 2,
+          "titulo": "Novas Origens",
+          "pagina_pdf": 48
+        },
+        {
+          "nivel": 3,
+          "titulo": "Bacharel",
+          "pagina_pdf": 48
+        },
+        {
+          "nivel": 3,
+          "titulo": "Boticário",
+          "pagina_pdf": 49
+        },
+        {
+          "nivel": 3,
+          "titulo": "Caçador de Ratos",
+          "pagina_pdf": 49
+        },
+        {
+          "nivel": 3,
+          "titulo": "Cão de Briga",
+          "pagina_pdf": 50
+        },
+        {
+          "nivel": 3,
+          "titulo": "Carcereiro",
+          "pagina_pdf": 50
+        },
+        {
+          "nivel": 3,
+          "titulo": "Carpinteiro de Guilda",
+          "pagina_pdf": 50
+        },
+        {
+          "nivel": 3,
+          "titulo": "Catador da Catástrofe",
+          "pagina_pdf": 50
+        },
+        {
+          "nivel": 3,
+          "titulo": "Chef Hynne",
+          "pagina_pdf": 50
+        },
+        {
+          "nivel": 3,
+          "titulo": "Cirurgião-Barbeiro",
+          "pagina_pdf": 51
+        },
+        {
+          "nivel": 3,
+          "titulo": "Citadino Abastado",
+          "pagina_pdf": 51
+        },
+        {
+          "nivel": 3,
+          "titulo": "Cocheiro",
+          "pagina_pdf": 51
+        },
+        {
+          "nivel": 3,
+          "titulo": "Construtor",
+          "pagina_pdf": 51
+        },
+        {
+          "nivel": 3,
+          "titulo": "Contrabandista",
+          "pagina_pdf": 52
+        },
+        {
+          "nivel": 3,
+          "titulo": "Coureiro",
+          "pagina_pdf": 52
+        },
+        {
+          "nivel": 3,
+          "titulo": "Escriba",
+          "pagina_pdf": 52
+        },
+        {
+          "nivel": 3,
+          "titulo": "Espião",
+          "pagina_pdf": 52
+        },
+        {
+          "nivel": 3,
+          "titulo": "Ferreiro Militar",
+          "pagina_pdf": 53
+        },
+        {
+          "nivel": 3,
+          "titulo": "Freira",
+          "pagina_pdf": 53
+        },
+        {
+          "nivel": 3,
+          "titulo": "Goradista",
+          "pagina_pdf": 53
+        },
+        {
+          "nivel": 3,
+          "titulo": "Insciente",
+          "pagina_pdf": 53
+        },
+        {
+          "nivel": 3,
+          "titulo": "Interrogador",
+          "pagina_pdf": 53
+        },
+        {
+          "nivel": 3,
+          "titulo": "Ladrão de Túmulos",
+          "pagina_pdf": 54
+        },
+        {
+          "nivel": 3,
+          "titulo": "Menestrel",
+          "pagina_pdf": 54
+        },
+        {
+          "nivel": 3,
+          "titulo": "Mensageiro",
+          "pagina_pdf": 54
+        },
+        {
+          "nivel": 3,
+          "titulo": "Náufrago",
+          "pagina_pdf": 54
+        },
+        {
+          "nivel": 3,
+          "titulo": "Padeiro",
+          "pagina_pdf": 54
+        },
+        {
+          "nivel": 3,
+          "titulo": "Pedinte",
+          "pagina_pdf": 55
+        },
+        {
+          "nivel": 3,
+          "titulo": "Pescador",
+          "pagina_pdf": 55
+        },
+        {
+          "nivel": 3,
+          "titulo": "Servo",
+          "pagina_pdf": 55
+        },
+        {
+          "nivel": 3,
+          "titulo": "Suporte de Tropas",
+          "pagina_pdf": 55
+        },
+        {
+          "nivel": 2,
+          "titulo": "Novos Poderes de Classe",
+          "pagina_pdf": 56
+        },
+        {
+          "nivel": 3,
+          "titulo": "Arcanista",
+          "pagina_pdf": 56
+        },
+        {
+          "nivel": 3,
+          "titulo": "Bárbaro",
+          "pagina_pdf": 58
+        },
+        {
+          "nivel": 3,
+          "titulo": "Bardo",
+          "pagina_pdf": 59
+        },
+        {
+          "nivel": 3,
+          "titulo": "Bucaneiro",
+          "pagina_pdf": 61
+        },
+        {
+          "nivel": 3,
+          "titulo": "Caçador",
+          "pagina_pdf": 63
+        },
+        {
+          "nivel": 3,
+          "titulo": "Cavaleiro",
+          "pagina_pdf": 64
+        },
+        {
+          "nivel": 3,
+          "titulo": "Clérigo",
+          "pagina_pdf": 66
+        },
+        {
+          "nivel": 3,
+          "titulo": "Druida",
+          "pagina_pdf": 68
+        },
+        {
+          "nivel": 3,
+          "titulo": "Guerreiro",
+          "pagina_pdf": 70
+        },
+        {
+          "nivel": 3,
+          "titulo": "Inventor",
+          "pagina_pdf": 72
+        },
+        {
+          "nivel": 3,
+          "titulo": "Ladino",
+          "pagina_pdf": 73
+        },
+        {
+          "nivel": 3,
+          "titulo": "Lutador",
+          "pagina_pdf": 75
+        },
+        {
+          "nivel": 3,
+          "titulo": "Nobre",
+          "pagina_pdf": 77
+        },
+        {
+          "nivel": 3,
+          "titulo": "Paladino",
+          "pagina_pdf": 78
+        },
+        {
+          "nivel": 2,
+          "titulo": "Novos Poderes Gerais",
+          "pagina_pdf": 80
+        },
+        {
+          "nivel": 3,
+          "titulo": "Poderes de Combate",
+          "pagina_pdf": 80
+        },
+        {
+          "nivel": 3,
+          "titulo": "Poderes de Destino",
+          "pagina_pdf": 82
+        },
+        {
+          "nivel": 3,
+          "titulo": "Poderes de Magia",
+          "pagina_pdf": 84
+        },
+        {
+          "nivel": 3,
+          "titulo": "Poderes da Tormenta",
+          "pagina_pdf": 85
+        },
+        {
+          "nivel": 3,
+          "titulo": "Poderes de Raça",
+          "pagina_pdf": 86
+        },
+        {
+          "nivel": 3,
+          "titulo": "Poderes de Grupo",
+          "pagina_pdf": 94
+        },
+        {
+          "nivel": 2,
+          "titulo": "Tabelas para Personagens",
+          "pagina_pdf": 98
+        },
+        {
+          "nivel": 3,
+          "titulo": "Nomes de Personagens",
+          "pagina_pdf": 98
+        },
+        {
+          "nivel": 3,
+          "titulo": "Aparência",
+          "pagina_pdf": 100
+        },
+        {
+          "nivel": 3,
+          "titulo": "Trejeitos",
+          "pagina_pdf": 101
+        },
+        {
+          "nivel": 3,
+          "titulo": "Objetivos",
+          "pagina_pdf": 102
+        },
+        {
+          "nivel": 3,
+          "titulo": "Nomes para Montarias e Mascotes",
+          "pagina_pdf": 103
+        },
+        {
+          "nivel": 3,
+          "titulo": "Nomes para Guildas e Bandos",
+          "pagina_pdf": 103
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 2: Distinções",
+          "pagina_pdf": 104
+        },
+        {
+          "nivel": 2,
+          "titulo": "Distinções em Jogo",
+          "pagina_pdf": 106
+        },
+        {
+          "nivel": 2,
+          "titulo": "Usando Distinções",
+          "pagina_pdf": 107
+        },
+        {
+          "nivel": 2,
+          "titulo": "Aeronauta Goblin",
+          "pagina_pdf": 108
+        },
+        {
+          "nivel": 2,
+          "titulo": "Algoz da Tormenta",
+          "pagina_pdf": 111
+        },
+        {
+          "nivel": 2,
+          "titulo": "Amazona",
+          "pagina_pdf": 114
+        },
+        {
+          "nivel": 2,
+          "titulo": "Armadilheiro Mestre",
+          "pagina_pdf": 117
+        },
+        {
+          "nivel": 2,
+          "titulo": "Arqueiro de Lenórienn",
+          "pagina_pdf": 120
+        },
+        {
+          "nivel": 2,
+          "titulo": "Bruxo da Tormenta",
+          "pagina_pdf": 123
+        },
+        {
+          "nivel": 2,
+          "titulo": "Caçador de Cabeças",
+          "pagina_pdf": 126
+        },
+        {
+          "nivel": 2,
+          "titulo": "Caçador de Dragões",
+          "pagina_pdf": 129
+        },
+        {
+          "nivel": 2,
+          "titulo": "Campeão de Dojo",
+          "pagina_pdf": 132
+        },
+        {
+          "nivel": 2,
+          "titulo": "Capitão do Conclave Pirata",
+          "pagina_pdf": 135
+        },
+        {
+          "nivel": 2,
+          "titulo": "Carteador",
+          "pagina_pdf": 138
+        },
+        {
+          "nivel": 2,
+          "titulo": "Cavaleiro do Corvo",
+          "pagina_pdf": 141
+        },
+        {
+          "nivel": 2,
+          "titulo": "Cavaleiro Feérico",
+          "pagina_pdf": 144
+        },
+        {
+          "nivel": 2,
+          "titulo": "Chapéu-Preto",
+          "pagina_pdf": 147
+        },
+        {
+          "nivel": 2,
+          "titulo": "Cobaia dos Médicos Monstros",
+          "pagina_pdf": 150
+        },
+        {
+          "nivel": 2,
+          "titulo": "Dracomante Real",
+          "pagina_pdf": 153
+        },
+        {
+          "nivel": 2,
+          "titulo": "Drogadora",
+          "pagina_pdf": 156
+        },
+        {
+          "nivel": 2,
+          "titulo": "Engenhoqueiro Goblin",
+          "pagina_pdf": 159
+        },
+        {
+          "nivel": 2,
+          "titulo": "Escapista Magnífico",
+          "pagina_pdf": 162
+        },
+        {
+          "nivel": 2,
+          "titulo": "Gigante Furioso",
+          "pagina_pdf": 165
+        },
+        {
+          "nivel": 2,
+          "titulo": "Ginete de Namalkah",
+          "pagina_pdf": 168
+        },
+        {
+          "nivel": 2,
+          "titulo": "Guerreiro Mágico",
+          "pagina_pdf": 171
+        },
+        {
+          "nivel": 2,
+          "titulo": "Infiltrador de Wynlla",
+          "pagina_pdf": 174
+        },
+        {
+          "nivel": 2,
+          "titulo": "Mago da Ordem do Vazio",
+          "pagina_pdf": 177
+        },
+        {
+          "nivel": 2,
+          "titulo": "Mago de Batalha de Wynlla",
+          "pagina_pdf": 180
+        },
+        {
+          "nivel": 2,
+          "titulo": "Médico de Salistick",
+          "pagina_pdf": 183
+        },
+        {
+          "nivel": 2,
+          "titulo": "Mestre Bêbado",
+          "pagina_pdf": 186
+        },
+        {
+          "nivel": 2,
+          "titulo": "Mestre Cozinheiro",
+          "pagina_pdf": 189
+        },
+        {
+          "nivel": 2,
+          "titulo": "Mestre dos Desejos",
+          "pagina_pdf": 192
+        },
+        {
+          "nivel": 2,
+          "titulo": "Mestre Mahou-Jutsu",
+          "pagina_pdf": 195
+        },
+        {
+          "nivel": 2,
+          "titulo": "Mosqueteiro de Rishantor",
+          "pagina_pdf": 198
+        },
+        {
+          "nivel": 2,
+          "titulo": "Mutagenista",
+          "pagina_pdf": 201
+        },
+        {
+          "nivel": 2,
+          "titulo": "Pistoleiro de Smokestone",
+          "pagina_pdf": 204
+        },
+        {
+          "nivel": 2,
+          "titulo": "Professor de Magia",
+          "pagina_pdf": 207
+        },
+        {
+          "nivel": 2,
+          "titulo": "Senador",
+          "pagina_pdf": 210
+        },
+        {
+          "nivel": 2,
+          "titulo": "Vigarista",
+          "pagina_pdf": 213
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 3: Arsenal dos Heróis",
+          "pagina_pdf": 216
+        },
+        {
+          "nivel": 2,
+          "titulo": "Novos Equipamentos",
+          "pagina_pdf": 218
+        },
+        {
+          "nivel": 3,
+          "titulo": "Armas",
+          "pagina_pdf": 218
+        },
+        {
+          "nivel": 3,
+          "titulo": "Armaduras & Escudos",
+          "pagina_pdf": 225
+        },
+        {
+          "nivel": 3,
+          "titulo": "Itens Gerais",
+          "pagina_pdf": 229
+        },
+        {
+          "nivel": 4,
+          "titulo": "Equipamento de Aventura",
+          "pagina_pdf": 229
+        },
+        {
+          "nivel": 4,
+          "titulo": "Ferramentas",
+          "pagina_pdf": 233
+        },
+        {
+          "nivel": 4,
+          "titulo": "Vestuário",
+          "pagina_pdf": 234
+        },
+        {
+          "nivel": 4,
+          "titulo": "Esotéricos",
+          "pagina_pdf": 236
+        },
+        {
+          "nivel": 4,
+          "titulo": "Alquímicos",
+          "pagina_pdf": 236
+        },
+        {
+          "nivel": 4,
+          "titulo": "Aparatos",
+          "pagina_pdf": 237
+        },
+        {
+          "nivel": 4,
+          "titulo": "Alimentação",
+          "pagina_pdf": 238
+        },
+        {
+          "nivel": 4,
+          "titulo": "Animais",
+          "pagina_pdf": 239
+        },
+        {
+          "nivel": 4,
+          "titulo": "Serviços",
+          "pagina_pdf": 240
+        },
+        {
+          "nivel": 3,
+          "titulo": "Itens Superiores",
+          "pagina_pdf": 241
+        },
+        {
+          "nivel": 3,
+          "titulo": "Capangas",
+          "pagina_pdf": 242
+        },
+        {
+          "nivel": 3,
+          "titulo": "Veículos",
+          "pagina_pdf": 243
+        },
+        {
+          "nivel": 2,
+          "titulo": "Bases",
+          "pagina_pdf": 246
+        },
+        {
+          "nivel": 3,
+          "titulo": "Adquirindo uma Base",
+          "pagina_pdf": 246
+        },
+        {
+          "nivel": 3,
+          "titulo": "Características de uma Base",
+          "pagina_pdf": 247
+        },
+        {
+          "nivel": 3,
+          "titulo": "Cômodos",
+          "pagina_pdf": 248
+        },
+        {
+          "nivel": 3,
+          "titulo": "Mobílias",
+          "pagina_pdf": 252
+        },
+        {
+          "nivel": 2,
+          "titulo": "Novas Magias Arcanas",
+          "pagina_pdf": 254
+        },
+        {
+          "nivel": 2,
+          "titulo": "Novos Itens Mágicos",
+          "pagina_pdf": 258
+        },
+        {
+          "nivel": 3,
+          "titulo": "Armas",
+          "pagina_pdf": 258
+        },
+        {
+          "nivel": 3,
+          "titulo": "Armaduras & Escudos",
+          "pagina_pdf": 260
+        },
+        {
+          "nivel": 3,
+          "titulo": "Esotéricos",
+          "pagina_pdf": 262
+        },
+        {
+          "nivel": 3,
+          "titulo": "Acessórios",
+          "pagina_pdf": 264
+        },
+        {
+          "nivel": 3,
+          "titulo": "Itens Inteligentes",
+          "pagina_pdf": 271
+        },
+        {
+          "nivel": 3,
+          "titulo": "Itens Amaldiçoados",
+          "pagina_pdf": 273
+        },
+        {
+          "nivel": 2,
+          "titulo": "Artefatos",
+          "pagina_pdf": 276
+        },
+        {
+          "nivel": 1,
+          "titulo": "Capítulo 4: Regras Opcionais",
+          "pagina_pdf": 280
+        },
+        {
+          "nivel": 2,
+          "titulo": "Atributos Variados",
+          "pagina_pdf": 282
+        },
+        {
+          "nivel": 2,
+          "titulo": "Raças Abertas",
+          "pagina_pdf": 283
+        },
+        {
+          "nivel": 2,
+          "titulo": "Devoções Abertas",
+          "pagina_pdf": 283
+        },
+        {
+          "nivel": 2,
+          "titulo": "Complicações",
+          "pagina_pdf": 284
+        },
+        {
+          "nivel": 2,
+          "titulo": "Idades Variadas",
+          "pagina_pdf": 290
+        },
+        {
+          "nivel": 2,
+          "titulo": "Objetivos Heroicos",
+          "pagina_pdf": 294
+        },
+        {
+          "nivel": 2,
+          "titulo": "Papéis no Grupo",
+          "pagina_pdf": 296
+        },
+        {
+          "nivel": 2,
+          "titulo": "Combate Avançado",
+          "pagina_pdf": 298
+        },
+        {
+          "nivel": 3,
+          "titulo": "Tabela: Acertos Críticos",
+          "pagina_pdf": 300
+        },
+        {
+          "nivel": 3,
+          "titulo": "Tabela: Teste de Morte",
+          "pagina_pdf": 302
+        },
+        {
+          "nivel": 3,
+          "titulo": "Tabela: Falhas Críticas",
+          "pagina_pdf": 304
+        },
+        {
+          "nivel": 2,
+          "titulo": "Culinária Avançada",
+          "pagina_pdf": 307
+        },
+        {
+          "nivel": 2,
+          "titulo": "Exploração de Masmorras",
+          "pagina_pdf": 312
+        },
+        {
+          "nivel": 2,
+          "titulo": "Domínios",
+          "pagina_pdf": 316
+        },
+        {
+          "nivel": 3,
+          "titulo": "Tornando-se Regente",
+          "pagina_pdf": 316
+        },
+        {
+          "nivel": 3,
+          "titulo": "Características dos Domínios",
+          "pagina_pdf": 316
+        },
+        {
+          "nivel": 4,
+          "titulo": "Construções",
+          "pagina_pdf": 318
+        },
+        {
+          "nivel": 4,
+          "titulo": "Unidades Militares",
+          "pagina_pdf": 324
+        },
+        {
+          "nivel": 3,
+          "titulo": "Turnos de Domínio",
+          "pagina_pdf": 325
+        },
+        {
+          "nivel": 3,
+          "titulo": "Domínios Místicos",
+          "pagina_pdf": 327
+        },
+        {
+          "nivel": 3,
+          "titulo": "Eventos Aleatórios",
+          "pagina_pdf": 327
+        },
+        {
+          "nivel": 2,
+          "titulo": "Lista de Regras Opcionais",
+          "pagina_pdf": 330
+        },
+        {
+          "nivel": 1,
+          "titulo": "4ª Capa",
+          "pagina_pdf": 332
+        }
+      ],
+      "tabelas": [
+        {
+          "pagina_pdf": 20,
+          "titulo": "Tabela 1-1: O Treinador"
+        },
+        {
+          "pagina_pdf": 24,
+          "titulo": "Tabela 1-2: Classes Variantes"
+        },
+        {
+          "pagina_pdf": 25,
+          "titulo": "Tabela 1-3: O Alquimista"
+        },
+        {
+          "pagina_pdf": 27,
+          "titulo": "Tabela 1-4: O Atleta"
+        },
+        {
+          "pagina_pdf": 28,
+          "titulo": "Tabela 1-5: O Burguês"
+        },
+        {
+          "pagina_pdf": 29,
+          "titulo": "Tabela 1-6: O Duelista"
+        },
+        {
+          "pagina_pdf": 31,
+          "titulo": "Tabela 1-7: O Ermitão"
+        },
+        {
+          "pagina_pdf": 33,
+          "titulo": "Tabela 1-8: O Inovador"
+        },
+        {
+          "pagina_pdf": 34,
+          "titulo": "Tabela 1-9:"
+        },
+        {
+          "pagina_pdf": 35,
+          "titulo": "Tabela 1-10: O Magimarcialista"
+        },
+        {
+          "pagina_pdf": 36,
+          "titulo": "Tabela 1-11: O Necromante"
+        },
+        {
+          "pagina_pdf": 39,
+          "titulo": "Tabela 1-12: O Santo"
+        },
+        {
+          "pagina_pdf": 40,
+          "titulo": "Tabela 1-13: O Seteiro"
+        },
+        {
+          "pagina_pdf": 42,
+          "titulo": "Tabela 1-14: O Usurpador"
+        },
+        {
+          "pagina_pdf": 44,
+          "titulo": "Tabela 1-15: O Vassalo"
+        },
+        {
+          "pagina_pdf": 47,
+          "titulo": "Tabela 1-16: O Ventanista"
+        },
+        {
+          "pagina_pdf": 62,
+          "titulo": "Tabela 1-17: Introdução Calorosa"
+        },
+        {
+          "pagina_pdf": 83,
+          "titulo": "Tabela 1-18: Poderes de Combate"
+        },
+        {
+          "pagina_pdf": 83,
+          "titulo": "Tabela 1-19: Poderes de Destino"
+        },
+        {
+          "pagina_pdf": 83,
+          "titulo": "Tabela 1-20: Poderes de Magia"
+        },
+        {
+          "pagina_pdf": 85,
+          "titulo": "Tabela 1-21: Poderes da Tormenta"
+        },
+        {
+          "pagina_pdf": 87,
+          "titulo": "Tabela 1-22: Poderes de Raça"
+        },
+        {
+          "pagina_pdf": 96,
+          "titulo": "Tabela 1-23: Poderes de Grupo"
+        },
+        {
+          "pagina_pdf": 98,
+          "titulo": "Tabela 1-24: Nomes de Personagens"
+        },
+        {
+          "pagina_pdf": 99,
+          "titulo": "Tabela 1-24: Nomes de Personagens (Continuação)"
+        },
+        {
+          "pagina_pdf": 100,
+          "titulo": "Tabela 1-25: Aparência"
+        },
+        {
+          "pagina_pdf": 101,
+          "titulo": "Tabela 1-26: Trejeitos"
+        },
+        {
+          "pagina_pdf": 102,
+          "titulo": "Tabela 1-27: Objetivos"
+        },
+        {
+          "pagina_pdf": 103,
+          "titulo": "Tabela 1-28: Nomes para Montarias e Mascotes"
+        },
+        {
+          "pagina_pdf": 103,
+          "titulo": "Tabela 1-29: Nomes para Guildas e Bandos"
+        },
+        {
+          "pagina_pdf": 220,
+          "titulo": "Tabela 3-1: Armas"
+        },
+        {
+          "pagina_pdf": 221,
+          "titulo": "Tabela 3-1: Armas (Continuação)"
+        },
+        {
+          "pagina_pdf": 225,
+          "titulo": "Tabela 3-2: Munições"
+        },
+        {
+          "pagina_pdf": 226,
+          "titulo": "Tabela 3-3: Armaduras & Escudos"
+        },
+        {
+          "pagina_pdf": 230,
+          "titulo": "Tabela 3-4: Itens Gerais"
+        },
+        {
+          "pagina_pdf": 231,
+          "titulo": "Tabela 3-4: Itens Gerais (Continuação)"
+        },
+        {
+          "pagina_pdf": 242,
+          "titulo": "Tabela 4-6 e escolher o resultado que preferir."
+        },
+        {
+          "pagina_pdf": 242,
+          "titulo": "Tabela 3-5: Novas Melhorias"
+        },
+        {
+          "pagina_pdf": 246,
+          "titulo": "Tabela 3-6: Características de Bases"
+        },
+        {
+          "pagina_pdf": 249,
+          "titulo": "Tabela 3-7: Cômodos"
+        },
+        {
+          "pagina_pdf": 252,
+          "titulo": "Tabela 3-8: Mobílias"
+        },
+        {
+          "pagina_pdf": 259,
+          "titulo": "Tabela 3-9: Armas Específicas"
+        },
+        {
+          "pagina_pdf": 261,
+          "titulo": "Tabela 3-10: Armaduras"
+        },
+        {
+          "pagina_pdf": 264,
+          "titulo": "Tabela 3-11: Esotéricos Específicos"
+        },
+        {
+          "pagina_pdf": 267,
+          "titulo": "Tabela 3-12: Acessórios Específicos"
+        },
+        {
+          "pagina_pdf": 272,
+          "titulo": "Tabela 3-13: Capacidades de Itens Mágicos Inteligentes"
+        },
+        {
+          "pagina_pdf": 272,
+          "titulo": "Tabela 3-14: Poderes de Itens Mágicos Inteligentes"
+        },
+        {
+          "pagina_pdf": 272,
+          "titulo": "Tabela 3-15: Ego"
+        },
+        {
+          "pagina_pdf": 285,
+          "titulo": "Tabela 4-1: Complicações"
+        },
+        {
+          "pagina_pdf": 290,
+          "titulo": "Tabela 4-2: Faixas Etárias"
+        },
+        {
+          "pagina_pdf": 300,
+          "titulo": "Tabela 4-4: Acertos Críticos"
+        },
+        {
+          "pagina_pdf": 300,
+          "titulo": "Tabela 4-3: Localização"
+        },
+        {
+          "pagina_pdf": 301,
+          "titulo": "Tabela 4-4: Acertos Críticos (Continuação)"
+        },
+        {
+          "pagina_pdf": 302,
+          "titulo": "Tabela 4-5: Teste de Morte"
+        },
+        {
+          "pagina_pdf": 304,
+          "titulo": "Tabela 4-6: Falhas Críticas"
+        },
+        {
+          "pagina_pdf": 305,
+          "titulo": "Tabela 4-6: Falhas Críticas (continuação)"
+        },
+        {
+          "pagina_pdf": 307,
+          "titulo": "Tabela 4-7: Ingredientes"
+        },
+        {
+          "pagina_pdf": 309,
+          "titulo": "Tabela 4-8: pratos especiais"
+        },
+        {
+          "pagina_pdf": 318,
+          "titulo": "Tabela 4–9: Terrenos"
+        },
+        {
+          "pagina_pdf": 320,
+          "titulo": "Tabela 4-10: Construções"
+        },
+        {
+          "pagina_pdf": 321,
+          "titulo": "Tabela 4-10: Construções (Continuação)"
+        },
+        {
+          "pagina_pdf": 325,
+          "titulo": "Tabela 4-11: Unidades Militares"
+        },
+        {
+          "pagina_pdf": 326,
+          "titulo": "Tabela 4-12: Impostos"
+        },
+        {
+          "pagina_pdf": 328,
+          "titulo": "Tabela 4–13: Eventos Aleatórios"
+        }
+      ]
+    }
+  ]
+}

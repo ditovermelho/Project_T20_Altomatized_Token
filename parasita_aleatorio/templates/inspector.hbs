@@ -1,0 +1,432 @@
+<div class="parasita-container">
+  <header class="parasita-header">
+    <div class="parasita-actor-banner">
+      <img src="{{doc.img}}" alt="{{doc.name}}" width="40" height="40" />
+      <div>
+        <strong>{{doc.name}}</strong>
+        <div class="parasita-muted">
+          {{docName}}{{#if doc.type}} ({{doc.type}}){{/if}} ·
+          Erros: <strong>{{qtdErros}}</strong> · Avisos: <strong>{{qtdAvisos}}</strong>
+        </div>
+      </div>
+    </div>
+
+    {{#if ehCompendio}}
+      <p class="parasita-badge parasita-badge-warn">
+        Documento aberto de compêndio (somente leitura). Você pode copiar links e validar, mas clique em <strong>Import</strong> para salvar alterações.
+      </p>
+    {{/if}}
+
+    <nav class="parasita-tabs">
+      {{#if ehGM}}
+        <button type="button" data-action="trocarAba" data-aba="efeitos" class="{{#if (eq estado.abaAtiva 'efeitos')}}active{{/if}}">
+          <i class="fa-solid fa-bolt"></i> Active Effects
+        </button>
+      {{/if}}
+      {{#if ehItemEquipavel}}
+        <button type="button" data-action="trocarAba" data-aba="superiores" class="{{#if (eq estado.abaAtiva 'superiores')}}active{{/if}}">
+          <i class="fa-solid fa-hammer"></i> Superiores &amp; Encantos
+        </button>
+      {{/if}}
+      {{#if ehGM}}
+        <button type="button" data-action="trocarAba" data-aba="links" class="{{#if (eq estado.abaAtiva 'links')}}active{{/if}}">
+          <i class="fa-solid fa-link"></i> Hyperlinks (@UUID)
+        </button>
+        <button type="button" data-action="trocarAba" data-aba="validacao" class="{{#if (eq estado.abaAtiva 'validacao')}}active{{/if}}">
+          <i class="fa-solid fa-image"></i> Imagem &amp; Validação ({{qtdErros}}/{{qtdAvisos}})
+        </button>
+      {{/if}}
+    </nav>
+  </header>
+
+  <div class="parasita-scroll">
+    {{#if (eq estado.abaAtiva 'efeitos')}}
+      <details class="parasita-accordion" {{#if sugestoes.length}}open{{/if}}>
+        <summary>
+          <span class="parasita-accordion-title">Sugestões Automáticas (Descrição + Pipeline)</span>
+          <span class="parasita-accordion-count">{{sugestoes.length}}</span>
+        </summary>
+        <div class="parasita-accordion-body">
+          {{#if sugestoes.length}}
+            <div class="parasita-ou-row">
+              <button type="button" data-action="aplicarTodasSugestoes" class="primary">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Adicionar Todas as Sugestões ({{sugestoes.length}})
+              </button>
+            </div>
+            {{#each sugestoes}}
+              <div class="parasita-aloc-row">
+                <span class="parasita-flex-1"><code>{{key}}</code> → <strong>{{value}}</strong> <small class="parasita-muted">[{{origem}}]</small></span>
+                <button type="button" data-action="adicionarSugestao" data-key="{{key}}" data-mode="{{mode}}" data-value="{{value}}">
+                  + Adicionar
+                </button>
+              </div>
+            {{/each}}
+          {{else}}
+            <p class="parasita-muted">Nenhum bônus numérico padrão detectado automaticamente no texto. Use o construtor manual abaixo.</p>
+          {{/if}}
+        </div>
+      </details>
+
+      <section class="parasita-card">
+        <h3>Construtor de Changes (Chaves Oficiais Tormenta20)</h3>
+        <div class="parasita-effect-types-grid">
+          {{#each tiposEfeito}}
+            <label class="parasita-check parasita-type-pill {{#if checked}}active{{/if}}" title="{{hint}}">
+              <input type="radio" name="tipoEfeito" value="{{id}}" {{#if checked}}checked{{/if}} />
+              <span>{{label}}</span>
+            </label>
+          {{/each}}
+        </div>
+
+        <div class="parasita-grid-2" style="margin-top: 0.45rem;">
+          <div class="form-group">
+            <label>Nome do Efeito</label>
+            <input type="text" name="efeitoNome" value="{{estado.efeitoNome}}" />
+          </div>
+          <div class="form-group">
+            <label class="parasita-check">
+              <input type="checkbox" name="efeitoTransfer" {{#if estado.efeitoTransfer}}checked{{/if}} />
+              Apply Effect to Actor (Passivo / Transfer)
+            </label>
+            <label class="parasita-check">
+              <input type="checkbox" name="efeitoDisabled" {{#if estado.efeitoDisabled}}checked{{/if}} />
+              Effect Suspended (Desativado)
+            </label>
+          </div>
+        </div>
+
+        <div class="parasita-grid-2">
+          <div class="form-group">
+            <label>Custo em PM (opcional)</label>
+            <input type="number" name="efeitoCustoPM" min="0" max="50" value="{{estado.efeitoCustoPM}}" placeholder="Ex.: 1, 2, 3" />
+          </div>
+          {{#if ehEfeitoTemporario}}
+            <div class="form-group">
+              <label>Duração (Rodadas)</label>
+              <input type="number" name="efeitoDuracaoRodadas" min="1" max="100" value="{{estado.efeitoDuracaoRodadas}}" />
+            </div>
+          {{/if}}
+        </div>
+
+        {{#if ehEfeitoUso}}
+          <details class="parasita-accordion parasita-accordion-nested" open>
+            <summary>
+              <span class="parasita-accordion-title">Opções de Efeito de Uso (Aplicar em, Itens Específicos &amp; Múltiplas Aplicações)</span>
+            </summary>
+            <div class="parasita-accordion-body">
+              <div class="form-group">
+                <label>Buscar Item ou Adicionar Grupo em Itens Específicos</label>
+                <input type="search" class="parasita-search" data-filter-target='select[name="itemEspecificoSelect"]' placeholder="Pesquisar item específico (ex.: Espada, Martelo, Bola de Fogo)..." />
+                <div class="parasita-row-gap">
+                  <select name="itemEspecificoSelect" class="parasita-flex-1">
+                    <option value="">-- Selecione um item --</option>
+                    {{#each itensEspecificosOpcoes}}
+                      <option value="{{name}}">{{name}} [{{origem}} · {{type}}]</option>
+                    {{/each}}
+                  </select>
+                  <button type="button" data-action="adicionarItemEspecifico" title="Adicionar o item selecionado">+ Item</button>
+                  <button type="button" data-action="adicionarGrupoEspecifico" data-modo="termo" title="Adicionar TODOS os itens que contenham o texto digitado na busca">+ Todos c/ termo</button>
+                </div>
+
+                <div class="parasita-row-gap" style="margin-top: 4px;">
+                  <select name="grupoItemEspecificoSel" class="parasita-flex-1">
+                    {{#each gruposItensEspecificos}}
+                      <option value="{{id}}" {{#if selected}}selected{{/if}}>Grupo: {{label}}</option>
+                    {{/each}}
+                  </select>
+                  <button type="button" data-action="adicionarGrupoEspecifico" data-modo="grupo">+ Adicionar Grupo</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="parasita-row-between">
+                  <label>Itens Específicos (separe vários por vírgula)</label>
+                  <button type="button" data-action="limparItensEspecificos" title="Limpar lista">Limpar</button>
+                </div>
+                <input type="text" name="efeitoItensEspecificos" value="{{estado.efeitoItensEspecificos}}" placeholder="Ex.: Espada Longa, Espada Curta, Montante" />
+              </div>
+
+              <div class="form-group">
+                <label>Aplicar em</label>
+                <div class="parasita-skills-grid">
+                  {{#each abilityUseTypesLista}}
+                    <label class="parasita-check">
+                      <input type="checkbox" name="efeitoAbilityTypes" value="{{id}}" {{#if checked}}checked{{/if}} />
+                      <span>{{label}}</span>
+                    </label>
+                  {{/each}}
+                </div>
+              </div>
+
+              <div class="parasita-grid-2">
+                <label class="parasita-check">
+                  <input type="checkbox" name="efeitoAumenta" {{#if estado.efeitoAumenta}}checked{{/if}} />
+                  <span><strong>Múltiplas Aplicações</strong> (permite aplicar várias vezes somando custo/bônus)</span>
+                </label>
+                <label class="parasita-check">
+                  <input type="checkbox" name="efeitoAutomatic" {{#if estado.efeitoAutomatic}}checked{{/if}} />
+                  <span><strong>Aplicação Automática</strong> (marcado por padrão ao usar)</span>
+                </label>
+              </div>
+            </div>
+          </details>
+        {{/if}}
+
+        <div class="form-group">
+          <label>Descrição do Efeito</label>
+          <textarea name="efeitoDescricao" rows="2" placeholder="Descreva o efeito, teste de resistência, duração ou condições...">{{estado.efeitoDescricao}}</textarea>
+        </div>
+
+        <input type="search" class="parasita-search" data-filter-target='select[name="novaChave"]' placeholder="Pesquisar atributo, perícia, defesa, RD, deslocamento (andar, voar, nadar, escalar)..." />
+        <div class="parasita-magia-filtros">
+          <select name="novaChave" style="flex: 2 1 240px;">
+            {{#each chaves}}
+              <option value="{{key}}" {{#if (eq key ../estado.novaChave)}}selected{{/if}}>[{{grupo}}] {{label}} ({{key}})</option>
+            {{/each}}
+          </select>
+          <select name="novoModo" style="flex: 0 1 135px;">
+            {{#each modosChange}}
+              <option value="{{value}}" {{#if (eq value ../estado.novoModo)}}selected{{/if}}>{{label}}</option>
+            {{/each}}
+          </select>
+          <input type="text" name="novoValor" value="{{estado.novoValor}}" placeholder="Ex.: +2, padrão, raio de 9m, @sab" class="parasita-valor-input" />
+          <button type="button" data-action="adicionarChangeManual">+ Change</button>
+        </div>
+
+        {{#if sugestoesValorAtual.length}}
+          <div class="parasita-sugestoes-chips">
+            <small class="parasita-muted">Sugestões:</small>
+            {{#each sugestoesValorAtual}}
+              <button type="button" class="parasita-chip" data-action="aplicarSugestaoValor" data-valor="{{this}}">{{this}}</button>
+            {{/each}}
+          </div>
+        {{/if}}
+
+        <details class="parasita-accordion parasita-accordion-nested">
+          <summary>
+            <span class="parasita-accordion-title">Atalho: Ignorar Penalidade de Armadura (PDA)</span>
+          </summary>
+          <div class="parasita-accordion-body">
+            <div class="parasita-skills-grid">
+              {{#each periciasPdaLista}}
+                <label class="parasita-check">
+                  <input type="checkbox" name="pdaAlvosSel" value="{{key}}" {{#if checked}}checked{{/if}} />
+                  <span>{{label}}</span>
+                </label>
+              {{/each}}
+            </div>
+            <div class="parasita-row-between">
+              <small class="parasita-muted">Adiciona <code>Override (=) 0</code> na PDA geral ou nas perícias marcadas.</small>
+              <button type="button" data-action="aplicarIgnorarPda">+ Ignorar PDA</button>
+            </div>
+          </div>
+        </details>
+
+        {{#if changesFila.length}}
+          <details class="parasita-accordion parasita-accordion-nested" open>
+            <summary>
+              <span class="parasita-accordion-title">Changes prontas para salvar</span>
+              <span class="parasita-accordion-count">{{changesFila.length}}</span>
+            </summary>
+            <div class="parasita-accordion-body">
+              {{#each changesFila}}
+                <div class="parasita-aloc-row">
+                  <span class="parasita-flex-1"><code>{{key}}</code> · <em>{{modoLabel}}</em> · <strong>{{value}}</strong></span>
+                  <button type="button" data-action="removerChange" data-idx="{{idx}}">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              {{/each}}
+            </div>
+          </details>
+        {{/if}}
+      </section>
+    {{/if}}
+
+    {{#if (eq estado.abaAtiva 'superiores')}}
+      <section class="parasita-card">
+        <h3>Itens Superiores (Melhorias — máx. 4) &amp; Encantos (máx. 3)</h3>
+        <p class="parasita-badge">
+          <strong>Custo Adicional:</strong> +T$ {{custosSup.custoTotalAdicional}}
+          (Melhorias: +T$ {{custosSup.custoMelhorias}}{{#if custosSup.cdOficio}} · CD Ofício {{custosSup.cdOficio}}{{/if}} |
+          Encantos: +T$ {{custosSup.custoEncantos}})
+        </p>
+
+        <div class="parasita-grid-2">
+          <details class="parasita-accordion" open>
+            <summary>
+              <span class="parasita-accordion-title">Melhorias &amp; Materiais</span>
+              <span class="parasita-accordion-count">{{estado.melhoriasSel.length}}/4</span>
+            </summary>
+            <div class="parasita-accordion-body">
+              <input type="search" class="parasita-search" data-filter-target="#parasita-melhorias-lista" placeholder="Pesquisar melhoria ou material..." />
+              <div id="parasita-melhorias-lista" class="parasita-poderes-scroll">
+                {{#each melhoriasLista}}
+                  <label class="parasita-check" data-filter-item="1" title="{{efeito}}">
+                    <input type="checkbox" name="melhoriasSel" value="{{id}}" {{#if checked}}checked{{/if}} {{#if disabled}}disabled{{/if}} />
+                    <span>{{nome}} <small class="parasita-muted">[{{tipo}}]</small></span>
+                  </label>
+                {{/each}}
+              </div>
+            </div>
+          </details>
+
+          <details class="parasita-accordion" open>
+            <summary>
+              <span class="parasita-accordion-title">Encantos</span>
+              <span class="parasita-accordion-count">{{estado.encantosSel.length}}/3</span>
+            </summary>
+            <div class="parasita-accordion-body">
+              <input type="search" class="parasita-search" data-filter-target="#parasita-encantos-lista" placeholder="Pesquisar encanto..." />
+              <div id="parasita-encantos-lista" class="parasita-poderes-scroll">
+                {{#each encantosLista}}
+                  <label class="parasita-check" data-filter-item="1" title="{{efeito}}">
+                    <input type="checkbox" name="encantosSel" value="{{id}}" {{#if checked}}checked{{/if}} {{#if disabled}}disabled{{/if}} />
+                    <span>{{nome}} <small class="parasita-muted">[{{tipo}}]</small></span>
+                  </label>
+                {{/each}}
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+    {{/if}}
+
+    {{#if (eq estado.abaAtiva 'links')}}
+      <section class="parasita-card">
+        <h3>Referências / Hyperlinks (@UUID) — Base + t20-extras ({{totalLinks}} itens)</h3>
+        <div class="parasita-magia-filtros">
+          <input type="search" class="parasita-search" data-filter-target="#parasita-links-lista" placeholder="Pesquisar poder, magia, item, ameaça, regra..." />
+          <select name="filtroTipoLink">
+            <option value="">Todos os tipos</option>
+            <option value="poder" {{#if (eq estado.filtroTipoLink 'poder')}}selected{{/if}}>Poderes</option>
+            <option value="magia" {{#if (eq estado.filtroTipoLink 'magia')}}selected{{/if}}>Magias</option>
+            <option value="equipamento" {{#if (eq estado.filtroTipoLink 'equipamento')}}selected{{/if}}>Equipamentos</option>
+            <option value="arma" {{#if (eq estado.filtroTipoLink 'arma')}}selected{{/if}}>Armas</option>
+            <option value="consumivel" {{#if (eq estado.filtroTipoLink 'consumivel')}}selected{{/if}}>Consumíveis</option>
+            <option value="npc" {{#if (eq estado.filtroTipoLink 'npc')}}selected{{/if}}>Ameaças (NPC)</option>
+            <option value="JournalEntry" {{#if (eq estado.filtroTipoLink 'JournalEntry')}}selected{{/if}}>Diários / Regras</option>
+          </select>
+        </div>
+
+        <div id="parasita-links-lista" class="parasita-poderes-scroll" style="max-height: 360px;">
+          {{#each linksLista}}
+            <div class="parasita-aloc-row" data-filter-item="1">
+              <span style="flex:1;">
+                <strong>{{name}}</strong>
+                <small class="parasita-muted">[{{origem}} · {{packLabel}}]</small>
+              </span>
+              <button type="button" data-action="copiarLink" data-uuid="{{uuid}}" data-nome="{{name}}" title="Copiar @UUID">
+                <i class="fa-solid fa-copy"></i> Copiar
+              </button>
+              <button type="button" data-action="inserirLink" data-uuid="{{uuid}}" data-nome="{{name}}" {{#if ../ehCompendio}}disabled{{/if}} title="Inserir na descrição">
+                <i class="fa-solid fa-plus"></i> Inserir
+              </button>
+            </div>
+          {{/each}}
+        </div>
+      </section>
+    {{/if}}
+
+    {{#if (eq estado.abaAtiva 'validacao')}}
+      <section class="parasita-card">
+        <h3>Verificador &amp; Corretor de Caminho de Imagem</h3>
+        <p class="parasita-note"><strong>Caminho atual:</strong> <code>{{doc.img}}</code></p>
+        <div class="parasita-ou-row">
+          <button type="button" data-action="verificarImagem" class="primary">
+            <i class="fa-solid fa-magnifying-glass"></i> Verificar Imagem &amp; Buscar Correspondentes (.webp/.png/.jpg)
+          </button>
+          {{#if (eq estado.statusImagem 'ok')}}
+            <span class="parasita-badge">Imagem carregada com sucesso!</span>
+          {{else if (eq estado.statusImagem 'quebrada')}}
+            <span class="parasita-badge parasita-badge-warn">Imagem quebrada (404)!</span>
+          {{else if (eq estado.statusImagem 'generica')}}
+            <span class="parasita-badge parasita-badge-warn">Ícone genérico / ausente.</span>
+          {{/if}}
+        </div>
+
+        {{#if ehActor}}
+          <div class="parasita-ou-row">
+            <label class="parasita-check">
+              <input type="checkbox" name="atualizarTokenTambem" {{#if estado.atualizarTokenTambem}}checked{{/if}} />
+              Atualizar também a imagem do <strong>Prototype Token</strong>
+            </label>
+            <button type="button" data-action="sincronizarTokenAgora">
+              <i class="fa-solid fa-arrows-rotate"></i> Sincronizar Token Agora (Nome, Visão, Tamanho e Movimento)
+            </button>
+          </div>
+        {{/if}}
+
+        <div class="parasita-magia-filtros">
+          <input type="text" name="termoBuscaImg" value="{{estado.termoBuscaImg}}" placeholder="Pesquisar imagem por nome parecido (ex.: Anel, Proteção, Espada)..." class="parasita-flex-1" />
+          <button type="button" data-action="pesquisarImagens">
+            <i class="fa-solid fa-images"></i> Pesquisar Imagens
+          </button>
+        </div>
+
+        <div class="parasita-magia-filtros">
+          <input type="text" name="caminhoManualImg" value="{{estado.caminhoManualImg}}" placeholder="modules/t20-extras/img/Icones/..." class="parasita-flex-1" />
+          <button type="button" data-action="aplicarImagem" {{#if ehCompendio}}disabled{{/if}}>Aplicar Caminho</button>
+        </div>
+
+        {{#if estado.candidatosImagem.length}}
+          <details class="parasita-accordion parasita-accordion-nested" open>
+            <summary>
+              <span class="parasita-accordion-title">Imagens encontradas</span>
+              <span class="parasita-accordion-count">{{estado.candidatosImagem.length}}</span>
+            </summary>
+            <div class="parasita-accordion-body parasita-poderes-scroll">
+              {{#each estado.candidatosImagem}}
+                <div class="parasita-aloc-row">
+                  <img src="{{caminho}}" width="32" height="32" style="border-radius:4px; object-fit:cover;" />
+                  <span class="parasita-flex-1"><code>{{#if caminhoLegivel}}{{caminhoLegivel}}{{else}}{{caminho}}{{/if}}</code> <small class="parasita-muted">({{motivo}})</small></span>
+                  <button type="button" data-action="aplicarImagem" data-caminho="{{caminho}}" {{#if ../ehCompendio}}disabled{{/if}}>
+                    Usar esta
+                  </button>
+                </div>
+              {{/each}}
+            </div>
+          </details>
+        {{/if}}
+      </section>
+
+      <details class="parasita-accordion" {{#if problemas.length}}open{{/if}}>
+        <summary>
+          <span class="parasita-accordion-title">Relatório de Validação da Ficha (Efeitos, Campos &amp; Ameaças)</span>
+          <span class="parasita-accordion-count">{{qtdErros}} / {{qtdAvisos}}</span>
+        </summary>
+        <div class="parasita-accordion-body">
+          {{#if problemas.length}}
+            {{#each problemas}}
+              <p class="parasita-badge {{#if (eq nivel 'erro')}}parasita-badge-warn{{/if}}">
+                <strong>[{{nivel}} · {{origem}}]</strong> {{mensagem}}
+              </p>
+            {{/each}}
+          {{else}}
+            <p class="parasita-badge">Tudo certo! Nenhum erro ou aviso encontrado neste documento.</p>
+          {{/if}}
+        </div>
+      </details>
+    {{/if}}
+  </div>
+
+  {{#if (eq estado.abaAtiva 'efeitos')}}
+    <footer class="parasita-footer">
+      <span class="parasita-muted">Schema Foundry VTT v14 (<code>type: "base"</code>).</span>
+      <button type="button" data-action="salvarEfeito" class="primary" {{#if ehCompendio}}disabled{{/if}}>
+        <i class="fa-solid fa-floppy-disk"></i>
+        {{#if ehActiveEffect}}Salvar no Active Effect{{else}}Criar Active Effect no Documento{{/if}}
+      </button>
+    </footer>
+  {{/if}}
+
+  {{#if (eq estado.abaAtiva 'superiores')}}
+    <footer class="parasita-footer">
+      <span class="parasita-muted">Atualiza preço, descrição e acopla Active Effects oficiais.</span>
+      <button type="button" data-action="aplicarSuperioresEncantos" class="primary" {{#if ehCompendio}}disabled{{/if}}>
+        <i class="fa-solid fa-hammer"></i>
+        Aplicar no Item
+      </button>
+    </footer>
+  {{/if}}
+</div>

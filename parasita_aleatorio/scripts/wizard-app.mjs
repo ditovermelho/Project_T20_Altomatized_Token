@@ -27,8 +27,11 @@ import {
   calcularMagiasGanhasNoIntervalo,
   carregarCatalogos,
   carregarIndicesCompendios,
+  detectarEscolhasRaciaisDinamicas,
   filtrarMagiasParaClasse,
   filtrarPoderesElegiveisSubida,
+  filtrarPoderesPorTipoEscolha,
+  normalizarEscolaMagia,
   normalizarNome,
   parsearPericiasInatasClasse,
   resolverEscolhasClasseNoIntervalo,
@@ -36,6 +39,15 @@ import {
   resolverOpcoesGrupoRaca,
   resolverPoderesAutomaticosRaca,
 } from "./catalog-loader.mjs";
+import {
+  avaliarPrerequisitoPoder,
+  construirContextoCriacao,
+  construirContextoSubida,
+} from "./prereq-engine.mjs";
+import {
+  aplicarIconeParasitaNaJanela,
+  vincularAutocompleteSelects,
+} from "./ui-helpers.mjs";
 import {
   ATRIBUTOS_CHAVES,
   FAIXAS_ETARIAS,
@@ -82,7 +94,7 @@ function _detectarArmasOrigem(itensTexto) {
 export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "parasita-aleatorio-wizard",
-    classes: ["parasita-aleatorio"],
+    classes: ["parasita-aleatorio", "parasita-wizard"],
     tag: "form",
     window: {
       title: "ParasitaAleatório — Assistente T20+",
@@ -113,6 +125,7 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
   static PARTS = {
     body: {
       template: "modules/t20-extras/parasita_aleatorio/templates/wizard.hbs",
+      scrollable: [".parasita-scroll"],
     },
   };
 
@@ -142,6 +155,9 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
       // Criação Nível 1
       racaUuid: "",
       racaEspecialEscolhas: {},
+      racaPericiasLivres: [],
+      racaTrocarPericiaPorPoder: false,
+      racaPoderLivreUuid: "",
       mashinAtributos: [],
       mashinPericias: [],
       mashinTrocarPorMaravilha: false,
@@ -164,6 +180,7 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
       marcarPericiasObrigatorias: true,
       escolhasOu: {},
       periciasOpcionais: [],
+      periciasInteligencia: [],
       categoriaDivindade: "maior",
       divindade: actor.system?.detalhes?.divindade || "",
       poderesDivindade: [],
@@ -184,6 +201,7 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
       escolhasClasseSubida: {},
       magiasSubidaUuids: [],
       poderesEscolhidosUuids: [],
+      mostrarPoderesBloqueados: false,
     };
   }
 
@@ -287,16 +305,88 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
       return ["geral", "combate", "destino", "magia", "tormenta"].includes(p.tipoPoder);
     });
 
-    // Raça selecionada -> Raça Especial + Golem Base vs Expandido + Chassi Mashin + Magias Raciais
+    // Raça selecionada -> Raça Especial + Escolhas Raciais (Versátil, Ambição Herdada, Deformidade, Memória Póstuma, etc.)
     const racaSelecionadaEntry = racas.find((r) => r.uuid === this.estado.racaUuid) || null;
     const nomeRacaAtiva = racaSelecionadaEntry?.name || this.actor.system?.detalhes?.raca || "";
-    const racaEspecialRaw = buscarRacaEspecial(catalogos, nomeRacaAtiva);
+    let racaEspecialRaw = buscarRacaEspecial(catalogos, nomeRacaAtiva);
+
+    // Fallback dinâmico para raças novas/customizadas não listadas em racas_especiais.json
+    let escolhasRaciaisCfg = racaEspecialRaw?.escolhas_raciais || null;
+    if (!escolhasRaciaisCfg && this.estado.racaUuid) {
+      try {
+        const docRacaLive = await fromUuid(this.estado.racaUuid);
+        const textoRaca = [
+          docRacaLive?.system?.description?.value || "",
+          JSON.stringify(docRacaLive?.system?.grants || {}),
+        ].join(" ");
+        escolhasRaciaisCfg = detectarEscolhasRaciaisDinamicas(textoRaca);
+      } catch {
+        // Ignora erro de leitura
+      }
+    }
 
     let racaEspecialInfo = null;
-    if (racaEspecialRaw) {
+    if (racaEspecialRaw || escolhasRaciaisCfg) {
+      racaEspecialRaw = racaEspecialRaw || {};
       const ehBaseSemExtras =
         Boolean(racaEspecialRaw.grupos_somente_extras) &&
         racaSelecionadaEntry?.origem === "Base";
+
+      // Escolhas raciais genéricas (Humano Versátil, Meio-Elfo Ambição Herdada, Lefou, Osteon, Kliren, Meio-Orc)
+      let escolhasRaciaisInfo = null;
+      if (escolhasRaciaisCfg) {
+        const basePer = Number(escolhasRaciaisCfg.pericias_qtd || 0);
+        const permiteTroca = Boolean(escolhasRaciaisCfg.permite_trocar_por_poder);
+        const trocou = permiteTroca && Boolean(this.estado.racaTrocarPericiaPorPoder);
+        const qtdPericiasFinal = Math.max(0, basePer - (trocou ? 1 : 0));
+        const mostrarPoderLivre = Number(escolhasRaciaisCfg.poderes_qtd || 0) > 0 || trocou;
+
+        if (this.estado.racaPericiasLivres.length > qtdPericiasFinal) {
+          this.estado.racaPericiasLivres = this.estado.racaPericiasLivres.slice(0, qtdPericiasFinal);
+        }
+        if (!mostrarPoderLivre) {
+          this.estado.racaPoderLivreUuid = "";
+        }
+
+        const opcoesPoderRacial = mostrarPoderLivre
+          ? filtrarPoderesPorTipoEscolha(
+              poderesCompendio,
+              catalogos,
+              escolhasRaciaisCfg.tipo_poder || "geral"
+            ).map((p) => ({
+              ...p,
+              selected: p.uuid === this.estado.racaPoderLivreUuid,
+            }))
+          : [];
+
+        escolhasRaciaisInfo = {
+          habilidade: escolhasRaciaisCfg.habilidade,
+          nota: escolhasRaciaisCfg.nota,
+          permiteTroca,
+          tipoPoderLabel:
+            escolhasRaciaisCfg.tipo_poder === "geral_ou_origem"
+              ? "Poder Geral ou Poder Único de Origem"
+              : escolhasRaciaisCfg.tipo_poder === "tormenta"
+                ? "Poder da Tormenta"
+                : "Poder Geral",
+          mostrarPoderLivre,
+          opcoesPoderRacial,
+          qtdPericiasFinal,
+          qtdPericiasSel: this.estado.racaPericiasLivres.length,
+          periciasOpcoes:
+            qtdPericiasFinal > 0
+              ? Object.entries(MAPA_SIGLA_PARA_NOME).map(([sigla, nome]) => {
+                  const checked = this.estado.racaPericiasLivres.includes(sigla);
+                  return {
+                    sigla,
+                    nome,
+                    checked,
+                    disabled: !checked && this.estado.racaPericiasLivres.length >= qtdPericiasFinal,
+                  };
+                })
+              : [],
+        };
+      }
 
       // Verifica se Chassi Mashin está selecionado para aplicar regras específicas do chassi
       const chassiSelUuid = this.estado.racaEspecialEscolhas?.golem_chassi || "";
@@ -327,17 +417,30 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
               }
             }
 
+            const limiteGrupo = Number(g.qtd || 1);
+            if (!ehSelect && Array.isArray(selAtual) && selAtual.length > limiteGrupo) {
+              selAtual = selAtual.slice(0, limiteGrupo);
+              this.estado.racaEspecialEscolhas[g.id] = selAtual;
+            }
+            const qtdGrupoSel = !ehSelect && Array.isArray(selAtual) ? selAtual.length : 0;
+
             return {
               ...g,
               ehSelect,
+              qtdGrupoSel,
+              limiteGrupo,
               travadoPorChassi,
               avisoTravado,
               selecionado: ehSelect ? (typeof selAtual === "string" ? selAtual : "") : "",
-              opcoes: opcoesRaw.map((op) => ({
-                ...op,
-                selected: ehSelect && selAtual === op.uuid,
-                checked: !ehSelect && Array.isArray(selAtual) && selAtual.includes(op.uuid),
-              })),
+              opcoes: opcoesRaw.map((op) => {
+                const checked = !ehSelect && Array.isArray(selAtual) && selAtual.includes(op.uuid);
+                return {
+                  ...op,
+                  selected: ehSelect && selAtual === op.uuid,
+                  checked,
+                  disabled: !ehSelect && !checked && qtdGrupoSel >= limiteGrupo,
+                };
+              }),
             };
           });
 
@@ -383,20 +486,31 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
       }
 
       const poderesAuto = resolverPoderesAutomaticosRaca(racaEspecialRaw, poderesCompendio);
+      const limiteMagiasRaciais = Number(racaEspecialRaw.magias_concedidas?.qtd || 1);
+      if (this.estado.magiasRaciaisUuids.length > limiteMagiasRaciais) {
+        this.estado.magiasRaciaisUuids = this.estado.magiasRaciaisUuids.slice(0, limiteMagiasRaciais);
+      }
       const magiasOpcoes = racaEspecialRaw.magias_concedidas
-        ? resolverMagiasConcedidasRaca(racaEspecialRaw, magiasIdx).map((m) => ({
-            ...m,
-            checked: this.estado.magiasRaciaisUuids.includes(m.uuid),
-          }))
+        ? resolverMagiasConcedidasRaca(racaEspecialRaw, magiasIdx).map((m) => {
+            const checked = this.estado.magiasRaciaisUuids.includes(m.uuid);
+            return {
+              ...m,
+              checked,
+              disabled: !checked && this.estado.magiasRaciaisUuids.length >= limiteMagiasRaciais,
+            };
+          })
         : [];
 
       racaEspecialInfo = {
         ...racaEspecialRaw,
         ehBaseSemExtras,
+        escolhasRaciaisInfo,
         grupos,
         mashinInfo,
         poderesAuto,
         temMagias: Boolean(racaEspecialRaw.magias_concedidas),
+        limiteMagiasRaciais,
+        qtdMagiasRaciaisSel: this.estado.magiasRaciaisUuids.length,
         magiasOpcoes,
       };
     }
@@ -479,19 +593,35 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
         };
       }
 
+      const limiteBenefOrigem = Number(origemRaw.escolhas_beneficio || 2);
+      const totalBenefOrigemSel =
+        this.estado.periciasOrigem.length +
+        this.estado.poderesOrigem.length +
+        (this.estado.poderEscolhaOrigemUuid ? 1 : 0);
+
       origemSel = {
         ...origemRaw,
         ehBasica: origemRaw.escolhas_beneficio > 1,
         ehDuploFeerico,
         duploFeericoInfo,
-        periciasMarcadas: (origemRaw.pericias || []).map((p) => ({
-          nome: p,
-          checked: this.estado.periciasOrigem.includes(p),
-        })),
-        poderesMarcados: poderesFixos.map((p) => ({
-          nome: p,
-          checked: this.estado.poderesOrigem.includes(p),
-        })),
+        limiteBenefOrigem,
+        totalBenefOrigemSel,
+        periciasMarcadas: (origemRaw.pericias || []).map((p) => {
+          const checked = this.estado.periciasOrigem.includes(p);
+          return {
+            nome: p,
+            checked,
+            disabled: !checked && totalBenefOrigemSel >= limiteBenefOrigem,
+          };
+        }),
+        poderesMarcados: poderesFixos.map((p) => {
+          const checked = this.estado.poderesOrigem.includes(p);
+          return {
+            nome: p,
+            checked,
+            disabled: !checked && totalBenefOrigemSel >= limiteBenefOrigem,
+          };
+        }),
         labelPoderLivre,
         opcoesPoderLivre,
         temArmaOrigem: opcoesArmaOrigem.length > 0,
@@ -537,6 +667,38 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
 
         // Remove das opcionais qualquer perícia/ofício já escolhido como obrigatório (ex.: Inventor)
         const opcionaisFiltradas = perInfo.opcionais.filter((s) => !escolhidasOuSet.has(s));
+        const qtdOpcClasse = Number(perInfo.qtdEscolhas || 0);
+        if (this.estado.periciasOpcionais.length > qtdOpcClasse) {
+          this.estado.periciasOpcionais = this.estado.periciasOpcionais.slice(0, qtdOpcClasse);
+        }
+
+        // Perícias extras por Inteligência positiva (T20 Básico p. 17: +INT perícias treinadas à escolha)
+        const intEfetiva = this.estado.aplicarAtributos
+          ? Number(this.estado.atributos?.int ?? 0)
+          : Number(this.actor.system?.atributos?.int?.value ?? this.actor.system?.atributos?.int?.base ?? 0);
+        const qtdPericiasInt = Math.max(0, intEfetiva);
+        if (this.estado.periciasInteligencia.length > qtdPericiasInt) {
+          this.estado.periciasInteligencia = this.estado.periciasInteligencia.slice(0, qtdPericiasInt);
+        }
+        const jaTreinadasClasse = new Set([
+          ...perInfo.obrigatorias,
+          ...Array.from(escolhidasOuSet),
+          ...this.estado.periciasOpcionais,
+        ]);
+        const periciasIntOpcoes =
+          qtdPericiasInt > 0
+            ? Object.entries(MAPA_SIGLA_PARA_NOME)
+                .filter(([sigla]) => !jaTreinadasClasse.has(sigla))
+                .map(([sigla, nome]) => {
+                  const checked = this.estado.periciasInteligencia.includes(sigla);
+                  return {
+                    sigla,
+                    nome,
+                    checked,
+                    disabled: !checked && this.estado.periciasInteligencia.length >= qtdPericiasInt,
+                  };
+                })
+            : [];
 
         // Escolhas obrigatórias de classe no Nv 1 (ex.: Caminho do Arcanista + Linhagem) + Magias Nv 1
         const classeEspCriacao = buscarClasseEspecial(catalogos, docClasse.name);
@@ -613,18 +775,67 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
             nome: MAPA_SIGLA_PARA_NOME[s] || s,
           })),
           gruposOu: gruposOuFormatados,
-          opcionais: opcionaisFiltradas.map((s) => ({
-            sigla: s,
-            nome: MAPA_SIGLA_PARA_NOME[s] || s,
-            checked: this.estado.periciasOpcionais.includes(s),
-          })),
-          qtdEscolhas: perInfo.qtdEscolhas,
+          opcionais: opcionaisFiltradas.map((s) => {
+            const checked = this.estado.periciasOpcionais.includes(s);
+            return {
+              sigla: s,
+              nome: MAPA_SIGLA_PARA_NOME[s] || s,
+              checked,
+              disabled: !checked && this.estado.periciasOpcionais.length >= qtdOpcClasse,
+            };
+          }),
+          qtdEscolhas: qtdOpcClasse,
+          qtdOpcionaisSel: this.estado.periciasOpcionais.length,
+          qtdPericiasInt,
+          qtdPericiasIntSel: this.estado.periciasInteligencia.length,
+          periciasIntOpcoes,
           proficienciasTexto: catClasse?.proficiencias?.texto || "Nenhuma.",
           habilidadesNv1: catClasse?.habilidades_por_nivel?.["1"] || [],
           escolhasClasseNv1,
           magiasCriacaoInfo,
         };
       }
+    }
+
+    // Avaliação de pré-requisitos na Criação Nv 1 (poderesGerais, opcoesPoderLivre, opcoesPoderRacial)
+    const escolhasClasseCriacaoNomes = Object.values(this.estado.escolhasClasseCriacao || {})
+      .map((u) => poderesCompendio.find((p) => p.uuid === u)?.name || "")
+      .filter(Boolean);
+    const ctxCriacao = construirContextoCriacao(
+      this.actor,
+      this.estado,
+      catalogos,
+      classeCriacaoInfo
+        ? {
+            ...classeCriacaoInfo,
+            profArmas: profArmasClasse,
+            profArmaduras: profArmadClasse,
+            escolhasSelecionadasNomes: escolhasClasseCriacaoNomes,
+          }
+        : null
+    );
+    const aplicarPrereqsCriacao = (lista) => {
+      const avaliados = (lista || []).map((p) => {
+        const { elegivel, faltando, textoRegra } = avaliarPrerequisitoPoder(p, ctxCriacao, catalogos);
+        return {
+          ...p,
+          prereqElegivel: elegivel,
+          prereqFaltando: faltando.join(", "),
+          prereqTexto: textoRegra,
+        };
+      });
+      return this.estado.mostrarPoderesBloqueados
+        ? avaliados
+        : avaliados.filter((p) => p.prereqElegivel);
+    };
+    const poderesGeraisFiltrados = aplicarPrereqsCriacao(poderesGerais);
+    if (origemSel?.opcoesPoderLivre?.length) {
+      origemSel.opcoesPoderLivre = aplicarPrereqsCriacao(origemSel.opcoesPoderLivre);
+    }
+    if (racaEspecialInfo?.escolhasRaciaisInfo?.opcoesPoderRacial?.length) {
+      racaEspecialInfo.escolhasRaciaisInfo.opcoesPoderRacial = aplicarPrereqsCriacao(
+        racaEspecialInfo.escolhasRaciaisInfo.opcoesPoderRacial
+      );
     }
 
     // Equipamento inicial (Passo 5)
@@ -658,6 +869,21 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
       listaDivindadesAtual.find(
         (d) => normalizarNome(d.nome) === normalizarNome(this.estado.divindade)
       ) || null;
+
+    // Limite exato de poderes concedidos (1 normal ou Deus Menor; 2 para Clérigo/Frade/Paladino/Santo/Druida/Ermitão; Usurpador não pode ter devoção — Heróis p. 41)
+    const CLASSES_DOIS_CONCEDIDOS = new Set(["clerigo", "frade", "paladino", "santo", "druida", "ermitao"]);
+    const classeSelNorm = normalizarNome(
+      classesCompendio.find((c) => c.uuid === this.estado.classeUuid)?.name || ""
+    );
+    const limiteConcedidosDiv =
+      this.estado.categoriaDivindade === "menor"
+        ? 1
+        : CLASSES_DOIS_CONCEDIDOS.has(classeSelNorm)
+          ? 2
+          : 1;
+    if (this.estado.poderesDivindade.length > limiteConcedidosDiv) {
+      this.estado.poderesDivindade = this.estado.poderesDivindade.slice(0, limiteConcedidosDiv);
+    }
 
     // Subida de Nível (suporta múltiplos níveis + Distinção opcional + Alma Livre + filtro estrito de poderes)
     const temAlmaLivreNaFicha = this.actor.items.some((i) => normalizarNome(i.name) === "alma livre");
@@ -716,13 +942,30 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
       this.estado.poderesEscolhidosUuids = this.estado.poderesEscolhidosUuids.slice(0, qtdPoderesPermitidosSubida);
     }
 
+    const poderesSelNomesSubida = [
+      ...this.estado.poderesEscolhidosUuids,
+      ...Object.values(this.estado.escolhasClasseSubida || {}),
+    ]
+      .map((u) => poderesCompendio.find((x) => x.uuid === u)?.name || "")
+      .filter(Boolean);
+    const ctxSubida = construirContextoSubida(
+      this.actor,
+      previewSubida,
+      poderesSelNomesSubida,
+      catalogos
+    );
+
     const distSel = marcasDistincao.find((m) => m.uuid === this.estado.distincaoUuid) || null;
     const poderesElegiveis = filtrarPoderesElegiveisSubida(
       poderesCompendio,
       this.actor,
       catalogos,
       distSel,
-      { almaLivreClasse: mostrarAlmaLivre ? this.estado.almaLivreClasse : "" }
+      {
+        almaLivreClasse: mostrarAlmaLivre ? this.estado.almaLivreClasse : "",
+        ctxPersonagem: ctxSubida,
+        mostrarBloqueados: this.estado.mostrarPoderesBloqueados,
+      }
     ).map((p) => {
       const checked = this.estado.poderesEscolhidosUuids.includes(p.uuid);
       return {
@@ -834,7 +1077,7 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
       racas,
       racaEspecialInfo,
       escolasMagiaCatalogo: catalogos.escolasMagia || [],
-      poderesGerais,
+      poderesGerais: poderesGeraisFiltrados,
       origens: catalogos.origens,
       origemSel,
       classesCompendio,
@@ -843,10 +1086,16 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
       divSel: divSel
         ? {
             ...divSel,
-            poderesMarcados: (divSel.poderes_concedidos || []).map((p) => ({
-              nome: p,
-              checked: this.estado.poderesDivindade.includes(p),
-            })),
+            limiteConcedidosDiv,
+            qtdConcedidosSel: this.estado.poderesDivindade.length,
+            poderesMarcados: (divSel.poderes_concedidos || []).map((p) => {
+              const checked = this.estado.poderesDivindade.includes(p);
+              return {
+                nome: p,
+                checked,
+                disabled: !checked && this.estado.poderesDivindade.length >= limiteConcedidosDiv,
+              };
+            }),
           }
         : null,
       armasSimples,
@@ -877,17 +1126,19 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
     const root = this.element;
     if (!root) return;
 
-    // Pesquisa instantânea + filtros de Escola e Círculo (sem perder foco nem re-renderizar)
+    // Pesquisa instantânea + filtros de Escola, Círculo e Categoria (sem perder foco nem re-renderizar)
     const aplicarFiltrosLista = (targetSel) => {
       const alvo = root.querySelector(targetSel);
       if (!alvo) return;
       const searchEl = root.querySelector(`input.parasita-search[data-filter-target='${targetSel}']`);
       const escolaEl = root.querySelector(`select.parasita-filter-escola[data-filter-target='${targetSel}']`);
       const circuloEl = root.querySelector(`select.parasita-filter-circulo[data-filter-target='${targetSel}']`);
+      const catEl = root.querySelector(`select.parasita-filter-categoria[data-filter-target='${targetSel}']`);
 
       const termo = normalizarNome(searchEl?.value || "");
-      const escFiltro = normalizarNome(escolaEl?.value || "");
+      const escFiltro = normalizarEscolaMagia(escolaEl?.value || "");
       const circFiltro = String(circuloEl?.value || "");
+      const catFiltro = normalizarNome(catEl?.value || "");
 
       if (alvo.tagName === "SELECT") {
         for (const opt of alvo.options) {
@@ -895,21 +1146,21 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
             opt.hidden = false;
             continue;
           }
-          opt.hidden = Boolean(termo) && !normalizarNome(opt.textContent).includes(termo);
+          const matchTexto = !termo || normalizarNome(opt.textContent).includes(termo);
+          const optCat = normalizarNome(opt.dataset?.categoria || "");
+          const matchCat = !catFiltro || optCat === catFiltro;
+          opt.hidden = !(matchTexto && matchCat);
         }
       } else {
         alvo.querySelectorAll("[data-filter-item]").forEach((itemEl) => {
           const matchTexto = !termo || normalizarNome(itemEl.textContent).includes(termo);
-          const itemEsc = normalizarNome(itemEl.dataset.escola || "");
-          const matchEsc =
-            !escFiltro ||
-            (itemEsc &&
-              (itemEsc === escFiltro ||
-                itemEsc.startsWith(escFiltro.slice(0, 4)) ||
-                escFiltro.startsWith(itemEsc.slice(0, 4))));
+          const itemEsc = normalizarEscolaMagia(itemEl.dataset.escola || "");
+          const matchEsc = !escFiltro || (itemEsc && itemEsc === escFiltro);
           const itemCirc = String(itemEl.dataset.circulo || "");
           const matchCirc = !circFiltro || itemCirc === circFiltro;
-          itemEl.style.display = matchTexto && matchEsc && matchCirc ? "" : "none";
+          const itemCat = normalizarNome(itemEl.dataset.categoria || "");
+          const matchCat = !catFiltro || itemCat === catFiltro || itemCat.includes(catFiltro);
+          itemEl.style.display = matchTexto && matchEsc && matchCirc && matchCat ? "" : "none";
         });
       }
     };
@@ -919,13 +1170,15 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
         if (searchEl.dataset.filterTarget) aplicarFiltrosLista(searchEl.dataset.filterTarget);
       });
     });
-    root.querySelectorAll("select.parasita-filter-escola, select.parasita-filter-circulo").forEach((selEl) => {
+    vincularAutocompleteSelects(root, normalizarNome);
+    aplicarIconeParasitaNaJanela(this);
+    root.querySelectorAll("select.parasita-filter-escola, select.parasita-filter-circulo, select.parasita-filter-categoria").forEach((selEl) => {
       selEl.addEventListener("change", () => {
         if (selEl.dataset.filterTarget) aplicarFiltrosLista(selEl.dataset.filterTarget);
       });
     });
 
-    root.querySelectorAll("select:not(.parasita-filter-escola):not(.parasita-filter-circulo), input:not(.parasita-search)").forEach((el) => {
+    root.querySelectorAll("select:not(.parasita-filter-escola):not(.parasita-filter-circulo):not(.parasita-filter-categoria), input:not(.parasita-search)").forEach((el) => {
       el.addEventListener("change", (ev) => {
         const target = ev.currentTarget;
         const name = target.name;
@@ -944,6 +1197,19 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
             this.estado.racaEspecialEscolhas[grupoId] = Array.from(
               root.querySelectorAll(`input[name="${name}"]:checked`)
             ).map((i) => i.value);
+            this.render();
+            return;
+          } else if (name === "racaPericiasLivres") {
+            this.estado.racaPericiasLivres = Array.from(
+              root.querySelectorAll('input[name="racaPericiasLivres"]:checked')
+            ).map((i) => i.value);
+            this.render();
+            return;
+          } else if (name === "racaTrocarPericiaPorPoder") {
+            this.estado.racaTrocarPericiaPorPoder = target.checked;
+            if (!target.checked) this.estado.racaPoderLivreUuid = "";
+            this.render();
+            return;
           } else if (name === "mashinAtributos") {
             this.estado.mashinAtributos = Array.from(
               root.querySelectorAll('input[name="mashinAtributos"]:checked')
@@ -965,22 +1231,38 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
             this.estado.magiasRaciaisUuids = Array.from(
               root.querySelectorAll('input[name="magiasRaciaisUuids"]:checked')
             ).map((i) => i.value);
+            this.render();
+            return;
           } else if (name === "periciasOpcionais") {
             this.estado.periciasOpcionais = Array.from(
               root.querySelectorAll('input[name="periciasOpcionais"]:checked')
             ).map((i) => i.value);
+            this.render();
+            return;
+          } else if (name === "periciasInteligencia") {
+            this.estado.periciasInteligencia = Array.from(
+              root.querySelectorAll('input[name="periciasInteligencia"]:checked')
+            ).map((i) => i.value);
+            this.render();
+            return;
           } else if (name === "periciasOrigem") {
             this.estado.periciasOrigem = Array.from(
               root.querySelectorAll('input[name="periciasOrigem"]:checked')
             ).map((i) => i.value);
+            this.render();
+            return;
           } else if (name === "poderesOrigem") {
             this.estado.poderesOrigem = Array.from(
               root.querySelectorAll('input[name="poderesOrigem"]:checked')
             ).map((i) => i.value);
+            this.render();
+            return;
           } else if (name === "poderesDivindade") {
             this.estado.poderesDivindade = Array.from(
               root.querySelectorAll('input[name="poderesDivindade"]:checked')
             ).map((i) => i.value);
+            this.render();
+            return;
           } else if (name === "escolasMagia") {
             this.estado.escolasMagia = Array.from(
               root.querySelectorAll('input[name="escolasMagia"]:checked')
@@ -1004,6 +1286,10 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
             this.estado.poderesEscolhidosUuids = Array.from(
               root.querySelectorAll('input[name="poderesEscolhidosUuids"]:checked')
             ).map((i) => i.value);
+            this.render();
+            return;
+          } else if (name === "mostrarPoderesBloqueados") {
+            this.estado.mostrarPoderesBloqueados = target.checked;
             this.render();
             return;
           } else {
@@ -1057,6 +1343,9 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
           this.estado[name] = target.value;
           if (name === "racaUuid") {
             this.estado.racaEspecialEscolhas = {};
+            this.estado.racaPericiasLivres = [];
+            this.estado.racaTrocarPericiaPorPoder = false;
+            this.estado.racaPoderLivreUuid = "";
             this.estado.mashinAtributos = [];
             this.estado.mashinPericias = [];
             this.estado.mashinTrocarPorMaravilha = false;
@@ -1212,9 +1501,10 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
     } else if (metodo.id === "rolagem_padrao") {
       const partes = [];
       for (let i = 0; i < 6; i++) {
-        const r = await new Roll("floor(((4d6kh3)-10)/2)").evaluate();
-        valores.push(r.total);
-        partes.push(r.total);
+        const r = await new Roll("4d6kh3").evaluate();
+        const mod = converterRolagemParaAtributo(r.total, false);
+        valores.push(mod);
+        partes.push(`${r.total}→${mod}`);
       }
       detalheChat = `Rolagem Padrão (<code>4d6kh3 → Tabela 1-1</code>): <strong>[${partes.join(", ")}]</strong>`;
     } else if (metodo.id === "rolagem_epica_simplificada") {
@@ -1330,22 +1620,40 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
   }
 
   static async _onAplicarCriacao() {
-    await aplicarCriacaoNivel1(this.actor, this.estado);
-    this.close();
+    if (this._processando) return;
+    this._processando = true;
+    try {
+      await aplicarCriacaoNivel1(this.actor, this.estado);
+      this.close();
+    } catch (err) {
+      console.error("ParasitaAleatório: erro ao aplicar criação:", err);
+      ui.notifications.error(`Erro ao aplicar criação: ${err.message || err}`);
+    } finally {
+      this._processando = false;
+    }
   }
 
   static async _onAplicarSubida() {
-    await aplicarSubidaDeNivel(this.actor, {
-      modo: this.estado.modoSubida,
-      classeItemId: this.estado.classeItemId,
-      novaClasseUuid: this.estado.novaClasseUuid,
-      niveisASubir: this.estado.niveisASubir,
-      distincaoUuid: this.estado.distincaoUuid,
-      almaLivreClasse: this.estado.almaLivreClasse,
-      escolhasClasseSubida: this.estado.escolhasClasseSubida,
-      magiasSubidaUuids: this.estado.magiasSubidaUuids,
-      poderesEscolhidosUuids: this.estado.poderesEscolhidosUuids,
-    });
-    this.close();
+    if (this._processando) return;
+    this._processando = true;
+    try {
+      await aplicarSubidaDeNivel(this.actor, {
+        modo: this.estado.modoSubida,
+        classeItemId: this.estado.classeItemId,
+        novaClasseUuid: this.estado.novaClasseUuid,
+        niveisASubir: this.estado.niveisASubir,
+        distincaoUuid: this.estado.distincaoUuid,
+        almaLivreClasse: this.estado.almaLivreClasse,
+        escolhasClasseSubida: this.estado.escolhasClasseSubida,
+        magiasSubidaUuids: this.estado.magiasSubidaUuids,
+        poderesEscolhidosUuids: this.estado.poderesEscolhidosUuids,
+      });
+      this.close();
+    } catch (err) {
+      console.error("ParasitaAleatório: erro ao aplicar subida de nível:", err);
+      ui.notifications.error(`Erro ao aplicar subida de nível: ${err.message || err}`);
+    } finally {
+      this._processando = false;
+    }
   }
 }

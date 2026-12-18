@@ -1,18 +1,31 @@
 # Python
 venv*
+**/__pycache__/
 __pycache__/
 *.py[cod]
 Data_Extract/__pycache__/*.py[cod]
 LLM_Structurer/__pycache__/*.py[cod]
+
 # Node
 node_modules*
 
-# Project
+# Segredos / Ambiente / Logs / OS
+.env
+.env.*
+*.pem
+*.key
+*.log
+.DS_Store
+Thumbs.db
+
+# Project (saídas locais geradas)
 foundrymodule*
 image_queue*
 database/extraido*
 database/bruto*
+parasita_aleatorio/tests/*
 
-# Data
+# Data (PDFs com direitos autorais e imagens extraídas/geradas)
+*.pdf
 Data_Extract/data/*
 assets/img/*

@@ -5,14 +5,7 @@
   "img": "modules/t20-extras/img/Icones/Encanto.webp",
   "type": "base",
   "system": {
-    "changes": [
-      {
-        "key": "",
-        "type": "add",
-        "value": "",
-        "phase": "initial"
-      }
-    ],
+    "changes": [],
     "identifier": "",
     "targets": [],
     "status": null,

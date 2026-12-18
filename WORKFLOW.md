@@ -40,8 +40,12 @@ Este documento define as regras de colaboração entre **Você (Diretor / Aprova
 ### Observador (Estrutura do Projeto e Etapas)
 - Monitora a organização dos diretórios e módulos principais:
   - `extrator_bruto.py`, `segmentador.py`, `structurer.py`, `item_handlers.py`, `ollama_client.py`, `config.py`
-  - `pipeline_manifest.json`, `database/bruto/`, `templates_e_regras/`, `foundrymodule/`, `image_queue/`, `README.md`
+  - `pipeline_manifest.json`, `database/bruto/`, `database/extraido/`, `templates_e_regras/`, `foundrymodule/`, `image_queue/`, `parasita_aleatorio/`, `agentes/`, `README.md`
 - Aponta inconsistências entre código, templates/regras e documentação, além de etapas puladas antes que virem dívida técnica.
+
+### Agentes Especialistas Permanentes (`agentes/`)
+- **`t20-rules-architect` (`agentes/t20-rules-architect.md`):** guardião das regras oficiais de Tormenta 20, apoiado pela memória indexada dos 9 PDFs (`agentes/memoria_t20_rules.md/.json`).
+- **`t20-foundry-rules-architect` (`agentes/t20-foundry-rules-architect.md`):** guardião do schema real do Foundry VTT v14 + `tormenta20` v1.6.7 + `t20-extras`, apoiado por `agentes/memoria_foundry_t20.md/.json`.
 
 ---
 
@@ -67,7 +71,7 @@ Exigem confirmação explícita antes da execução:
 - **Extração bruta (`extrator_bruto.py` / `database/bruto/*.jsonl`):** Preserva a ordem natural das colunas, separa sub-blocos por salto de fonte, isola quadros/caixas de destaque e anexa tabelas estruturadas sem poluir o texto corrido. A segmentação/agrupamento (`segmentador.py`) opera sobre o bruto sem reabrir o PDF, cobrindo modos `itens`, `titulos` e `blocos` (com `--separar-regras`, `--inicio-itens`, `--primeiro`/`--ultimo`, `--titulos` e anexo de `tabelas`).
 - **Estruturação (`structurer.py`, `item_handlers.py`, `templates_e_regras/regras/*.md`):** Produz saída tipada em `foundrymodule/foundry_*.json` conforme `templates_e_regras/resumo_templates.json` e regras `.md`, mantendo `efeitos_sugeridos` em `flags.t20-automatized` para revisão humana.
 - **Fila de ícones e QA (`image_queue/fila_imagens_*.json`):** Manifestos em português com `nome`, `descricao_visual` e `arquivo_saida` (`.webp`, `670×670px`), excluindo `JournalEntry`, validados em conjunto com o schema e caminhos `img` antes da importação.
-- **Importação no Foundry VTT (v12/v13):** Macro/script JS que cria os documentos no Mundo organizados em pastas por categoria, **sem fazer inserções diretas em compêndios**.
+- **Importação no Foundry VTT (v12/v13/v14):** Macro/script JS que cria os documentos no Mundo organizados em pastas por categoria, **sem fazer inserções diretas em compêndios**.
 - **Controle de progresso (`pipeline_manifest.json`):** Registra parâmetros e status por etapa de cada seção do livro, respeitando os gates humanos.
 
 ---

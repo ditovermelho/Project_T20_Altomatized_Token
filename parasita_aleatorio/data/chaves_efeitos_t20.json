@@ -1,0 +1,2390 @@
+{
+  "versao": "1.1",
+  "descricao": "Catálogo consolidado de chaves oficiais de Active Effects do sistema tormenta20 (v1.6.7 / Foundry v14) e do módulo t20-extras, além de regras de Itens Superiores (Melhorias, Materiais Especiais) e Encantos.",
+  "chaves": [
+    {
+      "key": "system.atributos.for.value",
+      "label": "Atributo: Força (FOR)",
+      "grupo": "Atributos",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.atributos.des.value",
+      "label": "Atributo: Destreza (DES)",
+      "grupo": "Atributos",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.atributos.con.value",
+      "label": "Atributo: Constituição (CON)",
+      "grupo": "Atributos",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.atributos.int.value",
+      "label": "Atributo: Inteligência (INT)",
+      "grupo": "Atributos",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.atributos.sab.value",
+      "label": "Atributo: Sabedoria (SAB)",
+      "grupo": "Atributos",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.atributos.car.value",
+      "label": "Atributo: Carisma (CAR)",
+      "grupo": "Atributos",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.attributes.defesa.bonus",
+      "label": "Defesa (Bônus)",
+      "grupo": "Combate",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.attributes.pv.bonus",
+      "label": "Pontos de Vida (Bônus Máximo)",
+      "grupo": "Combate",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.attributes.pm.bonus",
+      "label": "Pontos de Mana (Bônus Máximo)",
+      "grupo": "Combate",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.attributes.pv.temp",
+      "label": "PV Temporários",
+      "grupo": "Combate",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.attributes.pm.temp",
+      "label": "PM Temporários",
+      "grupo": "Combate",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.attributes.cd",
+      "label": "CD de Habilidades/Magias (Bônus)",
+      "grupo": "Combate",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.attributes.movement.walk",
+      "label": "Deslocamento Terrestre / Caminhada / Andar (m)",
+      "grupo": "Combate",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.attributes.movement.fly",
+      "label": "Deslocamento Voo / Voar (m)",
+      "grupo": "Combate",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.attributes.movement.swim",
+      "label": "Deslocamento Natação / Nadar (m)",
+      "grupo": "Combate",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.modificadores.ataque.geral",
+      "label": "Ataque: Geral (Bônus)",
+      "grupo": "Modificadores",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.modificadores.ataque.cac",
+      "label": "Ataque: Corpo a Corpo (Bônus)",
+      "grupo": "Modificadores",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.modificadores.ataque.ad",
+      "label": "Ataque: À Distância (Bônus)",
+      "grupo": "Modificadores",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.modificadores.dano.geral",
+      "label": "Dano: Geral (Bônus)",
+      "grupo": "Modificadores",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.modificadores.dano.cac",
+      "label": "Dano: Corpo a Corpo (Bônus)",
+      "grupo": "Modificadores",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.modificadores.dano.ad",
+      "label": "Dano: À Distância (Bônus)",
+      "grupo": "Modificadores",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.modificadores.dano.mag",
+      "label": "Dano: Magias (Bônus)",
+      "grupo": "Modificadores",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.modificadores.pericias.geral",
+      "label": "Perícias: Todas (Bônus)",
+      "grupo": "Modificadores",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.modificadores.pericias.resistencia",
+      "label": "Testes de Resistência (Fort/Ref/Von)",
+      "grupo": "Modificadores",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.modificadores.custoPM",
+      "label": "Custo em PM (Modificador)",
+      "grupo": "Modificadores",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.tracos.resistencias.dano.value",
+      "label": "Redução de Dano (RD Geral)",
+      "grupo": "Resistências",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.tracos.resistencias.acido.value",
+      "label": "Resistência: Ácido",
+      "grupo": "Resistências",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.tracos.resistencias.corte.value",
+      "label": "Resistência: Corte",
+      "grupo": "Resistências",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.tracos.resistencias.eletricidade.value",
+      "label": "Resistência: Eletricidade",
+      "grupo": "Resistências",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.tracos.resistencias.fogo.value",
+      "label": "Resistência: Fogo",
+      "grupo": "Resistências",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.tracos.resistencias.frio.value",
+      "label": "Resistência: Frio",
+      "grupo": "Resistências",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.tracos.resistencias.impacto.value",
+      "label": "Resistência: Impacto",
+      "grupo": "Resistências",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.tracos.resistencias.luz.value",
+      "label": "Resistência: Luz",
+      "grupo": "Resistências",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.tracos.resistencias.perfuracao.value",
+      "label": "Resistência: Perfuração",
+      "grupo": "Resistências",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.tracos.resistencias.psiquico.value",
+      "label": "Resistência: Psíquico",
+      "grupo": "Resistências",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.tracos.resistencias.trevas.value",
+      "label": "Resistência: Trevas",
+      "grupo": "Resistências",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.tracos.resistencias.veneno.value",
+      "label": "Resistência: Veneno",
+      "grupo": "Resistências",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.acro.bonus",
+      "label": "Perícia: Acrobacia",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.ades.bonus",
+      "label": "Perícia: Adestramento",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.atle.bonus",
+      "label": "Perícia: Atletismo",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.atua.bonus",
+      "label": "Perícia: Atuação",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.cava.bonus",
+      "label": "Perícia: Cavalgar",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.conh.bonus",
+      "label": "Perícia: Conhecimento",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.cura.bonus",
+      "label": "Perícia: Cura",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.dipl.bonus",
+      "label": "Perícia: Diplomacia",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.enga.bonus",
+      "label": "Perícia: Enganação",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.fort.bonus",
+      "label": "Perícia: Fortitude",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.furt.bonus",
+      "label": "Perícia: Furtividade",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.guer.bonus",
+      "label": "Perícia: Guerra",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.inic.bonus",
+      "label": "Perícia: Iniciativa",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.inti.bonus",
+      "label": "Perícia: Intimidação",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.intu.bonus",
+      "label": "Perícia: Intuição",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.inve.bonus",
+      "label": "Perícia: Investigação",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.joga.bonus",
+      "label": "Perícia: Jogatina",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.ladi.bonus",
+      "label": "Perícia: Ladinagem",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.luta.bonus",
+      "label": "Perícia: Luta",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.mist.bonus",
+      "label": "Perícia: Misticismo",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.nobr.bonus",
+      "label": "Perícia: Nobreza",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.perc.bonus",
+      "label": "Perícia: Percepção",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.pilo.bonus",
+      "label": "Perícia: Pilotagem",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.pont.bonus",
+      "label": "Perícia: Pontaria",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.refl.bonus",
+      "label": "Perícia: Reflexos",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.reli.bonus",
+      "label": "Perícia: Religião",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.sobr.bonus",
+      "label": "Perícia: Sobrevivência",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.vont.bonus",
+      "label": "Perícia: Vontade",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "ataque",
+      "label": "Item/Uso: Bônus de Ataque",
+      "grupo": "Item / Melhoria",
+      "modoPadrao": 2
+    },
+    {
+      "key": "dano",
+      "label": "Item/Uso: Bônus/Fórmula de Dano",
+      "grupo": "Item / Melhoria",
+      "modoPadrao": 2
+    },
+    {
+      "key": "cd",
+      "label": "Item/Uso: Modificador de CD",
+      "grupo": "Item / Melhoria",
+      "modoPadrao": 2
+    },
+    {
+      "key": "passos",
+      "label": "Item/Uso: Passos de Dano da Arma",
+      "grupo": "Item / Melhoria",
+      "modoPadrao": 0
+    },
+    {
+      "key": "criticoM",
+      "label": "Item/Uso: Margem de Ameaça de Crítico",
+      "grupo": "Item / Melhoria",
+      "modoPadrao": 2
+    },
+    {
+      "key": "criticoX",
+      "label": "Item/Uso: Multiplicador de Crítico",
+      "grupo": "Item / Melhoria",
+      "modoPadrao": 2
+    },
+    {
+      "key": "execucao",
+      "label": "Item/Uso: Execução da Ação/Magia",
+      "grupo": "Item / Melhoria",
+      "modoPadrao": 5
+    },
+    {
+      "key": "alvo",
+      "label": "Item/Uso: Alvo da Magia/Habilidade",
+      "grupo": "Item / Melhoria",
+      "modoPadrao": 5
+    },
+    {
+      "key": "area",
+      "label": "Item/Uso: Área da Magia/Habilidade",
+      "grupo": "Item / Melhoria",
+      "modoPadrao": 5
+    },
+    {
+      "key": "resistencia",
+      "label": "Item/Uso: Teste de Resistência",
+      "grupo": "Item / Melhoria",
+      "modoPadrao": 5
+    },
+    {
+      "key": "pericias",
+      "label": "Item/Uso: Bônus em Perícias do Item",
+      "grupo": "Item / Melhoria",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.atributos.for.bonus",
+      "label": "Atributo: Força (Bônus)",
+      "grupo": "Atributos",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.atributos.des.bonus",
+      "label": "Atributo: Destreza (Bônus)",
+      "grupo": "Atributos",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.atributos.con.bonus",
+      "label": "Atributo: Constituição (Bônus)",
+      "grupo": "Atributos",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.atributos.int.bonus",
+      "label": "Atributo: Inteligência (Bônus)",
+      "grupo": "Atributos",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.atributos.sab.bonus",
+      "label": "Atributo: Sabedoria (Bônus)",
+      "grupo": "Atributos",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.atributos.car.bonus",
+      "label": "Atributo: Carisma (Bônus)",
+      "grupo": "Atributos",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.attributes.defesa.outros",
+      "label": "Defesa (Outros Bônus)",
+      "grupo": "Combate",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.attributes.defesa.pda",
+      "label": "Penalidade de Armadura (PDA)",
+      "grupo": "Combate",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.attributes.carga.bonus",
+      "label": "Capacidade de Carga (Bônus de Espaços)",
+      "grupo": "Combate",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.attributes.pm.bonus.total",
+      "label": "Pontos de Mana (Bônus Total)",
+      "grupo": "Combate",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.attributes.movement.walk.base",
+      "label": "Deslocamento Terrestre / Caminhada / Andar — Base (m)",
+      "grupo": "Combate",
+      "modoPadrao": 5
+    },
+    {
+      "key": "system.attributes.movement.climb.base",
+      "label": "Deslocamento Escalada / Escalar — Base (m)",
+      "grupo": "Combate",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.attributes.movement.swim.base",
+      "label": "Deslocamento Natação / Nadar — Base (m)",
+      "grupo": "Combate",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.attributes.movement.fly.base",
+      "label": "Deslocamento Voo / Voar — Base (m)",
+      "grupo": "Combate",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.attributes.movement.burrow.base",
+      "label": "Deslocamento Escavação / Escavar — Base (m)",
+      "grupo": "Combate",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.tracos.resistencias.dano.bonus",
+      "label": "Redução de Dano (RD Geral — Bônus)",
+      "grupo": "Resistências",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.tracos.resistencias.fogo.bonus",
+      "label": "Resistência: Fogo (Bônus)",
+      "grupo": "Resistências",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.tracos.resistencias.luz.bonus",
+      "label": "Resistência: Luz (Bônus)",
+      "grupo": "Resistências",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.acro.outros",
+      "label": "Perícia: Acrobacia (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.ades.outros",
+      "label": "Perícia: Adestramento (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.atle.outros",
+      "label": "Perícia: Atletismo (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.atua.outros",
+      "label": "Perícia: Atuação (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.cava.outros",
+      "label": "Perícia: Cavalgar (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.conh.outros",
+      "label": "Perícia: Conhecimento (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.cura.outros",
+      "label": "Perícia: Cura (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.dipl.outros",
+      "label": "Perícia: Diplomacia (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.enga.outros",
+      "label": "Perícia: Enganação (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.fort.outros",
+      "label": "Perícia: Fortitude (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.furt.outros",
+      "label": "Perícia: Furtividade (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.guer.outros",
+      "label": "Perícia: Guerra (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.inic.outros",
+      "label": "Perícia: Iniciativa (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.inti.outros",
+      "label": "Perícia: Intimidação (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.intu.outros",
+      "label": "Perícia: Intuição (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.inve.outros",
+      "label": "Perícia: Investigação (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.joga.outros",
+      "label": "Perícia: Jogatina (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.ladi.outros",
+      "label": "Perícia: Ladinagem (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.luta.outros",
+      "label": "Perícia: Luta (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.mist.outros",
+      "label": "Perícia: Misticismo (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.nobr.outros",
+      "label": "Perícia: Nobreza (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.perc.outros",
+      "label": "Perícia: Percepção (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.pilo.outros",
+      "label": "Perícia: Pilotagem (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.pont.outros",
+      "label": "Perícia: Pontaria (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.refl.outros",
+      "label": "Perícia: Reflexos (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.reli.outros",
+      "label": "Perícia: Religião (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.sobr.outros",
+      "label": "Perícia: Sobrevivência (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.pericias.vont.outros",
+      "label": "Perícia: Vontade (Outros)",
+      "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "alcance",
+      "label": "Item/Uso: Alcance (toque, pessoal, curto, médio, longo)",
+      "grupo": "Item / Melhoria",
+      "modoPadrao": 5
+    },
+    {
+      "key": "duracao",
+      "label": "Item/Uso: Duração (instantânea, 1 rodada, cena, sustentada)",
+      "grupo": "Item / Melhoria",
+      "modoPadrao": 5
+    },
+    {
+      "key": "system.tracos.tamanho",
+      "label": "Tamanho da Criatura (min, peq, med, gra, eno, col)",
+      "grupo": "Combate",
+      "modoPadrao": 5
+    },
+    {
+      "key": "system.pericias.acro.pda",
+      "label": "Ignorar Penalidade de Armadura (PDA) em Acrobacia",
+      "grupo": "Perícias",
+      "modoPadrao": 5
+    },
+    {
+      "key": "system.pericias.atle.pda",
+      "label": "Ignorar Penalidade de Armadura (PDA) em Atletismo",
+      "grupo": "Perícias",
+      "modoPadrao": 5
+    },
+    {
+      "key": "system.pericias.furt.pda",
+      "label": "Ignorar Penalidade de Armadura (PDA) em Furtividade",
+      "grupo": "Perícias",
+      "modoPadrao": 5
+    },
+    {
+      "key": "system.pericias.ladi.pda",
+      "label": "Ignorar Penalidade de Armadura (PDA) em Ladinagem",
+      "grupo": "Perícias",
+      "modoPadrao": 5
+    },
+    {
+      "key": "system.pericias.pilo.pda",
+      "label": "Ignorar Penalidade de Armadura (PDA) em Pilotagem",
+      "grupo": "Perícias",
+      "modoPadrao": 5
+    }
+  ],
+  "regras_superiores": {
+    "max_melhorias": 4,
+    "custos_por_qtd": {
+      "1": 300,
+      "2": 3000,
+      "3": 9000,
+      "4": 18000
+    },
+    "cd_oficio_por_qtd": {
+      "1": 20,
+      "2": 25,
+      "3": 30,
+      "4": 35
+    },
+    "melhorias": [
+      {
+        "id": "certeira",
+        "nome": "Certeira",
+        "tipo": "arma",
+        "efeito": "+1 em testes de ataque.",
+        "changes": [
+          {
+            "key": "system.modificadores.ataque.geral",
+            "mode": 2,
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "pungente",
+        "nome": "Pungente (req. Certeira)",
+        "tipo": "arma",
+        "efeito": "+2 em testes de ataque (substitui Certeira).",
+        "changes": [
+          {
+            "key": "system.modificadores.ataque.geral",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "cruel",
+        "nome": "Cruel",
+        "tipo": "arma",
+        "efeito": "+1 em rolagens de dano.",
+        "changes": [
+          {
+            "key": "system.modificadores.dano.geral",
+            "mode": 2,
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "atroz",
+        "nome": "Atroz (req. Cruel)",
+        "tipo": "arma",
+        "efeito": "+2 em rolagens de dano (substitui Cruel).",
+        "changes": [
+          {
+            "key": "system.modificadores.dano.geral",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "equilibrada",
+        "nome": "Equilibrada",
+        "tipo": "arma",
+        "efeito": "+2 em testes de manobras de combate.",
+        "changes": []
+      },
+      {
+        "id": "harmonizada",
+        "nome": "Harmonizada",
+        "tipo": "arma",
+        "efeito": "Reduz em -1 PM o custo de uma habilidade ativada ao atacar.",
+        "changes": []
+      },
+      {
+        "id": "macica",
+        "nome": "Maciça",
+        "tipo": "arma",
+        "efeito": "+1 no multiplicador de crítico.",
+        "changes": []
+      },
+      {
+        "id": "precisa",
+        "nome": "Precisa",
+        "tipo": "arma",
+        "efeito": "+1 na margem de ameaça.",
+        "changes": []
+      },
+      {
+        "id": "ajustada",
+        "nome": "Ajustada",
+        "tipo": "armadura",
+        "efeito": "Reduz penalidade de armadura em 1.",
+        "changes": []
+      },
+      {
+        "id": "sob_medida",
+        "nome": "Sob Medida (req. Ajustada)",
+        "tipo": "armadura",
+        "efeito": "Reduz penalidade de armadura em 2.",
+        "changes": []
+      },
+      {
+        "id": "reforcada",
+        "nome": "Reforçada",
+        "tipo": "armadura",
+        "efeito": "+1 na Defesa (+1 penalidade de armadura).",
+        "changes": [
+          {
+            "key": "system.attributes.defesa.bonus",
+            "mode": 2,
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "selada",
+        "nome": "Selada",
+        "tipo": "armadura",
+        "efeito": "+1 em testes de resistência.",
+        "changes": [
+          {
+            "key": "system.modificadores.pericias.resistencia",
+            "mode": 2,
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "aprimorado",
+        "nome": "Aprimorado (Ferramenta/Vestuário)",
+        "tipo": "ferramenta",
+        "efeito": "+1 na perícia associada ao item.",
+        "changes": []
+      },
+      {
+        "id": "banhado_ouro",
+        "nome": "Banhado a Ouro",
+        "tipo": "geral",
+        "efeito": "+2 em Diplomacia.",
+        "changes": [
+          {
+            "key": "system.pericias.dipl.bonus",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "cravejado_gemas",
+        "nome": "Cravejado de Gemas",
+        "tipo": "geral",
+        "efeito": "+2 em Enganação.",
+        "changes": [
+          {
+            "key": "system.pericias.enga.bonus",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "discreto",
+        "nome": "Discreto",
+        "tipo": "geral",
+        "efeito": "Ocupa -1 espaço (mín. 1) e +5 em Ladinagem para ocultar.",
+        "changes": []
+      },
+      {
+        "id": "macabro",
+        "nome": "Macabro",
+        "tipo": "geral",
+        "efeito": "+2 em Intimidação, -2 em Diplomacia.",
+        "changes": [
+          {
+            "key": "system.pericias.inti.bonus",
+            "mode": 2,
+            "value": "2"
+          },
+          {
+            "key": "system.pericias.dipl.bonus",
+            "mode": 2,
+            "value": "-2"
+          }
+        ]
+      },
+      {
+        "id": "material_adamante",
+        "nome": "Material Especial: Adamante",
+        "tipo": "material",
+        "efeito": "Arma: +1 passo de dano. Armadura/Escudo: RD 2 (leve/escudo) ou RD 5 (pesada).",
+        "changes": []
+      },
+      {
+        "id": "material_aco_rubi",
+        "nome": "Material Especial: Aço-Rubi",
+        "tipo": "material",
+        "efeito": "Ignora RD 10 e imunidade a crítico de lefeu.",
+        "changes": []
+      },
+      {
+        "id": "material_gelo_eterno",
+        "nome": "Material Especial: Gelo Eterno",
+        "tipo": "material",
+        "efeito": "Arma: +2 dano de frio. Armadura: Resistência a fogo 5 (leve) ou 10 (pesada).",
+        "changes": []
+      },
+      {
+        "id": "material_mitral",
+        "nome": "Material Especial: Mitral",
+        "tipo": "material",
+        "efeito": "Arma: +1 margem de ameaça. Armadura: -2 penalidade e limite de Des +2.",
+        "changes": []
+      },
+      {
+        "id": "material_tollon",
+        "nome": "Material Especial: Madeira de Tollon",
+        "tipo": "material",
+        "efeito": "Conta como mágica; -1 PM em habilidades com o item.",
+        "changes": []
+      },
+      {
+        "id": "material_casco_de_monstro_arm_leve",
+        "nome": "Material Especial: Casco de Monstro — Armadura Leve/Escudo (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Têm sua penalidade de armadura diminuída em 1.",
+        "changes": [
+          {
+            "key": "system.attributes.defesa.pda",
+            "mode": 2,
+            "value": "-1"
+          }
+        ]
+      },
+      {
+        "id": "material_couraca_de_kaiju_arm_leve",
+        "nome": "Material Especial: Couraça de Kaiju — Armadura Leve/Escudo (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "RD 10/mágico",
+        "changes": [
+          {
+            "key": "system.tracos.resistencias.dano.value",
+            "mode": 2,
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "id": "material_couro_de_bulette_arm_leve",
+        "nome": "Material Especial: Couro de Bulette — Armadura Leve/Escudo (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Armadura leve (exige uma peça): fornece deslocamento de escavação igual à metade de seu deslocamento normal e redução de ácido 5",
+        "changes": [
+          {
+            "key": "system.tracos.resistencias.acido.value",
+            "mode": 2,
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "id": "material_cristal_de_sol_arm_leve",
+        "nome": "Material Especial: Cristal de Sol — Armadura Leve/Escudo (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Quando faz um teste de resistência contra um efeito de frio, você pode rolar dois dados e usar o melhor resultado.",
+        "changes": []
+      },
+      {
+        "id": "material_lanajuste_arm_leve",
+        "nome": "Material Especial: Lanajuste — Armadura Leve/Escudo (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Fornece redução de corte: armaduras leves e escudos redução 5;",
+        "changes": [
+          {
+            "key": "system.tracos.resistencias.corte.value",
+            "mode": 2,
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "id": "material_pena_de_kraken_arm_leve",
+        "nome": "Material Especial: Pena de Kraken — Armadura Leve/Escudo (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "quando uma criatura erra um ataque corpo a corpo contra você, perde 5 pontos de vida.",
+        "changes": []
+      },
+      {
+        "id": "material_prata_arm_leve",
+        "nome": "Material Especial: Prata — Armadura Leve/Escudo (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Fornece redução de dano causado por espíritos e mortos-vivos: RD 5",
+        "changes": []
+      },
+      {
+        "id": "material_quitina_razza_arm_leve",
+        "nome": "Material Especial: Quitina Razza — Armadura Leve/Escudo (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "concede +2 em Percepção e seu bônus na Defesa aumenta em 1",
+        "changes": [
+          {
+            "key": "system.pericias.perc.outros",
+            "mode": 2,
+            "value": "2"
+          },
+          {
+            "key": "system.attributes.defesa.outros",
+            "mode": 2,
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "material_casco_de_monstro_arm_pesada",
+        "nome": "Material Especial: Casco de Monstro — Armadura Pesada (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Armaduras pesadas (+T$ 6.000) de casco permitem aplicar 1 ponto de Destreza na Defesa",
+        "changes": []
+      },
+      {
+        "id": "material_couraca_de_kaiju_arm_pesada",
+        "nome": "Material Especial: Couraça de Kaiju — Armadura Pesada (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "RD 20/mágico",
+        "changes": [
+          {
+            "key": "system.tracos.resistencias.dano.value",
+            "mode": 2,
+            "value": "20"
+          }
+        ]
+      },
+      {
+        "id": "material_couro_de_bulette_arm_pesada",
+        "nome": "Material Especial: Couro de Bulette — Armadura Pesada (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Armadura pesada (exige três peças): como acima, mas a redução de ácido é 10.",
+        "changes": [
+          {
+            "key": "system.tracos.resistencias.acido.value",
+            "mode": 2,
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "id": "material_cristal_de_sol_arm_pesada",
+        "nome": "Material Especial: Cristal de Sol — Armadura Pesada (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Quando faz um teste de resistência contra um efeito de frio, você pode rolar dois dados e usar o melhor resultado.",
+        "changes": []
+      },
+      {
+        "id": "material_lanajuste_arm_pesada",
+        "nome": "Material Especial: Lanajuste — Armadura Pesada (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Fornece redução de corte: armaduras pesadas redução 10.",
+        "changes": [
+          {
+            "key": "system.tracos.resistencias.corte.value",
+            "mode": 2,
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "id": "material_pena_de_kraken_arm_pesada",
+        "nome": "Material Especial: Pena de Kraken — Armadura Pesada (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "quando uma criatura erra um ataque corpo a corpo contra você, perde 10 pontos de vida.",
+        "changes": []
+      },
+      {
+        "id": "material_prata_arm_pesada",
+        "nome": "Material Especial: Prata — Armadura Pesada (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Fornece redução de dano causado por espíritos e mortos-vivos: RD 10",
+        "changes": []
+      },
+      {
+        "id": "material_quitina_razza_arm_pesada",
+        "nome": "Material Especial: Quitina Razza — Armadura Pesada (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "concede +5 em Percepção e seu bônus na Defesa aumenta em 2.",
+        "changes": [
+          {
+            "key": "system.pericias.perc.outros",
+            "mode": 2,
+            "value": "5"
+          },
+          {
+            "key": "system.attributes.defesa.outros",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "material_casco_de_monstro_arma",
+        "nome": "Material Especial: Casco de Monstro — Arma (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Conta como uma arma primitiva para a magia Armamento da Natureza e efeitos semelhantes",
+        "changes": []
+      },
+      {
+        "id": "material_couraca_de_kaiju_arma",
+        "nome": "Material Especial: Couraça de Kaiju — Arma (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Além disso, quando faz um ataque, se o alvo usar um efeito que reduz o dano desse ataque (como Durão ou Escamas Supremas), você pode gastar 2 PM para ignorar o…",
+        "changes": []
+      },
+      {
+        "id": "material_cristal_de_sol_arma",
+        "nome": "Material Especial: Cristal de Sol — Arma (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Só pode ser aplicado a armas de corte ou perfuração. A arma causa +2 pontos de dano por fogo.",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "material_lanajuste_arma",
+        "nome": "Material Especial: Lanajuste — Arma (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Ataques com a arma ignoram penalidades por combate submerso. Além disso, pode ser utilizada por devotos do Oceano sem violar suas obrigações e restrições.",
+        "changes": []
+      },
+      {
+        "id": "material_pena_de_kraken_arma",
+        "nome": "Material Especial: Pena de Kraken — Arma (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Quando faz um acerto crítico, o dano aumenta dois passos (antes de ser multiplicado).",
+        "changes": []
+      },
+      {
+        "id": "material_prata_arma",
+        "nome": "Material Especial: Prata — Arma (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Causa +2 pontos de dano em espíritos e mortos-vivos e é considerada mágica para atacar essas criaturas.",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "material_quitina_razza_arma",
+        "nome": "Material Especial: Quitina Razza — Arma (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Sempre que rolar o resultado máximo em um dado do dano básico da arma, role um dado extra, repetindo o processo a cada resultado máximo.",
+        "changes": []
+      },
+      {
+        "id": "material_casco_de_monstro_esoterico",
+        "nome": "Material Especial: Casco de Monstro — Esotérico (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Quando lança uma magia, você recebe redução de dano 5 contra o próximo dano que sofrer até sua próxima rodada.",
+        "changes": []
+      },
+      {
+        "id": "material_couraca_de_kaiju_esoterico",
+        "nome": "Material Especial: Couraça de Kaiju — Esotérico (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Quando lança uma magia que causa dano, você pode gastar 2 PM para ignorar efeitos dos alvos que reduzem o dano dessa magia, como Durão ou Evasão (exceto reduçã…",
+        "changes": []
+      },
+      {
+        "id": "material_couro_de_bulette_esoterico",
+        "nome": "Material Especial: Couro de Bulette — Esotérico (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Quando lança uma magia de ácido que causa dano, você pode rolar novamente qualquer resultado 1 nas rolagens de dano (mesmo em rodadas subsequentes).",
+        "changes": []
+      },
+      {
+        "id": "material_cristal_de_sol_esoterico",
+        "nome": "Material Especial: Cristal de Sol — Esotérico (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Quando lança uma magia de fogo, você pode gastar 1 PM.",
+        "changes": []
+      },
+      {
+        "id": "material_lanajuste_esoterico",
+        "nome": "Material Especial: Lanajuste — Esotérico (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Quando lança uma magia que causa dano de corte, você pode rolar novamente qualquer resultado 1 na rolagem de dano.",
+        "changes": []
+      },
+      {
+        "id": "material_pena_de_kraken_esoterico",
+        "nome": "Material Especial: Pena de Kraken — Esotérico (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Se o item fornece algum bônus numérico, ele aumenta em +1.",
+        "changes": []
+      },
+      {
+        "id": "material_prata_esoterico",
+        "nome": "Material Especial: Prata — Esotérico (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Suas magias causam +2 pontos de dano em espíritos e mortos-vivos.",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "material_quitina_razza_esoterico",
+        "nome": "Material Especial: Quitina Razza — Esotérico (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Consulte a descrição do efeito no módulo t20-extras.",
+        "changes": []
+      },
+      {
+        "id": "extra_penetrante",
+        "nome": "Penetrante (Ameacas de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma ignora 5 pontos da redução de dano. Pré-requisito : cruel.",
+        "changes": []
+      },
+      {
+        "id": "extra_multifuncional",
+        "nome": "Multifuncional (Ameacas de Arton)",
+        "tipo": "ferramenta",
+        "efeito": "Esta melhoria só pode ser aplicada em um item que modifica uma perícia (fornecendo bônus ou reduzindo penalidade).",
+        "changes": []
+      },
+      {
+        "id": "material_osso_entalhado_armadura",
+        "nome": "Material Especial: Osso Entalhado — Armadura/Escudo (Bestiario de Arton)",
+        "tipo": "material",
+        "efeito": "Você pode aplicar uma dose de veneno de contato no item como se fosse uma arma.",
+        "changes": []
+      },
+      {
+        "id": "material_osso_entalhado_arma",
+        "nome": "Material Especial: Osso Entalhado — Arma (Bestiario de Arton)",
+        "tipo": "material",
+        "efeito": "Um veneno aplicado na arma não desaparece ao fim da cena (ele ainda acaba ao acertar um ataque). +T$ 300.",
+        "changes": []
+      },
+      {
+        "id": "material_osso_entalhado_esoterico",
+        "nome": "Material Especial: Osso Entalhado — Esotérico (Bestiario de Arton)",
+        "tipo": "material",
+        "efeito": "Você pode aplicar uma dose de veneno de contato no item como se fosse uma arma.",
+        "changes": []
+      },
+      {
+        "id": "extra_balistico",
+        "nome": "Balístico (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "O escudo possui um mecanismo que usa a energia de balas de armas de fogo para aumentar o impacto de seus golpes.",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "2d6"
+          }
+        ]
+      },
+      {
+        "id": "extra_injetora",
+        "nome": "Injetora (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Um minúsculo frasco de cerâmica ou vidro é inserido dentro da armadura, junto a um mecanismo injetor ativado com um gesto específico.",
+        "changes": []
+      },
+      {
+        "id": "extra_prudente",
+        "nome": "Prudente (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Alguns aventureiros temem mais seus próprios erros do que os golpes dos adversários.",
+        "changes": []
+      },
+      {
+        "id": "extra_farpada",
+        "nome": "Farpada (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma possui farpas ou espinhos que aumentam a gravidade de seus golpes.",
+        "changes": []
+      },
+      {
+        "id": "extra_fosforo",
+        "nome": "Fósforo (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "Esta melhoria só pode ser aplicada em munições.",
+        "changes": []
+      },
+      {
+        "id": "extra_guarda",
+        "nome": "Guarda (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma possui uma proteção elaborada próxima a sua empunhadura, que fornece +1 na Defesa e em testes contra manobras.",
+        "changes": [
+          {
+            "key": "ataque",
+            "mode": 2,
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "extra_incendiaria",
+        "nome": "Incendiária (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "Esta melhoria só pode ser aplicada em munições. A munição causa +1 ponto de dano de fogo e, se acertar por 5 ou mais, deixa o alvo em chamas.",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "extra_pressurizada",
+        "nome": "Pressurizada (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma possui um mecanismo articulado em seu interior, formado por um pistão e uma câmara de ar.",
+        "changes": [
+          {
+            "key": "ataque",
+            "mode": 2,
+            "value": "2"
+          },
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "extra_potencializador",
+        "nome": "Potencializador (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "O esotérico possui duas gemas místicas que, combinadas, permitem que você canalize mais mana do que normalmente seria capaz.",
+        "changes": []
+      },
+      {
+        "id": "extra_brasonado",
+        "nome": "Brasonado (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Esta melhoria também é conhecida como “de grife”.",
+        "changes": []
+      },
+      {
+        "id": "extra_usado",
+        "nome": "Usado (Herois de Arton)",
+        "tipo": "geral",
+        "efeito": "O item não foi comprado assim que foi fabricado — já está gasto e mostra marcas de uso, tendo passado pelas mãos de vários aventureiros, plebeus, nobres, bandi…",
+        "changes": []
+      },
+      {
+        "id": "extra_deslumbrante",
+        "nome": "Deslumbrante (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "O item não é apenas decorado com metais ou pedras preciosas, ele é um ícone de ostentação dourada e brilhante, uma verdadeira pilha de luxo e exagero.",
+        "changes": []
+      },
+      {
+        "id": "extra_ocultavel",
+        "nome": "Ocultável (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "O tamanho e/ou formato da arma tornam mais fácil escondê-la.",
+        "changes": [
+          {
+            "key": "system.pericias.ladi.outros",
+            "mode": 2,
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "id": "extra_surpreendente",
+        "nome": "Surpreendente (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "Uma vez por cena, se você sacar a arma como ação livre e usá-la para atacar no mesmo turno, o oponente fica desprevenido contra esse ataque.",
+        "changes": []
+      }
+    ]
+  },
+  "regras_encantos": {
+    "max_encantos": 3,
+    "custos_por_qtd": {
+      "1": 18000,
+      "2": 36000,
+      "3": 72000
+    },
+    "encantos": [
+      {
+        "id": "formidavel",
+        "nome": "Formidável",
+        "tipo": "arma",
+        "efeito": "+2 em testes de ataque e rolagens de dano.",
+        "changes": [
+          {
+            "key": "system.modificadores.ataque.geral",
+            "mode": 2,
+            "value": "2"
+          },
+          {
+            "key": "system.modificadores.dano.geral",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "magnifica",
+        "nome": "Magnífica (req. Formidável)",
+        "tipo": "arma",
+        "efeito": "+4 em testes de ataque e rolagens de dano.",
+        "changes": [
+          {
+            "key": "system.modificadores.ataque.geral",
+            "mode": 2,
+            "value": "4"
+          },
+          {
+            "key": "system.modificadores.dano.geral",
+            "mode": 2,
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "id": "defensora",
+        "nome": "Defensora",
+        "tipo": "arma",
+        "efeito": "+2 na Defesa.",
+        "changes": [
+          {
+            "key": "system.attributes.defesa.bonus",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "flamejante",
+        "nome": "Flamejante",
+        "tipo": "arma",
+        "efeito": "+1d6 de dano de fogo.",
+        "changes": []
+      },
+      {
+        "id": "congelante",
+        "nome": "Congelante",
+        "tipo": "arma",
+        "efeito": "+1d6 de dano de frio.",
+        "changes": []
+      },
+      {
+        "id": "eletrica",
+        "nome": "Elétrica",
+        "tipo": "arma",
+        "efeito": "+1d6 de dano de eletricidade.",
+        "changes": []
+      },
+      {
+        "id": "corrosiva",
+        "nome": "Corrosiva",
+        "tipo": "arma",
+        "efeito": "+1d6 de dano de ácido.",
+        "changes": []
+      },
+      {
+        "id": "dilacerante",
+        "nome": "Dilacerante",
+        "tipo": "arma",
+        "efeito": "+10 de dano em acertos críticos.",
+        "changes": []
+      },
+      {
+        "id": "lancinante",
+        "nome": "Lancinante (req. Dilacerante)",
+        "tipo": "arma",
+        "efeito": "Multiplica bônus numéricos (ou Dilacerante na regra revisada) no crítico.",
+        "changes": []
+      },
+      {
+        "id": "veloz",
+        "nome": "Veloz",
+        "tipo": "arma",
+        "efeito": "Permite gastar 2 PM para fazer 1 ataque extra.",
+        "changes": []
+      },
+      {
+        "id": "defensor_arm",
+        "nome": "Defensor",
+        "tipo": "armadura",
+        "efeito": "+2 na Defesa.",
+        "changes": [
+          {
+            "key": "system.attributes.defesa.bonus",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "guardiao",
+        "nome": "Guardião (req. Defensor)",
+        "tipo": "armadura",
+        "efeito": "+4 na Defesa.",
+        "changes": [
+          {
+            "key": "system.attributes.defesa.bonus",
+            "mode": 2,
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "id": "invulneravel",
+        "nome": "Invulnerável",
+        "tipo": "armadura",
+        "efeito": "RD 5 (armadura) ou RD 2 (escudo).",
+        "changes": [
+          {
+            "key": "system.tracos.resistencias.dano.value",
+            "mode": 2,
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "id": "fortificada",
+        "nome": "Fortificada",
+        "tipo": "armadura",
+        "efeito": "25% de chance de ignorar acertos críticos e ataques furtivos.",
+        "changes": []
+      },
+      {
+        "id": "sombria",
+        "nome": "Sombria",
+        "tipo": "armadura",
+        "efeito": "+5 em Furtividade.",
+        "changes": [
+          {
+            "key": "system.pericias.furt.bonus",
+            "mode": 2,
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "id": "zeloso",
+        "nome": "Zeloso",
+        "tipo": "armadura",
+        "efeito": "+2 em testes de resistência.",
+        "changes": [
+          {
+            "key": "system.modificadores.pericias.resistencia",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "extra_aconchegante_aces",
+        "nome": "Aconchegante (Herois de Arton)",
+        "tipo": "acessorio",
+        "efeito": "O vestuário torna o sono mais confortável, melhorando seu descanso em uma categoria.",
+        "changes": []
+      },
+      {
+        "id": "extra_ajudante_aces",
+        "nome": "Ajudante (Herois de Arton)",
+        "tipo": "acessorio",
+        "efeito": "A ferramenta realiza movimentos por vontade própria, auxiliando-o. O bônus em uma perícia fornecido pela ferramenta aumenta em +2.",
+        "changes": []
+      },
+      {
+        "id": "extra_autoritario_aces",
+        "nome": "Autoritário (Herois de Arton)",
+        "tipo": "acessorio",
+        "efeito": "O vestuário tem ornamentos volumosos no peitoral e nas ombreiras, tornando sua figura mais imponente.",
+        "changes": [
+          {
+            "key": "system.pericias.inti.outros",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "extra_compacto_aces",
+        "nome": "Compacto (Herois de Arton)",
+        "tipo": "acessorio",
+        "efeito": "Por meio de articulações engenhosas e bolsões planares, o equipamento não ocupa espaços.",
+        "changes": []
+      },
+      {
+        "id": "extra_imaculado_aces",
+        "nome": "Imaculado (Herois de Arton)",
+        "tipo": "acessorio",
+        "efeito": "O vestuário está sempre limpo e perfumado.",
+        "changes": [
+          {
+            "key": "system.pericias.dipl.outros",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "extra_insinuante_aces",
+        "nome": "Insinuante (Herois de Arton)",
+        "tipo": "acessorio",
+        "efeito": "O vestuário realça suas curvas e músculos. Fornece +2 em Enganação (cumulativo com outros bônus do item) e aumenta a CD de seus efeitos mentais em +2.",
+        "changes": [
+          {
+            "key": "system.pericias.enga.outros",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "extra_ligeiro_aces",
+        "nome": "Ligeiro (Herois de Arton)",
+        "tipo": "acessorio",
+        "efeito": "O item pode ser vestido ou removido com uma ação livre (acompanhada ou não de pose e olhar fatal).",
+        "changes": []
+      },
+      {
+        "id": "extra_prontidao_aces",
+        "nome": "Prontidão (Herois de Arton)",
+        "tipo": "acessorio",
+        "efeito": "O item surge em suas mãos no instante em que precisa ser utilizado.",
+        "changes": []
+      },
+      {
+        "id": "extra_abissal_arm",
+        "nome": "Abissal (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "O item possui gravuras de demônios e tentáculos.",
+        "changes": [
+          {
+            "key": "system.tracos.resistencias.acido.value",
+            "mode": 2,
+            "value": "10"
+          },
+          {
+            "key": "system.tracos.resistencias.fogo.value",
+            "mode": 2,
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "id": "extra_ancorada_arm",
+        "nome": "Ancorada (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Esta armadura permite que você se fixe em superfícies.",
+        "changes": [
+          {
+            "key": "system.attributes.movement.climb.base",
+            "mode": 2,
+            "value": "12"
+          }
+        ]
+      },
+      {
+        "id": "extra_anulador_arm",
+        "nome": "Anulador (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Uma vez por rodada, quando é alvo de uma magia, você pode gastar 3 PM por círculo da magia para anulá-la. Pré-requisito: abascanto.",
+        "changes": []
+      },
+      {
+        "id": "extra_arboreo_arm",
+        "nome": "Arbóreo (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Você recebe resistência a magia divina +5.",
+        "changes": []
+      },
+      {
+        "id": "extra_astuto_arm",
+        "nome": "Astuto (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Você recebe +5 em Intuição e Percepção.",
+        "changes": [
+          {
+            "key": "system.pericias.perc.outros",
+            "mode": 2,
+            "value": "5"
+          },
+          {
+            "key": "system.pericias.intu.outros",
+            "mode": 2,
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "id": "extra_densa_arm",
+        "nome": "Densa (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "A armadura gera uma aura de peso e lentidão.",
+        "changes": [
+          {
+            "key": "execucao",
+            "mode": 5,
+            "value": "movimento"
+          }
+        ]
+      },
+      {
+        "id": "extra_enraizada_arm",
+        "nome": "Enraizada (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "A armadura estende filamentos nododos que o mantêm firme no chão.",
+        "changes": []
+      },
+      {
+        "id": "extra_esmerico_arm",
+        "nome": "Esmérico (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "O item é decorado com esmeraldas encantadas.",
+        "changes": []
+      },
+      {
+        "id": "extra_estigio_arm",
+        "nome": "Estígio (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Uma vez por cena, se for reduzido a 0 PV ou menos, você pode gastar 5 PM para, em vez disso, ser reduzido a 1 PV. Pré-requisito: abençoado.",
+        "changes": []
+      },
+      {
+        "id": "extra_etereo_arm",
+        "nome": "Etéreo (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Uma vez por cena você pode gastar 3 PM para se tornar incorpóreo por 1 rodada.",
+        "changes": []
+      },
+      {
+        "id": "extra_geomantico_arm",
+        "nome": "Geomântico (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Você recebe redução de dano 10/ impacto e fortificação 25%.",
+        "changes": [
+          {
+            "key": "system.tracos.resistencias.corte.value",
+            "mode": 2,
+            "value": "10"
+          },
+          {
+            "key": "system.tracos.resistencias.perfuracao.value",
+            "mode": 2,
+            "value": "10"
+          },
+          {
+            "key": "system.tracos.resistencias.fogo.value",
+            "mode": 2,
+            "value": "10"
+          },
+          {
+            "key": "system.tracos.resistencias.frio.value",
+            "mode": 2,
+            "value": "10"
+          },
+          {
+            "key": "system.tracos.resistencias.acido.value",
+            "mode": 2,
+            "value": "10"
+          },
+          {
+            "key": "system.tracos.resistencias.eletricidade.value",
+            "mode": 2,
+            "value": "10"
+          },
+          {
+            "key": "system.tracos.resistencias.luz.value",
+            "mode": 2,
+            "value": "10"
+          },
+          {
+            "key": "system.tracos.resistencias.trevas.value",
+            "mode": 2,
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "id": "extra_ligeira_arm",
+        "nome": "Ligeira (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "A armadura pode ser vestida ou removida com uma ação livre (acompanhada ou não de coreografia e música tema).",
+        "changes": []
+      },
+      {
+        "id": "extra_luminescente_arm",
+        "nome": "Luminescente (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Você pode lançar Luz e usar seus aprimoramentos como se tivesse acesso aos mesmos círculos de magia que um clérigo de seu nível (CD Car).",
+        "changes": []
+      },
+      {
+        "id": "extra_pristino_arm",
+        "nome": "Prístino (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Você recebe resistência a necromancia e veneno +5.",
+        "changes": []
+      },
+      {
+        "id": "extra_purificador_arm",
+        "nome": "Purificador (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Você recebe resistência a medo e mental +5 e pode gastar 2 PM para permitir que um aliado em alcance curto repita um teste de resistência contra um desses efei…",
+        "changes": []
+      },
+      {
+        "id": "extra_reanimador_arm",
+        "nome": "Reanimador (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "O item possui um brilho pulsante que emana calor reconfortante.",
+        "changes": []
+      },
+      {
+        "id": "extra_replicante_arm",
+        "nome": "Replicante (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "O item possui pontas afiadas.",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 5,
+            "value": "2d6"
+          }
+        ]
+      },
+      {
+        "id": "extra_resiliente_arm",
+        "nome": "Resiliente (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Você recebe resistência a atordoamento, paralisia e petrificação +5.",
+        "changes": []
+      },
+      {
+        "id": "extra_vortice_arm",
+        "nome": "Vórtice (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Você pode gastar 1 PM para criar um redemoinho que puxa uma criatura em alcance curto até um ponto adjacente a você (Fort CD For evita).",
+        "changes": []
+      },
+      {
+        "id": "extra_egide_arm",
+        "nome": "Égide (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "O bônus na Defesa do item contra ataques à distância aumenta em +5.",
+        "changes": []
+      },
+      {
+        "id": "extra_alvorada_arma",
+        "nome": "Alvorada (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma brilha como o sol matinal.",
+        "changes": []
+      },
+      {
+        "id": "extra_anatema_arma",
+        "nome": "Anátema (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma enfraquece a magia do adversário. Quando uma criatura é atingida, a CD para resistir às habilidades mágicas dela diminui em –2 por 1 rodada.",
+        "changes": []
+      },
+      {
+        "id": "extra_brumosa_arma",
+        "nome": "Brumosa (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma é envolta em névoa mágica que desorienta os oponentes. Toda vez que você acerta um ataque com a arma, recebe camuflagem leve por 1 rodada.",
+        "changes": []
+      },
+      {
+        "id": "extra_cantante_arma",
+        "nome": "Cantante (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma canta, ou entoa música.",
+        "changes": [
+          {
+            "key": "system.pericias.atua.outros",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "extra_ciclonica_arma",
+        "nome": "Ciclônica (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma cria fortes correntes de ar ao redor do portador.",
+        "changes": [
+          {
+            "key": "ataque",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "extra_crescente_arma",
+        "nome": "Crescente (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "Você pode gastar 2 PM para fazer a arma aumentar de tamanho até o fim de seu turno.",
+        "changes": []
+      },
+      {
+        "id": "extra_cristalina_arma",
+        "nome": "Cristalina (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma é feita de cristal, brilhando com cores prismáticas.",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "1d6"
+          }
+        ]
+      },
+      {
+        "id": "extra_cronal_arma",
+        "nome": "Cronal (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "Quando ataca, você pode gastar 3 PM para prever o futuro.",
+        "changes": []
+      },
+      {
+        "id": "extra_cuidadora_arma",
+        "nome": "Cuidadora (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "Esta arma acumula a energia de ataques falhos para protegê-lo.",
+        "changes": []
+      },
+      {
+        "id": "extra_espreitadora_arma",
+        "nome": "Espreitadora (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma pode assumir uma estrutura translúcida, quase invisível.",
+        "changes": []
+      },
+      {
+        "id": "extra_frenetica_arma",
+        "nome": "Frenética (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma se alimenta de seu espírito de luta.",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "extra_gargula_arma",
+        "nome": "Gárgula (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma é ornamentada com figuras de gárgulas que ganham vida temporariamente.",
+        "changes": []
+      },
+      {
+        "id": "extra_horrenda_arma",
+        "nome": "Horrenda (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma exala uma aura de medo. Você recebe +2 em Intimidação e o custo de suas habilidades de medo diminui em –1 PM.",
+        "changes": [
+          {
+            "key": "system.pericias.inti.outros",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "extra_indignada_arma",
+        "nome": "Indignada (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "Sempre que você erra um ataque, a arma emite um grunhido irritado que o incomoda e concede um bônus de +2 no próximo teste de ataque que você fizer até o fim d…",
+        "changes": []
+      },
+      {
+        "id": "extra_infestada_arma",
+        "nome": "Infestada (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma é habitada por insetos mágicos.",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "2d6"
+          }
+        ]
+      },
+      {
+        "id": "extra_manafaga_arma",
+        "nome": "Manáfaga (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma suga energia mágica do alvo.",
+        "changes": []
+      },
+      {
+        "id": "extra_rebote_arma",
+        "nome": "Rebote (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "Sempre que você erra um ataque em um inimigo, a arma ganha uma carga de energia (até um máximo de 3 cargas).",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "1d6"
+          }
+        ]
+      },
+      {
+        "id": "extra_reflexiva_arma",
+        "nome": "Reflexiva (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma tem uma superfície brilhante.",
+        "changes": []
+      },
+      {
+        "id": "extra_ressonante_arma",
+        "nome": "Ressonante (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma vibra com uma frequência harmônica.",
+        "changes": []
+      },
+      {
+        "id": "extra_sepulcral_arma",
+        "nome": "Sepulcral (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma emana energia negativa.",
+        "changes": []
+      },
+      {
+        "id": "extra_sombria_arma",
+        "nome": "Sombria (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma é envolta em trevas que obscurecem sua presença.",
+        "changes": [
+          {
+            "key": "system.pericias.furt.outros",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "extra_vampirica_arma",
+        "nome": "Vampírica (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "Quando ataca com esta arma, você pode gastar 1 PM.",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "2d6"
+          }
+        ]
+      },
+      {
+        "id": "extra_abafador_eso",
+        "nome": "Abafador (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "O esotérico ergue uma barreira permeável ao redor do alvo da magia, diminuindo as capacidades dele.",
+        "changes": []
+      },
+      {
+        "id": "extra_belico_eso",
+        "nome": "Bélico (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "O esotérico se parece com uma arma.",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "1d10"
+          }
+        ]
+      },
+      {
+        "id": "extra_caridoso_eso",
+        "nome": "Caridoso (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "O esotérico emana uma sensação de conforto e união.",
+        "changes": []
+      },
+      {
+        "id": "extra_chocante_eso",
+        "nome": "Chocante (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "O esotérico é adornado com topázios e emite o som de estalos elétricos.",
+        "changes": []
+      },
+      {
+        "id": "extra_clemente_eso",
+        "nome": "Clemente (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "O esotérico vibra com energia positiva, como se estivesse ansioso para salvar vidas. Suas magias de cura curam um dado extra do mesmo tipo.",
+        "changes": []
+      },
+      {
+        "id": "extra_contido_eso",
+        "nome": "Contido (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "O esotérico suaviza efeitos destrutivos.",
+        "changes": []
+      },
+      {
+        "id": "extra_embusteiro_eso",
+        "nome": "Embusteiro (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Ele permite que você use o poder Magia Discreta (Tormenta20, p.",
+        "changes": []
+      },
+      {
+        "id": "extra_emergencial_eso",
+        "nome": "Emergencial (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Se estiver empunhando este esotérico, uma vez por rodada, quando você ou um aliado em alcance curto sofre dano, você pode gastar 4 PM para lançar uma magia de…",
+        "changes": [
+          {
+            "key": "execucao",
+            "mode": 2,
+            "value": "reação"
+          }
+        ]
+      },
+      {
+        "id": "extra_encadeado_eso",
+        "nome": "Encadeado (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Uma vez por cena, quando você reduz os PV de um inimigo a 0 ou menos com uma magia, você pode causar metade do dano da magia a outro inimigo dentro do alcance…",
+        "changes": []
+      },
+      {
+        "id": "extra_escultor_eso",
+        "nome": "Escultor (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Quando você lança uma magia com efeito de cone ou linha, pode gastar 1 PM para mudar a área dessa magia de cone para linha ou vice-versa.",
+        "changes": []
+      },
+      {
+        "id": "extra_frugal_eso",
+        "nome": "Frugal (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Quando você lança uma magia que exige um teste de resistência e afeta um ou mais inimigos, pode diminuir a CD da magia em –2.",
+        "changes": [
+          {
+            "key": "cd",
+            "mode": 2,
+            "value": "-2"
+          }
+        ]
+      },
+      {
+        "id": "extra_glacial_eso",
+        "nome": "Glacial (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Suas magias que causam dano de frio causam um dado extra de dano do mesmo tipo e deixam os alvos vulneráveis por 1 rodada.",
+        "changes": []
+      },
+      {
+        "id": "extra_imperioso_eso",
+        "nome": "Imperioso (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Quando você lança uma magia que exige que você gaste ações para comandar o efeito dela, como Conjurar Monstro ou Mão Poderosa de Talude, a ação que você gasta…",
+        "changes": []
+      },
+      {
+        "id": "extra_implacavel_eso",
+        "nome": "Implacável (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Quando você lança uma magia, pode gastar +2 PM para afetar um alvo contra o qual você não tenha linha de efeito.",
+        "changes": []
+      },
+      {
+        "id": "extra_incriminador_eso",
+        "nome": "Incriminador (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Uma vez por cena, quando você lança uma magia, pode gastar 3 PM para criar uma ilusão que mostra a magia sendo lançada por outra criatura a sua escolha em alca…",
+        "changes": []
+      },
+      {
+        "id": "extra_inflamavel_eso",
+        "nome": "Inflamável (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "O esotérico é adornado com rubis e quente ao toque.",
+        "changes": []
+      },
+      {
+        "id": "extra_inquisidor_eso",
+        "nome": "Inquisidor (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Quando você lança uma magia divina contra uma criatura que não seja devota dessa divindade, a CD da magia aumenta em +1.",
+        "changes": [
+          {
+            "key": "cd",
+            "mode": 2,
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "extra_insistente_eso",
+        "nome": "Insistente (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Quando você lança uma magia que causa dano por mais de uma rodada (como Flecha Ácida), os efeitos que normalmente só se aplicariam quando a magia é lançada (co…",
+        "changes": []
+      },
+      {
+        "id": "extra_khalmyrita_eso",
+        "nome": "Khalmyrita (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Quando lança uma magia com efeito variável, em vez de rolar os dados você pode escolher um valor igual à média da rolagem.",
+        "changes": []
+      },
+      {
+        "id": "extra_majestoso_eso",
+        "nome": "Majestoso (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "A CD para resistir a suas magias arcanas aumenta em +1. Se você tiver a habilidade de classe Magias, em vez disso aumenta em +2. Pré-requisito : outro encanto.",
+        "changes": [
+          {
+            "key": "cd",
+            "mode": 2,
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "extra_nimbico_eso",
+        "nome": "Nímbico (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Quando lança uma magia com efeito variável, você pode rolar novamente qualquer número de dados da rolagem original (limitado pelos seus PM atuais).",
+        "changes": []
+      },
+      {
+        "id": "extra_pulverizante_eso",
+        "nome": "Pulverizante (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Quando lança uma magia que reduz os PV de uma criatura a 0 ou menos, você pode gastar 2 PM para que a criatura seja desintegrada, restando apenas um fino pó.",
+        "changes": []
+      },
+      {
+        "id": "extra_retaliador_eso",
+        "nome": "Retaliador (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Quando você evitar dano de um inimigo (na forma de RD) com o efeito de uma de suas magias, a CD da sua próxima magia de dano lançada até o fim do seu próximo t…",
+        "changes": [
+          {
+            "key": "cd",
+            "mode": 2,
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "extra_sanguessuga_eso",
+        "nome": "Sanguessuga (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Se você lançar uma magia e um ou mais inimigos falharem no teste de resistência contra ela, você recebe 10 PV temporários.",
+        "changes": []
+      },
+      {
+        "id": "extra_traicoeiro_eso",
+        "nome": "Traiçoeiro (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Se você lançar uma magia hostil e afetar um aliado, todas as criaturas afetadas pela magia (incluindo o aliado!",
+        "changes": []
+      },
+      {
+        "id": "extra_verdugo_eso",
+        "nome": "Verdugo (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Na primeira vez em cada cena que você reduz um inimigo a 0 PV ou menos com uma magia lançada com este esotérico, o dano causado por suas magias aumenta em +1 p…",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "1"
+          }
+        ]
+      }
+    ]
+  }
+}

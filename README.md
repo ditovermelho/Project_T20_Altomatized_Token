@@ -12,7 +12,7 @@ O fluxo é dividido em estágios desacoplados para evitar reprocessamento desnec
    - Lê os intervalos de páginas do PDF (`--inicio`, `--fim`, `--offset`) usando `PyMuPDF` (`fitz`).
    - Preserva a ordem natural de leitura das colunas, corrige quebras de linha/hifenização e capitulares, isola quadros/caixas de destaque e extrai tabelas estruturadas (`cabecalhos`, `linhas`, `html`) sem poluir o texto corrido.
    - Grava arquivos brutos `.jsonl` em `database/bruto/`.
-2. **Segmentação e Agrupamento (`segmentador.py` → `database/`):**
+2. **Segmentação e Agrupamento (`segmentador.py` → `database/extraido/`):**
    - Opera sobre os arquivos `.jsonl` de `database/bruto/` sem reabrir o PDF.
    - Aplica modos genéricos conforme o padrão da seção:
      - `itens`: entradas no formato `Nome. Descrição...` (ex.: poderes e complicações gerais).
@@ -33,15 +33,16 @@ O fluxo é dividido em estágios desacoplados para evitar reprocessamento desnec
 
 ## Estrutura do Repositório
 
+- `agentes/`: Prompts e memórias indexadas dos agentes especializados ([`agentes/README.md`](agentes/README.md) — `t20-rules-architect` com índice completo dos 9 PDFs e `t20-foundry-rules-architect` com schemas reais do Foundry VTT v14 + `tormenta20` v1.6.7, atualizáveis via `build_memorias.py`).
 - `Data_Extract/`: Scripts de extração e segmentação em Python (`extrator_bruto.py`, `segmentador.py`, `extrator_imagens.py`, `slicing.py`, `table_parser.py`, `text_cleaning.py`) e PDFs locais em `Data_Extract/data/` (fora do versionamento público).
-- `LLM_Structurer/`: Orquestração da estruturação (`structurer.py`), handlers por tipo de item (`item_handlers.py`), cliente Ollama (`ollama_client.py`) e configurações (`config.py`).
-- `templates_e_regras/`: Gabaritos JSON por tipo/subtipo de documento, `module.json`, `resumo_templates.json` e regras específicas em Markdown (`templates_e_regras/regras/`).
-- `database/`: Arquivos `.jsonl` intermediários (`database/bruto/` e `database/extraido_*.jsonl`).
+- `LLM_Structurer/`: Orquestração da estruturação (`structurer.py`), handlers por tipo de item (`item_handlers.py`, incluindo `ActiveEffect` v14), cliente Ollama (`ollama_client.py`) e configurações (`config.py`).
+- `templates_e_regras/`: Gabaritos JSON por tipo/subtipo de documento, `module.json`, `resumo_templates.json`, extrator de efeitos (`extrair_active_effects.mjs`), inspetor (`inspecionar_templates.py`) e regras específicas em Markdown (`templates_e_regras/regras/`).
+- `database/`: Arquivos `.jsonl` intermediários organizados em `database/bruto/` e `database/extraido/`.
 - `foundrymodule/`: Documentos JSON consolidados prontos para validação e importação no Foundry VTT.
 - `image_queue/`: Manifestos `fila_imagens_*.json` em português para geração e pós-processamento de ícones `.webp` (`670×670px`).
 - `qa_assets/`: Validador Python de schema/HTML/packs/ícones (`validar_foundry.py`) e pós-processador de ícones `670×670 .webp` (`processar_icones.py`).
 - `foundry_macros/`: Macro JS para Foundry VTT v12/v13/v14 (`importar_t20_mundo.js`) que importa `foundry_*.json` no Mundo em pastas por categoria, sem alterar compêndios.
-- `parasita_aleatorio/`: Assistente de Criação (Passo a Passo Guiado ou Modo Livre) e Subida de Nível/Multiclasse (`ApplicationV2`, Foundry v14) acoplado ao módulo `t20-extras`, com catálogos JSON completos (`divindades.json`, `origens.json`, `classes_progressao.json`).
+- `parasita_aleatorio/`: Suíte completa para Foundry VTT v14 (`ApplicationV2`) acoplada ao módulo `t20-extras` ([`parasita_aleatorio/README.md`](parasita_aleatorio/README.md)) — Assistente de Criação/Evolução, Regras Opcionais da Campanha, Inspetor Universal (Active Effects, Superiores & Encantos, `@UUID`, Imagens e Ameaças), Sincronização Ficha ↔ Token, Assistente de Mapas/Cenas, **Rolagem & Configurador Interativo de Tesouros**, 8 catálogos JSON determinísticos, deploy (`deploy_foundry.ps1`) e suíte de testes (`npm test`).
 - `pipeline_manifest.json`: Manifesto central por seção registrando parâmetros e status de cada etapa do pipeline.
 
 ---

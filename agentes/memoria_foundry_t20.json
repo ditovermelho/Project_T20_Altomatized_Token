@@ -1,0 +1,352 @@
+{
+  "meta": {
+    "agente": "t20-foundry-rules-architect",
+    "foundry_vtt": "v14",
+    "sistema": "tormenta20 v1.6.7",
+    "modulo_extras": "t20-extras v1.0.0",
+    "regra_uso": "Consulte esta memória, parasita_aleatorio/data/chaves_efeitos_t20.json e templates_e_regras/resumo_templates.json PRIMEIRO. Só inspecione o diretório local do Foundry em última instância."
+  },
+  "packs_sistema_tormenta20": [
+    {
+      "id": "tormenta20.racas",
+      "type": "Item",
+      "label": "Raças"
+    },
+    {
+      "id": "tormenta20.classes",
+      "type": "Item",
+      "label": "Classes"
+    },
+    {
+      "id": "tormenta20.poderes",
+      "type": "Item",
+      "label": "Poderes"
+    },
+    {
+      "id": "tormenta20.equipamentos",
+      "type": "Item",
+      "label": "Equipamentos"
+    },
+    {
+      "id": "tormenta20.equipamentos-magicos",
+      "type": "Item",
+      "label": "Itens Mágicos"
+    },
+    {
+      "id": "tormenta20.magias",
+      "type": "Item",
+      "label": "Magias"
+    },
+    {
+      "id": "tormenta20.habilidades-de-criaturas",
+      "type": "Item",
+      "label": "Habilidades de Criaturas"
+    },
+    {
+      "id": "tormenta20.pocoes",
+      "type": "Item",
+      "label": "Poções"
+    },
+    {
+      "id": "tormenta20.parceiros",
+      "type": "Item",
+      "label": "Parceiros"
+    },
+    {
+      "id": "tormenta20.ameacas",
+      "type": "Actor",
+      "label": "Ameaças"
+    },
+    {
+      "id": "tormenta20.convocacoes",
+      "type": "Actor",
+      "label": "Convocações"
+    },
+    {
+      "id": "tormenta20.basico",
+      "type": "JournalEntry",
+      "label": "Livro Básico"
+    },
+    {
+      "id": "tormenta20.tabelas-de-tesouro",
+      "type": "RollTable",
+      "label": "Tabelas de Tesouro"
+    },
+    {
+      "id": "tormenta20.macros",
+      "type": "Macro",
+      "label": "Macros"
+    },
+    {
+      "id": "tormenta20.efeitos",
+      "type": "ActiveEffect",
+      "label": "Efeitos"
+    }
+  ],
+  "packs_modulo_t20_extras": [
+    {
+      "id": "t20-extras.classe-extras",
+      "type": "Item"
+    },
+    {
+      "id": "t20-extras.magias-extras",
+      "type": "Item"
+    },
+    {
+      "id": "t20-extras.poderes-extras",
+      "type": "Item"
+    },
+    {
+      "id": "t20-extras.raca-extras",
+      "type": "Item"
+    },
+    {
+      "id": "t20-extras.regras-efeitos-extras",
+      "type": "JournalEntry"
+    },
+    {
+      "id": "t20-extras.equipamentos-extras",
+      "type": "Item"
+    },
+    {
+      "id": "t20-extras.convocacoes-extras",
+      "type": "Actor"
+    },
+    {
+      "id": "t20-extras.itens-magicos-extras",
+      "type": "Item"
+    },
+    {
+      "id": "t20-extras.parceiros-extras",
+      "type": "Item"
+    },
+    {
+      "id": "t20-extras.melhorias-encantos-extras",
+      "type": "ActiveEffect"
+    },
+    {
+      "id": "t20-extras.songs-extras",
+      "type": "Playlist"
+    },
+    {
+      "id": "t20-extras.macros-extras",
+      "type": "Macro"
+    },
+    {
+      "id": "t20-extras.ameacas-extras",
+      "type": "Actor"
+    }
+  ],
+  "document_types": {
+    "Actor": [
+      "character",
+      "npc",
+      "simple",
+      "bases",
+      "hazard"
+    ],
+    "Item": [
+      "arma",
+      "equipamento",
+      "classe",
+      "comodo",
+      "consumivel",
+      "magia",
+      "mobilia",
+      "poder",
+      "race",
+      "tesouro"
+    ]
+  },
+  "game_settings_nativas_tormenta20": [
+    "UsageConfig",
+    "autoCollapseItemCards",
+    "automaticManaSpend",
+    "carryWeight",
+    "currencyWeight",
+    "disableExperience",
+    "disableJournal",
+    "drawRanges",
+    "enableLanguages",
+    "equipmentSlots",
+    "experimentalAuras",
+    "foeSheetCompactSpell",
+    "gameSystem",
+    "invertUsageConfig",
+    "lancinatingVersion",
+    "lightFinesseWeapons",
+    "limitedSheet",
+    "openRaces",
+    "progressiveDefense",
+    "segmentedScene",
+    "showDamageCards",
+    "showFoeDc",
+    "showStatusCards",
+    "systemMigrationVersion"
+  ],
+  "schema_v14_resumo": {
+    "active_effect": {
+      "type": "base",
+      "changes_path": "system.changes",
+      "change_fields": {
+        "key": "string",
+        "type": "add|override|custom|multiply|upgrade|downgrade",
+        "value": "string",
+        "phase": "initial",
+        "priority": "number|null"
+      },
+      "onuse_flag": "flags.tormenta20.onuse"
+    },
+    "npc_tesouro": {
+      "nd_path": "system.attributes.nd",
+      "tesouro_texto_path": "system.detalhes.tesouro",
+      "dinheiro_path": "system.dinheiro (tc, tl, to)",
+      "item_tesouro_type": "tesouro",
+      "pack_tabelas": "tormenta20.tabelas-de-tesouro"
+    },
+    "token_v14": {
+      "movement_action": "prototypeToken.movementAction = 'walk'",
+      "sight": "prototypeToken.sight (enabled, range, visionMode)",
+      "scene_grid_t20": "grid.distance = 1.5, grid.units = 'm'",
+      "scene_darkness": "environment.darknessLevel"
+    }
+  },
+  "estatisticas_chaves_e_templates": {
+    "total_chaves_oficiais": 0,
+    "total_templates_inspecionados": 207,
+    "tipos_de_item_nos_templates": {
+      "npc": 1,
+      "classe": 1,
+      "simple": 3,
+      "equipamento": 14,
+      "arma": 6,
+      "comodo": 1,
+      "consumivel": 4,
+      "tesouro": 1,
+      "mobilia": 1,
+      "magia": 3,
+      "base": 127,
+      "ActiveEffect": 27,
+      "poder": 17,
+      "race": 1
+    },
+    "catalogos_parasita": {
+      "classes_progressao.json": {
+        "caminho": "parasita_aleatorio/data/classes_progressao.json",
+        "chaves_raiz": [
+          "versao_schema",
+          "nota",
+          "fontes",
+          "total_classes",
+          "classes"
+        ],
+        "qtd_fontes": 4,
+        "qtd_classes": 31
+      },
+      "classes_especiais.json": {
+        "caminho": "parasita_aleatorio/data/classes_especiais.json",
+        "chaves_raiz": [
+          "versao",
+          "descricao",
+          "escolas_magia",
+          "classes"
+        ],
+        "qtd_escolas_magia": 8,
+        "qtd_classes": 9
+      },
+      "racas_especiais.json": {
+        "caminho": "parasita_aleatorio/data/racas_especiais.json",
+        "chaves_raiz": [
+          "versao",
+          "descricao",
+          "racas"
+        ],
+        "qtd_racas": 15
+      },
+      "origens.json": {
+        "caminho": "parasita_aleatorio/data/origens.json",
+        "chaves_raiz": [
+          "versao_schema",
+          "fontes",
+          "totais_por_fonte",
+          "total_origens",
+          "origens"
+        ],
+        "qtd_fontes": 4,
+        "qtd_totais_por_fonte": 4,
+        "qtd_origens": 135
+      },
+      "divindades.json": {
+        "caminho": "parasita_aleatorio/data/divindades.json",
+        "chaves_raiz": [
+          "versao_schema",
+          "fontes",
+          "total_divindades",
+          "deuses_menores",
+          "deuses_antigos_mortos",
+          "divindades"
+        ],
+        "qtd_fontes": 2,
+        "qtd_deuses_menores": 0,
+        "qtd_deuses_antigos_mortos": 0,
+        "qtd_divindades": 20
+      },
+      "prerequisitos_poderes.json": {
+        "caminho": "parasita_aleatorio/data/prerequisitos_poderes.json",
+        "chaves_raiz": [
+          "versao",
+          "total",
+          "poderes"
+        ],
+        "qtd_poderes": 971
+      },
+      "tesouros.json": {
+        "caminho": "parasita_aleatorio/data/tesouros.json",
+        "chaves_raiz": [
+          "meta",
+          "tabela_8_1_nd",
+          "tabela_8_2_riquezas",
+          "tabela_8_3_diversos",
+          "tabela_8_4_equipamentos",
+          "tabela_8_5_melhorias",
+          "tabela_8_6_tesouro_medio",
+          "encantos_armas",
+          "armas_especificas",
+          "encantos_armaduras",
+          "armaduras_especificas",
+          "pocoes",
+          "acessorios_menores",
+          "acessorios_medios",
+          "acessorios_maiores"
+        ],
+        "qtd_tabela_8_1_nd": 22,
+        "qtd_tabela_8_2_riquezas": 13,
+        "qtd_tabela_8_3_diversos": 49,
+        "qtd_tabela_8_4_equipamentos": 3,
+        "qtd_tabela_8_5_melhorias": 4,
+        "qtd_tabela_8_6_tesouro_medio": 20,
+        "qtd_encantos_armas": 29,
+        "qtd_armas_especificas": 18,
+        "qtd_encantos_armaduras": 26,
+        "qtd_armaduras_especificas": 13,
+        "qtd_pocoes": 38,
+        "qtd_acessorios_menores": 21,
+        "qtd_acessorios_medios": 22,
+        "qtd_acessorios_maiores": 22
+      },
+      "chaves_efeitos_t20.json": {
+        "caminho": "parasita_aleatorio/data/chaves_efeitos_t20.json",
+        "chaves_raiz": [
+          "versao",
+          "descricao",
+          "chaves",
+          "regras_superiores",
+          "regras_encantos"
+        ],
+        "qtd_chaves": 122,
+        "qtd_regras_superiores": 4,
+        "qtd_regras_encantos": 3
+      }
+    }
+  }
+}

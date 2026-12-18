@@ -27,6 +27,93 @@ export const FLAG_HISTORICO = "parasitaHistorico";
 export const FLAG_ALMA_LIVRE = "almaLivreClasse";
 export const FLAG_FAIXA_ETARIA = "faixaEtaria";
 export const FLAG_ESCOLAS_MAGIA = "escolasMagia";
+export const FLAG_LINHAGEM = "linhagemFeiticeiro";
+
+const LINHAGENS_FEITICEIRO_BASE = new Set([
+  "linhagem draconica",
+  "linhagem feerica",
+  "linhagem rubra",
+  "linhagem abencoada",
+]);
+
+const MAPA_LINHAGEM_NORM_PARA_NOME = {
+  "linhagem draconica": "Linhagem Dracônica",
+  "linhagem feerica": "Linhagem Feérica",
+  "linhagem rubra": "Linhagem Rubra",
+  "linhagem abencoada": "Linhagem Abençoada",
+};
+
+/**
+ * Verifica se o nome corresponde a uma das 4 Linhagens base do Feiticeiro.
+ * @param {string} nomePoder
+ * @returns {boolean}
+ */
+export function ehLinhagemFeiticeiroBase(nomePoder) {
+  return LINHAGENS_FEITICEIRO_BASE.has(normalizarNome(nomePoder));
+}
+
+/**
+ * Descobre o nome oficial da Linhagem do Feiticeiro do personagem, consultando primeiro
+ * a flag `linhagemFeiticeiro` e, como fallback, os itens da ficha e itens pendentes de criação.
+ *
+ * @param {any} actor - Ator do Foundry (ou mock compatível).
+ * @param {Array<{ name?: string }>} [itensExtras] - Itens ainda na fila de criação.
+ * @returns {string} Nome base da linhagem (ex.: `"Linhagem Dracônica"`) ou `""`.
+ */
+export function descobrirLinhagemPersonagem(actor, itensExtras = []) {
+  const flagLinhagem =
+    typeof actor?.getFlag === "function" ? actor.getFlag(MODULE_ID, FLAG_LINHAGEM) : "";
+  if (flagLinhagem && typeof flagLinhagem === "string") {
+    return flagLinhagem.trim();
+  }
+
+  const todosItens = [...Array.from(actor?.items || []), ...(itensExtras || [])];
+  for (const it of todosItens) {
+    const norm = normalizarNome(it?.name);
+    if (LINHAGENS_FEITICEIRO_BASE.has(norm)) {
+      return MAPA_LINHAGEM_NORM_PARA_NOME[norm] || String(it.name || "").trim();
+    }
+  }
+
+  // Fallback caso o personagem tenha apenas "Linhagem <Tipo> Básica/Aprimorada/Superior" na ficha
+  for (const it of todosItens) {
+    const norm = normalizarNome(it?.name)
+      .replace(/\s+(basica|aprimorada|superior)$/i, "")
+      .trim();
+    if (LINHAGENS_FEITICEIRO_BASE.has(norm)) {
+      return MAPA_LINHAGEM_NORM_PARA_NOME[norm];
+    }
+  }
+
+  return "";
+}
+
+/**
+ * Resolve o nome do poder de herança automática associado a uma linhagem ou poder de herança.
+ * - Uma das 4 linhagens base -> `"{linhagem} Básica"`
+ * - `"Herança Aprimorada"` -> `"{linhagemBase} Aprimorada"`
+ * - `"Herança Superior"` -> `"{linhagemBase} Superior"`
+ *
+ * @param {string} nomePoderAdicionado - Nome do poder adicionado na criação ou subida.
+ * @param {string} [linhagemBase] - Linhagem do personagem (necessária para Herança Aprimorada/Superior).
+ * @returns {string} Nome do poder automático a buscar, ou `""` se não aplicável.
+ */
+export function resolverNomeHerancaAutomatica(nomePoderAdicionado, linhagemBase = "") {
+  const norm = normalizarNome(nomePoderAdicionado);
+  if (LINHAGENS_FEITICEIRO_BASE.has(norm)) {
+    const nomeBase = String(nomePoderAdicionado || "").trim() || MAPA_LINHAGEM_NORM_PARA_NOME[norm];
+    return `${nomeBase} Básica`;
+  }
+  const baseLimpa = String(linhagemBase || "").trim();
+  if (!baseLimpa) return "";
+  if (norm === "heranca aprimorada") {
+    return `${baseLimpa} Aprimorada`;
+  }
+  if (norm === "heranca superior") {
+    return `${baseLimpa} Superior`;
+  }
+  return "";
+}
 
 const TIPOS_EMPILHAVEIS = new Set(["equipamento", "consumivel", "arma", "tesouro"]);
 
@@ -343,6 +430,23 @@ export async function aplicarCriacaoNivel1(actor, selecao) {
           resumoLinhas.push(`<strong>Magias Raciais:</strong> ${magiasNomes.join(", ")}`);
         }
       }
+
+      // Escolhas raciais genéricas (ex.: Humano Versátil, Meio-Elfo Ambição Herdada, Lefou, Osteon, Kliren)
+      if (Array.isArray(selecao.racaPericiasLivres) && selecao.racaPericiasLivres.length) {
+        for (const sigla of selecao.racaPericiasLivres) {
+          _registrarPericiaMarcada(actor, hist, sigla, updates);
+        }
+        resumoLinhas.push(
+          `<strong>Perícias Raciais:</strong> ${selecao.racaPericiasLivres.map((s) => MAPA_SIGLA_PARA_NOME[s] || s).join(", ")}`
+        );
+      }
+      if (selecao.racaPoderLivreUuid) {
+        const docPodRaca = await fromUuid(selecao.racaPoderLivreUuid);
+        if (docPodRaca) {
+          _registrarItemSeguro(actor, docPodRaca.toObject(), itensParaCriar, incrementosQtd);
+          resumoLinhas.push(`<strong>Poder Racial à Escolha:</strong> ${docPodRaca.name}`);
+        }
+      }
     }
   }
 
@@ -478,6 +582,7 @@ export async function aplicarCriacaoNivel1(actor, selecao) {
         ...(selecao.marcarPericiasObrigatorias ? perInfo.obrigatorias : []),
         ...Object.values(selecao.escolhasOu || {}),
         ...(selecao.periciasOpcionais || []),
+        ...(selecao.periciasInteligencia || []),
       ]);
       for (const sigla of todasSiglas) {
         _registrarPericiaMarcada(actor, hist, sigla, updates);
@@ -510,6 +615,24 @@ export async function aplicarCriacaoNivel1(actor, selecao) {
         if (docEsc) {
           _registrarItemSeguro(actor, docEsc.toObject(), itensParaCriar, incrementosQtd);
           escolhasClasseNomes.push(docEsc.name);
+
+          // Linhagem do Feiticeiro: grava flag e adiciona automaticamente "{Linhagem} Básica"
+          if (ehLinhagemFeiticeiroBase(docEsc.name)) {
+            updates[`flags.${MODULE_ID}.${FLAG_LINHAGEM}`] = docEsc.name;
+            if (!hist.flagsDefinidas.includes(FLAG_LINHAGEM)) {
+              hist.flagsDefinidas.push(FLAG_LINHAGEM);
+            }
+            const nomeBasica = resolverNomeHerancaAutomatica(docEsc.name);
+            if (nomeBasica) {
+              const docBasica = await buscarDocumentoPorNome(nomeBasica, ["poderes"]);
+              if (docBasica) {
+                _registrarItemSeguro(actor, docBasica.toObject(), itensParaCriar, incrementosQtd);
+                escolhasClasseNomes.push(docBasica.name);
+              } else {
+                pendentesBusca.push(`Herança Básica: ${nomeBasica}`);
+              }
+            }
+          }
         }
       }
       if (escolhasClasseNomes.length) {
@@ -732,7 +855,7 @@ export async function aplicarSubidaDeNivel(actor, opcoes) {
     resumoLinhas.push(`<strong>Alma Livre (Classe liberada):</strong> ${opcoes.almaLivreClasse}`);
   }
 
-  // Escolhas obrigatórias de classe ganhas no intervalo (ex.: Caminho do Cavaleiro no Nv 5)
+  // Escolhas obrigatórias de classe ganhas no intervalo (ex.: Caminho do Cavaleiro no Nv 5 ou Multiclasse Feiticeiro)
   const escolhasSubNomes = [];
   for (const u of Object.values(opcoes.escolhasClasseSubida || {})) {
     if (!u) continue;
@@ -740,6 +863,23 @@ export async function aplicarSubidaDeNivel(actor, opcoes) {
     if (docEsc) {
       _registrarItemSeguro(actor, docEsc.toObject(), itensParaCriar, incrementosQtd);
       escolhasSubNomes.push(docEsc.name);
+
+      if (ehLinhagemFeiticeiroBase(docEsc.name)) {
+        updates[`flags.${MODULE_ID}.${FLAG_LINHAGEM}`] = docEsc.name;
+        if (!hist.flagsDefinidas.includes(FLAG_LINHAGEM)) {
+          hist.flagsDefinidas.push(FLAG_LINHAGEM);
+        }
+        const nomeBasica = resolverNomeHerancaAutomatica(docEsc.name);
+        if (nomeBasica) {
+          const docBasica = await buscarDocumentoPorNome(nomeBasica, ["poderes"]);
+          if (docBasica) {
+            _registrarItemSeguro(actor, docBasica.toObject(), itensParaCriar, incrementosQtd);
+            escolhasSubNomes.push(docBasica.name);
+          } else {
+            pendentesBusca.push(`Herança Básica: ${nomeBasica}`);
+          }
+        }
+      }
     }
   }
   if (escolhasSubNomes.length) {
@@ -774,6 +914,22 @@ export async function aplicarSubidaDeNivel(actor, opcoes) {
     if (docPod) {
       _registrarItemSeguro(actor, docPod.toObject(), itensParaCriar, incrementosQtd);
       nomesPoderesAdd.push(docPod.name);
+
+      // Herança Aprimorada / Superior -> adiciona automaticamente "{Linhagem} Aprimorada/Superior"
+      const podNorm = normalizarNome(docPod.name);
+      if (podNorm === "heranca aprimorada" || podNorm === "heranca superior") {
+        const linhagemBase = descobrirLinhagemPersonagem(actor, itensParaCriar);
+        const nomeHeranca = resolverNomeHerancaAutomatica(docPod.name, linhagemBase);
+        if (nomeHeranca) {
+          const docHer = await buscarDocumentoPorNome(nomeHeranca, ["poderes"]);
+          if (docHer) {
+            _registrarItemSeguro(actor, docHer.toObject(), itensParaCriar, incrementosQtd);
+            nomesPoderesAdd.push(docHer.name);
+          } else {
+            pendentesBusca.push(`Herança automática: ${nomeHeranca}`);
+          }
+        }
+      }
     }
   }
   if (nomesPoderesAdd.length) {
@@ -925,6 +1081,7 @@ export async function zerarFichaCompleta(actor) {
     [`flags.${MODULE_ID}.-=${FLAG_ALMA_LIVRE}`]: null,
     [`flags.${MODULE_ID}.-=${FLAG_FAIXA_ETARIA}`]: null,
     [`flags.${MODULE_ID}.-=${FLAG_ESCOLAS_MAGIA}`]: null,
+    [`flags.${MODULE_ID}.-=${FLAG_LINHAGEM}`]: null,
   };
 
   for (const { key } of ATRIBUTOS_CHAVES) {

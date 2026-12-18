@@ -1,0 +1,5402 @@
+{
+  "meta": {
+    "fonte": "Tormenta20 Jogo do Ano v1.3 — Capítulo 8: Recompensas (pp. 327–343) + Catálogo Consolidado Base/t20-extras",
+    "versao": "2.0",
+    "notas": {
+      "tipos_tesouro": [
+        "Nenhum",
+        "Metade",
+        "Padrão",
+        "Dobro"
+      ],
+      "bonus_pct": "+% concede +20% na rolagem d% de riqueza ou poção (máximo 100).",
+      "escolha_2d6": "2D permite rolar 2d6 e escolher o tipo de equipamento ou item mágico.",
+      "equipamento_1d6": {
+        "1-3": "arma",
+        "4-5": "armadura",
+        "6": "esoterico"
+      },
+      "magico_1d6": {
+        "1-2": "arma",
+        "3": "armadura",
+        "4-6": "acessorio"
+      }
+    }
+  },
+  "tabela_8_1_nd": {
+    "1/4": {
+      "dinheiro": [
+        {
+          "min": 1,
+          "max": 30,
+          "resultado": "—",
+          "bonus_pct": false
+        },
+        {
+          "min": 31,
+          "max": 70,
+          "resultado": "1d6x10 TC",
+          "bonus_pct": false
+        },
+        {
+          "min": 71,
+          "max": 95,
+          "resultado": "1d4x100 TC",
+          "bonus_pct": false
+        },
+        {
+          "min": 96,
+          "max": 100,
+          "resultado": "1d6x10 T$",
+          "bonus_pct": false
+        }
+      ],
+      "itens": [
+        {
+          "min": 1,
+          "max": 50,
+          "resultado": "—",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 51,
+          "max": 75,
+          "resultado": "Diverso",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 76,
+          "max": 100,
+          "resultado": "Equipamento",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        }
+      ]
+    },
+    "1/2": {
+      "dinheiro": [
+        {
+          "min": 1,
+          "max": 25,
+          "resultado": "—",
+          "bonus_pct": false
+        },
+        {
+          "min": 26,
+          "max": 70,
+          "resultado": "2d6x10 TC",
+          "bonus_pct": false
+        },
+        {
+          "min": 71,
+          "max": 95,
+          "resultado": "2d8x10 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 96,
+          "max": 100,
+          "resultado": "1d4x100 T$",
+          "bonus_pct": false
+        }
+      ],
+      "itens": [
+        {
+          "min": 1,
+          "max": 45,
+          "resultado": "—",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 46,
+          "max": 70,
+          "resultado": "Diverso",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 71,
+          "max": 100,
+          "resultado": "Equipamento",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        }
+      ]
+    },
+    "1": {
+      "dinheiro": [
+        {
+          "min": 1,
+          "max": 20,
+          "resultado": "—",
+          "bonus_pct": false
+        },
+        {
+          "min": 21,
+          "max": 70,
+          "resultado": "3d8x10 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 71,
+          "max": 95,
+          "resultado": "4d12x10 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 96,
+          "max": 100,
+          "resultado": "1 riqueza menor",
+          "bonus_pct": false
+        }
+      ],
+      "itens": [
+        {
+          "min": 1,
+          "max": 40,
+          "resultado": "—",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 41,
+          "max": 65,
+          "resultado": "Diverso",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 66,
+          "max": 90,
+          "resultado": "Equipamento",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 91,
+          "max": 100,
+          "resultado": "1 poção",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        }
+      ]
+    },
+    "2": {
+      "dinheiro": [
+        {
+          "min": 1,
+          "max": 15,
+          "resultado": "—",
+          "bonus_pct": false
+        },
+        {
+          "min": 16,
+          "max": 55,
+          "resultado": "3d10x10 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 56,
+          "max": 85,
+          "resultado": "2d4x100 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 86,
+          "max": 95,
+          "resultado": "2d6+1x100 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 96,
+          "max": 100,
+          "resultado": "1 riqueza menor",
+          "bonus_pct": false
+        }
+      ],
+      "itens": [
+        {
+          "min": 1,
+          "max": 30,
+          "resultado": "—",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 31,
+          "max": 40,
+          "resultado": "Diverso",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 41,
+          "max": 70,
+          "resultado": "Equipamento",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 71,
+          "max": 90,
+          "resultado": "1 poção",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 91,
+          "max": 100,
+          "resultado": "Superior (1 melhoria)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        }
+      ]
+    },
+    "3": {
+      "dinheiro": [
+        {
+          "min": 1,
+          "max": 10,
+          "resultado": "—",
+          "bonus_pct": false
+        },
+        {
+          "min": 11,
+          "max": 20,
+          "resultado": "4d12x10 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 21,
+          "max": 60,
+          "resultado": "1d4x100 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 61,
+          "max": 90,
+          "resultado": "1d8x10 TO",
+          "bonus_pct": false
+        },
+        {
+          "min": 91,
+          "max": 100,
+          "resultado": "1d3 riquezas menores",
+          "bonus_pct": false
+        }
+      ],
+      "itens": [
+        {
+          "min": 1,
+          "max": 25,
+          "resultado": "—",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 26,
+          "max": 35,
+          "resultado": "Diverso",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 36,
+          "max": 60,
+          "resultado": "Equipamento",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 61,
+          "max": 85,
+          "resultado": "1 poção",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 86,
+          "max": 100,
+          "resultado": "Superior (1 melhoria)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        }
+      ]
+    },
+    "4": {
+      "dinheiro": [
+        {
+          "min": 1,
+          "max": 10,
+          "resultado": "—",
+          "bonus_pct": false
+        },
+        {
+          "min": 11,
+          "max": 50,
+          "resultado": "1d6x100 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 51,
+          "max": 80,
+          "resultado": "1d12x100 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 81,
+          "max": 90,
+          "resultado": "1 riqueza menor",
+          "bonus_pct": true
+        },
+        {
+          "min": 91,
+          "max": 100,
+          "resultado": "1d3 riquezas menores",
+          "bonus_pct": true
+        }
+      ],
+      "itens": [
+        {
+          "min": 1,
+          "max": 20,
+          "resultado": "—",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 21,
+          "max": 30,
+          "resultado": "Diverso",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 31,
+          "max": 55,
+          "resultado": "Equipamento",
+          "bonus_pct": false,
+          "escolha_2d6": true
+        },
+        {
+          "min": 56,
+          "max": 80,
+          "resultado": "1 poção",
+          "bonus_pct": true,
+          "escolha_2d6": false
+        },
+        {
+          "min": 81,
+          "max": 100,
+          "resultado": "Superior (1 melhoria)",
+          "bonus_pct": false,
+          "escolha_2d6": true
+        }
+      ]
+    },
+    "5": {
+      "dinheiro": [
+        {
+          "min": 1,
+          "max": 15,
+          "resultado": "—",
+          "bonus_pct": false
+        },
+        {
+          "min": 16,
+          "max": 65,
+          "resultado": "1d8x100 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 66,
+          "max": 95,
+          "resultado": "3d4x10 TO",
+          "bonus_pct": false
+        },
+        {
+          "min": 96,
+          "max": 100,
+          "resultado": "1 riqueza média",
+          "bonus_pct": false
+        }
+      ],
+      "itens": [
+        {
+          "min": 1,
+          "max": 20,
+          "resultado": "—",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 21,
+          "max": 70,
+          "resultado": "1 poção",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 71,
+          "max": 90,
+          "resultado": "Superior (1 melhoria)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 91,
+          "max": 100,
+          "resultado": "Superior (2 melhorias)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        }
+      ]
+    },
+    "6": {
+      "dinheiro": [
+        {
+          "min": 1,
+          "max": 15,
+          "resultado": "—",
+          "bonus_pct": false
+        },
+        {
+          "min": 16,
+          "max": 60,
+          "resultado": "2d6x100 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 61,
+          "max": 90,
+          "resultado": "2d10x100 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 91,
+          "max": 100,
+          "resultado": "1d3+1 riquezas menores",
+          "bonus_pct": false
+        }
+      ],
+      "itens": [
+        {
+          "min": 1,
+          "max": 20,
+          "resultado": "—",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 21,
+          "max": 65,
+          "resultado": "1 poção",
+          "bonus_pct": true,
+          "escolha_2d6": false
+        },
+        {
+          "min": 66,
+          "max": 95,
+          "resultado": "Superior (1 melhoria)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 96,
+          "max": 100,
+          "resultado": "Superior (2 melhorias)",
+          "bonus_pct": false,
+          "escolha_2d6": true
+        }
+      ]
+    },
+    "7": {
+      "dinheiro": [
+        {
+          "min": 1,
+          "max": 10,
+          "resultado": "—",
+          "bonus_pct": false
+        },
+        {
+          "min": 11,
+          "max": 60,
+          "resultado": "2d8x100 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 61,
+          "max": 90,
+          "resultado": "2d12x10 TO",
+          "bonus_pct": false
+        },
+        {
+          "min": 91,
+          "max": 100,
+          "resultado": "1d4+1 riquezas menores",
+          "bonus_pct": false
+        }
+      ],
+      "itens": [
+        {
+          "min": 1,
+          "max": 20,
+          "resultado": "—",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 21,
+          "max": 60,
+          "resultado": "1d3 poções",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 61,
+          "max": 90,
+          "resultado": "Superior (2 melhorias)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 91,
+          "max": 100,
+          "resultado": "Superior (3 melhorias)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        }
+      ]
+    },
+    "8": {
+      "dinheiro": [
+        {
+          "min": 1,
+          "max": 10,
+          "resultado": "—",
+          "bonus_pct": false
+        },
+        {
+          "min": 11,
+          "max": 55,
+          "resultado": "2d10x100 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 56,
+          "max": 95,
+          "resultado": "1d4+1 riquezas menores",
+          "bonus_pct": false
+        },
+        {
+          "min": 96,
+          "max": 100,
+          "resultado": "1 riqueza média",
+          "bonus_pct": true
+        }
+      ],
+      "itens": [
+        {
+          "min": 1,
+          "max": 20,
+          "resultado": "—",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 21,
+          "max": 75,
+          "resultado": "1d3 poções",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 76,
+          "max": 95,
+          "resultado": "Superior (2 melhorias)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 96,
+          "max": 100,
+          "resultado": "Superior (3 melhorias)",
+          "bonus_pct": false,
+          "escolha_2d6": true
+        }
+      ]
+    },
+    "9": {
+      "dinheiro": [
+        {
+          "min": 1,
+          "max": 10,
+          "resultado": "—",
+          "bonus_pct": false
+        },
+        {
+          "min": 11,
+          "max": 35,
+          "resultado": "1 riqueza média",
+          "bonus_pct": false
+        },
+        {
+          "min": 36,
+          "max": 85,
+          "resultado": "4d6x100 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 86,
+          "max": 100,
+          "resultado": "1d3 riquezas médias",
+          "bonus_pct": false
+        }
+      ],
+      "itens": [
+        {
+          "min": 1,
+          "max": 20,
+          "resultado": "—",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 21,
+          "max": 70,
+          "resultado": "1 poção",
+          "bonus_pct": true,
+          "escolha_2d6": false
+        },
+        {
+          "min": 71,
+          "max": 95,
+          "resultado": "Superior (3 melhorias)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 96,
+          "max": 100,
+          "resultado": "Mágico (menor)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        }
+      ]
+    },
+    "10": {
+      "dinheiro": [
+        {
+          "min": 1,
+          "max": 10,
+          "resultado": "—",
+          "bonus_pct": false
+        },
+        {
+          "min": 11,
+          "max": 30,
+          "resultado": "4d6x100 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 31,
+          "max": 85,
+          "resultado": "4d10x10 TO",
+          "bonus_pct": false
+        },
+        {
+          "min": 86,
+          "max": 100,
+          "resultado": "1d3+1 riquezas médias",
+          "bonus_pct": false
+        }
+      ],
+      "itens": [
+        {
+          "min": 1,
+          "max": 50,
+          "resultado": "—",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 51,
+          "max": 75,
+          "resultado": "1d3+1 poções",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 76,
+          "max": 90,
+          "resultado": "Superior (3 melhorias)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 91,
+          "max": 100,
+          "resultado": "Mágico (menor)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        }
+      ]
+    },
+    "11": {
+      "dinheiro": [
+        {
+          "min": 1,
+          "max": 10,
+          "resultado": "—",
+          "bonus_pct": false
+        },
+        {
+          "min": 11,
+          "max": 45,
+          "resultado": "2d4x1.000 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 46,
+          "max": 85,
+          "resultado": "1d3 riquezas médias",
+          "bonus_pct": false
+        },
+        {
+          "min": 86,
+          "max": 100,
+          "resultado": "2d6x100 TO",
+          "bonus_pct": false
+        }
+      ],
+      "itens": [
+        {
+          "min": 1,
+          "max": 45,
+          "resultado": "—",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 46,
+          "max": 70,
+          "resultado": "1d4+1 poções",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 71,
+          "max": 90,
+          "resultado": "Superior (3 melhorias)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 91,
+          "max": 100,
+          "resultado": "Mágico (menor)",
+          "bonus_pct": false,
+          "escolha_2d6": true
+        }
+      ]
+    },
+    "12": {
+      "dinheiro": [
+        {
+          "min": 1,
+          "max": 10,
+          "resultado": "—",
+          "bonus_pct": false
+        },
+        {
+          "min": 11,
+          "max": 45,
+          "resultado": "1 riqueza média",
+          "bonus_pct": true
+        },
+        {
+          "min": 46,
+          "max": 80,
+          "resultado": "2d6x1.000 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 81,
+          "max": 100,
+          "resultado": "1d4+1 riquezas médias",
+          "bonus_pct": false
+        }
+      ],
+      "itens": [
+        {
+          "min": 1,
+          "max": 45,
+          "resultado": "—",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 46,
+          "max": 70,
+          "resultado": "1d3+1 poções",
+          "bonus_pct": true,
+          "escolha_2d6": false
+        },
+        {
+          "min": 71,
+          "max": 85,
+          "resultado": "Superior (4 melhorias)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 86,
+          "max": 100,
+          "resultado": "Mágico (menor)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        }
+      ]
+    },
+    "13": {
+      "dinheiro": [
+        {
+          "min": 1,
+          "max": 10,
+          "resultado": "—",
+          "bonus_pct": false
+        },
+        {
+          "min": 11,
+          "max": 45,
+          "resultado": "4d4x1.000 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 46,
+          "max": 80,
+          "resultado": "1d3+1 riquezas médias",
+          "bonus_pct": false
+        },
+        {
+          "min": 81,
+          "max": 100,
+          "resultado": "4d6x100 TO",
+          "bonus_pct": false
+        }
+      ],
+      "itens": [
+        {
+          "min": 1,
+          "max": 40,
+          "resultado": "—",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 41,
+          "max": 65,
+          "resultado": "1d4+1 poções",
+          "bonus_pct": true,
+          "escolha_2d6": false
+        },
+        {
+          "min": 66,
+          "max": 95,
+          "resultado": "Superior (4 melhorias)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 96,
+          "max": 100,
+          "resultado": "Mágico (médio)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        }
+      ]
+    },
+    "14": {
+      "dinheiro": [
+        {
+          "min": 1,
+          "max": 10,
+          "resultado": "—",
+          "bonus_pct": false
+        },
+        {
+          "min": 11,
+          "max": 45,
+          "resultado": "1d3+1 riquezas médias",
+          "bonus_pct": false
+        },
+        {
+          "min": 46,
+          "max": 80,
+          "resultado": "3d6x1.000 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 81,
+          "max": 100,
+          "resultado": "1 riqueza maior",
+          "bonus_pct": false
+        }
+      ],
+      "itens": [
+        {
+          "min": 1,
+          "max": 40,
+          "resultado": "—",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 41,
+          "max": 65,
+          "resultado": "1d4+1 poções",
+          "bonus_pct": true,
+          "escolha_2d6": false
+        },
+        {
+          "min": 66,
+          "max": 90,
+          "resultado": "Superior (4 melhorias)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 91,
+          "max": 100,
+          "resultado": "Mágico (médio)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        }
+      ]
+    },
+    "15": {
+      "dinheiro": [
+        {
+          "min": 1,
+          "max": 10,
+          "resultado": "—",
+          "bonus_pct": false
+        },
+        {
+          "min": 11,
+          "max": 45,
+          "resultado": "1 riqueza média",
+          "bonus_pct": true
+        },
+        {
+          "min": 46,
+          "max": 80,
+          "resultado": "2d10x1.000 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 81,
+          "max": 100,
+          "resultado": "1d4x1.000 TO",
+          "bonus_pct": false
+        }
+      ],
+      "itens": [
+        {
+          "min": 1,
+          "max": 35,
+          "resultado": "—",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 36,
+          "max": 45,
+          "resultado": "1d6+1 poções",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 46,
+          "max": 85,
+          "resultado": "Superior (4 melhorias)",
+          "bonus_pct": false,
+          "escolha_2d6": true
+        },
+        {
+          "min": 86,
+          "max": 100,
+          "resultado": "Mágico (médio)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        }
+      ]
+    },
+    "16": {
+      "dinheiro": [
+        {
+          "min": 1,
+          "max": 10,
+          "resultado": "—",
+          "bonus_pct": false
+        },
+        {
+          "min": 11,
+          "max": 40,
+          "resultado": "3d6x1.000 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 41,
+          "max": 75,
+          "resultado": "3d10x100 TO",
+          "bonus_pct": false
+        },
+        {
+          "min": 76,
+          "max": 100,
+          "resultado": "1d3 riquezas maiores",
+          "bonus_pct": false
+        }
+      ],
+      "itens": [
+        {
+          "min": 1,
+          "max": 35,
+          "resultado": "—",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 36,
+          "max": 45,
+          "resultado": "1d6+1 poções",
+          "bonus_pct": true,
+          "escolha_2d6": false
+        },
+        {
+          "min": 46,
+          "max": 80,
+          "resultado": "Superior (4 melhorias)",
+          "bonus_pct": false,
+          "escolha_2d6": true
+        },
+        {
+          "min": 81,
+          "max": 100,
+          "resultado": "Mágico (médio)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        }
+      ]
+    },
+    "17": {
+      "dinheiro": [
+        {
+          "min": 1,
+          "max": 5,
+          "resultado": "—",
+          "bonus_pct": false
+        },
+        {
+          "min": 6,
+          "max": 40,
+          "resultado": "4d6x1.000 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 41,
+          "max": 75,
+          "resultado": "1d3 riquezas médias",
+          "bonus_pct": true
+        },
+        {
+          "min": 76,
+          "max": 100,
+          "resultado": "2d4x1.000 TO",
+          "bonus_pct": false
+        }
+      ],
+      "itens": [
+        {
+          "min": 1,
+          "max": 20,
+          "resultado": "—",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 21,
+          "max": 40,
+          "resultado": "Mágico (menor)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 41,
+          "max": 80,
+          "resultado": "Mágico (médio)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 81,
+          "max": 100,
+          "resultado": "Mágico (maior)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        }
+      ]
+    },
+    "18": {
+      "dinheiro": [
+        {
+          "min": 1,
+          "max": 5,
+          "resultado": "—",
+          "bonus_pct": false
+        },
+        {
+          "min": 6,
+          "max": 40,
+          "resultado": "4d10x1.000 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 41,
+          "max": 75,
+          "resultado": "1 riqueza maior",
+          "bonus_pct": false
+        },
+        {
+          "min": 76,
+          "max": 100,
+          "resultado": "1d3+1 riquezas maiores",
+          "bonus_pct": false
+        }
+      ],
+      "itens": [
+        {
+          "min": 1,
+          "max": 15,
+          "resultado": "—",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 16,
+          "max": 40,
+          "resultado": "Mágico (menor)",
+          "bonus_pct": false,
+          "escolha_2d6": true
+        },
+        {
+          "min": 41,
+          "max": 70,
+          "resultado": "Mágico (médio)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 71,
+          "max": 100,
+          "resultado": "Mágico (maior)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        }
+      ]
+    },
+    "19": {
+      "dinheiro": [
+        {
+          "min": 1,
+          "max": 5,
+          "resultado": "—",
+          "bonus_pct": false
+        },
+        {
+          "min": 6,
+          "max": 40,
+          "resultado": "4d12x1.000 T$",
+          "bonus_pct": false
+        },
+        {
+          "min": 41,
+          "max": 75,
+          "resultado": "1 riqueza maior",
+          "bonus_pct": true
+        },
+        {
+          "min": 76,
+          "max": 100,
+          "resultado": "1d12x1.000 TO",
+          "bonus_pct": false
+        }
+      ],
+      "itens": [
+        {
+          "min": 1,
+          "max": 10,
+          "resultado": "—",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 11,
+          "max": 40,
+          "resultado": "Mágico (menor)",
+          "bonus_pct": false,
+          "escolha_2d6": true
+        },
+        {
+          "min": 41,
+          "max": 60,
+          "resultado": "Mágico (médio)",
+          "bonus_pct": false,
+          "escolha_2d6": true
+        },
+        {
+          "min": 61,
+          "max": 100,
+          "resultado": "Mágico (maior)",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        }
+      ]
+    },
+    "20": {
+      "dinheiro": [
+        {
+          "min": 1,
+          "max": 5,
+          "resultado": "—",
+          "bonus_pct": false
+        },
+        {
+          "min": 6,
+          "max": 40,
+          "resultado": "2d4x1.000 TO",
+          "bonus_pct": false
+        },
+        {
+          "min": 41,
+          "max": 75,
+          "resultado": "1d3 riquezas maiores",
+          "bonus_pct": false
+        },
+        {
+          "min": 76,
+          "max": 100,
+          "resultado": "1d3+1 riquezas maiores",
+          "bonus_pct": true
+        }
+      ],
+      "itens": [
+        {
+          "min": 1,
+          "max": 5,
+          "resultado": "—",
+          "bonus_pct": false,
+          "escolha_2d6": false
+        },
+        {
+          "min": 6,
+          "max": 40,
+          "resultado": "Mágico (menor)",
+          "bonus_pct": false,
+          "escolha_2d6": true
+        },
+        {
+          "min": 41,
+          "max": 50,
+          "resultado": "Mágico (médio)",
+          "bonus_pct": false,
+          "escolha_2d6": true
+        },
+        {
+          "min": 51,
+          "max": 100,
+          "resultado": "Mágico (maior)",
+          "bonus_pct": false,
+          "escolha_2d6": true
+        }
+      ]
+    }
+  },
+  "tabela_8_2_riquezas": [
+    {
+      "menor": [
+        1,
+        25
+      ],
+      "media": null,
+      "maior": null,
+      "formula": "4d4",
+      "media_ts": 10,
+      "exemplos": "Ágata ou hematita (1/2); barril de farinha ou gaiola com galinhas (5)."
+    },
+    {
+      "menor": [
+        26,
+        40
+      ],
+      "media": null,
+      "maior": null,
+      "formula": "1d4*10",
+      "media_ts": 25,
+      "exemplos": "Quartzo rosa ou topázio (1/2); caixa de tabaco ou rolo de linho (1); jarro de especiarias (2)."
+    },
+    {
+      "menor": [
+        41,
+        55
+      ],
+      "media": [
+        1,
+        10
+      ],
+      "maior": null,
+      "formula": "2d4*10",
+      "media_ts": 50,
+      "exemplos": "Bracelete de ouro finamente trabalhado (1/2); estatueta de osso ou marfim entalhado ou rolo de seda (1); vaso de prata (2)."
+    },
+    {
+      "menor": [
+        56,
+        70
+      ],
+      "media": [
+        11,
+        30
+      ],
+      "maior": null,
+      "formula": "4d6*10",
+      "media_ts": 140,
+      "exemplos": "Ametista ou pérola branca (1/2); lingote de prata ou cálice de prata com gemas de lápis-lazúli (1); tapeçaria grande de lã (5)."
+    },
+    {
+      "menor": [
+        71,
+        85
+      ],
+      "media": [
+        31,
+        50
+      ],
+      "maior": [
+        1,
+        5
+      ],
+      "formula": "1d6*100",
+      "media_ts": 350,
+      "exemplos": "Alexandrita ou pérola negra (1/2); espada cerimonial ornada com prata ou pente de prata com pedras preciosas (1)."
+    },
+    {
+      "menor": [
+        86,
+        95
+      ],
+      "media": [
+        51,
+        65
+      ],
+      "maior": [
+        6,
+        15
+      ],
+      "formula": "2d6*100",
+      "media_ts": 700,
+      "exemplos": "Pente em forma de dragão com olhos de gema vermelha (1); harpa de madeira exótica com ornamentos de zircão e marfim (5)."
+    },
+    {
+      "menor": [
+        96,
+        99
+      ],
+      "media": [
+        66,
+        80
+      ],
+      "maior": [
+        16,
+        25
+      ],
+      "formula": "2d8*100",
+      "media_ts": 900,
+      "exemplos": "Opala negra ou tapa-olho com olho falso de safira (1/2); luva bordada com gemas ou pingente de opala vermelha (1); lingote de ouro ou pintura antiga (2)."
+    },
+    {
+      "menor": [
+        100,
+        100
+      ],
+      "media": [
+        81,
+        90
+      ],
+      "maior": [
+        26,
+        40
+      ],
+      "formula": "4d10*100",
+      "media_ts": 2200,
+      "exemplos": "Esmeralda verde ou pingente de safira (1/2); caixinha de música de ouro ou tornozeleira com gemas (1); manto bordado em veludo e seda (2)."
+    },
+    {
+      "menor": null,
+      "media": [
+        91,
+        95
+      ],
+      "maior": [
+        41,
+        60
+      ],
+      "formula": "6d12*100",
+      "media_ts": 3900,
+      "exemplos": "Anel de prata e safira ou correntinha com pérolas rosas, diamante branco (1/2); ídolo de ouro puro maciço (5)."
+    },
+    {
+      "menor": null,
+      "media": [
+        96,
+        99
+      ],
+      "maior": [
+        61,
+        75
+      ],
+      "formula": "2d10*1000",
+      "media_ts": 11000,
+      "exemplos": "Anel de ouro e rubi ou diamante vermelho (1/2); conjunto de taças de ouro decoradas com esmeraldas (2)."
+    },
+    {
+      "menor": null,
+      "media": [
+        100,
+        100
+      ],
+      "maior": [
+        76,
+        85
+      ],
+      "formula": "6d8*1000",
+      "media_ts": 27000,
+      "exemplos": "Coroa de ouro adornada com centenas de gemas (1); baú de mitral com coleção de diamantes (2)."
+    },
+    {
+      "menor": null,
+      "media": null,
+      "maior": [
+        86,
+        95
+      ],
+      "formula": "1d10*10000",
+      "media_ts": 55000,
+      "exemplos": "Arca de madeira reforçada repleta de lingotes de prata e ouro e pedras preciosas (20)."
+    },
+    {
+      "menor": null,
+      "media": null,
+      "maior": [
+        96,
+        100
+      ],
+      "formula": "4d12*10000",
+      "media_ts": 260000,
+      "exemplos": "Uma sala forrada de moedas! Mover todo esse dinheiro exige trabalhadores e carroças."
+    }
+  ],
+  "tabela_8_3_diversos": [
+    {
+      "min": 1,
+      "max": 2,
+      "nome": "Ácido"
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "nome": "Água benta"
+    },
+    {
+      "min": 5,
+      "max": 5,
+      "nome": "Alaúde élfico"
+    },
+    {
+      "min": 6,
+      "max": 6,
+      "nome": "Algemas"
+    },
+    {
+      "min": 7,
+      "max": 8,
+      "nome": "Baga-de-fogo"
+    },
+    {
+      "min": 9,
+      "max": 23,
+      "nome": "Bálsamo restaurador"
+    },
+    {
+      "min": 24,
+      "max": 24,
+      "nome": "Bandana"
+    },
+    {
+      "min": 25,
+      "max": 25,
+      "nome": "Bandoleira de poções"
+    },
+    {
+      "min": 26,
+      "max": 30,
+      "nome": "Bomba"
+    },
+    {
+      "min": 31,
+      "max": 31,
+      "nome": "Botas reforçadas"
+    },
+    {
+      "min": 32,
+      "max": 32,
+      "nome": "Camisa bufante"
+    },
+    {
+      "min": 33,
+      "max": 33,
+      "nome": "Capa esvoaçante"
+    },
+    {
+      "min": 34,
+      "max": 34,
+      "nome": "Capa pesada"
+    },
+    {
+      "min": 35,
+      "max": 35,
+      "nome": "Casaco longo"
+    },
+    {
+      "min": 36,
+      "max": 36,
+      "nome": "Chapéu arcano"
+    },
+    {
+      "min": 37,
+      "max": 38,
+      "nome": "Coleção de livros"
+    },
+    {
+      "min": 39,
+      "max": 40,
+      "nome": "Cosmético"
+    },
+    {
+      "min": 41,
+      "max": 42,
+      "nome": "Dente-de-dragão"
+    },
+    {
+      "min": 43,
+      "max": 43,
+      "nome": "Enfeite de elmo"
+    },
+    {
+      "min": 44,
+      "max": 44,
+      "nome": "Elixir do amor"
+    },
+    {
+      "min": 45,
+      "max": 46,
+      "nome": "Equipamento de viagem"
+    },
+    {
+      "min": 47,
+      "max": 56,
+      "nome": "Essência de mana"
+    },
+    {
+      "min": 57,
+      "max": 57,
+      "nome": "Estojo de disfarces"
+    },
+    {
+      "min": 58,
+      "max": 58,
+      "nome": "Farrapos de ermitão"
+    },
+    {
+      "min": 59,
+      "max": 59,
+      "nome": "Flauta mística"
+    },
+    {
+      "min": 60,
+      "max": 66,
+      "nome": "Fogo alquímico"
+    },
+    {
+      "min": 67,
+      "max": 67,
+      "nome": "Gorro de ervas"
+    },
+    {
+      "min": 68,
+      "max": 69,
+      "nome": "Líquen lilás"
+    },
+    {
+      "min": 70,
+      "max": 70,
+      "nome": "Luneta"
+    },
+    {
+      "min": 71,
+      "max": 71,
+      "nome": "Luva de pelica"
+    },
+    {
+      "min": 72,
+      "max": 73,
+      "nome": "Maleta de medicamentos"
+    },
+    {
+      "min": 74,
+      "max": 74,
+      "nome": "Manopla"
+    },
+    {
+      "min": 75,
+      "max": 75,
+      "nome": "Manto eclesiástico"
+    },
+    {
+      "min": 76,
+      "max": 78,
+      "nome": "Mochila de aventureiro"
+    },
+    {
+      "min": 79,
+      "max": 80,
+      "nome": "Musgo púrpura"
+    },
+    {
+      "min": 81,
+      "max": 81,
+      "nome": "Organizador de pergaminhos"
+    },
+    {
+      "min": 82,
+      "max": 83,
+      "nome": "Ossos de monstro"
+    },
+    {
+      "min": 84,
+      "max": 85,
+      "nome": "Pó de cristal"
+    },
+    {
+      "min": 86,
+      "max": 87,
+      "nome": "Pó de giz"
+    },
+    {
+      "min": 88,
+      "max": 88,
+      "nome": "Pó do desaparecimento"
+    },
+    {
+      "min": 89,
+      "max": 89,
+      "nome": "Robe místico"
+    },
+    {
+      "min": 90,
+      "max": 91,
+      "nome": "Saco de sal"
+    },
+    {
+      "min": 92,
+      "max": 92,
+      "nome": "Sapatos de camurça"
+    },
+    {
+      "min": 93,
+      "max": 94,
+      "nome": "Seixo de âmbar"
+    },
+    {
+      "min": 95,
+      "max": 95,
+      "nome": "Sela"
+    },
+    {
+      "min": 96,
+      "max": 96,
+      "nome": "Tabardo"
+    },
+    {
+      "min": 97,
+      "max": 97,
+      "nome": "Traje da corte"
+    },
+    {
+      "min": 98,
+      "max": 99,
+      "nome": "Terra de cemitério"
+    },
+    {
+      "min": 100,
+      "max": 100,
+      "nome": "Veste de seda"
+    }
+  ],
+  "tabela_8_4_equipamentos": {
+    "arma": [
+      {
+        "min": 1,
+        "max": 3,
+        "nome": "Adaga"
+      },
+      {
+        "min": 4,
+        "max": 5,
+        "nome": "Alabarda"
+      },
+      {
+        "min": 6,
+        "max": 7,
+        "nome": "Alfange"
+      },
+      {
+        "min": 8,
+        "max": 10,
+        "nome": "Arco curto"
+      },
+      {
+        "min": 11,
+        "max": 13,
+        "nome": "Arco longo"
+      },
+      {
+        "min": 14,
+        "max": 15,
+        "nome": "Azagaia"
+      },
+      {
+        "min": 16,
+        "max": 16,
+        "nome": "Balas (20)"
+      },
+      {
+        "min": 17,
+        "max": 18,
+        "nome": "Besta leve"
+      },
+      {
+        "min": 19,
+        "max": 20,
+        "nome": "Besta pesada"
+      },
+      {
+        "min": 21,
+        "max": 23,
+        "nome": "Bordão"
+      },
+      {
+        "min": 24,
+        "max": 24,
+        "nome": "Chicote"
+      },
+      {
+        "min": 25,
+        "max": 27,
+        "nome": "Cimitarra"
+      },
+      {
+        "min": 28,
+        "max": 30,
+        "nome": "Clava"
+      },
+      {
+        "min": 31,
+        "max": 31,
+        "nome": "Corrente de espinhos"
+      },
+      {
+        "min": 32,
+        "max": 33,
+        "nome": "Espada bastarda"
+      },
+      {
+        "min": 34,
+        "max": 38,
+        "nome": "Espada curta"
+      },
+      {
+        "min": 39,
+        "max": 43,
+        "nome": "Espada longa"
+      },
+      {
+        "min": 44,
+        "max": 46,
+        "nome": "Flechas (20)"
+      },
+      {
+        "min": 47,
+        "max": 49,
+        "nome": "Florete"
+      },
+      {
+        "min": 50,
+        "max": 51,
+        "nome": "Foice"
+      },
+      {
+        "min": 52,
+        "max": 53,
+        "nome": "Funda"
+      },
+      {
+        "min": 54,
+        "max": 55,
+        "nome": "Gadanho"
+      },
+      {
+        "min": 56,
+        "max": 56,
+        "nome": "Katana"
+      },
+      {
+        "min": 57,
+        "max": 59,
+        "nome": "Lança"
+      },
+      {
+        "min": 60,
+        "max": 60,
+        "nome": "Lança montada"
+      },
+      {
+        "min": 61,
+        "max": 63,
+        "nome": "Maça"
+      },
+      {
+        "min": 64,
+        "max": 66,
+        "nome": "Machadinha"
+      },
+      {
+        "min": 67,
+        "max": 67,
+        "nome": "Machado anão"
+      },
+      {
+        "min": 68,
+        "max": 70,
+        "nome": "Machado de batalha"
+      },
+      {
+        "min": 71,
+        "max": 73,
+        "nome": "Machado de guerra"
+      },
+      {
+        "min": 74,
+        "max": 74,
+        "nome": "Machado táurico"
+      },
+      {
+        "min": 75,
+        "max": 76,
+        "nome": "Mangual"
+      },
+      {
+        "min": 77,
+        "max": 77,
+        "nome": "Marreta"
+      },
+      {
+        "min": 78,
+        "max": 80,
+        "nome": "Martelo de guerra"
+      },
+      {
+        "min": 81,
+        "max": 83,
+        "nome": "Montante"
+      },
+      {
+        "min": 84,
+        "max": 84,
+        "nome": "Mosquete"
+      },
+      {
+        "min": 85,
+        "max": 85,
+        "nome": "Pedras (20)"
+      },
+      {
+        "min": 86,
+        "max": 88,
+        "nome": "Picareta"
+      },
+      {
+        "min": 89,
+        "max": 90,
+        "nome": "Pique"
+      },
+      {
+        "min": 91,
+        "max": 92,
+        "nome": "Pistola"
+      },
+      {
+        "min": 93,
+        "max": 93,
+        "nome": "Rede"
+      },
+      {
+        "min": 94,
+        "max": 96,
+        "nome": "Tacape"
+      },
+      {
+        "min": 97,
+        "max": 98,
+        "nome": "Tridente"
+      },
+      {
+        "min": 99,
+        "max": 100,
+        "nome": "Virotes (20)"
+      }
+    ],
+    "armadura": [
+      {
+        "min": 1,
+        "max": 5,
+        "nome": "Couro"
+      },
+      {
+        "min": 6,
+        "max": 10,
+        "nome": "Brunea"
+      },
+      {
+        "min": 11,
+        "max": 25,
+        "nome": "Completa"
+      },
+      {
+        "min": 26,
+        "max": 30,
+        "nome": "Cota de malha"
+      },
+      {
+        "min": 31,
+        "max": 45,
+        "nome": "Couraça"
+      },
+      {
+        "min": 46,
+        "max": 55,
+        "nome": "Couro batido"
+      },
+      {
+        "min": 56,
+        "max": 65,
+        "nome": "Escudo leve"
+      },
+      {
+        "min": 66,
+        "max": 80,
+        "nome": "Escudo pesado"
+      },
+      {
+        "min": 81,
+        "max": 85,
+        "nome": "Gibão de peles"
+      },
+      {
+        "min": 86,
+        "max": 90,
+        "nome": "Loriga segmentada"
+      },
+      {
+        "min": 91,
+        "max": 100,
+        "nome": "Meia armadura"
+      }
+    ],
+    "esoterico": [
+      {
+        "min": 1,
+        "max": 10,
+        "nome": "Bolsa de pó"
+      },
+      {
+        "min": 11,
+        "max": 25,
+        "nome": "Cajado arcano"
+      },
+      {
+        "min": 26,
+        "max": 35,
+        "nome": "Cetro elemental"
+      },
+      {
+        "min": 36,
+        "max": 42,
+        "nome": "Costela de lich"
+      },
+      {
+        "min": 43,
+        "max": 50,
+        "nome": "Dedo de ente"
+      },
+      {
+        "min": 51,
+        "max": 55,
+        "nome": "Luva de ferro"
+      },
+      {
+        "min": 56,
+        "max": 65,
+        "nome": "Medalhão de prata"
+      },
+      {
+        "min": 66,
+        "max": 75,
+        "nome": "Orbe cristalino"
+      },
+      {
+        "min": 76,
+        "max": 85,
+        "nome": "Tomo hermético"
+      },
+      {
+        "min": 86,
+        "max": 100,
+        "nome": "Varinha arcana"
+      }
+    ]
+  },
+  "tabela_8_5_melhorias": {
+    "arma": [
+      {
+        "min": 1,
+        "max": 10,
+        "nome": "Atroz",
+        "eh_material_especial": false,
+        "nota_prerequisito": true
+      },
+      {
+        "min": 11,
+        "max": 13,
+        "nome": "Banhada a ouro",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 14,
+        "max": 23,
+        "nome": "Certeira",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 24,
+        "max": 26,
+        "nome": "Cravejada de gemas",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 27,
+        "max": 36,
+        "nome": "Cruel",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 37,
+        "max": 39,
+        "nome": "Discreta",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 40,
+        "max": 44,
+        "nome": "Equilibrada",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 45,
+        "max": 48,
+        "nome": "Harmonizada",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 49,
+        "max": 53,
+        "nome": "Injeção alquímica",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 54,
+        "max": 55,
+        "nome": "Macabra",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 56,
+        "max": 65,
+        "nome": "Maciça",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 66,
+        "max": 75,
+        "nome": "Material especial",
+        "eh_material_especial": true,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 76,
+        "max": 80,
+        "nome": "Mira telescópica",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 81,
+        "max": 90,
+        "nome": "Precisa",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 91,
+        "max": 100,
+        "nome": "Pungente",
+        "eh_material_especial": false,
+        "nota_prerequisito": true
+      }
+    ],
+    "armadura": [
+      {
+        "min": 1,
+        "max": 15,
+        "nome": "Ajustada",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 16,
+        "max": 19,
+        "nome": "Banhada a ouro",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 20,
+        "max": 23,
+        "nome": "Cravejada de gemas",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 24,
+        "max": 28,
+        "nome": "Delicada",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 29,
+        "max": 32,
+        "nome": "Discreta",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 33,
+        "max": 37,
+        "nome": "Espinhos",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 38,
+        "max": 40,
+        "nome": "Macabra",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 41,
+        "max": 50,
+        "nome": "Material especial",
+        "eh_material_especial": true,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 51,
+        "max": 55,
+        "nome": "Polida",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 56,
+        "max": 80,
+        "nome": "Reforçada",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 81,
+        "max": 90,
+        "nome": "Selada",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 91,
+        "max": 100,
+        "nome": "Sob medida",
+        "eh_material_especial": false,
+        "nota_prerequisito": true
+      }
+    ],
+    "esoterico": [
+      {
+        "min": 1,
+        "max": 4,
+        "nome": "Banhado a ouro",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 5,
+        "max": 19,
+        "nome": "Canalizador",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 20,
+        "max": 23,
+        "nome": "Cravejado de gemas",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 24,
+        "max": 27,
+        "nome": "Discreto",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 28,
+        "max": 42,
+        "nome": "Energético",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 43,
+        "max": 57,
+        "nome": "Harmonizado",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 58,
+        "max": 60,
+        "nome": "Macabro",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 61,
+        "max": 69,
+        "nome": "Material especial",
+        "eh_material_especial": true,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 70,
+        "max": 85,
+        "nome": "Poderoso",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      },
+      {
+        "min": 86,
+        "max": 100,
+        "nome": "Vigilante",
+        "eh_material_especial": false,
+        "nota_prerequisito": false
+      }
+    ],
+    "materiais_especiais_1d6": [
+      {
+        "d6": 1,
+        "nome": "Aço-rubi"
+      },
+      {
+        "d6": 2,
+        "nome": "Adamante"
+      },
+      {
+        "d6": 3,
+        "nome": "Gelo eterno"
+      },
+      {
+        "d6": 4,
+        "nome": "Madeira Tollon"
+      },
+      {
+        "d6": 5,
+        "nome": "Matéria vermelha"
+      },
+      {
+        "d6": 6,
+        "nome": "Mitral"
+      }
+    ]
+  },
+  "tabela_8_6_tesouro_medio": {
+    "1": 300,
+    "2": 300,
+    "3": 400,
+    "4": 1000,
+    "5": 1000,
+    "6": 2000,
+    "7": 2000,
+    "8": 3000,
+    "9": 3000,
+    "10": 6000,
+    "11": 8000,
+    "12": 9000,
+    "13": 13000,
+    "14": 17000,
+    "15": 22000,
+    "16": 22000,
+    "17": 40000,
+    "18": 50000,
+    "19": 60000,
+    "20": 72000
+  },
+  "regra_fabricacao_pocoes": {
+    "fonte": "Tormenta20 Jogo do Ano v1.3 — Cap. 8, Fabricando Itens Mágicos (p. 333)",
+    "formula_preco": "30 * (pm ^ 2)",
+    "formula_cd": "20 + pm",
+    "pm_minimo": 1,
+    "espacos": 0.5,
+    "formatos": [
+      "Poção",
+      "Óleo",
+      "Granada"
+    ],
+    "alvo_permitido": "Apenas magias com alvo criatura, objeto ou efeito em área.",
+    "custo_base_circulo": {
+      "1": 1,
+      "2": 3,
+      "3": 6,
+      "4": 10,
+      "5": 15
+    }
+  },
+  "catalogo_completo": {
+    "custos_melhorias": {
+      "1": 300,
+      "2": 3000,
+      "3": 9000,
+      "4": 18000
+    },
+    "custos_encantos": {
+      "1": 18000,
+      "2": 36000,
+      "3": 72000
+    },
+    "melhorias": [
+      {
+        "id": "certeira",
+        "nome": "Certeira",
+        "tipo": "arma",
+        "efeito": "+1 em testes de ataque.",
+        "changes": [
+          {
+            "key": "system.modificadores.ataque.geral",
+            "mode": 2,
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "pungente",
+        "nome": "Pungente (req. Certeira)",
+        "tipo": "arma",
+        "efeito": "+2 em testes de ataque (substitui Certeira).",
+        "changes": [
+          {
+            "key": "system.modificadores.ataque.geral",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "cruel",
+        "nome": "Cruel",
+        "tipo": "arma",
+        "efeito": "+1 em rolagens de dano.",
+        "changes": [
+          {
+            "key": "system.modificadores.dano.geral",
+            "mode": 2,
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "atroz",
+        "nome": "Atroz (req. Cruel)",
+        "tipo": "arma",
+        "efeito": "+2 em rolagens de dano (substitui Cruel).",
+        "changes": [
+          {
+            "key": "system.modificadores.dano.geral",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "equilibrada",
+        "nome": "Equilibrada",
+        "tipo": "arma",
+        "efeito": "+2 em testes de manobras de combate.",
+        "changes": []
+      },
+      {
+        "id": "harmonizada",
+        "nome": "Harmonizada",
+        "tipo": "arma",
+        "efeito": "Reduz em -1 PM o custo de uma habilidade ativada ao atacar.",
+        "changes": []
+      },
+      {
+        "id": "macica",
+        "nome": "Maciça",
+        "tipo": "arma",
+        "efeito": "+1 no multiplicador de crítico.",
+        "changes": []
+      },
+      {
+        "id": "precisa",
+        "nome": "Precisa",
+        "tipo": "arma",
+        "efeito": "+1 na margem de ameaça.",
+        "changes": []
+      },
+      {
+        "id": "ajustada",
+        "nome": "Ajustada",
+        "tipo": "armadura",
+        "efeito": "Reduz penalidade de armadura em 1.",
+        "changes": []
+      },
+      {
+        "id": "sob_medida",
+        "nome": "Sob Medida (req. Ajustada)",
+        "tipo": "armadura",
+        "efeito": "Reduz penalidade de armadura em 2.",
+        "changes": []
+      },
+      {
+        "id": "reforcada",
+        "nome": "Reforçada",
+        "tipo": "armadura",
+        "efeito": "+1 na Defesa (+1 penalidade de armadura).",
+        "changes": [
+          {
+            "key": "system.attributes.defesa.bonus",
+            "mode": 2,
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "selada",
+        "nome": "Selada",
+        "tipo": "armadura",
+        "efeito": "+1 em testes de resistência.",
+        "changes": [
+          {
+            "key": "system.modificadores.pericias.resistencia",
+            "mode": 2,
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "aprimorado",
+        "nome": "Aprimorado (Ferramenta/Vestuário)",
+        "tipo": "ferramenta",
+        "efeito": "+1 na perícia associada ao item.",
+        "changes": []
+      },
+      {
+        "id": "banhado_ouro",
+        "nome": "Banhado a Ouro",
+        "tipo": "geral",
+        "efeito": "+2 em Diplomacia.",
+        "changes": [
+          {
+            "key": "system.pericias.dipl.bonus",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "cravejado_gemas",
+        "nome": "Cravejado de Gemas",
+        "tipo": "geral",
+        "efeito": "+2 em Enganação.",
+        "changes": [
+          {
+            "key": "system.pericias.enga.bonus",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "discreto",
+        "nome": "Discreto",
+        "tipo": "geral",
+        "efeito": "Ocupa -1 espaço (mín. 1) e +5 em Ladinagem para ocultar.",
+        "changes": []
+      },
+      {
+        "id": "macabro",
+        "nome": "Macabro",
+        "tipo": "geral",
+        "efeito": "+2 em Intimidação, -2 em Diplomacia.",
+        "changes": [
+          {
+            "key": "system.pericias.inti.bonus",
+            "mode": 2,
+            "value": "2"
+          },
+          {
+            "key": "system.pericias.dipl.bonus",
+            "mode": 2,
+            "value": "-2"
+          }
+        ]
+      },
+      {
+        "id": "material_adamante",
+        "nome": "Material Especial: Adamante",
+        "tipo": "material",
+        "efeito": "Arma: +1 passo de dano. Armadura/Escudo: RD 2 (leve/escudo) ou RD 5 (pesada).",
+        "changes": []
+      },
+      {
+        "id": "material_aco_rubi",
+        "nome": "Material Especial: Aço-Rubi",
+        "tipo": "material",
+        "efeito": "Ignora RD 10 e imunidade a crítico de lefeu.",
+        "changes": []
+      },
+      {
+        "id": "material_gelo_eterno",
+        "nome": "Material Especial: Gelo Eterno",
+        "tipo": "material",
+        "efeito": "Arma: +2 dano de frio. Armadura: Resistência a fogo 5 (leve) ou 10 (pesada).",
+        "changes": []
+      },
+      {
+        "id": "material_mitral",
+        "nome": "Material Especial: Mitral",
+        "tipo": "material",
+        "efeito": "Arma: +1 margem de ameaça. Armadura: -2 penalidade e limite de Des +2.",
+        "changes": []
+      },
+      {
+        "id": "material_tollon",
+        "nome": "Material Especial: Madeira de Tollon",
+        "tipo": "material",
+        "efeito": "Conta como mágica; -1 PM em habilidades com o item.",
+        "changes": []
+      },
+      {
+        "id": "material_casco_de_monstro_arm_leve",
+        "nome": "Material Especial: Casco de Monstro — Armadura Leve/Escudo (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Têm sua penalidade de armadura diminuída em 1.",
+        "changes": [
+          {
+            "key": "system.attributes.defesa.pda",
+            "mode": 2,
+            "value": "-1"
+          }
+        ]
+      },
+      {
+        "id": "material_couraca_de_kaiju_arm_leve",
+        "nome": "Material Especial: Couraça de Kaiju — Armadura Leve/Escudo (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "RD 10/mágico",
+        "changes": [
+          {
+            "key": "system.tracos.resistencias.dano.value",
+            "mode": 2,
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "id": "material_couro_de_bulette_arm_leve",
+        "nome": "Material Especial: Couro de Bulette — Armadura Leve/Escudo (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Armadura leve (exige uma peça): fornece deslocamento de escavação igual à metade de seu deslocamento normal e redução de ácido 5",
+        "changes": [
+          {
+            "key": "system.tracos.resistencias.acido.value",
+            "mode": 2,
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "id": "material_cristal_de_sol_arm_leve",
+        "nome": "Material Especial: Cristal de Sol — Armadura Leve/Escudo (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Quando faz um teste de resistência contra um efeito de frio, você pode rolar dois dados e usar o melhor resultado.",
+        "changes": []
+      },
+      {
+        "id": "material_lanajuste_arm_leve",
+        "nome": "Material Especial: Lanajuste — Armadura Leve/Escudo (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Fornece redução de corte: armaduras leves e escudos redução 5;",
+        "changes": [
+          {
+            "key": "system.tracos.resistencias.corte.value",
+            "mode": 2,
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "id": "material_pena_de_kraken_arm_leve",
+        "nome": "Material Especial: Pena de Kraken — Armadura Leve/Escudo (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "quando uma criatura erra um ataque corpo a corpo contra você, perde 5 pontos de vida.",
+        "changes": []
+      },
+      {
+        "id": "material_prata_arm_leve",
+        "nome": "Material Especial: Prata — Armadura Leve/Escudo (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Fornece redução de dano causado por espíritos e mortos-vivos: RD 5",
+        "changes": []
+      },
+      {
+        "id": "material_quitina_razza_arm_leve",
+        "nome": "Material Especial: Quitina Razza — Armadura Leve/Escudo (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "concede +2 em Percepção e seu bônus na Defesa aumenta em 1",
+        "changes": [
+          {
+            "key": "system.pericias.perc.outros",
+            "mode": 2,
+            "value": "2"
+          },
+          {
+            "key": "system.attributes.defesa.outros",
+            "mode": 2,
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "material_casco_de_monstro_arm_pesada",
+        "nome": "Material Especial: Casco de Monstro — Armadura Pesada (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Armaduras pesadas (+T$ 6.000) de casco permitem aplicar 1 ponto de Destreza na Defesa",
+        "changes": []
+      },
+      {
+        "id": "material_couraca_de_kaiju_arm_pesada",
+        "nome": "Material Especial: Couraça de Kaiju — Armadura Pesada (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "RD 20/mágico",
+        "changes": [
+          {
+            "key": "system.tracos.resistencias.dano.value",
+            "mode": 2,
+            "value": "20"
+          }
+        ]
+      },
+      {
+        "id": "material_couro_de_bulette_arm_pesada",
+        "nome": "Material Especial: Couro de Bulette — Armadura Pesada (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Armadura pesada (exige três peças): como acima, mas a redução de ácido é 10.",
+        "changes": [
+          {
+            "key": "system.tracos.resistencias.acido.value",
+            "mode": 2,
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "id": "material_cristal_de_sol_arm_pesada",
+        "nome": "Material Especial: Cristal de Sol — Armadura Pesada (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Quando faz um teste de resistência contra um efeito de frio, você pode rolar dois dados e usar o melhor resultado.",
+        "changes": []
+      },
+      {
+        "id": "material_lanajuste_arm_pesada",
+        "nome": "Material Especial: Lanajuste — Armadura Pesada (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Fornece redução de corte: armaduras pesadas redução 10.",
+        "changes": [
+          {
+            "key": "system.tracos.resistencias.corte.value",
+            "mode": 2,
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "id": "material_pena_de_kraken_arm_pesada",
+        "nome": "Material Especial: Pena de Kraken — Armadura Pesada (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "quando uma criatura erra um ataque corpo a corpo contra você, perde 10 pontos de vida.",
+        "changes": []
+      },
+      {
+        "id": "material_prata_arm_pesada",
+        "nome": "Material Especial: Prata — Armadura Pesada (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Fornece redução de dano causado por espíritos e mortos-vivos: RD 10",
+        "changes": []
+      },
+      {
+        "id": "material_quitina_razza_arm_pesada",
+        "nome": "Material Especial: Quitina Razza — Armadura Pesada (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "concede +5 em Percepção e seu bônus na Defesa aumenta em 2.",
+        "changes": [
+          {
+            "key": "system.pericias.perc.outros",
+            "mode": 2,
+            "value": "5"
+          },
+          {
+            "key": "system.attributes.defesa.outros",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "material_casco_de_monstro_arma",
+        "nome": "Material Especial: Casco de Monstro — Arma (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Conta como uma arma primitiva para a magia Armamento da Natureza e efeitos semelhantes",
+        "changes": []
+      },
+      {
+        "id": "material_couraca_de_kaiju_arma",
+        "nome": "Material Especial: Couraça de Kaiju — Arma (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Além disso, quando faz um ataque, se o alvo usar um efeito que reduz o dano desse ataque (como Durão ou Escamas Supremas), você pode gastar 2 PM para ignorar o…",
+        "changes": []
+      },
+      {
+        "id": "material_cristal_de_sol_arma",
+        "nome": "Material Especial: Cristal de Sol — Arma (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Só pode ser aplicado a armas de corte ou perfuração. A arma causa +2 pontos de dano por fogo.",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "material_lanajuste_arma",
+        "nome": "Material Especial: Lanajuste — Arma (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Ataques com a arma ignoram penalidades por combate submerso. Além disso, pode ser utilizada por devotos do Oceano sem violar suas obrigações e restrições.",
+        "changes": []
+      },
+      {
+        "id": "material_pena_de_kraken_arma",
+        "nome": "Material Especial: Pena de Kraken — Arma (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Quando faz um acerto crítico, o dano aumenta dois passos (antes de ser multiplicado).",
+        "changes": []
+      },
+      {
+        "id": "material_prata_arma",
+        "nome": "Material Especial: Prata — Arma (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Causa +2 pontos de dano em espíritos e mortos-vivos e é considerada mágica para atacar essas criaturas.",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "material_quitina_razza_arma",
+        "nome": "Material Especial: Quitina Razza — Arma (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Sempre que rolar o resultado máximo em um dado do dano básico da arma, role um dado extra, repetindo o processo a cada resultado máximo.",
+        "changes": []
+      },
+      {
+        "id": "material_casco_de_monstro_esoterico",
+        "nome": "Material Especial: Casco de Monstro — Esotérico (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Quando lança uma magia, você recebe redução de dano 5 contra o próximo dano que sofrer até sua próxima rodada.",
+        "changes": []
+      },
+      {
+        "id": "material_couraca_de_kaiju_esoterico",
+        "nome": "Material Especial: Couraça de Kaiju — Esotérico (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Quando lança uma magia que causa dano, você pode gastar 2 PM para ignorar efeitos dos alvos que reduzem o dano dessa magia, como Durão ou Evasão (exceto reduçã…",
+        "changes": []
+      },
+      {
+        "id": "material_couro_de_bulette_esoterico",
+        "nome": "Material Especial: Couro de Bulette — Esotérico (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Quando lança uma magia de ácido que causa dano, você pode rolar novamente qualquer resultado 1 nas rolagens de dano (mesmo em rodadas subsequentes).",
+        "changes": []
+      },
+      {
+        "id": "material_cristal_de_sol_esoterico",
+        "nome": "Material Especial: Cristal de Sol — Esotérico (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Quando lança uma magia de fogo, você pode gastar 1 PM.",
+        "changes": []
+      },
+      {
+        "id": "material_lanajuste_esoterico",
+        "nome": "Material Especial: Lanajuste — Esotérico (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Quando lança uma magia que causa dano de corte, você pode rolar novamente qualquer resultado 1 na rolagem de dano.",
+        "changes": []
+      },
+      {
+        "id": "material_pena_de_kraken_esoterico",
+        "nome": "Material Especial: Pena de Kraken — Esotérico (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Se o item fornece algum bônus numérico, ele aumenta em +1.",
+        "changes": []
+      },
+      {
+        "id": "material_prata_esoterico",
+        "nome": "Material Especial: Prata — Esotérico (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Suas magias causam +2 pontos de dano em espíritos e mortos-vivos.",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "material_quitina_razza_esoterico",
+        "nome": "Material Especial: Quitina Razza — Esotérico (Ameacas de Arton)",
+        "tipo": "material",
+        "efeito": "Consulte a descrição do efeito no módulo t20-extras.",
+        "changes": []
+      },
+      {
+        "id": "extra_penetrante",
+        "nome": "Penetrante (Ameacas de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma ignora 5 pontos da redução de dano. Pré-requisito : cruel.",
+        "changes": []
+      },
+      {
+        "id": "extra_multifuncional",
+        "nome": "Multifuncional (Ameacas de Arton)",
+        "tipo": "ferramenta",
+        "efeito": "Esta melhoria só pode ser aplicada em um item que modifica uma perícia (fornecendo bônus ou reduzindo penalidade).",
+        "changes": []
+      },
+      {
+        "id": "material_osso_entalhado_armadura",
+        "nome": "Material Especial: Osso Entalhado — Armadura/Escudo (Bestiario de Arton)",
+        "tipo": "material",
+        "efeito": "Você pode aplicar uma dose de veneno de contato no item como se fosse uma arma.",
+        "changes": []
+      },
+      {
+        "id": "material_osso_entalhado_arma",
+        "nome": "Material Especial: Osso Entalhado — Arma (Bestiario de Arton)",
+        "tipo": "material",
+        "efeito": "Um veneno aplicado na arma não desaparece ao fim da cena (ele ainda acaba ao acertar um ataque). +T$ 300.",
+        "changes": []
+      },
+      {
+        "id": "material_osso_entalhado_esoterico",
+        "nome": "Material Especial: Osso Entalhado — Esotérico (Bestiario de Arton)",
+        "tipo": "material",
+        "efeito": "Você pode aplicar uma dose de veneno de contato no item como se fosse uma arma.",
+        "changes": []
+      },
+      {
+        "id": "extra_balistico",
+        "nome": "Balístico (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "O escudo possui um mecanismo que usa a energia de balas de armas de fogo para aumentar o impacto de seus golpes.",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "2d6"
+          }
+        ]
+      },
+      {
+        "id": "extra_injetora",
+        "nome": "Injetora (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Um minúsculo frasco de cerâmica ou vidro é inserido dentro da armadura, junto a um mecanismo injetor ativado com um gesto específico.",
+        "changes": []
+      },
+      {
+        "id": "extra_prudente",
+        "nome": "Prudente (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Alguns aventureiros temem mais seus próprios erros do que os golpes dos adversários.",
+        "changes": []
+      },
+      {
+        "id": "extra_farpada",
+        "nome": "Farpada (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma possui farpas ou espinhos que aumentam a gravidade de seus golpes.",
+        "changes": []
+      },
+      {
+        "id": "extra_fosforo",
+        "nome": "Fósforo (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "Esta melhoria só pode ser aplicada em munições.",
+        "changes": []
+      },
+      {
+        "id": "extra_guarda",
+        "nome": "Guarda (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma possui uma proteção elaborada próxima a sua empunhadura, que fornece +1 na Defesa e em testes contra manobras.",
+        "changes": [
+          {
+            "key": "ataque",
+            "mode": 2,
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "extra_incendiaria",
+        "nome": "Incendiária (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "Esta melhoria só pode ser aplicada em munições. A munição causa +1 ponto de dano de fogo e, se acertar por 5 ou mais, deixa o alvo em chamas.",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "extra_pressurizada",
+        "nome": "Pressurizada (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma possui um mecanismo articulado em seu interior, formado por um pistão e uma câmara de ar.",
+        "changes": [
+          {
+            "key": "ataque",
+            "mode": 2,
+            "value": "2"
+          },
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "extra_potencializador",
+        "nome": "Potencializador (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "O esotérico possui duas gemas místicas que, combinadas, permitem que você canalize mais mana do que normalmente seria capaz.",
+        "changes": []
+      },
+      {
+        "id": "extra_brasonado",
+        "nome": "Brasonado (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Esta melhoria também é conhecida como “de grife”.",
+        "changes": []
+      },
+      {
+        "id": "extra_usado",
+        "nome": "Usado (Herois de Arton)",
+        "tipo": "geral",
+        "efeito": "O item não foi comprado assim que foi fabricado — já está gasto e mostra marcas de uso, tendo passado pelas mãos de vários aventureiros, plebeus, nobres, bandi…",
+        "changes": []
+      },
+      {
+        "id": "extra_deslumbrante",
+        "nome": "Deslumbrante (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "O item não é apenas decorado com metais ou pedras preciosas, ele é um ícone de ostentação dourada e brilhante, uma verdadeira pilha de luxo e exagero.",
+        "changes": []
+      },
+      {
+        "id": "extra_ocultavel",
+        "nome": "Ocultável (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "O tamanho e/ou formato da arma tornam mais fácil escondê-la.",
+        "changes": [
+          {
+            "key": "system.pericias.ladi.outros",
+            "mode": 2,
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "id": "extra_surpreendente",
+        "nome": "Surpreendente (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "Uma vez por cena, se você sacar a arma como ação livre e usá-la para atacar no mesmo turno, o oponente fica desprevenido contra esse ataque.",
+        "changes": []
+      }
+    ],
+    "encantos": [
+      {
+        "id": "formidavel",
+        "nome": "Formidável",
+        "tipo": "arma",
+        "efeito": "+2 em testes de ataque e rolagens de dano.",
+        "changes": [
+          {
+            "key": "system.modificadores.ataque.geral",
+            "mode": 2,
+            "value": "2"
+          },
+          {
+            "key": "system.modificadores.dano.geral",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "magnifica",
+        "nome": "Magnífica (req. Formidável)",
+        "tipo": "arma",
+        "efeito": "+4 em testes de ataque e rolagens de dano.",
+        "changes": [
+          {
+            "key": "system.modificadores.ataque.geral",
+            "mode": 2,
+            "value": "4"
+          },
+          {
+            "key": "system.modificadores.dano.geral",
+            "mode": 2,
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "id": "defensora",
+        "nome": "Defensora",
+        "tipo": "arma",
+        "efeito": "+2 na Defesa.",
+        "changes": [
+          {
+            "key": "system.attributes.defesa.bonus",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "flamejante",
+        "nome": "Flamejante",
+        "tipo": "arma",
+        "efeito": "+1d6 de dano de fogo.",
+        "changes": []
+      },
+      {
+        "id": "congelante",
+        "nome": "Congelante",
+        "tipo": "arma",
+        "efeito": "+1d6 de dano de frio.",
+        "changes": []
+      },
+      {
+        "id": "eletrica",
+        "nome": "Elétrica",
+        "tipo": "arma",
+        "efeito": "+1d6 de dano de eletricidade.",
+        "changes": []
+      },
+      {
+        "id": "corrosiva",
+        "nome": "Corrosiva",
+        "tipo": "arma",
+        "efeito": "+1d6 de dano de ácido.",
+        "changes": []
+      },
+      {
+        "id": "dilacerante",
+        "nome": "Dilacerante",
+        "tipo": "arma",
+        "efeito": "+10 de dano em acertos críticos.",
+        "changes": []
+      },
+      {
+        "id": "lancinante",
+        "nome": "Lancinante (req. Dilacerante)",
+        "tipo": "arma",
+        "efeito": "Multiplica bônus numéricos (ou Dilacerante na regra revisada) no crítico.",
+        "changes": []
+      },
+      {
+        "id": "veloz",
+        "nome": "Veloz",
+        "tipo": "arma",
+        "efeito": "Permite gastar 2 PM para fazer 1 ataque extra.",
+        "changes": []
+      },
+      {
+        "id": "defensor_arm",
+        "nome": "Defensor",
+        "tipo": "armadura",
+        "efeito": "+2 na Defesa.",
+        "changes": [
+          {
+            "key": "system.attributes.defesa.bonus",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "guardiao",
+        "nome": "Guardião (req. Defensor)",
+        "tipo": "armadura",
+        "efeito": "+4 na Defesa.",
+        "changes": [
+          {
+            "key": "system.attributes.defesa.bonus",
+            "mode": 2,
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "id": "invulneravel",
+        "nome": "Invulnerável",
+        "tipo": "armadura",
+        "efeito": "RD 5 (armadura) ou RD 2 (escudo).",
+        "changes": [
+          {
+            "key": "system.tracos.resistencias.dano.value",
+            "mode": 2,
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "id": "fortificada",
+        "nome": "Fortificada",
+        "tipo": "armadura",
+        "efeito": "25% de chance de ignorar acertos críticos e ataques furtivos.",
+        "changes": []
+      },
+      {
+        "id": "sombria",
+        "nome": "Sombria",
+        "tipo": "armadura",
+        "efeito": "+5 em Furtividade.",
+        "changes": [
+          {
+            "key": "system.pericias.furt.bonus",
+            "mode": 2,
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "id": "zeloso",
+        "nome": "Zeloso",
+        "tipo": "armadura",
+        "efeito": "+2 em testes de resistência.",
+        "changes": [
+          {
+            "key": "system.modificadores.pericias.resistencia",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "extra_aconchegante_aces",
+        "nome": "Aconchegante (Herois de Arton)",
+        "tipo": "acessorio",
+        "efeito": "O vestuário torna o sono mais confortável, melhorando seu descanso em uma categoria.",
+        "changes": []
+      },
+      {
+        "id": "extra_ajudante_aces",
+        "nome": "Ajudante (Herois de Arton)",
+        "tipo": "acessorio",
+        "efeito": "A ferramenta realiza movimentos por vontade própria, auxiliando-o. O bônus em uma perícia fornecido pela ferramenta aumenta em +2.",
+        "changes": []
+      },
+      {
+        "id": "extra_autoritario_aces",
+        "nome": "Autoritário (Herois de Arton)",
+        "tipo": "acessorio",
+        "efeito": "O vestuário tem ornamentos volumosos no peitoral e nas ombreiras, tornando sua figura mais imponente.",
+        "changes": [
+          {
+            "key": "system.pericias.inti.outros",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "extra_compacto_aces",
+        "nome": "Compacto (Herois de Arton)",
+        "tipo": "acessorio",
+        "efeito": "Por meio de articulações engenhosas e bolsões planares, o equipamento não ocupa espaços.",
+        "changes": []
+      },
+      {
+        "id": "extra_imaculado_aces",
+        "nome": "Imaculado (Herois de Arton)",
+        "tipo": "acessorio",
+        "efeito": "O vestuário está sempre limpo e perfumado.",
+        "changes": [
+          {
+            "key": "system.pericias.dipl.outros",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "extra_insinuante_aces",
+        "nome": "Insinuante (Herois de Arton)",
+        "tipo": "acessorio",
+        "efeito": "O vestuário realça suas curvas e músculos. Fornece +2 em Enganação (cumulativo com outros bônus do item) e aumenta a CD de seus efeitos mentais em +2.",
+        "changes": [
+          {
+            "key": "system.pericias.enga.outros",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "extra_ligeiro_aces",
+        "nome": "Ligeiro (Herois de Arton)",
+        "tipo": "acessorio",
+        "efeito": "O item pode ser vestido ou removido com uma ação livre (acompanhada ou não de pose e olhar fatal).",
+        "changes": []
+      },
+      {
+        "id": "extra_prontidao_aces",
+        "nome": "Prontidão (Herois de Arton)",
+        "tipo": "acessorio",
+        "efeito": "O item surge em suas mãos no instante em que precisa ser utilizado.",
+        "changes": []
+      },
+      {
+        "id": "extra_abissal_arm",
+        "nome": "Abissal (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "O item possui gravuras de demônios e tentáculos.",
+        "changes": [
+          {
+            "key": "system.tracos.resistencias.acido.value",
+            "mode": 2,
+            "value": "10"
+          },
+          {
+            "key": "system.tracos.resistencias.fogo.value",
+            "mode": 2,
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "id": "extra_ancorada_arm",
+        "nome": "Ancorada (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Esta armadura permite que você se fixe em superfícies.",
+        "changes": [
+          {
+            "key": "system.attributes.movement.climb.base",
+            "mode": 2,
+            "value": "12"
+          }
+        ]
+      },
+      {
+        "id": "extra_anulador_arm",
+        "nome": "Anulador (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Uma vez por rodada, quando é alvo de uma magia, você pode gastar 3 PM por círculo da magia para anulá-la. Pré-requisito: abascanto.",
+        "changes": []
+      },
+      {
+        "id": "extra_arboreo_arm",
+        "nome": "Arbóreo (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Você recebe resistência a magia divina +5.",
+        "changes": []
+      },
+      {
+        "id": "extra_astuto_arm",
+        "nome": "Astuto (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Você recebe +5 em Intuição e Percepção.",
+        "changes": [
+          {
+            "key": "system.pericias.perc.outros",
+            "mode": 2,
+            "value": "5"
+          },
+          {
+            "key": "system.pericias.intu.outros",
+            "mode": 2,
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "id": "extra_densa_arm",
+        "nome": "Densa (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "A armadura gera uma aura de peso e lentidão.",
+        "changes": [
+          {
+            "key": "execucao",
+            "mode": 5,
+            "value": "movimento"
+          }
+        ]
+      },
+      {
+        "id": "extra_enraizada_arm",
+        "nome": "Enraizada (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "A armadura estende filamentos nododos que o mantêm firme no chão.",
+        "changes": []
+      },
+      {
+        "id": "extra_esmerico_arm",
+        "nome": "Esmérico (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "O item é decorado com esmeraldas encantadas.",
+        "changes": []
+      },
+      {
+        "id": "extra_estigio_arm",
+        "nome": "Estígio (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Uma vez por cena, se for reduzido a 0 PV ou menos, você pode gastar 5 PM para, em vez disso, ser reduzido a 1 PV. Pré-requisito: abençoado.",
+        "changes": []
+      },
+      {
+        "id": "extra_etereo_arm",
+        "nome": "Etéreo (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Uma vez por cena você pode gastar 3 PM para se tornar incorpóreo por 1 rodada.",
+        "changes": []
+      },
+      {
+        "id": "extra_geomantico_arm",
+        "nome": "Geomântico (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Você recebe redução de dano 10/ impacto e fortificação 25%.",
+        "changes": [
+          {
+            "key": "system.tracos.resistencias.corte.value",
+            "mode": 2,
+            "value": "10"
+          },
+          {
+            "key": "system.tracos.resistencias.perfuracao.value",
+            "mode": 2,
+            "value": "10"
+          },
+          {
+            "key": "system.tracos.resistencias.fogo.value",
+            "mode": 2,
+            "value": "10"
+          },
+          {
+            "key": "system.tracos.resistencias.frio.value",
+            "mode": 2,
+            "value": "10"
+          },
+          {
+            "key": "system.tracos.resistencias.acido.value",
+            "mode": 2,
+            "value": "10"
+          },
+          {
+            "key": "system.tracos.resistencias.eletricidade.value",
+            "mode": 2,
+            "value": "10"
+          },
+          {
+            "key": "system.tracos.resistencias.luz.value",
+            "mode": 2,
+            "value": "10"
+          },
+          {
+            "key": "system.tracos.resistencias.trevas.value",
+            "mode": 2,
+            "value": "10"
+          }
+        ]
+      },
+      {
+        "id": "extra_ligeira_arm",
+        "nome": "Ligeira (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "A armadura pode ser vestida ou removida com uma ação livre (acompanhada ou não de coreografia e música tema).",
+        "changes": []
+      },
+      {
+        "id": "extra_luminescente_arm",
+        "nome": "Luminescente (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Você pode lançar Luz e usar seus aprimoramentos como se tivesse acesso aos mesmos círculos de magia que um clérigo de seu nível (CD Car).",
+        "changes": []
+      },
+      {
+        "id": "extra_pristino_arm",
+        "nome": "Prístino (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Você recebe resistência a necromancia e veneno +5.",
+        "changes": []
+      },
+      {
+        "id": "extra_purificador_arm",
+        "nome": "Purificador (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Você recebe resistência a medo e mental +5 e pode gastar 2 PM para permitir que um aliado em alcance curto repita um teste de resistência contra um desses efei…",
+        "changes": []
+      },
+      {
+        "id": "extra_reanimador_arm",
+        "nome": "Reanimador (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "O item possui um brilho pulsante que emana calor reconfortante.",
+        "changes": []
+      },
+      {
+        "id": "extra_replicante_arm",
+        "nome": "Replicante (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "O item possui pontas afiadas.",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 5,
+            "value": "2d6"
+          }
+        ]
+      },
+      {
+        "id": "extra_resiliente_arm",
+        "nome": "Resiliente (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Você recebe resistência a atordoamento, paralisia e petrificação +5.",
+        "changes": []
+      },
+      {
+        "id": "extra_vortice_arm",
+        "nome": "Vórtice (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "Você pode gastar 1 PM para criar um redemoinho que puxa uma criatura em alcance curto até um ponto adjacente a você (Fort CD For evita).",
+        "changes": []
+      },
+      {
+        "id": "extra_egide_arm",
+        "nome": "Égide (Herois de Arton)",
+        "tipo": "armadura",
+        "efeito": "O bônus na Defesa do item contra ataques à distância aumenta em +5.",
+        "changes": []
+      },
+      {
+        "id": "extra_alvorada_arma",
+        "nome": "Alvorada (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma brilha como o sol matinal.",
+        "changes": []
+      },
+      {
+        "id": "extra_anatema_arma",
+        "nome": "Anátema (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma enfraquece a magia do adversário. Quando uma criatura é atingida, a CD para resistir às habilidades mágicas dela diminui em –2 por 1 rodada.",
+        "changes": []
+      },
+      {
+        "id": "extra_brumosa_arma",
+        "nome": "Brumosa (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma é envolta em névoa mágica que desorienta os oponentes. Toda vez que você acerta um ataque com a arma, recebe camuflagem leve por 1 rodada.",
+        "changes": []
+      },
+      {
+        "id": "extra_cantante_arma",
+        "nome": "Cantante (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma canta, ou entoa música.",
+        "changes": [
+          {
+            "key": "system.pericias.atua.outros",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "extra_ciclonica_arma",
+        "nome": "Ciclônica (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma cria fortes correntes de ar ao redor do portador.",
+        "changes": [
+          {
+            "key": "ataque",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "extra_crescente_arma",
+        "nome": "Crescente (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "Você pode gastar 2 PM para fazer a arma aumentar de tamanho até o fim de seu turno.",
+        "changes": []
+      },
+      {
+        "id": "extra_cristalina_arma",
+        "nome": "Cristalina (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma é feita de cristal, brilhando com cores prismáticas.",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "1d6"
+          }
+        ]
+      },
+      {
+        "id": "extra_cronal_arma",
+        "nome": "Cronal (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "Quando ataca, você pode gastar 3 PM para prever o futuro.",
+        "changes": []
+      },
+      {
+        "id": "extra_cuidadora_arma",
+        "nome": "Cuidadora (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "Esta arma acumula a energia de ataques falhos para protegê-lo.",
+        "changes": []
+      },
+      {
+        "id": "extra_espreitadora_arma",
+        "nome": "Espreitadora (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma pode assumir uma estrutura translúcida, quase invisível.",
+        "changes": []
+      },
+      {
+        "id": "extra_frenetica_arma",
+        "nome": "Frenética (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma se alimenta de seu espírito de luta.",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "extra_gargula_arma",
+        "nome": "Gárgula (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma é ornamentada com figuras de gárgulas que ganham vida temporariamente.",
+        "changes": []
+      },
+      {
+        "id": "extra_horrenda_arma",
+        "nome": "Horrenda (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma exala uma aura de medo. Você recebe +2 em Intimidação e o custo de suas habilidades de medo diminui em –1 PM.",
+        "changes": [
+          {
+            "key": "system.pericias.inti.outros",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "extra_indignada_arma",
+        "nome": "Indignada (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "Sempre que você erra um ataque, a arma emite um grunhido irritado que o incomoda e concede um bônus de +2 no próximo teste de ataque que você fizer até o fim d…",
+        "changes": []
+      },
+      {
+        "id": "extra_infestada_arma",
+        "nome": "Infestada (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma é habitada por insetos mágicos.",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "2d6"
+          }
+        ]
+      },
+      {
+        "id": "extra_manafaga_arma",
+        "nome": "Manáfaga (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma suga energia mágica do alvo.",
+        "changes": []
+      },
+      {
+        "id": "extra_rebote_arma",
+        "nome": "Rebote (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "Sempre que você erra um ataque em um inimigo, a arma ganha uma carga de energia (até um máximo de 3 cargas).",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "1d6"
+          }
+        ]
+      },
+      {
+        "id": "extra_reflexiva_arma",
+        "nome": "Reflexiva (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma tem uma superfície brilhante.",
+        "changes": []
+      },
+      {
+        "id": "extra_ressonante_arma",
+        "nome": "Ressonante (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma vibra com uma frequência harmônica.",
+        "changes": []
+      },
+      {
+        "id": "extra_sepulcral_arma",
+        "nome": "Sepulcral (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma emana energia negativa.",
+        "changes": []
+      },
+      {
+        "id": "extra_sombria_arma",
+        "nome": "Sombria (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "A arma é envolta em trevas que obscurecem sua presença.",
+        "changes": [
+          {
+            "key": "system.pericias.furt.outros",
+            "mode": 2,
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "id": "extra_vampirica_arma",
+        "nome": "Vampírica (Herois de Arton)",
+        "tipo": "arma",
+        "efeito": "Quando ataca com esta arma, você pode gastar 1 PM.",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "2d6"
+          }
+        ]
+      },
+      {
+        "id": "extra_abafador_eso",
+        "nome": "Abafador (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "O esotérico ergue uma barreira permeável ao redor do alvo da magia, diminuindo as capacidades dele.",
+        "changes": []
+      },
+      {
+        "id": "extra_belico_eso",
+        "nome": "Bélico (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "O esotérico se parece com uma arma.",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "1d10"
+          }
+        ]
+      },
+      {
+        "id": "extra_caridoso_eso",
+        "nome": "Caridoso (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "O esotérico emana uma sensação de conforto e união.",
+        "changes": []
+      },
+      {
+        "id": "extra_chocante_eso",
+        "nome": "Chocante (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "O esotérico é adornado com topázios e emite o som de estalos elétricos.",
+        "changes": []
+      },
+      {
+        "id": "extra_clemente_eso",
+        "nome": "Clemente (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "O esotérico vibra com energia positiva, como se estivesse ansioso para salvar vidas. Suas magias de cura curam um dado extra do mesmo tipo.",
+        "changes": []
+      },
+      {
+        "id": "extra_contido_eso",
+        "nome": "Contido (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "O esotérico suaviza efeitos destrutivos.",
+        "changes": []
+      },
+      {
+        "id": "extra_embusteiro_eso",
+        "nome": "Embusteiro (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Ele permite que você use o poder Magia Discreta (Tormenta20, p.",
+        "changes": []
+      },
+      {
+        "id": "extra_emergencial_eso",
+        "nome": "Emergencial (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Se estiver empunhando este esotérico, uma vez por rodada, quando você ou um aliado em alcance curto sofre dano, você pode gastar 4 PM para lançar uma magia de…",
+        "changes": [
+          {
+            "key": "execucao",
+            "mode": 2,
+            "value": "reação"
+          }
+        ]
+      },
+      {
+        "id": "extra_encadeado_eso",
+        "nome": "Encadeado (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Uma vez por cena, quando você reduz os PV de um inimigo a 0 ou menos com uma magia, você pode causar metade do dano da magia a outro inimigo dentro do alcance…",
+        "changes": []
+      },
+      {
+        "id": "extra_escultor_eso",
+        "nome": "Escultor (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Quando você lança uma magia com efeito de cone ou linha, pode gastar 1 PM para mudar a área dessa magia de cone para linha ou vice-versa.",
+        "changes": []
+      },
+      {
+        "id": "extra_frugal_eso",
+        "nome": "Frugal (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Quando você lança uma magia que exige um teste de resistência e afeta um ou mais inimigos, pode diminuir a CD da magia em –2.",
+        "changes": [
+          {
+            "key": "cd",
+            "mode": 2,
+            "value": "-2"
+          }
+        ]
+      },
+      {
+        "id": "extra_glacial_eso",
+        "nome": "Glacial (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Suas magias que causam dano de frio causam um dado extra de dano do mesmo tipo e deixam os alvos vulneráveis por 1 rodada.",
+        "changes": []
+      },
+      {
+        "id": "extra_imperioso_eso",
+        "nome": "Imperioso (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Quando você lança uma magia que exige que você gaste ações para comandar o efeito dela, como Conjurar Monstro ou Mão Poderosa de Talude, a ação que você gasta…",
+        "changes": []
+      },
+      {
+        "id": "extra_implacavel_eso",
+        "nome": "Implacável (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Quando você lança uma magia, pode gastar +2 PM para afetar um alvo contra o qual você não tenha linha de efeito.",
+        "changes": []
+      },
+      {
+        "id": "extra_incriminador_eso",
+        "nome": "Incriminador (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Uma vez por cena, quando você lança uma magia, pode gastar 3 PM para criar uma ilusão que mostra a magia sendo lançada por outra criatura a sua escolha em alca…",
+        "changes": []
+      },
+      {
+        "id": "extra_inflamavel_eso",
+        "nome": "Inflamável (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "O esotérico é adornado com rubis e quente ao toque.",
+        "changes": []
+      },
+      {
+        "id": "extra_inquisidor_eso",
+        "nome": "Inquisidor (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Quando você lança uma magia divina contra uma criatura que não seja devota dessa divindade, a CD da magia aumenta em +1.",
+        "changes": [
+          {
+            "key": "cd",
+            "mode": 2,
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "extra_insistente_eso",
+        "nome": "Insistente (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Quando você lança uma magia que causa dano por mais de uma rodada (como Flecha Ácida), os efeitos que normalmente só se aplicariam quando a magia é lançada (co…",
+        "changes": []
+      },
+      {
+        "id": "extra_khalmyrita_eso",
+        "nome": "Khalmyrita (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Quando lança uma magia com efeito variável, em vez de rolar os dados você pode escolher um valor igual à média da rolagem.",
+        "changes": []
+      },
+      {
+        "id": "extra_majestoso_eso",
+        "nome": "Majestoso (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "A CD para resistir a suas magias arcanas aumenta em +1. Se você tiver a habilidade de classe Magias, em vez disso aumenta em +2. Pré-requisito : outro encanto.",
+        "changes": [
+          {
+            "key": "cd",
+            "mode": 2,
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "extra_nimbico_eso",
+        "nome": "Nímbico (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Quando lança uma magia com efeito variável, você pode rolar novamente qualquer número de dados da rolagem original (limitado pelos seus PM atuais).",
+        "changes": []
+      },
+      {
+        "id": "extra_pulverizante_eso",
+        "nome": "Pulverizante (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Quando lança uma magia que reduz os PV de uma criatura a 0 ou menos, você pode gastar 2 PM para que a criatura seja desintegrada, restando apenas um fino pó.",
+        "changes": []
+      },
+      {
+        "id": "extra_retaliador_eso",
+        "nome": "Retaliador (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Quando você evitar dano de um inimigo (na forma de RD) com o efeito de uma de suas magias, a CD da sua próxima magia de dano lançada até o fim do seu próximo t…",
+        "changes": [
+          {
+            "key": "cd",
+            "mode": 2,
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "extra_sanguessuga_eso",
+        "nome": "Sanguessuga (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Se você lançar uma magia e um ou mais inimigos falharem no teste de resistência contra ela, você recebe 10 PV temporários.",
+        "changes": []
+      },
+      {
+        "id": "extra_traicoeiro_eso",
+        "nome": "Traiçoeiro (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Se você lançar uma magia hostil e afetar um aliado, todas as criaturas afetadas pela magia (incluindo o aliado!",
+        "changes": []
+      },
+      {
+        "id": "extra_verdugo_eso",
+        "nome": "Verdugo (Herois de Arton)",
+        "tipo": "esoterico",
+        "efeito": "Na primeira vez em cada cena que você reduz um inimigo a 0 PV ou menos com uma magia lançada com este esotérico, o dano causado por suas magias aumenta em +1 p…",
+        "changes": [
+          {
+            "key": "dano",
+            "mode": 2,
+            "value": "1"
+          }
+        ]
+      }
+    ],
+    "acessorios_especificos_extras": [
+      {
+        "nome": "Anel da Proteção Mental",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Anel do Pacto Oneroso",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Bastão da Grande Harmonia",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Bastão do Sonhador",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Berço das Fadas",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Botas do Andarilho das Sombras",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Braçadeiras da Força do Colosso",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Bracelete do Coração Vivaz",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Braceletes da Amizade Intensa",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Caixa dos Ecos Perdidos",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Cálice das Marés",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Capa Nebulosa",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Chapéu dos Truques Infinitos",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Chapéu Pensador",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Chave dos Planos",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Cinto da Desmaterialização",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Cinto da Flecha Veloz",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Cinto da Leveza Graciosa",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Cinto dos Caminhos Cruzados",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Cinturão do Trobo",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Colar da Fúria Monstruosa",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Colar da Perseverança",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Colar do Tirano",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Colar das Bolas de Fogo",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Coração do Inverno",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Corda da Resignação",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Coroa da Floresta Sussurrante",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Coroa da Majestade Distorcida",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Cristal da Voz Silenciosa",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Cristal do Tempo Célere",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Elixir da Eternidade",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Elixir da Mente Dividida",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Espelho da Verdade",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Espelho do Outro Lado",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Frigideira do Chef Anão",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Gaiola dos Arcanos",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Gema da Profanação",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Gema da Purificação",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Gema da Santificação",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Instrumentos da Celeridade",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Lâmpada da Ilusão Impecável",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Máscara da Raposa",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Máscara do Predador",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Monóculo da Franqueza",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Ocarina da Melodia Distante",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Óculos da Revelação",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Olhos do Corvo",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Papiro das Estrelas",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Pedra da Passagem",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Pena da Criação",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Pergaminho da Verdade Cósmica",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Pérola da Nulificação Mágica",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Pingente da Dor Partilhada",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Saco dos Ventos Silenciosos",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Sandálias de Valkaria",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Tomo da Técnica Definitiva",
+        "fonte": "Heróis de Arton / t20-extras"
+      },
+      {
+        "nome": "Tomo dos Companheiros",
+        "fonte": "Heróis de Arton / t20-extras"
+      }
+    ]
+  },
+  "encantos_armas": [
+    {
+      "min": 1,
+      "max": 5,
+      "nome": "Ameaçadora",
+      "efeito": "Duplica margem de ameaça"
+    },
+    {
+      "min": 6,
+      "max": 10,
+      "nome": "Anticriatura",
+      "efeito": "Bônus contra tipo de criatura"
+    },
+    {
+      "min": 11,
+      "max": 12,
+      "nome": "Arremesso",
+      "efeito": "Pode ser arremessada"
+    },
+    {
+      "min": 13,
+      "max": 14,
+      "nome": "Assassina",
+      "efeito": "Aumenta ataque furtivo"
+    },
+    {
+      "min": 15,
+      "max": 16,
+      "nome": "Caçadora",
+      "efeito": "Ignora camuflagem leve e total"
+    },
+    {
+      "min": 17,
+      "max": 21,
+      "nome": "Congelante",
+      "efeito": "+1d6 de dano de frio"
+    },
+    {
+      "min": 22,
+      "max": 23,
+      "nome": "Conjuradora",
+      "efeito": "Pode guardar e lançar magias"
+    },
+    {
+      "min": 24,
+      "max": 28,
+      "nome": "Corrosiva",
+      "efeito": "+1d6 de dano de ácido"
+    },
+    {
+      "min": 29,
+      "max": 30,
+      "nome": "Dançarina",
+      "efeito": "Ataca sozinha"
+    },
+    {
+      "min": 31,
+      "max": 34,
+      "nome": "Defensora",
+      "efeito": "Defesa +2 vezes"
+    },
+    {
+      "min": 35,
+      "max": 36,
+      "nome": "Destruidora",
+      "efeito": "Bônus contra construtos"
+    },
+    {
+      "min": 37,
+      "max": 38,
+      "nome": "Dilacerante",
+      "efeito": "+10 de dano em acertos críticos bante"
+    },
+    {
+      "min": 39,
+      "max": 40,
+      "nome": "Drenante",
+      "efeito": "Crítico drena vítima crítico,"
+    },
+    {
+      "min": 41,
+      "max": 45,
+      "nome": "Elétrica",
+      "efeito": "+1d6 de dano de eletricidade (apenas"
+    },
+    {
+      "min": 46,
+      "max": 46,
+      "nome": "Energética*",
+      "efeito": "Bônus em ataque"
+    },
+    {
+      "min": 47,
+      "max": 48,
+      "nome": "Excruciante",
+      "efeito": "Causa fraqueza"
+    },
+    {
+      "min": 49,
+      "max": 53,
+      "nome": "Flamejante",
+      "efeito": "+1d6 de dano de fogo"
+    },
+    {
+      "min": 54,
+      "max": 63,
+      "nome": "Formidável",
+      "efeito": "Ataque e dano +2"
+    },
+    {
+      "min": 64,
+      "max": 64,
+      "nome": "Lancinante*",
+      "efeito": "Causa crítico terrível"
+    },
+    {
+      "min": 65,
+      "max": 72,
+      "nome": "Magnífica*",
+      "efeito": "Ataque e dano +4"
+    },
+    {
+      "min": 73,
+      "max": 74,
+      "nome": "Piedosa",
+      "efeito": "Dano não letal"
+    },
+    {
+      "min": 75,
+      "max": 76,
+      "nome": "Profana",
+      "efeito": "Bônus contra devotos do Bem a possui,"
+    },
+    {
+      "min": 77,
+      "max": 78,
+      "nome": "Sagrada",
+      "efeito": "Bônus contra devotos do Mal arma"
+    },
+    {
+      "min": 79,
+      "max": 80,
+      "nome": "Sanguinária",
+      "efeito": "Causa sangramento"
+    },
+    {
+      "min": 81,
+      "max": 82,
+      "nome": "Trovejante",
+      "efeito": "Causa atordoamento ataca,"
+    },
+    {
+      "min": 83,
+      "max": 84,
+      "nome": "Tumular",
+      "efeito": "+1d8 de dano de trevas o ataque,"
+    },
+    {
+      "min": 85,
+      "max": 88,
+      "nome": "Veloz",
+      "efeito": "Fornece ataque extra"
+    },
+    {
+      "min": 89,
+      "max": 90,
+      "nome": "Venenosa",
+      "efeito": "Causa envenenamento"
+    },
+    {
+      "min": 91,
+      "max": 100,
+      "nome": "Arma específica",
+      "efeito": "Veja a Tabela 8-9"
+    }
+  ],
+  "armas_especificas": [
+    {
+      "min": 1,
+      "max": 5,
+      "nome": "Azagaia dos relâmpagos",
+      "preco": 30000
+    },
+    {
+      "min": 6,
+      "max": 15,
+      "nome": "Espada baronial",
+      "preco": 30000
+    },
+    {
+      "min": 16,
+      "max": 25,
+      "nome": "Lâmina da luz",
+      "preco": 45000
+    },
+    {
+      "min": 26,
+      "max": 30,
+      "nome": "Lança animalesca",
+      "preco": 45000
+    },
+    {
+      "min": 31,
+      "max": 35,
+      "nome": "Maça do terror",
+      "preco": 45000
+    },
+    {
+      "min": 36,
+      "max": 40,
+      "nome": "Florete fugaz",
+      "preco": 50000
+    },
+    {
+      "min": 41,
+      "max": 45,
+      "nome": "Cajado da destruição",
+      "preco": 60000
+    },
+    {
+      "min": 46,
+      "max": 50,
+      "nome": "Cajado da vida",
+      "preco": 60000
+    },
+    {
+      "min": 51,
+      "max": 55,
+      "nome": "Machado silvestre",
+      "preco": 70000
+    },
+    {
+      "min": 56,
+      "max": 60,
+      "nome": "Martelo de Doherimm",
+      "preco": 70000
+    },
+    {
+      "min": 61,
+      "max": 67,
+      "nome": "Arco do poder",
+      "preco": 90000
+    },
+    {
+      "min": 68,
+      "max": 72,
+      "nome": "Língua do deserto",
+      "preco": 90000
+    },
+    {
+      "min": 73,
+      "max": 77,
+      "nome": "Besta explosiva",
+      "preco": 100000
+    },
+    {
+      "min": 78,
+      "max": 82,
+      "nome": "Punhal sszzaazita",
+      "preco": 100000
+    },
+    {
+      "min": 83,
+      "max": 87,
+      "nome": "Espada sortuda",
+      "preco": 110000
+    },
+    {
+      "min": 88,
+      "max": 92,
+      "nome": "Avalanche",
+      "preco": 140000
+    },
+    {
+      "min": 93,
+      "max": 95,
+      "nome": "Cajado do poder",
+      "preco": 180000
+    },
+    {
+      "min": 96,
+      "max": 100,
+      "nome": "Vingadora sagrada",
+      "preco": 200000
+    }
+  ],
+  "encantos_armaduras": [
+    {
+      "min": 1,
+      "max": 6,
+      "nome": "Abascanto",
+      "efeito": "Resistência contra magia"
+    },
+    {
+      "min": 7,
+      "max": 10,
+      "nome": "Abençoado",
+      "efeito": "Resistência contra trevas"
+    },
+    {
+      "min": 11,
+      "max": 12,
+      "nome": "Acrobático",
+      "efeito": "Bônus em Acrobacia"
+    },
+    {
+      "min": 13,
+      "max": 14,
+      "nome": "Alado",
+      "efeito": "Deslocamento de voo 12m"
+    },
+    {
+      "min": 15,
+      "max": 16,
+      "nome": "Animado1",
+      "efeito": "Escudo defende sozinho"
+    },
+    {
+      "min": 17,
+      "max": 18,
+      "nome": "Assustador",
+      "efeito": "Causa efeito de medo"
+    },
+    {
+      "min": 19,
+      "max": 22,
+      "nome": "Cáustica",
+      "efeito": "Resistência contra ácido"
+    },
+    {
+      "min": 23,
+      "max": 32,
+      "nome": "Defensor",
+      "efeito": "Defesa +2"
+    },
+    {
+      "min": 33,
+      "max": 34,
+      "nome": "Escorregadio",
+      "efeito": "Bônus para escapar"
+    },
+    {
+      "min": 35,
+      "max": 36,
+      "nome": "Esmagador1",
+      "efeito": "Escudo causa mais dano"
+    },
+    {
+      "min": 37,
+      "max": 38,
+      "nome": "Fantasmagórico",
+      "efeito": "Lança Manto de Sombras"
+    },
+    {
+      "min": 39,
+      "max": 40,
+      "nome": "Fortificado",
+      "efeito": "Chance de ignorar crítico"
+    },
+    {
+      "min": 41,
+      "max": 44,
+      "nome": "Gélido",
+      "efeito": "Resistência contra frio"
+    },
+    {
+      "min": 45,
+      "max": 54,
+      "nome": "Guardião2",
+      "efeito": "Defesa +4"
+    },
+    {
+      "min": 55,
+      "max": 56,
+      "nome": "Hipnótico",
+      "efeito": "Fascina inimigos"
+    },
+    {
+      "min": 57,
+      "max": 58,
+      "nome": "Ilusório",
+      "efeito": "Camufla-se como item comum"
+    },
+    {
+      "min": 59,
+      "max": 62,
+      "nome": "Incandescente",
+      "efeito": "Resistência contra fogo"
+    },
+    {
+      "min": 63,
+      "max": 68,
+      "nome": "Invulnerável",
+      "efeito": "Redução de dano"
+    },
+    {
+      "min": 69,
+      "max": 72,
+      "nome": "Opaco",
+      "efeito": "Redução de energia"
+    },
+    {
+      "min": 73,
+      "max": 78,
+      "nome": "Protetor",
+      "efeito": "Resistência +2"
+    },
+    {
+      "min": 79,
+      "max": 80,
+      "nome": "Refletor",
+      "efeito": "Reflete magia"
+    },
+    {
+      "min": 81,
+      "max": 84,
+      "nome": "Relampejante",
+      "efeito": "Resistência contra eletricidade"
+    },
+    {
+      "min": 85,
+      "max": 86,
+      "nome": "Reluzente",
+      "efeito": "Causa efeito de cegueira"
+    },
+    {
+      "min": 87,
+      "max": 88,
+      "nome": "Sombrio",
+      "efeito": "Bônus em Furtividade"
+    },
+    {
+      "min": 89,
+      "max": 90,
+      "nome": "Zeloso",
+      "efeito": "Atrai ataques em aliados"
+    },
+    {
+      "min": 91,
+      "max": 100,
+      "nome": "Item específico",
+      "efeito": "Veja a Tabela 8-11"
+    }
+  ],
+  "armaduras_especificas": [
+    {
+      "min": 1,
+      "max": 10,
+      "nome": "Cota élfica",
+      "preco": 30000
+    },
+    {
+      "min": 11,
+      "max": 20,
+      "nome": "Couro de monstro",
+      "preco": 36000
+    },
+    {
+      "min": 21,
+      "max": 25,
+      "nome": "Escudo do conjurador",
+      "preco": 45000
+    },
+    {
+      "min": 26,
+      "max": 32,
+      "nome": "Loriga do centurião T$ 45.000 o poder",
+      "preco": 0
+    },
+    {
+      "min": 33,
+      "max": 42,
+      "nome": "Manto da noite T$ 45.000 corpo",
+      "preco": 0
+    },
+    {
+      "min": 43,
+      "max": 49,
+      "nome": "Couraça do comando",
+      "preco": 45000
+    },
+    {
+      "min": 50,
+      "max": 59,
+      "nome": "Baluarte anão T$ 50.000 defensor",
+      "preco": 0
+    },
+    {
+      "min": 60,
+      "max": 66,
+      "nome": "Escudo espinhoso T$ 50.000 Quando",
+      "preco": 0
+    },
+    {
+      "min": 67,
+      "max": 76,
+      "nome": "Escudo do leão T$ 50.000 dade",
+      "preco": 0
+    },
+    {
+      "min": 77,
+      "max": 83,
+      "nome": "Carapaça demoníaca",
+      "preco": 63000
+    },
+    {
+      "min": 84,
+      "max": 88,
+      "nome": "Escudo do eclipse",
+      "preco": 70000
+    },
+    {
+      "min": 89,
+      "max": 93,
+      "nome": "Escudo de Azgher T$ 140.000 Escudos",
+      "preco": 0
+    },
+    {
+      "min": 94,
+      "max": 100,
+      "nome": "Armadura da luz",
+      "preco": 150000
+    }
+  ],
+  "pocoes": [
+    {
+      "min": 1,
+      "max": 1,
+      "nome": "Abençoar Alimentos (óleo)",
+      "preco": 30
+    },
+    {
+      "min": 2,
+      "max": 3,
+      "nome": "Área Escorregadia (granada)",
+      "preco": 30
+    },
+    {
+      "min": 4,
+      "max": 6,
+      "nome": "Arma Mágica (óleo)",
+      "preco": 30
+    },
+    {
+      "min": 7,
+      "max": 7,
+      "nome": "Compreensão",
+      "preco": 30
+    },
+    {
+      "min": 8,
+      "max": 15,
+      "nome": "Curar Ferimentos (2d8+2 PV)",
+      "preco": 30
+    },
+    {
+      "min": 16,
+      "max": 18,
+      "nome": "Disfarce Ilusório",
+      "preco": 30
+    },
+    {
+      "min": 19,
+      "max": 20,
+      "nome": "Escuridão (óleo)",
+      "preco": 30
+    },
+    {
+      "min": 21,
+      "max": 22,
+      "nome": "Luz (óleo)",
+      "preco": 30
+    },
+    {
+      "min": 23,
+      "max": 24,
+      "nome": "Névoa (granada)",
+      "preco": 30
+    },
+    {
+      "min": 25,
+      "max": 26,
+      "nome": "Primor Atlético",
+      "preco": 30
+    },
+    {
+      "min": 27,
+      "max": 28,
+      "nome": "Proteção Divina",
+      "preco": 30
+    },
+    {
+      "min": 29,
+      "max": 30,
+      "nome": "Resistência a Energia",
+      "preco": 30
+    },
+    {
+      "min": 31,
+      "max": 32,
+      "nome": "Sono",
+      "preco": 30
+    },
+    {
+      "min": 33,
+      "max": 33,
+      "nome": "Suporte Ambiental",
+      "preco": 30
+    },
+    {
+      "min": 34,
+      "max": 34,
+      "nome": "Tranca Arcana (óleo)",
+      "preco": 30
+    },
+    {
+      "min": 35,
+      "max": 35,
+      "nome": "Visão Mística",
+      "preco": 30
+    },
+    {
+      "min": 36,
+      "max": 36,
+      "nome": "Vitalidade Fantasma",
+      "preco": 30
+    },
+    {
+      "min": 37,
+      "max": 38,
+      "nome": "Escudo da Fé",
+      "preco": 120
+    },
+    {
+      "min": 39,
+      "max": 40,
+      "nome": "Alterar Tamanho",
+      "preco": 270
+    },
+    {
+      "min": 41,
+      "max": 42,
+      "nome": "Aparência Perfeita",
+      "preco": 270
+    },
+    {
+      "min": 43,
+      "max": 43,
+      "nome": "Armamento da Natureza (óleo)",
+      "preco": 270
+    },
+    {
+      "min": 44,
+      "max": 49,
+      "nome": "Bola de Fogo (granada)",
+      "preco": 270
+    },
+    {
+      "min": 50,
+      "max": 51,
+      "nome": "Camuflagem Ilusória",
+      "preco": 270
+    },
+    {
+      "min": 52,
+      "max": 53,
+      "nome": "Concentração de Combate",
+      "preco": 270
+    },
+    {
+      "min": 54,
+      "max": 62,
+      "nome": "Curar Ferimentos (4d8+4 PV)",
+      "preco": 270
+    },
+    {
+      "min": 63,
+      "max": 66,
+      "nome": "Físico Divino",
+      "preco": 270
+    },
+    {
+      "min": 67,
+      "max": 68,
+      "nome": "Mente Divina",
+      "preco": 270
+    },
+    {
+      "min": 69,
+      "max": 70,
+      "nome": "Metamorfose",
+      "preco": 270
+    },
+    {
+      "min": 71,
+      "max": 75,
+      "nome": "Purificação",
+      "preco": 270
+    },
+    {
+      "min": 76,
+      "max": 77,
+      "nome": "Velocidade",
+      "preco": 270
+    },
+    {
+      "min": 78,
+      "max": 79,
+      "nome": "Vestimenta da Fé (óleo)",
+      "preco": 270
+    },
+    {
+      "min": 80,
+      "max": 80,
+      "nome": "Voz Divina",
+      "preco": 270
+    },
+    {
+      "min": 81,
+      "max": 82,
+      "nome": "Arma Mágica (óleo;",
+      "preco": 750
+    },
+    {
+      "min": 83,
+      "max": 88,
+      "nome": "Curar Ferimentos (7d8+7 PV)",
+      "preco": 1080
+    },
+    {
+      "min": 89,
+      "max": 89,
+      "nome": "Físico Divino",
+      "preco": 1080
+    },
+    {
+      "min": 90,
+      "max": 92,
+      "nome": "Invisibilidade",
+      "preco": 1080
+    },
+    {
+      "min": 93,
+      "max": 96,
+      "nome": "Bola de Fogo (granada;",
+      "preco": 1470
+    },
+    {
+      "min": 97,
+      "max": 100,
+      "nome": "Curar Ferimentos (11d8+11 PV)",
+      "preco": 3000
+    }
+  ],
+  "acessorios_menores": [
+    {
+      "min": 1,
+      "max": 2,
+      "nome": "Anel do sustento",
+      "preco": 3000
+    },
+    {
+      "min": 3,
+      "max": 7,
+      "nome": "Bainha mágica",
+      "preco": 3000
+    },
+    {
+      "min": 8,
+      "max": 12,
+      "nome": "Corda da escalada",
+      "preco": 3000
+    },
+    {
+      "min": 13,
+      "max": 14,
+      "nome": "Ferraduras da velocidade",
+      "preco": 3000
+    },
+    {
+      "min": 15,
+      "max": 19,
+      "nome": "Garrafa da fumaça eterna",
+      "preco": 3000
+    },
+    {
+      "min": 20,
+      "max": 24,
+      "nome": "Gema da luminosidade",
+      "preco": 3000
+    },
+    {
+      "min": 25,
+      "max": 29,
+      "nome": "Manto élfico",
+      "preco": 3000
+    },
+    {
+      "min": 30,
+      "max": 34,
+      "nome": "Mochila de carga",
+      "preco": 3000
+    },
+    {
+      "min": 35,
+      "max": 40,
+      "nome": "Brincos da sagacidade",
+      "preco": 4500
+    },
+    {
+      "min": 41,
+      "max": 46,
+      "nome": "Luvas da delicadeza",
+      "preco": 4500
+    },
+    {
+      "min": 47,
+      "max": 52,
+      "nome": "Manoplas da força do ogro",
+      "preco": 4500
+    },
+    {
+      "min": 53,
+      "max": 59,
+      "nome": "Manto da resistência",
+      "preco": 4500
+    },
+    {
+      "min": 60,
+      "max": 65,
+      "nome": "Manto do fascínio",
+      "preco": 4500
+    },
+    {
+      "min": 66,
+      "max": 71,
+      "nome": "Pingente da sensatez",
+      "preco": 4500
+    },
+    {
+      "min": 72,
+      "max": 77,
+      "nome": "Torque do vigor",
+      "preco": 4500
+    },
+    {
+      "min": 78,
+      "max": 82,
+      "nome": "Chapéu do disfarce",
+      "preco": 6000
+    },
+    {
+      "min": 83,
+      "max": 84,
+      "nome": "Flauta fantasma",
+      "preco": 6000
+    },
+    {
+      "min": 85,
+      "max": 89,
+      "nome": "Lanterna da revelação",
+      "preco": 6000
+    },
+    {
+      "min": 90,
+      "max": 96,
+      "nome": "Anel da proteção",
+      "preco": 9000
+    },
+    {
+      "min": 97,
+      "max": 98,
+      "nome": "Anel do escudo mental",
+      "preco": 9000
+    },
+    {
+      "min": 99,
+      "max": 100,
+      "nome": "Pingente da saúde",
+      "preco": 9000
+    }
+  ],
+  "acessorios_medios": [
+    {
+      "min": 1,
+      "max": 4,
+      "nome": "Anel de telecinesia",
+      "preco": 10500
+    },
+    {
+      "min": 5,
+      "max": 8,
+      "nome": "Bola de cristal",
+      "preco": 10500
+    },
+    {
+      "min": 9,
+      "max": 10,
+      "nome": "Caveira maldita",
+      "preco": 10500
+    },
+    {
+      "min": 11,
+      "max": 14,
+      "nome": "Botas aladas",
+      "preco": 15000
+    },
+    {
+      "min": 15,
+      "max": 18,
+      "nome": "Braceletes de bronze",
+      "preco": 16500
+    },
+    {
+      "min": 19,
+      "max": 24,
+      "nome": "Anel da energia",
+      "preco": 21000
+    },
+    {
+      "min": 25,
+      "max": 30,
+      "nome": "Anel da vitalidade",
+      "preco": 21000
+    },
+    {
+      "min": 31,
+      "max": 34,
+      "nome": "Anel de invisibilidade",
+      "preco": 21000
+    },
+    {
+      "min": 35,
+      "max": 38,
+      "nome": "Braçadeiras do arqueiro",
+      "preco": 21000
+    },
+    {
+      "min": 39,
+      "max": 42,
+      "nome": "Brincos de Marah",
+      "preco": 21000
+    },
+    {
+      "min": 43,
+      "max": 46,
+      "nome": "Faixas do pugilista",
+      "preco": 21000
+    },
+    {
+      "min": 47,
+      "max": 50,
+      "nome": "Manto da aranha",
+      "preco": 21000
+    },
+    {
+      "min": 51,
+      "max": 54,
+      "nome": "Vassoura voadora",
+      "preco": 21000
+    },
+    {
+      "min": 55,
+      "max": 58,
+      "nome": "Símbolo abençoado",
+      "preco": 21000
+    },
+    {
+      "min": 59,
+      "max": 64,
+      "nome": "Amuleto da robustez",
+      "preco": 25500
+    },
+    {
+      "min": 65,
+      "max": 68,
+      "nome": "Botas velozes",
+      "preco": 25500
+    },
+    {
+      "min": 69,
+      "max": 74,
+      "nome": "Cinto da força do gigante",
+      "preco": 25500
+    },
+    {
+      "min": 75,
+      "max": 80,
+      "nome": "Coroa majestosa",
+      "preco": 25500
+    },
+    {
+      "min": 81,
+      "max": 86,
+      "nome": "Estola da serenidade",
+      "preco": 25500
+    },
+    {
+      "min": 87,
+      "max": 88,
+      "nome": "Manto do morcego",
+      "preco": 25500
+    },
+    {
+      "min": 89,
+      "max": 94,
+      "nome": "Pulseiras da celeridade",
+      "preco": 25500
+    },
+    {
+      "min": 95,
+      "max": 100,
+      "nome": "Tiara da sapiência",
+      "preco": 25500
+    }
+  ],
+  "acessorios_maiores": [
+    {
+      "min": 1,
+      "max": 2,
+      "nome": "Elmo do teletransporte",
+      "preco": 30000
+    },
+    {
+      "min": 3,
+      "max": 4,
+      "nome": "Gema da telepatia",
+      "preco": 30000
+    },
+    {
+      "min": 5,
+      "max": 9,
+      "nome": "Gema elemental",
+      "preco": 30000
+    },
+    {
+      "min": 10,
+      "max": 15,
+      "nome": "Manual da saúde corporal",
+      "preco": 30000
+    },
+    {
+      "min": 16,
+      "max": 21,
+      "nome": "Manual do bom exercício",
+      "preco": 30000
+    },
+    {
+      "min": 22,
+      "max": 27,
+      "nome": "Manual dos movimentos precisos",
+      "preco": 30000
+    },
+    {
+      "min": 28,
+      "max": 34,
+      "nome": "Medalhão de Lena",
+      "preco": 30000
+    },
+    {
+      "min": 35,
+      "max": 40,
+      "nome": "Tomo da compreensão",
+      "preco": 30000
+    },
+    {
+      "min": 41,
+      "max": 46,
+      "nome": "Tomo da liderança e influência",
+      "preco": 30000
+    },
+    {
+      "min": 47,
+      "max": 52,
+      "nome": "Tomo dos grandes pensamentos",
+      "preco": 30000
+    },
+    {
+      "min": 53,
+      "max": 57,
+      "nome": "Anel refletor",
+      "preco": 51000
+    },
+    {
+      "min": 58,
+      "max": 60,
+      "nome": "Cinto do campeão",
+      "preco": 51000
+    },
+    {
+      "min": 61,
+      "max": 67,
+      "nome": "Colar guardião",
+      "preco": 51000
+    },
+    {
+      "min": 68,
+      "max": 72,
+      "nome": "Estatueta animista",
+      "preco": 51000
+    },
+    {
+      "min": 73,
+      "max": 77,
+      "nome": "Anel da liberdade",
+      "preco": 60000
+    },
+    {
+      "min": 78,
+      "max": 82,
+      "nome": "Tapete voador",
+      "preco": 60000
+    },
+    {
+      "min": 83,
+      "max": 87,
+      "nome": "Braceletes de ouro",
+      "preco": 64500
+    },
+    {
+      "min": 88,
+      "max": 89,
+      "nome": "Espelho da oposição",
+      "preco": 75000
+    },
+    {
+      "min": 90,
+      "max": 94,
+      "nome": "Robe do arquimago",
+      "preco": 90000
+    },
+    {
+      "min": 95,
+      "max": 96,
+      "nome": "Orbe das tempestades",
+      "preco": 97500
+    },
+    {
+      "min": 97,
+      "max": 98,
+      "nome": "Anel da regeneração",
+      "preco": 150000
+    },
+    {
+      "min": 99,
+      "max": 100,
+      "nome": "Espelho do aprisionamento",
+      "preco": 150000
+    }
+  ]
+}

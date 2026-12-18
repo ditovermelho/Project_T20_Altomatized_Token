@@ -1,0 +1,305 @@
+<div class="parasita-container">
+  <header class="parasita-header">
+    {{#if origemNome}}
+    <div class="parasita-banner">
+      <strong>Ameaça:</strong> {{origemNome}}
+      <span class="parasita-muted">(Tesouro na ficha: <em>{{textoOriginal}}</em>)</span>
+    </div>
+    {{/if}}
+
+    <details class="parasita-accordion" {{#unless resultado}}open{{/unless}}>
+      <summary>
+        <span class="parasita-accordion-title">Configurar Rolagem (ND, Tipo &amp; Quantidade)</span>
+        <span class="parasita-accordion-count">ND {{estado.nd}}</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        <div class="parasita-grid-3">
+          <label class="parasita-field">
+            <span>Nível de Desafio (ND)</span>
+            <select name="nd">
+              {{#each nds}}
+                <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+              {{/each}}
+            </select>
+          </label>
+
+          <label class="parasita-field">
+            <span>Tipo de Tesouro</span>
+            <select name="tipoTesouro">
+              {{#each tipos}}
+                <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+              {{/each}}
+            </select>
+          </label>
+
+          <label class="parasita-field">
+            <span>Qtd. de Criaturas</span>
+            <input type="number" name="quantidade" min="1" max="20" value="{{quantidade}}" />
+          </label>
+        </div>
+
+        <label class="parasita-check">
+          <input type="checkbox" name="usarPoolCompleto" {{#if usarPoolCompleto}}checked{{/if}} />
+          <span>Catálogo completo (Básico + Suplementos + Compêndios + Mundo)</span>
+        </label>
+      </div>
+    </details>
+
+    <div class="parasita-row-between">
+      <button type="button" data-action="adicionarItemManual">
+        <i class="fa-solid fa-plus"></i> Item Manual
+      </button>
+      <button type="button" class="primary" data-action="rolarTesouro">
+        <i class="fa-solid fa-dice-d20"></i>
+        Rolar Tesouro (Tab. 8-1)
+      </button>
+    </div>
+  </header>
+
+  <div class="parasita-scroll">
+    {{#if resultado}}
+    <section class="parasita-card">
+      <div class="parasita-row-between">
+        <h3>Resultado — ND {{resultado.nd}} ({{resultado.tipoTesouro}})</h3>
+        {{#if resultado.tesouroMedioCenaTS}}
+          <small class="parasita-muted">Média/cena (Tab. 8-6): T$ {{resultado.tesouroMedioCenaTS}}</small>
+        {{/if}}
+      </div>
+
+      <div class="parasita-treasure-coins">
+        <strong>Moedas:</strong>
+        <span>{{resultado.moedas.to}} TO</span> ·
+        <span>{{resultado.moedas.tp}} T$</span> ·
+        <span>{{resultado.moedas.tc}} TC</span>
+      </div>
+
+      {{#if resultado.riquezas.length}}
+      <details class="parasita-accordion" open>
+        <summary>
+          <span class="parasita-accordion-title">Riquezas</span>
+          <span class="parasita-accordion-count">{{resultado.riquezas.length}}</span>
+        </summary>
+        <div class="parasita-accordion-body">
+          <ul class="parasita-compact-list">
+            {{#each resultado.riquezas}}
+              <li><strong>T$ {{valorTS}}</strong> ({{grau}}) — <em>{{exemplos}}</em></li>
+            {{/each}}
+          </ul>
+        </div>
+      </details>
+      {{/if}}
+
+      <div class="parasita-row-between">
+        <strong>Itens Configuráveis ({{itensView.length}})</strong>
+      </div>
+
+      {{#if itensView.length}}
+        {{#each itensView}}
+        <details class="parasita-accordion" {{#if abertoPorPadrao}}open{{/if}}>
+          <summary>
+            <span class="parasita-accordion-title">{{nomeExibicao}}</span>
+            <span class="parasita-accordion-count">{{detalhe}}</span>
+          </summary>
+
+          <div class="parasita-accordion-body">
+            <div class="parasita-grid-2">
+              <label class="parasita-field">
+                <span>Categoria</span>
+                <select name="item_{{idx}}_sub" data-item-field="1">
+                  {{#each categorias}}
+                    <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                  {{/each}}
+                </select>
+              </label>
+
+              <label class="parasita-field">
+                <span>{{#if ehPocaoFabricada}}Magia da Poção{{else}}Item Base{{/if}}</span>
+                <input type="search" class="parasita-search" data-filter-target='select[name="item_{{idx}}_base"]' placeholder="Digite para buscar..." />
+                <div class="parasita-row-gap">
+                  <select name="item_{{idx}}_base" data-item-field="1" class="parasita-flex-1">
+                    <option value="">-- Escolha ou role --</option>
+                    {{#each opcoesBase}}
+                      <option value="{{nome}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                  <button type="button" data-action="rerolarBase" data-idx="{{idx}}" title="Rolar aleatoriamente">
+                    <i class="fa-solid fa-dice"></i>
+                  </button>
+                </div>
+              </label>
+            </div>
+
+            {{#if ehPocaoFabricada}}
+            <div class="parasita-grid-3">
+              <label class="parasita-field">
+                <span>Formato</span>
+                <select name="item_{{idx}}_fmt" data-item-field="1">
+                  {{#each formatosPocao}}
+                    <option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>
+                  {{/each}}
+                </select>
+              </label>
+              <label class="parasita-field">
+                <span>PM (c/ aprimoramentos)</span>
+                <input type="number" name="item_{{idx}}_pm" min="1" max="30" value="{{pocaoPm}}" data-item-field="1" />
+              </label>
+              <div class="parasita-field">
+                <span>Regra Oficial (p. 333)</span>
+                <small><strong>T$ {{pocaoCalc.preco}}</strong> · CD {{pocaoCalc.cd}} · 0,5 esp.</small>
+              </div>
+            </div>
+            {{/if}}
+
+            {{#if permiteMods}}
+            <div class="parasita-grid-2">
+              <details class="parasita-accordion parasita-accordion-nested" open>
+                <summary>
+                  <span class="parasita-accordion-title">Melhorias / Material</span>
+                  <span class="parasita-accordion-count">{{slotsMelhorias.length}}/4</span>
+                </summary>
+                <div class="parasita-accordion-body">
+                  {{#if podeAddMelhoria}}
+                    <button type="button" data-action="adicionarMelhoria" data-idx="{{idx}}">+ Melhoria</button>
+                  {{/if}}
+                  {{#each slotsMelhorias}}
+                  <div class="parasita-row-gap">
+                    <select name="item_{{../idx}}_mel_{{mIdx}}" data-item-field="1" class="parasita-flex-1">
+                      {{#each opcoes}}
+                        <option value="{{nome}}" {{#if selected}}selected{{/if}}>{{nome}}</option>
+                      {{/each}}
+                    </select>
+                    <button type="button" data-action="rerolarMelhoria" data-idx="{{../idx}}" data-midx="{{mIdx}}" title="Rolar melhoria"><i class="fa-solid fa-dice"></i></button>
+                    <button type="button" data-action="removerMelhoria" data-idx="{{../idx}}" data-midx="{{mIdx}}" title="Remover">×</button>
+                  </div>
+                  {{/each}}
+                </div>
+              </details>
+
+              <details class="parasita-accordion parasita-accordion-nested" open>
+                <summary>
+                  <span class="parasita-accordion-title">Encantos</span>
+                  <span class="parasita-accordion-count">{{slotsEncantos.length}}/3</span>
+                </summary>
+                <div class="parasita-accordion-body">
+                  {{#if podeAddEncanto}}
+                    <button type="button" data-action="adicionarEncanto" data-idx="{{idx}}">+ Encanto</button>
+                  {{/if}}
+                  {{#each slotsEncantos}}
+                  <div class="parasita-row-gap">
+                    <select name="item_{{../idx}}_enc_{{eIdx}}" data-item-field="1" class="parasita-flex-1">
+                      {{#each opcoes}}
+                        <option value="{{nome}}" {{#if selected}}selected{{/if}}>{{nome}}</option>
+                      {{/each}}
+                    </select>
+                    <button type="button" data-action="rerolarEncanto" data-idx="{{../idx}}" data-eidx="{{eIdx}}" title="Rolar encanto"><i class="fa-solid fa-dice"></i></button>
+                    <button type="button" data-action="removerEncanto" data-idx="{{../idx}}" data-eidx="{{eIdx}}" title="Remover">×</button>
+                  </div>
+                  {{/each}}
+                </div>
+              </details>
+            </div>
+            {{/if}}
+
+            <div class="parasita-row-between">
+              <button type="button" data-action="removerItem" data-idx="{{idx}}">
+                <i class="fa-solid fa-trash"></i> Remover
+              </button>
+              <div class="parasita-btn-group">
+                <button type="button" data-action="enviarItemChat" data-idx="{{idx}}">
+                  <i class="fa-solid fa-comment"></i> Chat
+                </button>
+                <button type="button" class="primary" data-action="entregarItemAtor" data-idx="{{idx}}">
+                  <i class="fa-solid fa-gift"></i> Entregar Só Este
+                </button>
+              </div>
+            </div>
+          </div>
+        </details>
+        {{/each}}
+      {{else}}
+        <p class="parasita-muted">Nenhum item rolado. Clique em "Item Manual" ou role novamente.</p>
+      {{/if}}
+
+      <details class="parasita-accordion">
+        <summary>
+          <span class="parasita-accordion-title">Log das rolagens</span>
+          <span class="parasita-accordion-count">{{resultado.log.length}}</span>
+        </summary>
+        <div class="parasita-accordion-body">
+          <ul class="parasita-compact-list">
+            {{#each resultado.log}}
+              <li><small>{{this}}</small></li>
+            {{/each}}
+          </ul>
+        </div>
+      </details>
+    </section>
+    {{/if}}
+
+    {{#if temTabelasNativas}}
+    <details class="parasita-accordion">
+      <summary>
+        <span class="parasita-accordion-title">RollTables Nativas (<code>tormenta20.tabelas-de-tesouro</code>)</span>
+        <span class="parasita-accordion-count">{{tabelasNativas.length}}</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        <div class="parasita-row-gap">
+          <select name="tabelaNativaId" class="parasita-flex-1">
+            <option value="">-- Escolha uma RollTable --</option>
+            {{#each tabelasNativas}}
+              <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+            {{/each}}
+          </select>
+          <button type="button" data-action="rolarTabelaNativa">
+            <i class="fa-solid fa-table-list"></i> Rolar Tabela
+          </button>
+        </div>
+      </div>
+    </details>
+    {{/if}}
+  </div>
+
+  {{#if resultado}}
+  <footer class="parasita-footer parasita-treasure-footer">
+    <div class="parasita-btn-group">
+      <button type="button" data-action="enviarChat">
+        <i class="fa-solid fa-comment"></i> Chat
+      </button>
+      <button type="button" data-action="enviarSussurro">
+        <i class="fa-solid fa-eye-slash"></i> Sussurro GM
+      </button>
+    </div>
+
+    <div class="parasita-row-gap parasita-flex-1">
+      <select name="atorDestinoId" class="parasita-flex-1">
+        <option value="">-- Ficha de Destino (Online / Offline / Baú) --</option>
+        {{#if jogadoresAtivos.length}}
+        <optgroup label="Jogadores Ativos (Online)">
+          {{#each jogadoresAtivos}}
+            <option value="{{id}}" {{#if selected}}selected{{/if}}>🟢 {{nome}}</option>
+          {{/each}}
+        </optgroup>
+        {{/if}}
+        {{#if outrosPersonagens.length}}
+        <optgroup label="Outros Personagens (Offline)">
+          {{#each outrosPersonagens}}
+            <option value="{{id}}" {{#if selected}}selected{{/if}}>⚪ {{nome}}</option>
+          {{/each}}
+        </optgroup>
+        {{/if}}
+        {{#if npcsEBaus.length}}
+        <optgroup label="Ameaças / NPCs / Baús">
+          {{#each npcsEBaus}}
+            <option value="{{id}}" {{#if selected}}selected{{/if}}>📦 {{nome}} [{{type}}]</option>
+          {{/each}}
+        </optgroup>
+        {{/if}}
+      </select>
+      <button type="button" class="primary" data-action="entregarAtor">
+        <i class="fa-solid fa-hand-holding-dollar"></i>
+        Entregar Tudo
+      </button>
+    </div>
+  </footer>
+  {{/if}}
+</div>

@@ -4,9 +4,30 @@
  * e resolve documentos reais em `tormenta20.*` e `t20-extras.*` sem modificar compêndios.
  */
 
-export const MODULE_ID = "t20-extras";
+import { avaliarPrerequisitoPoder } from "./prereq-engine.mjs";
+import {
+  MAPA_PERICIAS_PT_PARA_SIGLA,
+  MAPA_SIGLA_PARA_NOME,
+  MODULE_ID,
+  OFICIOS_SIGLAS,
+  normalizarEscolaMagia,
+  normalizarNome,
+} from "./text-utils.mjs";
 
-const PACKS_POR_CATEGORIA = {
+export {
+  MAPA_PERICIAS_PT_PARA_SIGLA,
+  MAPA_SIGLA_PARA_NOME,
+  MODULE_ID,
+  OFICIOS_SIGLAS,
+  normalizarEscolaMagia,
+  normalizarNome,
+};
+
+export const SETTING_COMPENDIOS_MODO = "fontesCompendiosModo";
+export const SETTING_COMPENDIOS_LISTA = "fontesCompendiosLista";
+export const SETTING_INCLUIR_MUNDO = "incluirItensMundo";
+
+export const PACKS_POR_CATEGORIA = {
   racas: ["tormenta20.racas", `${MODULE_ID}.raca-extras`],
   classes: ["tormenta20.classes", `${MODULE_ID}.classe-extras`],
   poderes: ["tormenta20.poderes", `${MODULE_ID}.poderes-extras`],
@@ -15,97 +36,92 @@ const PACKS_POR_CATEGORIA = {
     "tormenta20.equipamentos",
     `${MODULE_ID}.equipamentos-extras`,
   ],
-  itensMagicos: [`${MODULE_ID}.itens-magicos-extras`],
+  itensMagicos: ["tormenta20.equipamentos-magicos", `${MODULE_ID}.itens-magicos-extras`],
+  pocoes: ["tormenta20.pocoes"],
   magias: ["tormenta20.magias", `${MODULE_ID}.magias-extras`],
 };
 
-export const MAPA_PERICIAS_PT_PARA_SIGLA = {
-  acrobacia: "acro",
-  adestramento: "ades",
-  atletismo: "atle",
-  atuacao: "atua",
-  cavalgar: "cava",
-  conhecimento: "conh",
-  cura: "cura",
-  diplomacia: "dipl",
-  enganacao: "enga",
-  fortitude: "fort",
-  furtividade: "furt",
-  guerra: "guer",
-  iniciativa: "inic",
-  intimidacao: "inti",
-  intuicao: "intu",
-  investigacao: "inve",
-  jogatina: "joga",
-  ladinagem: "ladi",
-  luta: "luta",
-  misticismo: "mist",
-  nobreza: "nobr",
-  percepcao: "perc",
-  pilotagem: "pilo",
-  pontaria: "pont",
-  reflexos: "refl",
-  religiao: "reli",
-  sobrevivencia: "sobr",
-  vontade: "vont",
-  // Ofícios específicos do sistema tormenta20
-  "oficio alfaiate": "alfa",
-  "oficio alquimista": "alqu",
-  "oficio alquimia": "alqu",
-  "oficio armeiro": "arme",
-  "oficio artesao": "arte",
-  "oficio cozinheiro": "cozi",
-  "oficio engenhoqueiro": "enge",
+const TIPOS_ITEM_POR_CATEGORIA = {
+  racas: new Set(["race"]),
+  classes: new Set(["classe"]),
+  poderes: new Set(["poder"]),
+  equipamentos: new Set(["arma", "equipamento", "consumivel", "tesouro"]),
+  itensMagicos: new Set(["arma", "equipamento", "consumivel", "tesouro"]),
+  pocoes: new Set(["consumivel"]),
+  magias: new Set(["magia"]),
 };
 
-export const OFICIOS_SIGLAS = ["alfa", "alqu", "arme", "arte", "cozi", "enge"];
-
-export const MAPA_SIGLA_PARA_NOME = {
-  acro: "Acrobacia",
-  ades: "Adestramento",
-  atle: "Atletismo",
-  atua: "Atuação",
-  cava: "Cavalgar",
-  conh: "Conhecimento",
-  cura: "Cura",
-  dipl: "Diplomacia",
-  enga: "Enganação",
-  fort: "Fortitude",
-  furt: "Furtividade",
-  guer: "Guerra",
-  inic: "Iniciativa",
-  inti: "Intimidação",
-  intu: "Intuição",
-  inve: "Investigação",
-  joga: "Jogatina",
-  ladi: "Ladinagem",
-  luta: "Luta",
-  mist: "Misticismo",
-  nobr: "Nobreza",
-  perc: "Percepção",
-  pilo: "Pilotagem",
-  pont: "Pontaria",
-  refl: "Reflexos",
-  reli: "Religião",
-  sobr: "Sobrevivência",
-  vont: "Vontade",
-  alfa: "Ofício (Alfaiate)",
-  alqu: "Ofício (Alquimista)",
-  arme: "Ofício (Armeiro)",
-  arte: "Ofício (Artesão)",
-  cozi: "Ofício (Cozinheiro)",
-  enge: "Ofício (Engenhoqueiro)",
-};
-
-export function normalizarNome(texto) {
+export function parsearListaCompendios(texto) {
   return String(texto || "")
-    .replace(/[🔖📜]/g, "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/\([^)]*\)/g, "")
-    .replace(/\s+/g, " ")
-    .toLowerCase()
-    .trim();
+    .split(/[\n,;]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+export function obterConfiguracaoFontes() {
+  const padrao = {
+    modo: "padrao",
+    listaEspecificos: [],
+    incluirItensMundo: false,
+  };
+  if (typeof game === "undefined" || !game.settings) return padrao;
+  try {
+    const modo = String(game.settings.get(MODULE_ID, SETTING_COMPENDIOS_MODO) || "padrao");
+    const listaTexto = String(game.settings.get(MODULE_ID, SETTING_COMPENDIOS_LISTA) || "");
+    const incluirItensMundo = Boolean(game.settings.get(MODULE_ID, SETTING_INCLUIR_MUNDO));
+    return {
+      modo: ["padrao", "todos", "especificos"].includes(modo) ? modo : "padrao",
+      listaEspecificos: parsearListaCompendios(listaTexto),
+      incluirItensMundo,
+    };
+  } catch {
+    return padrao;
+  }
+}
+
+/**
+ * Resolve os IDs de compêndios a consultar para uma categoria (ou documento),
+ * respeitando a configuração `fontesCompendiosModo`:
+ * - "padrao": apenas Base (`tormenta20.*`) + `t20-extras.*`
+ * - "todos": todos os compêndios ativos do documento `documentName`
+ * - "especificos": compêndios padrão + lista informada (ou apenas os da lista, se incluir algum daquele tipo)
+ */
+export function resolverPacksPermitidos({
+  categoria = null,
+  documentName = "Item",
+  packsPadrao = null,
+  packsDisponiveis = null,
+  configFontes = null,
+} = {}) {
+  const cfg = configFontes || obterConfiguracaoFontes();
+  const baseIds = packsPadrao || (categoria ? PACKS_POR_CATEGORIA[categoria] || [] : []);
+  const todosDoTipo = Array.isArray(packsDisponiveis)
+    ? packsDisponiveis
+    : typeof game !== "undefined" && game.packs
+      ? [...game.packs]
+          .filter((p) => p.documentName === documentName)
+          .map((p) => p.collection)
+      : [...baseIds];
+
+  if (cfg.modo === "todos") {
+    return [...new Set([...baseIds, ...todosDoTipo])];
+  }
+  if (cfg.modo === "especificos") {
+    const permitidos = new Set(cfg.listaEspecificos);
+    if (permitidos.size === 0) return [...baseIds];
+    const filtrados = todosDoTipo.filter((id) => permitidos.has(id));
+    if (filtrados.length === 0 && typeof console !== "undefined") {
+      console.warn(
+        `ParasitaAleatório: nenhum compêndio em fontesCompendiosLista (${cfg.listaEspecificos.join(", ")}) corresponde a ${documentName}. Usando padrão.`
+      );
+    }
+    return filtrados.length ? filtrados : [...baseIds];
+  }
+  return [...baseIds];
+}
+
+export function invalidarCacheIndices() {
+  _cacheIndices = null;
 }
 
 /**
@@ -204,12 +220,13 @@ export async function carregarCatalogos(forcar = false) {
   if (_cacheCatalogo && !forcar) return _cacheCatalogo;
 
   const base = _baseDataUrl();
-  const [classesRes, origensRes, divindadesRes, racasEspRes, classesEspRes] = await Promise.all([
+  const [classesRes, origensRes, divindadesRes, racasEspRes, classesEspRes, prereqRes] = await Promise.all([
     fetch(`${base}classes_progressao.json`).then((r) => r.json()),
     fetch(`${base}origens.json`).then((r) => r.json()),
     fetch(`${base}divindades.json`).then((r) => r.json()),
     fetch(`${base}racas_especiais.json`).then((r) => r.json()).catch(() => ({ racas: [] })),
     fetch(`${base}classes_especiais.json`).then((r) => r.json()).catch(() => ({ classes: [], escolas_magia: [] })),
+    fetch(`${base}prerequisitos_poderes.json`).then((r) => r.json()).catch(() => ({ poderes: {} })),
   ]);
 
   const maiores = (divindadesRes.divindades || []).map((d) => ({ ...d, categoria: "maior" }));
@@ -225,6 +242,7 @@ export async function carregarCatalogos(forcar = false) {
     racasEspeciais: racasEspRes.racas || [],
     classesEspeciais: classesEspRes.classes || [],
     escolasMagia: classesEspRes.escolas_magia || [],
+    prerequisitos: prereqRes.poderes || {},
   };
   return _cacheCatalogo;
 }
@@ -279,12 +297,22 @@ function _ehItemMagicoOuArtefato(entry, folderPath) {
 export async function carregarIndicesCompendios(forcar = false) {
   if (_cacheIndices && !forcar) return _cacheIndices;
 
+  const cfgFontes = obterConfiguracaoFontes();
   const resultado = {};
-  for (const [categoria, packIds] of Object.entries(PACKS_POR_CATEGORIA)) {
+  for (const [categoria, packIdsPadrao] of Object.entries(PACKS_POR_CATEGORIA)) {
+    const packIds = resolverPacksPermitidos({
+      categoria,
+      documentName: "Item",
+      packsPadrao: packIdsPadrao,
+      configFontes: cfgFontes,
+    });
+    const tiposAceitos = TIPOS_ITEM_POR_CATEGORIA[categoria] || null;
     const lista = [];
+    const uuidsVistos = new Set();
+
     for (const packId of packIds) {
       const pack = game.packs.get(packId);
-      if (!pack) continue;
+      if (!pack || pack.documentName !== "Item") continue;
       const idx = await pack.getIndex({
         fields: [
           "type",
@@ -296,15 +324,27 @@ export async function carregarIndicesCompendios(forcar = false) {
           "system.tipoUso",
           "system.circulo",
           "system.escola",
+          "system.preco",
+          "system.espacos",
         ],
       });
-      const origem = packId.startsWith(MODULE_ID) ? "t20-extras" : "Base";
+      const origem = packId.startsWith(MODULE_ID)
+        ? "t20-extras"
+        : packId.startsWith("tormenta20.")
+          ? "Base"
+          : pack.metadata?.packageName || packId;
+
       for (const entry of idx) {
+        if (tiposAceitos && !tiposAceitos.has(entry.type)) continue;
+        if (uuidsVistos.has(entry.uuid)) continue;
         const rawName = String(entry.name || "");
         const { folderName, folderPath } = _resolverCaminhoPasta(pack, entry.folder);
 
         // Garante que itens mágicos e artefatos nunca entrem na lista de equipamentos mundanos
         if (categoria === "equipamentos" && _ehItemMagicoOuArtefato(entry, folderPath)) {
+          continue;
+        }
+        if (categoria === "itensMagicos" && !packId.includes("magico") && !_ehItemMagicoOuArtefato(entry, folderPath)) {
           continue;
         }
 
@@ -317,6 +357,7 @@ export async function carregarIndicesCompendios(forcar = false) {
           ? _extrairNomeDistincao(rawName, rawSubtipo, folderName)
           : "";
 
+        uuidsVistos.add(entry.uuid);
         lista.push({
           uuid: entry.uuid,
           name: rawName,
@@ -332,6 +373,8 @@ export async function carregarIndicesCompendios(forcar = false) {
           proficiencia: normalizarNome(entry.system?.proficiencia || entry.system?.tipoUso || ""),
           circulo: Number(entry.system?.circulo || 0),
           escola: String(entry.system?.escola || ""),
+          preco: Number(entry.system?.preco || 0),
+          espacos: Number(entry.system?.espacos || 0),
           ehMarcaDistincao,
           ehPrincipalDistincao,
           nomeDistincao,
@@ -340,6 +383,54 @@ export async function carregarIndicesCompendios(forcar = false) {
         });
       }
     }
+
+    // Itens do Mundo (se habilitado nas configurações do módulo)
+    if (cfgFontes.incluirItensMundo && game.items) {
+      for (const item of game.items) {
+        if (tiposAceitos && !tiposAceitos.has(item.type)) continue;
+        if (uuidsVistos.has(item.uuid)) continue;
+        const folderName = item.folder?.name || "";
+        const folderPath = folderName ? [normalizarNome(folderName)] : [];
+        if (categoria === "equipamentos" && _ehItemMagicoOuArtefato(item, folderPath)) continue;
+        if (categoria === "itensMagicos" && !_ehItemMagicoOuArtefato(item, folderPath)) continue;
+
+        const rawName = String(item.name || "");
+        const rawSubtipo = String(item.system?.subtipo || "");
+        const tipoPoder = normalizarNome(item.system?.tipo || "");
+        const subtipoPoder = normalizarNome(rawSubtipo);
+        const ehMarcaDistincao = rawName.includes("🔖");
+        const ehPrincipalDistincao = rawName.includes("📜");
+        const nomeDistincao = ehMarcaDistincao
+          ? _extrairNomeDistincao(rawName, rawSubtipo, folderName)
+          : "";
+
+        uuidsVistos.add(item.uuid);
+        lista.push({
+          uuid: item.uuid,
+          name: rawName,
+          norm: normalizarNome(rawName),
+          type: item.type,
+          img: item.img || "",
+          folder: item.folder?.id || null,
+          folderName,
+          folderPath,
+          tipoPoder,
+          subtipoPoder,
+          subtipo: subtipoPoder || tipoPoder,
+          proficiencia: normalizarNome(item.system?.proficiencia || item.system?.tipoUso || ""),
+          circulo: Number(item.system?.circulo || 0),
+          escola: String(item.system?.escola || ""),
+          preco: Number(item.system?.preco || 0),
+          espacos: Number(item.system?.espacos || 0),
+          ehMarcaDistincao,
+          ehPrincipalDistincao,
+          nomeDistincao,
+          packId: "world",
+          origem: "Mundo",
+        });
+      }
+    }
+
     lista.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
     resultado[categoria] = lista;
   }
@@ -356,6 +447,121 @@ export function buscarRacaEspecial(catalogos, nomeRaca) {
       const nn = normalizarNome(n);
       if (nn === alvo || alvo.startsWith(`${nn} `)) return r;
     }
+  }
+  return null;
+}
+
+/**
+ * Filtra poderes elegíveis para escolhas raciais genéricas:
+ * - "geral": poderes gerais (combate, destino, magia, tormenta, geral)
+ * - "tormenta": poderes da Tormenta
+ * - "geral_ou_origem": poderes gerais + poderes únicos de origem (ex.: Meio-Elfo -> Ambição Herdada)
+ */
+export function filtrarPoderesPorTipoEscolha(poderesIdx, catalogos, tipoPoder = "geral") {
+  const apenasPoderes = (poderesIdx || []).filter(
+    (p) => p.type === "poder" && !p.ehMarcaDistincao && !p.ehPrincipalDistincao
+  );
+
+  if (tipoPoder === "tormenta") {
+    return apenasPoderes
+      .filter((p) => p.tipoPoder === "tormenta" || p.subtipoPoder.includes("tormenta"))
+      .map((p) => ({ ...p, categoriaFiltro: "tormenta", etiquetaExtra: "Tormenta" }));
+  }
+
+  // Mapa poder_unico normalizado -> nome oficial da Origem (para busca e exibição)
+  const mapaPoderParaOrigem = new Map();
+  if (tipoPoder === "geral_ou_origem") {
+    for (const o of catalogos?.origens || []) {
+      if (o.poder_unico) {
+        mapaPoderParaOrigem.set(normalizarNome(o.poder_unico), o.nome);
+      }
+    }
+  }
+
+  const resultado = [];
+  for (const p of apenasPoderes) {
+    const ehGeral = ["geral", "combate", "destino", "magia", "tormenta"].includes(p.tipoPoder);
+    const origemMatch = mapaPoderParaOrigem.get(p.norm) || "";
+    const ehOrigem = tipoPoder === "geral_ou_origem" && (p.tipoPoder === "origem" || Boolean(origemMatch));
+
+    if (!ehGeral && !ehOrigem) continue;
+
+    let categoriaFiltro = p.tipoPoder || "geral";
+    let etiquetaExtra = p.subtipo || p.tipoPoder || "geral";
+    if (ehOrigem) {
+      categoriaFiltro = "origem";
+      etiquetaExtra = origemMatch ? `Origem: ${origemMatch}` : "Origem";
+    } else if (["combate", "destino", "magia", "tormenta"].includes(p.subtipoPoder)) {
+      categoriaFiltro = p.subtipoPoder;
+    }
+
+    resultado.push({
+      ...p,
+      origemMatch,
+      categoriaFiltro,
+      etiquetaExtra,
+    });
+  }
+  return resultado;
+}
+
+/**
+ * Fallback dinâmico: detecta escolhas raciais diretamente do texto de Concessões/Descrição
+ * para raças novas ou customizadas ainda não listadas em `racas_especiais.json`.
+ */
+export function detectarEscolhasRaciaisDinamicas(textoBruto) {
+  const norm = normalizarNome(String(textoBruto || "").replace(/<[^>]+>/g, " "));
+  if (!norm) return null;
+
+  if (norm.includes("poder geral ou poder unico de origem")) {
+    return {
+      habilidade: "Escolha Racial (Detectada)",
+      nota: "Você recebe 1 Poder Geral ou 1 Poder Único de Origem à sua escolha.",
+      pericias_qtd: 0,
+      poderes_qtd: 1,
+      permite_trocar_por_poder: false,
+      tipo_poder: "geral_ou_origem",
+    };
+  }
+  if (norm.includes("duas pericias") && norm.includes("poder geral")) {
+    return {
+      habilidade: "Escolha Racial (Detectada)",
+      nota: "Escolha 2 perícias treinadas (pode trocar 1 por 1 Poder Geral à escolha).",
+      pericias_qtd: 2,
+      poderes_qtd: 0,
+      permite_trocar_por_poder: true,
+      tipo_poder: "geral",
+    };
+  }
+  if (norm.includes("duas pericias") && norm.includes("poder da tormenta")) {
+    return {
+      habilidade: "Escolha Racial (Detectada)",
+      nota: "Escolha 2 perícias (pode trocar 1 por 1 Poder da Tormenta à escolha).",
+      pericias_qtd: 2,
+      poderes_qtd: 0,
+      permite_trocar_por_poder: true,
+      tipo_poder: "tormenta",
+    };
+  }
+  if (norm.includes("um poder geral a sua escolha") || norm.includes("recebe um poder geral")) {
+    return {
+      habilidade: "Escolha Racial (Detectada)",
+      nota: "Você recebe 1 Poder Geral à sua escolha.",
+      pericias_qtd: 0,
+      poderes_qtd: 1,
+      permite_trocar_por_poder: false,
+      tipo_poder: "geral",
+    };
+  }
+  if (norm.includes("uma pericia a sua escolha")) {
+    return {
+      habilidade: "Escolha Racial (Detectada)",
+      nota: "Você se torna treinado em 1 perícia à sua escolha.",
+      pericias_qtd: 1,
+      poderes_qtd: 0,
+      permite_trocar_por_poder: false,
+      tipo_poder: "geral",
+    };
   }
   return null;
 }
@@ -498,21 +704,19 @@ export function calcularMagiasGanhasNoIntervalo(regraMagia, nivelDe, nivelAte) {
 export function filtrarMagiasParaClasse(magiasIdx, regraMagia, circuloMax, escolasSelecionadas = []) {
   if (!regraMagia || !Array.isArray(magiasIdx)) return [];
   const tipoClasse = normalizarNome(regraMagia.tipo || "ambas");
-  const escolasSet = new Set((escolasSelecionadas || []).map((e) => normalizarNome(e)));
-  const proibidas = (regraMagia.escolas_proibidas || []).map((e) => normalizarNome(e));
-  const divinasPermitidas = (regraMagia.escolas_divinas_permitidas || []).map((e) => normalizarNome(e));
+  const escolasSet = new Set((escolasSelecionadas || []).map((e) => normalizarEscolaMagia(e)).filter(Boolean));
+  const proibidas = new Set((regraMagia.escolas_proibidas || []).map((e) => normalizarEscolaMagia(e)).filter(Boolean));
+  const divinasPermitidas = new Set((regraMagia.escolas_divinas_permitidas || []).map((e) => normalizarEscolaMagia(e)).filter(Boolean));
 
-  const bateEscola = (escNorm, lista) =>
-    Boolean(escNorm) &&
-    lista.some((e) => escNorm === e || escNorm.startsWith(e.slice(0, 4)) || e.startsWith(escNorm.slice(0, 4)));
+  const bateEscola = (escCanonica, conjunto) => Boolean(escCanonica) && conjunto.has(escCanonica);
 
   return magiasIdx.filter((m) => {
     if (m.type !== "magia") return false;
     const circ = Number(m.circulo || 1);
     if (circ > Number(circuloMax || 1)) return false;
 
-    const escNorm = normalizarNome(m.escola || "");
-    if (proibidas.length && bateEscola(escNorm, proibidas)) {
+    const escCanonica = normalizarEscolaMagia(m.escola || "");
+    if (proibidas.size && bateEscola(escCanonica, proibidas)) {
       return false;
     }
 
@@ -520,16 +724,16 @@ export function filtrarMagiasParaClasse(magiasIdx, regraMagia, circuloMax, escol
     if (tipoClasse === "arcana") {
       const ehArcana = !tpMagia || ["arc", "arcana", "uni", "universal"].includes(tpMagia);
       const ehDivinaPermitida =
-        divinasPermitidas.length > 0 &&
+        divinasPermitidas.size > 0 &&
         ["div", "divina"].includes(tpMagia) &&
-        bateEscola(escNorm, divinasPermitidas);
+        bateEscola(escCanonica, divinasPermitidas);
       if (!ehArcana && !ehDivinaPermitida) return false;
     } else if (tipoClasse === "divina") {
       if (tpMagia && !["div", "divina", "uni", "universal"].includes(tpMagia)) return false;
     }
 
     if (Number(regraMagia.escolas_limite || 0) > 0 && escolasSet.size > 0) {
-      if (escNorm && !bateEscola(escNorm, Array.from(escolasSet))) return false;
+      if (escCanonica && !bateEscola(escCanonica, escolasSet)) return false;
     }
     return true;
   });
@@ -560,13 +764,25 @@ export function resolverEscolhasClasseNoIntervalo(classeEsp, nivelDe, nivelAte, 
       if (selObj && esc.sub_escolha_por_opcao) {
         for (const [chave, subCfg] of Object.entries(esc.sub_escolha_por_opcao)) {
           if (selObj.norm.includes(normalizarNome(chave))) {
-            const pref = normalizarNome(subCfg.prefixo_nome || "");
-            let subOpcoes = pref
-              ? apenasPoderes.filter((p) => p.norm.startsWith(`${pref} `))
-              : [];
-            if (!subOpcoes.length && Array.isArray(subCfg.opcoes_fallback)) {
-              const fbSet = new Set(subCfg.opcoes_fallback.map((x) => normalizarNome(x)));
-              subOpcoes = apenasPoderes.filter((p) => fbSet.has(p.norm));
+            let subOpcoes = [];
+            if (Array.isArray(subCfg.opcoes_exatas) && subCfg.opcoes_exatas.length) {
+              const exatasSet = new Set(subCfg.opcoes_exatas.map((x) => normalizarNome(x)));
+              const vistosSubNorm = new Set();
+              for (const p of apenasPoderes) {
+                if (exatasSet.has(p.norm) && !vistosSubNorm.has(p.norm)) {
+                  vistosSubNorm.add(p.norm);
+                  subOpcoes.push(p);
+                }
+              }
+            } else {
+              const pref = normalizarNome(subCfg.prefixo_nome || "");
+              subOpcoes = pref
+                ? apenasPoderes.filter((p) => p.norm.startsWith(`${pref} `))
+                : [];
+              if (!subOpcoes.length && Array.isArray(subCfg.opcoes_fallback)) {
+                const fbSet = new Set(subCfg.opcoes_fallback.map((x) => normalizarNome(x)));
+                subOpcoes = apenasPoderes.filter((p) => fbSet.has(p.norm));
+              }
             }
             subEscolha = {
               ...subCfg,
@@ -715,7 +931,7 @@ export function filtrarPoderesElegiveisSubida(
 
   const todasClassesNomes = new Set((catalogos.classes || []).map((c) => normalizarNome(c.nome)));
 
-  return poderesIdx.filter((p) => {
+  const elegiveis = poderesIdx.filter((p) => {
     if (p.type !== "poder") return false;
     // Nunca listar Marcas 🔖 como poder escolhível (são concedidas pela Distinção)
     if (p.ehMarcaDistincao) return false;
@@ -779,6 +995,28 @@ export function filtrarPoderesElegiveisSubida(
     // Aceita Poderes Gerais (combate, destino, magia, tormenta, geral)
     return true;
   });
+
+  if (opcoesExtras?.ctxPersonagem) {
+    const avaliados = elegiveis.map((p) => {
+      const { elegivel, faltando, textoRegra } = avaliarPrerequisitoPoder(
+        p,
+        opcoesExtras.ctxPersonagem,
+        catalogos
+      );
+      return {
+        ...p,
+        prereqElegivel: elegivel,
+        prereqFaltando: faltando.join(", "),
+        prereqTexto: textoRegra,
+      };
+    });
+    if (!opcoesExtras.mostrarBloqueados) {
+      return avaliados.filter((p) => p.prereqElegivel);
+    }
+    return avaliados;
+  }
+
+  return elegiveis;
 }
 
 export async function buscarDocumentoPorNome(nomeAlvo, categorias = ["poderes", "equipamentos"]) {

@@ -1,13 +1,22 @@
 import fs from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { ClassicLevel } from "classic-level";
 
-// comando de ativação: node .\templates_e_regras\extrair_active_effects.mjs
+// comando de ativação: node .\templates_e_regras\extrair_active_effects.mjs [caminho_opcional_do_pack]
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DEFAULT_FOUNDRY_DATA = process.env.LOCALAPPDATA
+  ? path.join(process.env.LOCALAPPDATA, "FoundryVTT", "Data")
+  : path.join(os.homedir(), ".local", "share", "FoundryVTT", "Data");
 
 const PACK_DIR = path.resolve(
-  "C:\\Users\\DitoVermelho\\AppData\\Local\\FoundryVTT\\Data\\modules\\t20-extras\\packs\\melhorias-encantos-extras"
+  process.argv[2] ||
+    process.env.FOUNDRY_PACK_DIR ||
+    path.join(DEFAULT_FOUNDRY_DATA, "modules", "t20-extras", "packs", "melhorias-encantos-extras")
 );
-const OUT_DIR = path.resolve("templates_e_regras\\templates\\melhorias-encantos-extras");
+const OUT_DIR = path.resolve(__dirname, "templates", "melhorias-encantos-extras");
 
 function slugify(text) {
   return (

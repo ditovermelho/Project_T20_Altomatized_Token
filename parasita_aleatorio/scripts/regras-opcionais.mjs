@@ -8,6 +8,7 @@
  */
 
 import { MODULE_ID } from "./catalog-loader.mjs";
+import { aplicarIconeParasitaNaJanela } from "./ui-helpers.mjs";
 
 export const SETTING_REGRAS_OPCIONAIS = "regrasOpcionais";
 
@@ -278,6 +279,7 @@ export class RegrasOpcionaisMenuApp extends BaseAppV2 {
 
   _onRender(context, options) {
     super._onRender?.(context, options);
+    aplicarIconeParasitaNaJanela(this);
     const root = this.element;
     if (!root) return;
 

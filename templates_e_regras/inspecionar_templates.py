@@ -157,7 +157,7 @@ def main() -> None:
         )
 
     relatorio = {
-        "pasta_base": str(TEMPLATES_DIR),
+        "pasta_base": TEMPLATES_DIR.relative_to(BASE_ROOT.parent).as_posix(),
         "total_arquivos": len(arquivos),
         "erros_leitura": erros_leitura,
         "tipos_de_item": dict(contagem_tipos),

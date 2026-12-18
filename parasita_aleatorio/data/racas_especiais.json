@@ -3,6 +3,78 @@
   "descricao": "Catálogo declarativo de raças especiais (sub-escolhas de criação, poderes desbloqueados na subida de nível e magias raciais concedidas) para o ParasitaAleatório.",
   "racas": [
     {
+      "id": "humano",
+      "nomes": ["Humano"],
+      "escolhas_raciais": {
+        "habilidade": "Versátil",
+        "nota": "Versátil: você se torna treinado em 2 perícias à sua escolha (não precisam ser da sua classe). Pode trocar 1 dessas perícias por 1 Poder Geral à sua escolha.",
+        "pericias_qtd": 2,
+        "poderes_qtd": 0,
+        "permite_trocar_por_poder": true,
+        "tipo_poder": "geral"
+      }
+    },
+    {
+      "id": "meio_elfo",
+      "nomes": ["Meio-Elfo", "Meio Elfo"],
+      "escolhas_raciais": {
+        "habilidade": "Ambição Herdada",
+        "nota": "Ambição Herdada: você recebe 1 Poder Geral ou 1 Poder Único de Origem à sua escolha.",
+        "pericias_qtd": 0,
+        "poderes_qtd": 1,
+        "permite_trocar_por_poder": false,
+        "tipo_poder": "geral_ou_origem"
+      }
+    },
+    {
+      "id": "lefou",
+      "nomes": ["Lefou"],
+      "escolhas_raciais": {
+        "habilidade": "Deformidade",
+        "nota": "Deformidade: você recebe +2 em 2 perícias à escolha, podendo trocar um desses bônus por 1 Poder da Tormenta à sua escolha.",
+        "pericias_qtd": 2,
+        "poderes_qtd": 0,
+        "permite_trocar_por_poder": true,
+        "tipo_poder": "tormenta"
+      }
+    },
+    {
+      "id": "osteon",
+      "nomes": ["Osteon", "Soterrado"],
+      "escolhas_raciais": {
+        "habilidade": "Memória Póstuma",
+        "nota": "Memória Póstuma: escolha 1 perícia treinada OU 1 Poder Geral à sua escolha (ou uma habilidade da raça humanoide anterior).",
+        "pericias_qtd": 1,
+        "poderes_qtd": 0,
+        "permite_trocar_por_poder": true,
+        "tipo_poder": "geral"
+      }
+    },
+    {
+      "id": "kliren",
+      "nomes": ["Kliren"],
+      "escolhas_raciais": {
+        "habilidade": "Híbrido",
+        "nota": "Híbrido: você se torna treinado em 1 perícia à sua escolha.",
+        "pericias_qtd": 1,
+        "poderes_qtd": 0,
+        "permite_trocar_por_poder": false,
+        "tipo_poder": "geral"
+      }
+    },
+    {
+      "id": "meio_orc",
+      "nomes": ["Meio-Orc", "Meio Orc"],
+      "escolhas_raciais": {
+        "habilidade": "Adaptável",
+        "nota": "Adaptável: você se torna treinado em 1 perícia à sua escolha.",
+        "pericias_qtd": 1,
+        "poderes_qtd": 0,
+        "permite_trocar_por_poder": false,
+        "tipo_poder": "geral"
+      }
+    },
+    {
       "id": "golem",
       "nomes": ["Golem", "Golem (Expandido)", "Golem Desperto"],
       "grupos_somente_extras": true,

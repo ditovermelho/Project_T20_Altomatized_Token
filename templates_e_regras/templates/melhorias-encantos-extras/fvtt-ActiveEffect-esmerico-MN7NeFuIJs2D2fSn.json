@@ -7,9 +7,16 @@
   "system": {
     "changes": [
       {
-        "key": "rd a",
+        "key": "system.tracos.resistencias.acido.value",
         "type": "add",
         "value": 10,
+        "phase": "initial",
+        "priority": null
+      },
+      {
+        "key": "system.tracos.resistencias.veneno.value",
+        "type": "add",
+        "value": 5,
         "phase": "initial",
         "priority": null
       }

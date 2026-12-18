@@ -40,13 +40,25 @@
               "feiticeiro": {
                 "id": "linhagem_feiticeiro",
                 "label": "Linhagem Sobrenatural do Feiticeiro (escolha 1)",
-                "prefixo_nome": "Linhagem",
+                "opcoes_exatas": [
+                  "Linhagem Dracônica",
+                  "Linhagem Feérica",
+                  "Linhagem Rubra",
+                  "Linhagem Abençoada"
+                ],
                 "opcoes_fallback": [
                   "Linhagem Dracônica",
                   "Linhagem Feérica",
                   "Linhagem Rubra",
                   "Linhagem Abençoada"
-                ]
+                ],
+                "heranca_automatica": {
+                  "basica_sufixo": "Básica",
+                  "aprimorada_poder": "Herança Aprimorada",
+                  "aprimorada_sufixo": "Aprimorada",
+                  "superior_poder": "Herança Superior",
+                  "superior_sufixo": "Superior"
+                }
               }
             }
           }
@@ -81,7 +93,7 @@
       "escolhas_por_nivel": {}
     },
     {
-      "nomes": ["Clérigo", "Usurpador"],
+      "nomes": ["Clérigo"],
       "magias": {
         "tipo": "divina",
         "magias_nv1": 3,

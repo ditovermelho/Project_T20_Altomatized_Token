@@ -19,3 +19,12 @@
 ## 4. Descrição Visual (`descricao_visual`)
 - Escreva SEMPRE em português natural (8 a 20 palavras), descrevendo apenas o objeto/símbolo/criatura isolado (forma, material, cores e detalhes), sem texto e sem cenário.
 - Para `JournalEntry`, retorne `""`.
+
+## 5. Chaves Oficiais do `tormenta20` (para `efeitos_sugeridos`)
+- Para `"modo": "add"` ou `"override"`, use EXATAMENTE uma das chaves reais abaixo. NUNCA invente nomes em português (como `forca`, `defesa`, `percepcao`). Se a regra não couber nestas chaves, use `"modo": "manual"`.
+- **Atributos:** `system.atributos.{for|des|con|int|sab|car}.value` (ou `.bonus`)
+- **Combate:** `system.attributes.defesa.{bonus|outros|pda}`, `system.attributes.{pv|pm}.{bonus|temp}`, `system.attributes.cd`, `system.attributes.carga.bonus`, `system.attributes.movement.{walk|fly|swim|climb}.base`
+- **Modificadores:** `system.modificadores.ataque.{geral|cac|ad}`, `system.modificadores.dano.{geral|cac|ad|mag}`, `system.modificadores.pericias.{geral|resistencia}`, `system.modificadores.custoPM`
+- **Resistências / RD:** `system.tracos.resistencias.{dano|acido|corte|eletricidade|fogo|frio|impacto|luz|perfuracao|psiquico|trevas|veneno}.value`
+- **Perícias:** `system.pericias.<sigla>.bonus` (ou `.outros`), com `<sigla>` em: `acro, ades, atle, atua, cava, conh, cura, dipl, enga, fort, furt, guer, inic, inti, intu, inve, joga, ladi, luta, mist, nobr, perc, pilo, pont, refl, reli, sobr, vont`
+- **Item / Melhoria / Encanto (uso direto):** `ataque`, `dano`, `cd`, `passos`, `criticoM`, `criticoX`, `execucao`, `alvo`, `area`, `resistencia`
