@@ -28,9 +28,9 @@ O fluxo foi dividido em duas etapas independentes para evitar reabrir o PDF a ca
 | :--- | :--- | :--- |
 | `extrator_bruto.py` | CLI da **Etapa 1**: extrai páginas, destaques e tabelas do PDF para `database/bruto/`. | Ativo |
 | `segmentador.py` | CLI da **Etapa 2**: segmenta o `.jsonl` bruto em `itens`, `titulos` ou `blocos` (+ regras). | Ativo |
-| `slicing.py` | Núcleo de leitura em `PyMuPDF` (sub-blocos por estilo, colunas, destaques) e utilitários de marcadores/mesclagem. | Ativo |
-| `text_cleaning.py` | Normalização Unicode, limpeza de hifenização/ruído, regexes de entrada e sanitização de slugs. | Ativo |
-| `table_parser.py` | Extração e higienização de tabelas (`cabecalhos`, `linhas` e HTML escapado). | Ativo |
+| `slicing.py` | Núcleo de leitura em `PyMuPDF` (sub-blocos por estilo, colunas, destaques, preservação de sobrescritos via `converter_sobrescritos_linha()`) e utilitários de marcadores/mesclagem. | Ativo |
+| `text_cleaning.py` | Normalização Unicode **`NFC`** (preservando sobrescritos `¹ ² ³ º ª °`), preservação de hifenização PT-BR (prefixos/compostos/pronomes), limpeza de ruído, regexes de entrada e sanitização de slugs. | Ativo |
+| `table_parser.py` | Extração e higienização de tabelas (`cabecalhos`, `linhas` e HTML escapado) com normalização `NFC`, suporte a sobrescritos e leitura segura de cabeçalhos duplicados/vazios (`_ler_linha_dict_ordenada`). | Ativo |
 | `data/` | PDFs locais de origem (fora do versionamento público do Git). | Ativo (local) |
 
 ---

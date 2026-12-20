@@ -82,12 +82,19 @@ def resolver_saida_regras(regras_arg: Path | None, bruto_path: Path, categoria: 
 
 
 def _corrigir_capitulares_texto(texto: str) -> str:
-    """Junta letra capitular isolada (ex.: 'C\\n\\nom...') ao início do parágrafo seguinte."""
-    return re.sub(
+    """Junta letra capitular isolada (ex.: 'C\\n\\nom...' ou 'c omplicações') ao início do parágrafo."""
+    out = re.sub(
         r"(^|\n\n)([A-ZÁÉÍÓÚÂÊÔÃÕÇ])\n\n(?=[a-záéíóúâêôãõç])",
         r"\1\2",
         texto,
     )
+    # Capitular minúscula separada por espaço (ignora artigos/conjunções válidas: a, e, o, à, é, ó)
+    out = re.sub(
+        r"(^|\n\n)([bcdfghijklmnpqrstuvwxyzç])\s+([a-záéíóúâêôãõç]{3,})",
+        lambda m: f"{m.group(1)}{m.group(2).upper()}{m.group(3)}",
+        out,
+    )
+    return out
 
 
 def _unir_paginas_brutas(
@@ -136,10 +143,13 @@ def _pagina_na_posicao(marcadores: list[tuple[int, int]], pos: int) -> int:
     return pag_ref
 
 def _parece_titulo_curto_valido(bloco: str) -> bool:
-    limpo = bloco.strip().strip("“”\"'")
+    bruto = bloco.strip()
+    entre_aspas = bool(re.match(r'^[“"][^“”"]{2,55}[”"]$', bruto))
+    limpo = bruto.strip("“”\"'")
     if len(limpo) < 2 or len(limpo) > 60:
         return False
-    if limpo.endswith((".", "!", "?", ":", ";")):
+    # Títulos entre aspas (ex.: “Devagar, Jovem!”, “No Meu Tempo...”) podem terminar em !, ? ou ...
+    if not entre_aspas and limpo.endswith((".", "!", "?", ":", ";")):
         return False
     if any(ch in limpo for ch in ("/", "+")):
         return False

@@ -7,7 +7,7 @@
  * - Controla quais regras opcionais aparecem dinamicamente no Assistente T20+ (`ParasitaWizardApp`).
  */
 
-import { MODULE_ID } from "./catalog-loader.mjs";
+import { MODULE_ID, normalizarNome } from "./text-utils.mjs";
 import { aplicarIconeParasitaNaJanela } from "./ui-helpers.mjs";
 
 export const SETTING_REGRAS_OPCIONAIS = "regrasOpcionais";
@@ -100,17 +100,26 @@ export const REGRAS_OPCIONAIS_PADRAO = {
   mortePorVelhice: false,
   objetivosHeroicos: false,
   papeisNoGrupo: false,
-  // Combate Avançado (p. 296-304)
+  // Combate Avançado (p. 296-304 — todas as 19 regras mecânicas)
   armasLevesAgeis: false, // Sincronizado com tormenta20.lightFinesseWeapons
   defesaEpica: false, // Sincronizado com tormenta20.progressiveDefense
   lancinanteRevisado: false, // Sincronizado com tormenta20.lancinatingVersion
+  acoesRapidas: false,
+  ataquesOportunidade: false,
+  ataquesMirados: false,
+  coberturaLeveEfeitos: false,
+  desafiandoMorte: false,
   efeitosCriticos: false,
+  escalandoCriaturas: false,
   falhasCriticas: false,
   morteAlternativa: false,
   ferimentosPermanentes: false,
   lesoes: false,
   maisArmasAgeis: false,
+  movimentoIntercalado: false,
+  posicionamento: false,
   rdCombinada: false,
+  saqueRapidoLimitado: false,
   // Gerais (p. 305-327)
   culinariaAvancada: false,
   exploracaoMasmorras: false,
@@ -205,6 +214,139 @@ export function lerRegrasOpcionais() {
     defesaEpica: progressiveDef,
     lancinanteRevisado: lancVersion !== "default",
   };
+}
+
+const PODERES_CULINARIA_AVANCADA = new Set([
+  "as da cozinha",
+  "bom de garfo",
+  "tempero especial",
+]);
+
+const COMPLICACOES_IDADE = new Set([
+  "abatido",
+  "catarata",
+  "dedos tremulos",
+  "definhamento",
+  "desatento",
+  "devagar, jovem!",
+  "devagar jovem",
+  "gota",
+  "juntas duras",
+  "melancolico",
+  "memorias tristes",
+  "no meu tempo...",
+  "no meu tempo",
+  "pulmao ruim",
+  "rabugento",
+  "recurvado",
+  "sono ruim",
+  "teimoso",
+  "tosse",
+  "turrao",
+  "velha ferida",
+]);
+
+const PAPEIS_NO_GRUPO_NOMES = new Set([
+  "advogado",
+  "arquivista",
+  "bibliotecario",
+  "cartografo",
+  "enfermeiro",
+  "estrategista",
+  "juiz",
+  "mestre de cerimonias",
+  "tesoureiro",
+]);
+
+const OBJETIVOS_HEROICOS_NOMES = new Set([
+  "desafio",
+  "descoberta",
+  "lideranca",
+  "obra",
+  "riqueza",
+  "salvacao",
+  "vinganca",
+]);
+
+/**
+ * Identifica a qual regra opcional um Item/Poder pertence (ou `null` se for regra padrão T20).
+ * Função pura para cobertura de testes unitários.
+ */
+export function detectarRegraOpcionalDoItem(item) {
+  if (!item) return null;
+  const nomeNorm = normalizarNome(item.name || item.nome || "");
+  const pasta = normalizarNome(
+    `${item.folderName || ""} ${item.parentFolderName || ""} ${item.folder?.name || ""} ${item.flags?.["t20-automatized"]?.pasta_mundo || ""}`
+  );
+  const sub = normalizarNome(item.subtipoPoder || item.system?.subtipo || "");
+  const tp = normalizarNome(item.tipoPoder || item.system?.tipo || "");
+  const contexto = `${pasta} ${sub}`.trim();
+  const ehPoderPadraoExplicito =
+    ["classe", "origem", "raca", "racial", "concedido", "tormenta", "combate", "destino", "magia"].includes(tp) &&
+    !contexto.includes("complicac") &&
+    !contexto.includes("idade") &&
+    !contexto.includes("papeis") &&
+    !contexto.includes("objetivos") &&
+    !contexto.includes("culinaria");
+
+  if (
+    PODERES_CULINARIA_AVANCADA.has(nomeNorm) ||
+    contexto.includes("culinaria") ||
+    contexto.includes("pratos especiais") ||
+    contexto.includes("ingredientes")
+  ) {
+    return "culinariaAvancada";
+  }
+
+  if (
+    contexto.includes("idades variadas") ||
+    contexto.includes("peso da idade") ||
+    contexto.includes("complicacoes de idade") ||
+    (!ehPoderPadraoExplicito && item.type === "poder" && COMPLICACOES_IDADE.has(nomeNorm))
+  ) {
+    return "idadesVariadas";
+  }
+
+  if (contexto.includes("complicac")) {
+    return "complicacoes";
+  }
+
+  if (
+    contexto.includes("papeis no grupo") ||
+    contexto.includes("papel no grupo") ||
+    (!ehPoderPadraoExplicito && item.type === "poder" && PAPEIS_NO_GRUPO_NOMES.has(nomeNorm))
+  ) {
+    return "papeisNoGrupo";
+  }
+
+  if (
+    contexto.includes("objetivos heroicos") ||
+    contexto.includes("objetivo heroico") ||
+    (!ehPoderPadraoExplicito && item.type === "poder" && OBJETIVOS_HEROICOS_NOMES.has(nomeNorm))
+  ) {
+    return "objetivosHeroicos";
+  }
+
+  if (contexto.includes("dominios") || contexto.includes("construcoes de guerra")) {
+    return "dominios";
+  }
+
+  if (contexto.includes("exploracao de masmorras")) {
+    return "exploracaoMasmorras";
+  }
+
+  return null;
+}
+
+/**
+ * Retorna `true` se o Item/Poder puder aparecer na campanha atual conforme as Regras Opcionais ativas.
+ * Itens/poderes de regras opcionais desativadas são ocultados automaticamente.
+ */
+export function itemPermitidoPorRegrasOpcionais(item, regrasOpcional = null) {
+  const regra = detectarRegraOpcionalDoItem(item);
+  if (!regra) return true;
+  const regras = regrasOpcional || lerRegrasOpcionais();
+  return Boolean(regras?.[regra]);
 }
 
 export async function salvarRegrasOpcionais(novasRegras) {

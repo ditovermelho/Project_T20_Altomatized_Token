@@ -93,6 +93,12 @@
       "modoPadrao": 2
     },
     {
+      "key": "system.tracos.ic.value",
+      "label": "Imunidade a Condições (ex.: cego, ofuscado, paralisia)",
+      "grupo": "Traços",
+      "modoPadrao": 2
+    },
+    {
       "key": "system.modificadores.ataque.geral",
       "label": "Ataque: Geral (Bônus)",
       "grupo": "Modificadores",
@@ -160,67 +166,67 @@
     },
     {
       "key": "system.tracos.resistencias.acido.value",
-      "label": "Resistência: Ácido",
+      "label": "RD / Resistência: Ácido",
       "grupo": "Resistências",
       "modoPadrao": 2
     },
     {
       "key": "system.tracos.resistencias.corte.value",
-      "label": "Resistência: Corte",
+      "label": "RD / Resistência: Corte",
       "grupo": "Resistências",
       "modoPadrao": 2
     },
     {
       "key": "system.tracos.resistencias.eletricidade.value",
-      "label": "Resistência: Eletricidade",
+      "label": "RD / Resistência: Eletricidade",
       "grupo": "Resistências",
       "modoPadrao": 2
     },
     {
       "key": "system.tracos.resistencias.fogo.value",
-      "label": "Resistência: Fogo",
+      "label": "RD / Resistência: Fogo",
       "grupo": "Resistências",
       "modoPadrao": 2
     },
     {
       "key": "system.tracos.resistencias.frio.value",
-      "label": "Resistência: Frio",
+      "label": "RD / Resistência: Frio",
       "grupo": "Resistências",
       "modoPadrao": 2
     },
     {
       "key": "system.tracos.resistencias.impacto.value",
-      "label": "Resistência: Impacto",
+      "label": "RD / Resistência: Impacto",
       "grupo": "Resistências",
       "modoPadrao": 2
     },
     {
       "key": "system.tracos.resistencias.luz.value",
-      "label": "Resistência: Luz",
+      "label": "RD / Resistência: Luz",
       "grupo": "Resistências",
       "modoPadrao": 2
     },
     {
       "key": "system.tracos.resistencias.perfuracao.value",
-      "label": "Resistência: Perfuração",
+      "label": "RD / Resistência: Perfuração",
       "grupo": "Resistências",
       "modoPadrao": 2
     },
     {
       "key": "system.tracos.resistencias.psiquico.value",
-      "label": "Resistência: Psíquico",
+      "label": "RD / Resistência: Psíquico",
       "grupo": "Resistências",
       "modoPadrao": 2
     },
     {
       "key": "system.tracos.resistencias.trevas.value",
-      "label": "Resistência: Trevas",
+      "label": "RD / Resistência: Trevas",
       "grupo": "Resistências",
       "modoPadrao": 2
     },
     {
       "key": "system.tracos.resistencias.veneno.value",
-      "label": "Resistência: Veneno",
+      "label": "RD / Resistência: Veneno",
       "grupo": "Resistências",
       "modoPadrao": 2
     },
@@ -390,6 +396,12 @@
       "key": "system.pericias.vont.bonus",
       "label": "Perícia: Vontade",
       "grupo": "Perícias",
+      "modoPadrao": 2
+    },
+    {
+      "key": "roll",
+      "label": "Item/Uso: Rolagem / Teste (roll)",
+      "grupo": "Item / Melhoria",
       "modoPadrao": 2
     },
     {

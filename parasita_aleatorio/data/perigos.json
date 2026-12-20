@@ -1,0 +1,167 @@
+{
+  "_meta": {
+    "versao": "1.0",
+    "descricao": "Catálogo estruturado de Perigos Complexos (compatível com ficha oficial Actor type='hazard' do sistema tormenta20 v1.6.7) e Perigos Diversos de Tormenta20.",
+    "fontes": [
+      "Tormenta20 Básico",
+      "Ameaças de Arton",
+      "Atlas de Arton",
+      "Heróis de Arton"
+    ]
+  },
+  "complexos": [
+    {
+      "nome": "Avalanche",
+      "nd": "4",
+      "ndNum": 4,
+      "tipo": "Desastre Natural",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 320,
+      "objetivo": "Sobreviver ao soterramento ou escapar da área da avalanche antes de ficar sem ar.",
+      "efeito": "No início de cada rodada, a avalanche avança e causa 4d6 pontos de dano de impacto (Reflexos CD 20 reduz à metade). Quem falhar fica soterrado (agarrado e sufocando).",
+      "acoes": "Fugir (Atletismo ou Acrobacia CD 20): avança para fora da zona de impacto (2 sucessos escapam). Escavar/Ajudar (Atletismo CD 18): liberta a si mesmo ou um aliado soterrado. Prever a Rota (Sobrevivência CD 18): concede +2 nos testes de Reflexos do grupo nesta rodada."
+    },
+    {
+      "nome": "Incêndio Florestal",
+      "nd": "3",
+      "ndNum": 3,
+      "tipo": "Desastre Natural",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 320,
+      "objetivo": "Escapar da mata em chamas ou conter o fogo antes que consuma o acampamento/vila (6 sucessos antes de 3 falhas).",
+      "efeito": "A cada rodada, fumaça e calor causam 2d6 pontos de dano de fogo (Fortitude CD 18 reduz à metade) e impõem camuflagem leve.",
+      "acoes": "Abrir Aceiro (Sobrevivência ou Atletismo CD 18): acumula 1 sucesso para conter o fogo. Guiar o Grupo (Sobrevivência CD 18): acumula 1 sucesso para fuga e dá +2 em Fortitude. Apagar Chamas (Misticismo ou Ofício CD 18): reduz o dano da rodada em 1d6."
+    },
+    {
+      "nome": "Perseguição Urbana",
+      "nd": "2",
+      "ndNum": 2,
+      "tipo": "Perseguição",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 321,
+      "objetivo": "Alcançar o fugitivo (ou despistar os perseguidores) acumulando 5 sucessos antes de 3 falhas.",
+      "efeito": "A cada rodada surgem obstáculos urbanos (multidões, carroças, becos sem saída). Uma falha causa 1d6 de dano de impacto ou atraso.",
+      "acoes": "Correr pelos Telhados (Acrobacia ou Atletismo CD 16): acumula 1 sucesso. Atalho nos Becos (Investigação ou Ladinagem CD 16): acumula 1 sucesso e ignora obstáculo. Intimidar Multidão (Intimidação CD 16): abre caminho (+2 para aliados)."
+    },
+    {
+      "nome": "Tempestade em Alto-Mar",
+      "nd": "5",
+      "ndNum": 5,
+      "tipo": "Viagem Marítima",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 321,
+      "objetivo": "Manter a embarcação intacta até a tempestade passar (6 rodadas ou 6 sucessos de tripulação).",
+      "efeito": "Ondas gigantes causam 4d8 de dano à embarcação e exigem Acrobacia/Atletismo CD 20 para não cair ao mar.",
+      "acoes": "Controlar o Leme (Pilotagem CD 22): reduz o dano ao casco à metade e acumula 1 sucesso. Reparar Velas/Casco (Ofício ou Atletismo CD 18): recupera 2d8 PV da embarcação. Resgatar Tripulante (Atletismo CD 20): puxa aliado que caiu no mar."
+    },
+    {
+      "nome": "Corredor de Lâminas Giratórias",
+      "nd": "6",
+      "ndNum": 6,
+      "tipo": "Armadilha de Masmorra",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 318,
+      "objetivo": "Atravessar o corredor de 18m ou desativar o mecanismo central na parede oposta.",
+      "efeito": "No início de cada rodada, lâminas varrem o corredor causando 6d6 pontos de dano de corte (Reflexos CD 22 reduz à metade).",
+      "acoes": "Desarmar Mecanismo (Ladinagem CD 24): 2 sucessos desativam permanentemente a armadilha. Rolar sob as Lâminas (Acrobacia CD 20): avança 6m sem sofrer dano nesta rodada. Travar Engrenagem (Atletismo CD 22): reduz o dano em 2d6 por 1 rodada."
+    },
+    {
+      "nome": "Sala que Inunda",
+      "nd": "5",
+      "ndNum": 5,
+      "tipo": "Armadilha de Masmorra",
+      "fonte": "Tormenta20 Básico",
+      "pagina": 318,
+      "objetivo": "Destrancar a porta selada ou drenar o reservatório em até 5 rodadas antes da sala encher totalmente.",
+      "efeito": "A água sobe 20% por rodada. Na 4ª rodada exige Natação (Atletismo CD 18); na 5ª todos começam a sufocar.",
+      "acoes": "Destrancar Porta Selada (Ladinagem CD 22): requer 3 sucessos cumulativos. Arrombar Válvula (Atletismo CD 22): atrasa a inundação em 1 rodada. Analisar Runas de Selo (Misticismo CD 20): concede +5 no próximo teste de Ladinagem."
+    },
+    {
+      "nome": "Tempestade Rubra (Área de Tormenta)",
+      "nd": "10",
+      "ndNum": 10,
+      "tipo": "Fenômeno da Tormenta",
+      "fonte": "Ameaças de Arton",
+      "pagina": 20,
+      "objetivo": "Encontrar abrigo seguro ou atravessar a frente da tempestade ácida e psíquica (6 sucessos antes de 3 falhas).",
+      "efeito": "Chuva ácida causa 4d6 de dano ácido por rodada e sussurros lefeu exigem Vontade CD 28 (ou sofre 2d6 de dano psíquico e fica confuso por 1 rodada).",
+      "acoes": "Guiar pela Névoa Rubra (Sobrevivência CD 26): acumula 1 sucesso. Manter a Sanidade do Grupo (Religião ou Nobreza CD 25): concede +4 em Vontade na rodada. Erguer Barreira (Misticismo ou Sobrevivência CD 26): reduz o dano ácido à metade."
+    },
+    {
+      "nome": "Tempestade de Areia no Deserto da Perdição",
+      "nd": "6",
+      "ndNum": 6,
+      "tipo": "Desastre Natural",
+      "fonte": "Atlas de Arton",
+      "pagina": 240,
+      "objetivo": "Manter a caravana unida e encontrar abrigo entre as dunas (5 sucessos antes de 3 falhas).",
+      "efeito": "Visibilidade reduzida a 3m; vento abrasivo causa 2d6 de dano de corte e exige Fortitude CD 22 ou fica fatigado.",
+      "acoes": "Ler as Dunas (Sobrevivência CD 22): acumula 1 sucesso. Acalmar Montarias (Adestramento CD 20): impede perda de suprimentos e concede +2 ao grupo. Amarrar Cordas (Atletismo CD 18): impede que aliados se percam."
+    },
+    {
+      "nome": "Baile na Corte de Deheon (Desafio Social)",
+      "nd": "5",
+      "ndNum": 5,
+      "tipo": "Desafio Social",
+      "fonte": "Atlas de Arton",
+      "pagina": 54,
+      "objetivo": "Conquistar o apoio de 3 casas nobres sem causar escândalo diplomático (6 sucessos antes de 3 falhas).",
+      "efeito": "Cada falha reduz a atitude dos nobres em 1 categoria e gera boatos comprometedores.",
+      "acoes": "Etiqueta e Protocolo (Nobreza CD 20): acumula 1 sucesso. Conversa Persuasiva (Diplomacia CD 20): acumula 1 sucesso. Ler Intenções (Intuição CD 18): revela o interesse oculto de um nobre (+5 no próximo teste social). Espionar Fofocas (Furtividade ou Investigação CD 20): remove 1 falha acumulada."
+    },
+    {
+      "nome": "Jornada pelos Ermos Perigosos",
+      "nd": "4",
+      "ndNum": 4,
+      "tipo": "Viagem",
+      "fonte": "Ameaças de Arton",
+      "pagina": 418,
+      "objetivo": "Completar a travessia de 7 dias chegando ao destino com suprimentos e sem exaustão (5 sucessos antes de 3 falhas).",
+      "efeito": "Falhas geram perda de 1 dia, encontros aleatórios desfavoráveis ou 1 nível de fadiga (Fortitude CD 18 evita).",
+      "acoes": "Navegação (Sobrevivência CD 18): acumula 1 sucesso. Batedor Avançado (Percepção ou Furtividade CD 18): evita emboscadas e dá +2 ao navegador. Forragear/Cuidar (Sobrevivência ou Cura CD 16): recupera fadiga ou supre rações."
+    },
+    {
+      "nome": "Ritual Profano em Andamento",
+      "nd": "8",
+      "ndNum": 8,
+      "tipo": "Ritual / Sobrenatural",
+      "fonte": "Ameaças de Arton",
+      "pagina": 120,
+      "objetivo": "Interromper os 4 pilares arcanos antes que o portal se abra no fim da 5ª rodada.",
+      "efeito": "A cada rodada, ondas de energia negativa causam 4d8 de dano de trevas (Fortitude CD 25 reduz à metade) em alcance médio do altar.",
+      "acoes": "Dissipar Pilar (Misticismo ou Religião CD 25): desativa 1 pilar. Destruir Pilar (ataque contra Defesa 20, 40 PV, RD 10): destrói 1 pilar. Conter o Fluxo (Vontade CD 24): atrasa o ritual em 1 rodada."
+    },
+    {
+      "nome": "Fuga do Colapso da Masmorra",
+      "nd": "7",
+      "ndNum": 7,
+      "tipo": "Fuga / Desabamento",
+      "fonte": "Heróis de Arton",
+      "pagina": 310,
+      "objetivo": "Alcançar a saída antes que o teto desabe completamente (6 sucessos em até 5 rodadas).",
+      "efeito": "Escombros caem a cada rodada causando 5d6 de dano de impacto (Reflexos CD 24 reduz à metade) e criando terreno difícil.",
+      "acoes": "Corrida Acrobática (Acrobacia ou Atletismo CD 22): acumula 1 sucesso. Escorar Viga (Atletismo CD 22): reduz o dano da rodada à metade para todo o grupo. Identificar Saída Segura (Percepção ou Investigação CD 20): acumula 1 sucesso e remove terreno difícil."
+    }
+  ],
+  "diversos": [
+    { "nome": "Calor Extremo", "categoria": "Clima", "fonte": "Tormenta20 Básico", "efeito": "Fortitude CD 15 (+1 por teste anterior) a cada hora ou sofre 1d6 de dano não letal e fica fatigado. Armaduras pesadas dão –5 no teste." },
+    { "nome": "Frio Extremo", "categoria": "Clima", "fonte": "Tormenta20 Básico", "efeito": "Fortitude CD 15 (+1 por teste anterior) a cada hora ou sofre 1d6 de dano de frio e fica fatigado." },
+    { "nome": "Chuva Forte / Vendaval", "categoria": "Clima", "fonte": "Tormenta20 Básico", "efeito": "Penalidade de –5 em Percepção e ataques à distância; apaga chamas desprotegidas; criaturas pequenas podem ser derrubadas (Fortitude CD 15)." },
+    { "nome": "Nevoeiro Espesso", "categoria": "Clima", "fonte": "Tormenta20 Básico", "efeito": "Visão reduzida a 1,5m; criaturas além disso possuem camuflagem total (50% de chance de falha)." },
+    { "nome": "Terreno Difícil / Pântano", "categoria": "Terrenos", "fonte": "Tormenta20 Básico", "efeito": "Cada quadrado custa o dobro de deslocamento; impede investidas e exige Acrobacia CD 15 para correr." },
+    { "nome": "Areia Movediça", "categoria": "Terrenos", "fonte": "Tormenta20 Básico", "efeito": "Percepção CD 20 para notar. Quem entra fica agarrado e afunda (Atletismo CD 15 para nadar/escapar)." },
+    { "nome": "Gelo Escorregadio", "categoria": "Terrenos", "fonte": "Tormenta20 Básico", "efeito": "Custa o dobro de deslocamento; Acrobacia CD 15 ao correr ou investir, ou cai propenso." },
+    { "nome": "Fosso Oculto", "categoria": "Armadilhas", "nd": "1", "fonte": "Tormenta20 Básico", "efeito": "Percepção CD 20; Ladinagem CD 20. Queda de 6m causa 4d6 de dano de impacto (Reflexos CD 18 evita)." },
+    { "nome": "Dardo Envenenado", "categoria": "Armadilhas", "nd": "2", "fonte": "Tormenta20 Básico", "efeito": "Percepção CD 20; Ladinagem CD 20. Ataque +12 (1d4 perfuração + peçonha comum: 1d12 veneno, Fort CD 16)." },
+    { "nome": "Lâmina de Pêndulo", "categoria": "Armadilhas", "nd": "4", "fonte": "Tormenta20 Básico", "efeito": "Percepção CD 22; Ladinagem CD 22. Ataque +16 (4d8+6 corte, crítico 19/×2) em linha de 6m." },
+    { "nome": "Glifo Explosivo", "categoria": "Armadilhas", "nd": "5", "fonte": "Tormenta20 Básico", "efeito": "Percepção/Misticismo CD 25; Ladinagem CD 25. Esfera de 6m causa 6d6 de dano elemental (Reflexos CD 22 reduz à metade)." },
+    { "nome": "Febre do Pântano", "categoria": "Doenças", "fonte": "Tormenta20 Básico", "efeito": "Contágio por água/ferimentos em charcos. Fortitude CD 15 por dia ou fica fatigado e sofre –2 em Con até curar." },
+    { "nome": "Calafrio da Cripta", "categoria": "Doenças", "fonte": "Tormenta20 Básico", "efeito": "Transmitida por mortos-vivos. Fortitude CD 18 por dia ou perde 1d6 PV máximos temporariamente e fica fraco." },
+    { "nome": "Peste Rubra", "categoria": "Doenças", "fonte": "Ameaças de Arton", "efeito": "Contaminação em áreas de Tormenta. Fortitude CD 22 ou sofre 1d4 de dano de Carisma/perda de sanidade e pústulas rubras." },
+    { "nome": "Chuva Ácida Rubra", "categoria": "Fenômenos Rubros", "fonte": "Ameaças de Arton", "efeito": "Dura 1d4+1 rodadas; criaturas expostas sofrem 1d6 de dano ácido por rodada e equipamentos não mágicos sofrem desgaste." },
+    { "nome": "Insanidade da Tormenta", "categoria": "Fenômenos Rubros", "fonte": "Ameaças de Arton", "efeito": "Vontade CD 15 (+1 por hora na área) ou perde 1d6 PM e fica confuso por 1d4 rodadas." },
+    { "nome": "Fumaça / Sufocamento", "categoria": "Perigos Ambientais", "fonte": "Tormenta20 Básico", "efeito": "Fortitude CD 15 (+1 por rodada) ou tosse (perde ação padrão). Sem ar, prende a respiração por Con rodadas antes de sufocar." },
+    { "nome": "Lava / Magma", "categoria": "Perigos Ambientais", "fonte": "Tormenta20 Básico", "efeito": "Contato causa 2d6 de dano de fogo por rodada; imersão total causa 20d6 de dano de fogo por rodada." },
+    { "nome": "Maldição da Tumba Profanada", "categoria": "Maldições", "fonte": "Ameaças de Arton", "efeito": "Quem saqueia o local sem ritual sofre –2 em todos os testes de resistência até receber Purificação ou devolver o tesouro." }
+  ]
+}

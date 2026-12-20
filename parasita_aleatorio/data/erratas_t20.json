@@ -1,0 +1,3021 @@
+{
+  "fonte": "Erratas da Linha Tormenta20 (v1.1 - Novembro de 2026)",
+  "total": 193,
+  "porLivro": {
+    "Tormenta20 - Ed. Jogo do Ano": 116,
+    "Ameaças de Arton": 27,
+    "Atlas de Arton": 5,
+    "Coração de Rubi": 8,
+    "Heróis de Arton": 6,
+    "Deuses de Arton": 16,
+    "Guerra Artoniana": 4,
+    "Guia de NPCs": 1,
+    "Libertação de Valkaria": 2,
+    "Só Aventuras": 8
+  },
+  "erratas": [
+    {
+      "id": "001",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Faro",
+      "pagina": "25 e 229",
+      "texto": "Na segunda frase, substitua “ver” por “perceber”.",
+      "substituicoes": [
+        {
+          "de": "ver",
+          "para": "perceber"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "002",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Tabela 1-3",
+      "pagina": "32",
+      "texto": "Nos PM do caçador, substitua “6” por “4”.",
+      "substituicoes": [
+        {
+          "de": "6",
+          "para": "4"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "003",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Tabela 1-3",
+      "pagina": "32",
+      "texto": "Nas perícias do caçador, substitua “4” por “6”.",
+      "substituicoes": [
+        {
+          "de": "4",
+          "para": "6"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "004",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Bruxo",
+      "pagina": "37",
+      "texto": "Na quarta frase, após “recuperar seus PM”, insira “por descanso”.",
+      "substituicoes": [],
+      "insercoes": [
+        "por descanso"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "005",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Magias",
+      "pagina": "37",
+      "texto": "No terceiro parágrafo, substitua “o bônus” por “seu”.",
+      "substituicoes": [
+        {
+          "de": "o bônus",
+          "para": "seu"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "006",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Força Indomável",
+      "pagina": "42",
+      "texto": "Substitua a primeira frase por “Quando faz um teste de Força ou Atletismo, você pode gastar 1 PM para somar seu nível nele.”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "007",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Lendas e Histórias",
+      "pagina": "45",
+      "texto": "Substitua a segunda frase por “Além de outros benefícios a critério do mestre, quando faz um teste de Conhecimento, Misticismo, Nobreza ou Religião para informação, identificar criaturas ou identificar itens mágicos, você pode gastar 1 PM para rolá-lo novamente.”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "008",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Mestre dos Sussurros",
+      "pagina": "45",
+      "texto": "Substitua “uma hora (em vez de um dia)” por “um minuto”.",
+      "substituicoes": [
+        {
+          "de": "uma hora (em vez de um dia)",
+          "para": "um minuto"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "009",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Eclético",
+      "pagina": "45",
+      "texto": "Substitua a descrição por “A partir do 2º nível, quando vai fazer um teste de perícia, você pode gastar 1 PM para receber os benefícios de ser treinado nessa perícia para este teste.”",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "010",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Prestidigitação",
+      "pagina": "45",
+      "texto": "Na primeira frase, substitua “completa ou menor” por “de movimento, padrão ou completa”.",
+      "substituicoes": [
+        {
+          "de": "completa ou menor",
+          "para": "de movimento, padrão ou completa"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "011",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Sorte de Nimb",
+      "pagina": "48",
+      "texto": "Substitua a segunda frase por “Quando faz um teste, você pode gastar 5 PM para rolá-lo novamente.”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "012",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Armadilheiro",
+      "pagina": "50",
+      "texto": "Remova o “e” após “na CD”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "013",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Emboscar",
+      "pagina": "51",
+      "texto": "Substitua a descrição por “Uma vez na primeira rodada de cada combate, você pode gastar 2 PM para executar uma ação padrão adicional em seu turno.”",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "014",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Etiqueta",
+      "pagina": "54",
+      "texto": "Substitua a descrição por “Você recebe +2 em Diplomacia e Nobreza e quando faz um teste dessas perícias pode gastar 1 PM para rolá-lo novamente.”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "015",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Resoluto",
+      "pagina": "55",
+      "texto": "Substitua “esteja o” por “o esteja”.",
+      "substituicoes": [
+        {
+          "de": "esteja o",
+          "para": "o esteja"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "016",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Conhecimento Mágico",
+      "pagina": "58",
+      "texto": "Exclua “divinas”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": [
+        "divinas"
+      ]
+    },
+    {
+      "id": "017",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Mão da Divindade",
+      "pagina": "58",
+      "texto": "Na segunda frase, substitua “quaisquer” por “com execução de ação de movimento, padrão ou completa”.",
+      "substituicoes": [
+        {
+          "de": "quaisquer",
+          "para": "com execução de ação de movimento, padrão ou completa"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "018",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Tabela 1-12",
+      "pagina": "61",
+      "texto": "Na linha do 1º nível, substitua “Devoto” por “Devoto Fiel”.",
+      "substituicoes": [
+        {
+          "de": "Devoto",
+          "para": "Devoto Fiel"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "019",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Aspecto do Verão",
+      "pagina": "61",
+      "texto": "Na penúltima frase, após “ela”, insira “em combate”.",
+      "substituicoes": [],
+      "insercoes": [
+        "em combate"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "020",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Forma Selvagem",
+      "pagina": "63",
+      "texto": "Após a segunda frase do primeiro parágrafo, insira “Se ganhar uma arma natural, escolha seu tipo de dano entre corte, impacto e perfuração.” Na segunda frase do segundo parágrafo, substitua “benefícios” por “efeitos”",
+      "substituicoes": [
+        {
+          "de": "benefícios",
+          "para": "efeitos"
+        }
+      ],
+      "insercoes": [
+        "Se ganhar uma arma natural, escolha seu tipo de dano entre corte, impacto e perfuração."
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "021",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Forma Ágil",
+      "pagina": "63",
+      "texto": "Na segunda frase, substitua “Se atacar com ambas” por “Quando usa a ação agredir, pode atacar com ambas, mas”.",
+      "substituicoes": [
+        {
+          "de": "Se atacar com ambas",
+          "para": "Quando usa a ação agredir, pode atacar com ambas, mas"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "022",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Força da Natureza",
+      "pagina": "63",
+      "texto": "Na segunda frase, substitua “bônus” por “efeitos”.",
+      "substituicoes": [
+        {
+          "de": "bônus",
+          "para": "efeitos"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "023",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Mestre em Arma",
+      "pagina": "66",
+      "texto": "Substitua a segunda frase por “Com esta arma, seu dano aumenta em um passo e quando faz um teste de ataque você pode gastar 2 PM para rolá-lo novamente.”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "024",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Chutes e Palavrões",
+      "pagina": "69",
+      "texto": "Substitua a frase da descrição por “Uma vez por rodada, quando faz um teste de Ofício (engenhoqueiro) para ativar uma engenhoca, você pode gastar 1 PM para rolá-lo novamente.”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "025",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Maestria em Perícia",
+      "pagina": "69",
+      "texto": "Na segunda frase, substitua “Com essas perícias” por “Quando faz um teste dessas perícias”.",
+      "substituicoes": [
+        {
+          "de": "Com essas perícias",
+          "para": "Quando faz um teste dessas perícias"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "026",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Emboscar",
+      "pagina": "73",
+      "texto": "No início da descrição, insira “Uma vez”.",
+      "substituicoes": [],
+      "insercoes": [
+        "Uma vez"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "027",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Língua dos Becos",
+      "pagina": "77",
+      "texto": "Substitua a frase da descrição por “Quando faz um teste de perícia baseada em Carisma, você pode pagar 1 PM para usar sua Força no lugar deste atributo.”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "028",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Trocação",
+      "pagina": "77",
+      "texto": "Na segunda frase, substitua “turno” por “por você na rodada”.",
+      "substituicoes": [
+        {
+          "de": "turno",
+          "para": "por você na rodada"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "029",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Jogo da Corte",
+      "pagina": "80",
+      "texto": "Substitua a descrição por “Quando faz um teste de Diplomacia, Intuição ou Nobreza, você pode gastar 1 PM para rolá-lo novamente.”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "030",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Cura Pelas Mãos",
+      "pagina": "82",
+      "texto": "Substitua o primeiro parágrafo por “A partir do 2º nível, você pode gastar uma ação de movimento e 1 PM para curar 1d8+1 pontos de vida por luz em um alvo em alcance corpo a corpo (incluindo você). A cada quatro níveis, você pode gastar +1 PM para aumentar os PV curados em +1d8+1. Esta habilidade causa dano de luz a mortos-vivos (CD Car).”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "031",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Égide Sagrada",
+      "pagina": "84",
+      "texto": "Na segunda frase, substitua “recebem um bônus na Defesa igual ao seu Carisma” por “somam seu Carisma na Defesa (cumulativo com outros efeitos)”. Substitua a terceira frase por “A partir do 11º nível, quando faz um teste de resistência contra uma magia lançada contra você, você pode gastar 5 PM para rolá-lo novamente.”.",
+      "substituicoes": [
+        {
+          "de": "recebem um bônus na Defesa igual ao seu Carisma",
+          "para": "somam seu Carisma na Defesa (cumulativo com outros efeitos)"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "032",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Frutos do Trabalho",
+      "pagina": "86",
+      "texto": "Substitua “aventureiro” por “veterano” e “heroico” por “campeão”.",
+      "substituicoes": [
+        {
+          "de": "aventureiro",
+          "para": "veterano"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "033",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Confissão",
+      "pagina": "88",
+      "texto": "Substitua “uma hora” por “um minuto”. Palpite Fundamentado (p. 90). Substitua a descrição por “Quando vai fazer um teste de perícia originalmente baseada em Inteligência ou Sabedoria, você pode gastar 2 PM para substituí-la por Conhecimento.”.",
+      "substituicoes": [
+        {
+          "de": "uma hora",
+          "para": "um minuto"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "034",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Cultura Exótica",
+      "pagina": "90",
+      "texto": "Substitua a segunda frase por “Quando vai fazer um teste de perícia que requer treinamento, você pode gastar 1 PM para ignorar esse requerimento para esse teste.”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "035",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Rede de Contatos",
+      "pagina": "92",
+      "texto": "Substitua “uma hora” por “um minuto”.",
+      "substituicoes": [
+        {
+          "de": "uma hora",
+          "para": "um minuto"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "036",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Megalokk",
+      "pagina": "102",
+      "texto": "Na última frase das Obrigações e Restrições, substitua “lançar magias sustentadas” por “sustentar efeitos”.",
+      "substituicoes": [
+        {
+          "de": "lançar magias sustentadas",
+          "para": "sustentar efeitos"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "037",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Oceano",
+      "pagina": "103",
+      "texto": "Nas Obrigações e Restrições, após “armas”, insira “empunhadas”.",
+      "substituicoes": [],
+      "insercoes": [
+        "empunhadas"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "038",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Corrida",
+      "pagina": "116",
+      "texto": "Na última frase, após “Se falhar, fica fatigado”, insira “(cumulativo com novas falhas)”.",
+      "substituicoes": [],
+      "insercoes": [
+        "(cumulativo com novas falhas)"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "039",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Ataque Preciso",
+      "pagina": "124",
+      "texto": "Após “crítico”, insira “com ela”.",
+      "substituicoes": [],
+      "insercoes": [
+        "com ela"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "040",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Sentidos Aguçados",
+      "pagina": "130",
+      "texto": "Na primeira frase, substitua “ver” por “perceber”.",
+      "substituicoes": [
+        {
+          "de": "ver",
+          "para": "perceber"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "041",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Sortudo",
+      "pagina": "131",
+      "texto": "Substitua a descrição por “Quando faz um teste, você pode gastar 3 PM para rolá-lo novamente.”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "042",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Magia Acelerada",
+      "pagina": "131",
+      "texto": "Substitua “lançar uma magia como ação livre” por “usar esse poder uma vez”.",
+      "substituicoes": [
+        {
+          "de": "lançar uma magia como ação livre",
+          "para": "usar esse poder uma vez"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "043",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Aura de Paz e Aura Restauradora",
+      "pagina": "132",
+      "texto": "Substitua “alcance curto” por “9m de raio”.",
+      "substituicoes": [
+        {
+          "de": "alcance curto",
+          "para": "9m de raio"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "044",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Fé Guerreira",
+      "pagina": "133",
+      "texto": "Substitua a segunda frase por “Além disso, em combate, quando vai fazer um teste de perícia, você pode gastar 2 PM para substituí-lo por um teste de Guerra (exceto para testes de ataque).”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "045",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Sorte dos Loucos",
+      "pagina": "135",
+      "texto": "Substitua a descrição por “Quando faz um teste, você pode pagar 1 PM para rolá-lo novamente (você pode fazer isso mais de uma vez por teste). Se ainda assim falhar, perde 1d6 PM para cada vez que utilizou este poder neste teste.”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "046",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Fome de Mana",
+      "pagina": "137",
+      "texto": "Após “habilidade mágica”, insira “de um inimigo”.",
+      "substituicoes": [],
+      "insercoes": [
+        "de um inimigo"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "047",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Proficiência",
+      "pagina": "142",
+      "texto": "Insira um novo parágrafo ao fim, dizendo “Todas as criaturas são proficientes em ataques desarmados e em suas armas naturais (veja quadro).”",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "048",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Ataques Desarmados & Armas Naturais",
+      "pagina": "143",
+      "texto": "Ao fim da primeira frase, insira “e que não seja uma arma natural”.",
+      "substituicoes": [],
+      "insercoes": [
+        "e que não seja uma arma natural"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "049",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Ataque com Escudo",
+      "pagina": "152",
+      "texto": "Substitua as duas últimas frases por “Escudos leves causam 1d4 pontos de dano e pesados causam 1d6 pontos de dano (ambos impacto, crítico x2). Escudos podem ser reduzidos, aumentados ou gigantes (veja p. 106) mas não contam como armas.”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "050",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Penalidade por Não Proficiência",
+      "pagina": "152",
+      "texto": "Após “uma armadura ou”, insira “empunhando”.",
+      "substituicoes": [],
+      "insercoes": [
+        "empunhando"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "051",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Água Benta",
+      "pagina": "155",
+      "texto": "Substitua “demônio ou diabo” por “abissal”.",
+      "substituicoes": [
+        {
+          "de": "demônio ou diabo",
+          "para": "abissal"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "052",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Costela de Lich",
+      "pagina": "160",
+      "texto": "Substitua “Suas magias causam” por “Quando lança uma magia, ela causa”.",
+      "substituicoes": [
+        {
+          "de": "Suas magias causam",
+          "para": "Quando lança uma magia, ela causa"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "053",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Gelo Eterno",
+      "pagina": "166",
+      "texto": "Em Armadura e Escudo, substitua os casos de “resistência” por “redução”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "054",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Sob Medida",
+      "pagina": "166",
+      "texto": "Na segunda frase, substitua “por armadura” por “de armadura”.",
+      "substituicoes": [
+        {
+          "de": "por armadura",
+          "para": "de armadura"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "055",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Aprendendo Magias",
+      "pagina": "170",
+      "texto": "Ao fim do último parágrafo, insira “com aquela classe”.",
+      "substituicoes": [],
+      "insercoes": [
+        "com aquela classe"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "056",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Pré-requisitos",
+      "pagina": "171",
+      "texto": "Na segunda frase, substitua “ aprendeu” por “usa”. Na terceira, substitua “aprendidas” por “utilizadas”. Acalmar Animal (p. 178). No segundo aprimoramento, substitua “1 ou 2” por “–5 ou –4”.",
+      "substituicoes": [
+        {
+          "de": "aprendeu",
+          "para": "usa"
+        },
+        {
+          "de": "aprendidas",
+          "para": "utilizadas"
+        },
+        {
+          "de": "1 ou 2",
+          "para": "–5 ou –4"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "057",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Animar Objetos",
+      "pagina": "179-180",
+      "texto": "No fim do primeiro parágrafo do efeito básico, substitua “um ataque direto” por “ações hostis”. Arma Espiritual (p. 180-181). No terceiro aprimoramento, substitua “a arma acertar automaticamente” por “causar o dano a” e “arma atacar, não poderá contra-atacar” por “fizer isso, não poderá causar dano como reação”. No último aprimoramento, substitua “contra-ataque (ou ataque” por “use a reação (ou a ação livre”.",
+      "substituicoes": [
+        {
+          "de": "um ataque direto",
+          "para": "ações hostis"
+        },
+        {
+          "de": "a arma acertar automaticamente",
+          "para": "causar o dano a"
+        },
+        {
+          "de": "contra-ataque (ou ataque",
+          "para": "use a reação (ou a ação livre"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "058",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Aviso",
+      "pagina": "182",
+      "texto": "Na descrição do efeito básico, substitua “ver” por “perceber”. Na descrição de Alerta, substitua “dentro da cena” por “até o fim da próxima cena”. Campo de Força (p. 183). No quarto aprimoramento, após “objeto”, insira “solto”.",
+      "substituicoes": [
+        {
+          "de": "ver",
+          "para": "perceber"
+        },
+        {
+          "de": "dentro da cena",
+          "para": "até o fim da próxima cena"
+        }
+      ],
+      "insercoes": [
+        "solto"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "059",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Conjurar Monstro",
+      "pagina": "185",
+      "texto": "Na terceira frase do efeito básico, substitua “um construto feito” por “uma criatura feita”. Na ordem Atacar, após “dano”, insira “de corte, impacto ou perfuração”. Na ordem Lançar Magia, substitua “padrão ou menor” por “padrão, de movimento ou livre”. No sexto aprimoramento, substitua “resistência” por “redução de dano”.",
+      "substituicoes": [
+        {
+          "de": "um construto feito",
+          "para": "uma criatura feita"
+        },
+        {
+          "de": "padrão ou menor",
+          "para": "padrão, de movimento ou livre"
+        },
+        {
+          "de": "resistência",
+          "para": "redução de dano"
+        }
+      ],
+      "insercoes": [
+        "de corte, impacto ou perfuração"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "060",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Conjurar Mortos-Vivos",
+      "pagina": "186",
+      "texto": "Na terceira frase, exclua “fadiga” e, após “atordoamento”, insira “cansaço”.",
+      "substituicoes": [],
+      "insercoes": [
+        "cansaço"
+      ],
+      "remocoes": [
+        "fadiga"
+      ]
+    },
+    {
+      "id": "061",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Controlar o Tempo",
+      "pagina": "187",
+      "texto": "No cabeçalho, substitua “alcance: curto” por “alcance: veja texto”. Na segunda frase do efeito Congelar o tempo, após “3 rodadas”, insira “(o que fornece 2 turnos extras após o atual)”. Ao fim do efeito Congelar o tempo, insira “Você não pode congelar o tempo nem preparar ações enquanto está sob esse efeito.”",
+      "substituicoes": [
+        {
+          "de": "alcance: curto",
+          "para": "alcance: veja texto"
+        }
+      ],
+      "insercoes": [
+        "(o que fornece 2 turnos extras após o atual)",
+        "Você não pode congelar o tempo nem preparar ações enquanto está sob esse efeito."
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "062",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Curar Ferimentos",
+      "pagina": "189",
+      "texto": "Ao fim do efeito básico, insira “Curar Ferimentos anula Infligir Ferimentos\". No terceiro aprimoramento, substitua “fadiga” por “cansaço”.",
+      "substituicoes": [
+        {
+          "de": "fadiga",
+          "para": "cansaço"
+        }
+      ],
+      "insercoes": [
+        "Curar Ferimentos anula Infligir Ferimentos"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "063",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Desespero Esmagador",
+      "pagina": "190",
+      "texto": "Em “Duração”, substitua “cena” por “instantânea”. Na descrição da magia, após “frustrado”, insira “até o fim da cena”.",
+      "substituicoes": [
+        {
+          "de": "cena",
+          "para": "instantânea"
+        }
+      ],
+      "insercoes": [
+        "até o fim da cena"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "064",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Despedaçar",
+      "pagina": "190",
+      "texto": "Ao fim do efeito básico, insira “Despedaçar anula Transmutar Objetos”. No último aprimoramento, substitua “a área para” por “o alvo para área:”.",
+      "substituicoes": [
+        {
+          "de": "a área para",
+          "para": "o alvo para área:"
+        }
+      ],
+      "insercoes": [
+        "Despedaçar anula Transmutar Objetos"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "065",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Despertar Consciência",
+      "pagina": "190",
+      "texto": "Na terceira frase do efeito básico, substitua “um parceiro” por “outro parceiro” e o conteúdo do parêntesis por “apenas uma vez por parceiro”. Detectar Ameaças (p. 190). No último aprimoramento, substitua “surpreso desprevenido” por “surpreendido”.",
+      "substituicoes": [
+        {
+          "de": "um parceiro",
+          "para": "outro parceiro"
+        },
+        {
+          "de": "surpreso desprevenido",
+          "para": "surpreendido"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "066",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Escuridão",
+      "pagina": "193",
+      "texto": "No segundo aprimoramento, substitua “As sombras bloqueiam” por “O alvo emana escuridão total e ela bloqueia”.",
+      "substituicoes": [
+        {
+          "de": "As sombras bloqueiam",
+          "para": "O alvo emana escuridão total e ela bloqueia"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "067",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Globo de Invulnerabilidade",
+      "pagina": "194",
+      "texto": "Na segunda frase, substitua “o penetram” por “têm efeito dentro dele”. Infligir Ferimentos (p. 195). No primeiro aprimoramento, exclua “se falhar no teste de resistência,” e, ao fim da frase, insira “(passar no teste de resistência evita)”. Invisibilidade (p. 195) Na segunda frase, substitua “vê-lo” por “percebê-lo”.",
+      "substituicoes": [
+        {
+          "de": "o penetram",
+          "para": "têm efeito dentro dele"
+        },
+        {
+          "de": "vê-lo",
+          "para": "percebê-lo"
+        }
+      ],
+      "insercoes": [
+        "(passar no teste de resistência evita)"
+      ],
+      "remocoes": [
+        "se falhar no teste de resistência,"
+      ]
+    },
+    {
+      "id": "068",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Libertação",
+      "pagina": "196",
+      "texto": "No penúltimo aprimoramento, exclua “o alcance para curto e”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": [
+        "o alcance para curto e"
+      ]
+    },
+    {
+      "id": "069",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Ligação Telepática",
+      "pagina": "197",
+      "texto": "Substitua “Inteligência 3” por “Inteligência –3”.",
+      "substituicoes": [
+        {
+          "de": "Inteligência 3",
+          "para": "Inteligência –3"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "070",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Manto de Sombras",
+      "pagina": "197",
+      "texto": "No aprimoramento, após “criatura”, insira “voluntária”.",
+      "substituicoes": [],
+      "insercoes": [
+        "voluntária"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "071",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Mão Poderosa de Talude",
+      "pagina": "197-198",
+      "texto": "No efeito Agarrar, após “oponente”, insira “, no alcance da magia”.",
+      "substituicoes": [],
+      "insercoes": [
+        ", no alcance da magia"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "072",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Perdição",
+      "pagina": "201",
+      "texto": "No aprimoramento, substitua “bônus máximo” por “penalidade máxima”.",
+      "substituicoes": [
+        {
+          "de": "bônus máximo",
+          "para": "penalidade máxima"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "073",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Raio Solar",
+      "pagina": "203",
+      "texto": "No cabeçalho, substitua “Alcance: médio; Área: linha;” por “Alcance: pessoal; Área: linha de 30m;”.",
+      "substituicoes": [
+        {
+          "de": "Alcance: médio; Área: linha;",
+          "para": "Alcance: pessoal; Área: linha de 30m;"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "074",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Relâmpago",
+      "pagina": "203",
+      "texto": "No cabeçalho, substitua “Alcance: médio; Área: linha;” por “Alcance: pessoal; Área: linha de 30m;”. No último aprimoramento, após “muda”, insira “o alcance para médio”.",
+      "substituicoes": [
+        {
+          "de": "Alcance: médio; Área: linha;",
+          "para": "Alcance: pessoal; Área: linha de 30m;"
+        }
+      ],
+      "insercoes": [
+        "o alcance para médio"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "075",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Roubar a Alma",
+      "pagina": "204",
+      "texto": "Na segunda frase do primeiro aprimoramento, após “para”, insira “pagar o custo de PM para”.",
+      "substituicoes": [],
+      "insercoes": [
+        "pagar o custo de PM para"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "076",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Runa de Proteção",
+      "pagina": "204-205",
+      "texto": "No segundo aprimoramento, substitua “(padrão ou menor)” por “(padrão, de movimento ou livre)”.",
+      "substituicoes": [
+        {
+          "de": "(padrão ou menor)",
+          "para": "(padrão, de movimento ou livre)"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "077",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Santuário",
+      "pagina": "205",
+      "texto": "Na segunda frase do efeito básico, substitua “até o fim da cena” por “enquanto a magia durar”.",
+      "substituicoes": [
+        {
+          "de": "até o fim da cena",
+          "para": "enquanto a magia durar"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "078",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Tranca Arcana",
+      "pagina": "209",
+      "texto": "No aprimoramento Truque, substitua “Médio” por “Grande”.",
+      "substituicoes": [
+        {
+          "de": "Médio",
+          "para": "Grande"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "079",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Teste",
+      "pagina": "220",
+      "texto": "Ao fim do primeiro parágrafo, insira uma nova frase: “Você passa no teste se este resultado for igual ou maior que a CD.”",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "080",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Criação",
+      "pagina": "225",
+      "texto": "Na primeira frase, após “efeito”, insira “e que possa perceber (se não puder, o mestre pode permitir um teste como em “Área”)”.",
+      "substituicoes": [],
+      "insercoes": [
+        "e que possa perceber (se não puder, o mestre pode permitir um teste como em “Área"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "081",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Armaduras",
+      "pagina": "226",
+      "texto": "Substitua “se acumulam com os de armaduras e” por “e armaduras se acumulam com os de”.",
+      "substituicoes": [
+        {
+          "de": "se acumulam com os de armaduras e",
+          "para": "e armaduras se acumulam com os de"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "082",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Cura Acelerada",
+      "pagina": "228",
+      "texto": "Remova a frase “Múltiplas habilidades de Cura Acelerada se acumulam.”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "083",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Deslocamento de Natação",
+      "pagina": "228",
+      "texto": "Após a segunda frase, que termina com “redemoinho)”, insira “Ela pode respirar debaixo d’água, mas não fora dela, a menos que tenha outra forma de deslocamento.”",
+      "substituicoes": [],
+      "insercoes": [
+        "Ela pode respirar debaixo d’água, mas não fora dela, a menos que tenha outra forma de deslocamento."
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "084",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Habilidades Gerais",
+      "pagina": "228-229",
+      "texto": "Após a descrição de Faro, insira um novo parágrafo: “Fortificação. A criatura tem uma chance de ignorar o dano adicional de acertos críticos e ataques furtivos (em caso de sucesso, trate-a como se tivesse imunidade a isso).”",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "085",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Redução de Dano",
+      "pagina": "229",
+      "texto": "Remova a última frase “(Múltiplos efeitos de RD são cumulativos)”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "086",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Ações Padrão",
+      "pagina": "233-234",
+      "texto": "Em Usar Uma Habilidade ou Item Mágico, exclua todas as ocorrências de “mágico” e “mágicos”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "087",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Quebrar",
+      "pagina": "234",
+      "texto": "Na última frase, substitua “adiante em “Quebrando Objetos”” por “as estatísticas de objetos na página 239”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "088",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Tabela 5-3",
+      "pagina": "239",
+      "texto": "Na coluna Modificador no Ataque, na linha de Caído, após “–5”, insira “(apenas para corpo a corpo)”, e na linha Invisível, substitua “+5 (não se aplica a alvos cegos)” por “O alvo sofre –5 na Defesa”.",
+      "substituicoes": [
+        {
+          "de": "+5 (não se aplica a alvos cegos)",
+          "para": "O alvo sofre –5 na Defesa"
+        }
+      ],
+      "insercoes": [
+        "(apenas para corpo a corpo)"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "089",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Quebrando Objetos",
+      "pagina": "239",
+      "texto": "Na última frase do segundo parágrafo, substitua “veja a manobra quebrar” por “use a manobra quebrar (p. 234)”.",
+      "substituicoes": [
+        {
+          "de": "veja a manobra quebrar",
+          "para": "use a manobra quebrar (p. 234)"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "090",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Parceiro",
+      "pagina": "260",
+      "texto": "Na primeira frase do terceiro parágrafo da segunda coluna, substitua “alvos de” por “afetados por”.",
+      "substituicoes": [
+        {
+          "de": "alvos de",
+          "para": "afetados por"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "091",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Tipos de Parceiros",
+      "pagina": "260",
+      "texto": "Na segunda frase, após “fornecer”, substitua “+2” por “+3”.",
+      "substituicoes": [
+        {
+          "de": "+2",
+          "para": "+3"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "092",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Montarias e Combate Montado",
+      "pagina": "261",
+      "texto": "Na última frase do terceiro parágrafo, substitua “bônus” por “benefícios”.",
+      "substituicoes": [
+        {
+          "de": "bônus",
+          "para": "benefícios"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "093",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Personagens Submersos",
+      "pagina": "269",
+      "texto": "Na primeira frase do segundo parágrafo, após “impacto”, insira “que não sejam armas naturais”.",
+      "substituicoes": [],
+      "insercoes": [
+        "que não sejam armas naturais"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "094",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Orc Mutante",
+      "pagina": "286",
+      "texto": "Em corpo a corpo, substitua o valor de ataque “+11” por “+20”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "095",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Guerreiro de Chifres",
+      "pagina": "287",
+      "texto": "Na linha de tipo, substitua “demônio” por “abissal”.",
+      "substituicoes": [
+        {
+          "de": "demônio",
+          "para": "abissal"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "096",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Centopeia-Dragão",
+      "pagina": "288",
+      "texto": "Substitua “alcance curto” por “9m de raio”.",
+      "substituicoes": [
+        {
+          "de": "alcance curto",
+          "para": "9m de raio"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "097",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Grifo",
+      "pagina": "292",
+      "texto": "Na linha de tipo, substitua “Monstro” por “Animal”. Trog (p. 292). Na linha de tipo, substitua “Humanoide” por “Monstro”.",
+      "substituicoes": [
+        {
+          "de": "Monstro",
+          "para": "Animal"
+        },
+        {
+          "de": "Humanoide",
+          "para": "Monstro"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "098",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Vampiro",
+      "pagina": "299",
+      "texto": "Em corpo a corpo, substitua o valor de ataque “+25” por “+36” e o modificador de dano da espada longa “+5” por “+25”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "099",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Magia Acelerada",
+      "pagina": "305, 312 e 316",
+      "texto": "Substitua “completa ou menor” por “de movimento, padrão ou completa”.",
+      "substituicoes": [
+        {
+          "de": "completa ou menor",
+          "para": "de movimento, padrão ou completa"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "100",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Nagah",
+      "pagina": "305",
+      "texto": "Em Nagah Guardião e Nagah Mística, na linha de sentidos, insira “visão na penumbra”.",
+      "substituicoes": [],
+      "insercoes": [
+        "visão na penumbra"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "101",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Cultista de Sszzaas",
+      "pagina": "306",
+      "texto": "Na linha de tipo, substitua “Humanoide” por “Monstro”. Substitua a CD de todas as habilidades por “26”.",
+      "substituicoes": [
+        {
+          "de": "Humanoide",
+          "para": "Monstro"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "102",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Finntroll",
+      "pagina": "307",
+      "texto": "Em Finntroll Caçador e Finntroll Feitor, na linha de tipo, substitua “Humanoide” por “Monstro”, e em Natureza Vegetal, após “plantas”, insira “monstruosas (se a magia não tiver teste de resistência, ele tem direito a um teste Fortitude)”.",
+      "substituicoes": [
+        {
+          "de": "Humanoide",
+          "para": "Monstro"
+        }
+      ],
+      "insercoes": [
+        "monstruosas (se a magia não tiver teste de resistência, ele tem direito a um teste Fortitude)"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "103",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Enxame Kobold",
+      "pagina": "310",
+      "texto": "Na linha de tipo, substitua “Humanoide” por “Monstro”.",
+      "substituicoes": [
+        {
+          "de": "Humanoide",
+          "para": "Monstro"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "104",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Dragão Adulto",
+      "pagina": "311",
+      "texto": "Em Aura Aterradora, substitua a CD por “31”. Habilidades Dracônicas (p. 311). Em Aura Aterradora, substitua “alcance longo” por “90m de raio”.",
+      "substituicoes": [
+        {
+          "de": "alcance longo",
+          "para": "90m de raio"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "105",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Dragão Rei",
+      "pagina": "312-313",
+      "texto": "Em Tesouro, substitua a CD para extrair por “35”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "106",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Maníaco Lefou",
+      "pagina": "314",
+      "texto": "Na linha de tipo, substitua “Humanoide” por “Monstro”.",
+      "substituicoes": [
+        {
+          "de": "Humanoide",
+          "para": "Monstro"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "107",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Tormenta",
+      "pagina": "319",
+      "texto": "Na penúltima frase do segundo parágrafo, substitua “encantamentos” por “encantos”.",
+      "substituicoes": [
+        {
+          "de": "encantamentos",
+          "para": "encantos"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "108",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Tabela 8-4",
+      "pagina": "331",
+      "texto": "Em Esotérico, substitua “cristalina” por “cristalino”.",
+      "substituicoes": [
+        {
+          "de": "cristalina",
+          "para": "cristalino"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "109",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Tabela 8-5",
+      "pagina": "332",
+      "texto": "Na coluna de esotéricos, substitua “Potencializador” por “Canalizador”.",
+      "substituicoes": [
+        {
+          "de": "Potencializador",
+          "para": "Canalizador"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "110",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Conjuradora",
+      "pagina": "335",
+      "texto": "Na última frase, substitua “centro” por “ponto de origem”.",
+      "substituicoes": [
+        {
+          "de": "centro",
+          "para": "ponto de origem"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "111",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Excruciante",
+      "pagina": "335",
+      "texto": "Na segunda frase, após “estiver fraca,” insira “mesmo por este efeito,”.",
+      "substituicoes": [],
+      "insercoes": [
+        "mesmo por este efeito,"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "112",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Sanguinária",
+      "pagina": "336",
+      "texto": "Substitua “Dano de” por “Perda de PV por”.",
+      "substituicoes": [
+        {
+          "de": "Dano de",
+          "para": "Perda de PV por"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "113",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Espada Sortuda",
+      "pagina": "337",
+      "texto": "Substitua a segunda frase por “Você recebe +2 nos testes de resistência e, quando faz um teste, pode gastar 3 PM para rolá-lo novamente.”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "114",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Escudo do Conjurador",
+      "pagina": "340",
+      "texto": "Ao fim da penúltima frase, insira “descarregando a magia em seus alvos/área”. Na última frase, substitua “lançada” por “descarregada” e “inscrita” por “armazenada”.",
+      "substituicoes": [
+        {
+          "de": "lançada",
+          "para": "descarregada"
+        }
+      ],
+      "insercoes": [
+        "descarregando a magia em seus alvos/área"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "115",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Braceletes de Ouro",
+      "pagina": "342",
+      "texto": "Ao fim da descrição, insira “, não cumulativo com braceletes de bronze”. Abismo (p. 347). Substitua “resistência” por “redução”.",
+      "substituicoes": [
+        {
+          "de": "resistência",
+          "para": "redução"
+        }
+      ],
+      "insercoes": [
+        ", não cumulativo com braceletes de bronze"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "116",
+      "livro": "Tormenta20 - Ed. Jogo do Ano",
+      "versao": "2ª edição, 4ª impressão (v1.3): agosto de 2026",
+      "escopo": "base",
+      "nome": "Sobrecarregado",
+      "pagina": "395",
+      "texto": "Após “seu deslocamento é reduzido”, insira “em”.",
+      "substituicoes": [],
+      "insercoes": [
+        "em"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "117",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Empunhadura Poderosa",
+      "pagina": "79",
+      "texto": "Remova o trecho “(por exemplo, uma arma aumentada para uma criatura Pequena ou Média)” na primeira frase e substitua a segunda frase por “Caso receba esta habilidade novamente, a penalidade por usar uma arma para uma categoria maior que a sua diminui para 0 e você pode usar armas para até três categorias de tamanho maiores que a sua com uma penalidade de –5 nos testes de ataque.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "118",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Faro",
+      "pagina": "115, 175, 304, 305",
+      "texto": "Na segunda frase, substitua “ver” por “perceber”. Nas páginas 304 e 305 há múltiplas ocorrências.",
+      "substituicoes": [
+        {
+          "de": "ver",
+          "para": "perceber"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "119",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Longevidade",
+      "pagina": "135",
+      "texto": "Substitua “Indefinida” por “x5”. Devotos (p. 135). Substitua “Qualquer” por “Tanna-Toh, Wynna”.",
+      "substituicoes": [
+        {
+          "de": "Indefinida",
+          "para": "x5"
+        },
+        {
+          "de": "Qualquer",
+          "para": "Tanna-Toh, Wynna"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "120",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Capelão de Guerra",
+      "pagina": "141",
+      "texto": "Na magia oração, diminua os bônus e penalidades fornecidos respectivamente para +3 e –3. Ao fim da descrição da magia, inclua “Esse efeito é cumulativo com outras magias.”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "121",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Coluna de Chamas",
+      "pagina": "146",
+      "texto": "Ao fim da descrição da magia, inclua “(Ref reduz à metade)”. Mashin: Habilidades de Raça (continuação) (p. 161). Ao fim da caixa, insira “Longevidade: x5” e “Devotos: Lin-Wu, Tanna-Toh, Wynna” em outra.",
+      "substituicoes": [],
+      "insercoes": [
+        "Longevidade: x5"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "122",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Empunhadura Poderosa",
+      "pagina": "162",
+      "texto": "Substitua esta habilidade pela seguinte: “Mão de Rato. Você pode usar armas para duas categorias de tamanho maior que a sua (como uma arma aumentada mesmo sendo Pequeno). Se fizer isso, sofre uma penalidade de –2 nos testes de ataque com ela. Se possuir Empunhadura Poderosa, em vez de seu efeito normal, esse poder diminui esta penalidade para 0.”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "123",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Conjurando Kobolds",
+      "pagina": "181",
+      "texto": "Na primeira frase do aprimoramento, após “kobolds”, insira “capangas”.",
+      "substituicoes": [],
+      "insercoes": [
+        "capangas"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "124",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Armadilha Terrível",
+      "pagina": "183",
+      "texto": "Na última frase, substitua “esta habilidade” por “este poder”.",
+      "substituicoes": [
+        {
+          "de": "esta habilidade",
+          "para": "este poder"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "125",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Ex-Familiar",
+      "pagina": "183",
+      "texto": "Na última frase, substitua “desta habilidade” por “deste poder”.",
+      "substituicoes": [
+        {
+          "de": "desta habilidade",
+          "para": "deste poder"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "126",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Elefante",
+      "pagina": "216",
+      "texto": "Substitua “For 4” por “For 6”.",
+      "substituicoes": [
+        {
+          "de": "For 4",
+          "para": "For 6"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "127",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Arremessar Rochas",
+      "pagina": "230",
+      "texto": "Na segunda linha, após “dano”, inclua “de impacto”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "128",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Demônio da Pólvora",
+      "pagina": "255",
+      "texto": "Na linha de tipo, substitua “demônio” por “abissal”.",
+      "substituicoes": [
+        {
+          "de": "demônio",
+          "para": "abissal"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "129",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Ceratops: Habilidades de Raça",
+      "pagina": "265",
+      "texto": "No último parágrafo, substitua “Devoção” por “Devotos”.",
+      "substituicoes": [
+        {
+          "de": "Devoção",
+          "para": "Devotos"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "130",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Pteros: Habilidades de Raça",
+      "pagina": "267",
+      "texto": "No último parágrafo, substitua “Devoção” por “Devotos”.",
+      "substituicoes": [
+        {
+          "de": "Devoção",
+          "para": "Devotos"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "131",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Velocis: Habilidades de Raça",
+      "pagina": "268",
+      "texto": "No último parágrafo, substitua “Devoção” por “Devotos”.",
+      "substituicoes": [
+        {
+          "de": "Devoção",
+          "para": "Devotos"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "132",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Sentidos Selvagens",
+      "pagina": "268, 270",
+      "texto": "Na primeira frase, substitua “ver” por “perceber”.",
+      "substituicoes": [
+        {
+          "de": "ver",
+          "para": "perceber"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "133",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Voracis: Habilidades de Raça",
+      "pagina": "270",
+      "texto": "No último parágrafo, substitua “Devoção” por “Devotos”.",
+      "substituicoes": [
+        {
+          "de": "Devoção",
+          "para": "Devotos"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "134",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Escuridão",
+      "pagina": "327",
+      "texto": "Na primeira linha, substitua “6m” por “9m”.",
+      "substituicoes": [
+        {
+          "de": "6m",
+          "para": "9m"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "135",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Inocência Dissimulada",
+      "pagina": "333",
+      "texto": "Substitua a descrição por “Você recebe +2 em Enganação e quando vai fazer um teste de perícia originalmente baseada em Inteligência, Sabedoria ou Carisma, pode gastar 2 PM para substituí-lo por Enganação.”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "136",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Enfeitiçar",
+      "pagina": "343",
+      "texto": "Remova o asterisco.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "137",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Praga Coral",
+      "pagina": "359",
+      "texto": "Na penúltima frase, após “Carisma”, insira “permanentemente”.",
+      "substituicoes": [],
+      "insercoes": [
+        "permanentemente"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "138",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Ringue Brutal",
+      "pagina": "369",
+      "texto": "Na última frase, substitua “evita” por “anula”.",
+      "substituicoes": [
+        {
+          "de": "evita",
+          "para": "anula"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "139",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Bispo do Forte Sagrado",
+      "pagina": "373",
+      "texto": "Na magia Oração, reduza o custo para 7 PM e diminua os bônus e penalidades respectivamente para +3 e –3.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "140",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Quitina Razza",
+      "pagina": "401",
+      "texto": "Na primeira linha de Arma, após “extra”, inclua “(até um limite de dados extras igual ao valor máximo do dado)”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "141",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Quitina Razza",
+      "pagina": "401",
+      "texto": "Em Arma, exclua “básico” e substitua “o processo a cada resultado máximo” por “até um limite de dados extras igual ao resultado máximo do dado”.",
+      "substituicoes": [
+        {
+          "de": "o processo a cada resultado máximo",
+          "para": "até um limite de dados extras igual ao resultado máximo do dado"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": [
+        "básico"
+      ]
+    },
+    {
+      "id": "142",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Momento de Tormenta",
+      "pagina": "404",
+      "texto": "No efeito Neblina Venenosa, substitua “evita” por “anula”.",
+      "substituicoes": [
+        {
+          "de": "evita",
+          "para": "anula"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "143",
+      "livro": "Ameaças de Arton",
+      "versao": "1ª edição, 2ª impressão: março de 2026",
+      "escopo": "t20-extras",
+      "nome": "Tabela A-2: Parceiros",
+      "pagina": "417",
+      "texto": "Abaixo da linha “Carcaju”, insira uma linha dizendo “Cavalo”, “Besta de carga ou montaria (Grande)” e “212”. Na linha do troll montaria, substitua a página “345” por “344” e na do urso das cavernas “223” por “224”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "144",
+      "livro": "Atlas de Arton",
+      "versao": "1ª edição: novembro de 2023",
+      "escopo": "t20-extras",
+      "nome": "Cosmopolita",
+      "pagina": "472",
+      "texto": "Na segunda frase, substitua “recebe” por “pode usar”.",
+      "substituicoes": [
+        {
+          "de": "recebe",
+          "para": "pode usar"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "145",
+      "livro": "Atlas de Arton",
+      "versao": "1ª edição: novembro de 2023",
+      "escopo": "t20-extras",
+      "nome": "Criado Pelas Voracis",
+      "pagina": "472",
+      "texto": "Em Itens, após “armadura leve”, insira “comum de até T$ 500”.",
+      "substituicoes": [],
+      "insercoes": [
+        "comum de até T$ 500"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "146",
+      "livro": "Atlas de Arton",
+      "versao": "1ª edição: novembro de 2023",
+      "escopo": "t20-extras",
+      "nome": "De Outro Mundo",
+      "pagina": "472",
+      "texto": "Na penúltima frase, substitua “não contará como uma magia, exceto para fins de acúmulo” por “não será mágico; veja Magias Simuladas, em Ameaças de Arton, p. 376”.",
+      "substituicoes": [
+        {
+          "de": "não contará como uma magia, exceto para fins de acúmulo",
+          "para": "não será mágico; veja Magias Simuladas, em Ameaças de Arton, p. 376"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "147",
+      "livro": "Atlas de Arton",
+      "versao": "1ª edição: novembro de 2023",
+      "escopo": "t20-extras",
+      "nome": "Sábio Matemático",
+      "pagina": "478",
+      "texto": "Em Benefício, na segunda frase, substitua “Estes efeitos não contam como magias (exceto para fins de acúmulo) e não são mágicos” por “Estes efeitos não são mágicos (veja Magias Simuladas, em Ameaças de Arton, página 376)”.",
+      "substituicoes": [
+        {
+          "de": "Estes efeitos não contam como magias (exceto para fins de acúmulo) e não são mágicos",
+          "para": "Estes efeitos não são mágicos (veja Magias Simuladas, em Ameaças de Arton, página 376)"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "148",
+      "livro": "Atlas de Arton",
+      "versao": "1ª edição: novembro de 2023",
+      "escopo": "t20-extras",
+      "nome": "Sábio Matemático",
+      "pagina": "478",
+      "texto": "Na terceira frase, exclua “não contam como magias (exceto para fins de acúmulo) e”. Após “mágicos”, insira “(veja Magias Simuladas, em Ameaças de Arton, página 376)”.",
+      "substituicoes": [],
+      "insercoes": [
+        "(veja Magias Simuladas, em Ameaças de Arton, página 376)"
+      ],
+      "remocoes": [
+        "não contam como magias (exceto para fins de acúmulo) e"
+      ]
+    },
+    {
+      "id": "149",
+      "livro": "Coração de Rubi",
+      "versao": "2ª edição, 3ª impressão: agosto de 2026",
+      "escopo": "t20-extras",
+      "nome": "Pomada Protetora",
+      "pagina": "69",
+      "texto": "Na segunda frase, substitua “resistência a” por “redução de”.",
+      "substituicoes": [
+        {
+          "de": "resistência a",
+          "para": "redução de"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "150",
+      "livro": "Coração de Rubi",
+      "versao": "2ª edição, 3ª impressão: agosto de 2026",
+      "escopo": "t20-extras",
+      "nome": "Tabela 3-6",
+      "pagina": "69",
+      "texto": "Altere o preço do elixir de vida para “T$ 80“.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "151",
+      "livro": "Coração de Rubi",
+      "versao": "2ª edição, 3ª impressão: agosto de 2026",
+      "escopo": "t20-extras",
+      "nome": "Águas Profundas",
+      "pagina": "70",
+      "texto": "Na terceira frase, substitua “por armadura” por “de armadura”.",
+      "substituicoes": [
+        {
+          "de": "por armadura",
+          "para": "de armadura"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "152",
+      "livro": "Coração de Rubi",
+      "versao": "2ª edição, 3ª impressão: agosto de 2026",
+      "escopo": "t20-extras",
+      "nome": "Bando Pirata",
+      "pagina": "79",
+      "texto": "Na linha de tipo,substitua o tamanho “Médio” por “Grande”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "153",
+      "livro": "Coração de Rubi",
+      "versao": "2ª edição, 3ª impressão: agosto de 2026",
+      "escopo": "t20-extras",
+      "nome": "Magia Acelerada",
+      "pagina": "80",
+      "texto": "Substitua “completa ou menor” por “de movimento, padrão ou completa”.",
+      "substituicoes": [
+        {
+          "de": "completa ou menor",
+          "para": "de movimento, padrão ou completa"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "154",
+      "livro": "Coração de Rubi",
+      "versao": "2ª edição, 3ª impressão: agosto de 2026",
+      "escopo": "t20-extras",
+      "nome": "Torres de Artilharia",
+      "pagina": "100",
+      "texto": "Na segunda frase, após “magias”, insira (CD 44).",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "155",
+      "livro": "Coração de Rubi",
+      "versao": "2ª edição, 3ª impressão: agosto de 2026",
+      "escopo": "t20-extras",
+      "nome": "Labaredas Infernais",
+      "pagina": "111",
+      "texto": "Na última frase, substitua “resistência a” por “redução de”.",
+      "substituicoes": [
+        {
+          "de": "resistência a",
+          "para": "redução de"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "156",
+      "livro": "Coração de Rubi",
+      "versao": "2ª edição, 3ª impressão: agosto de 2026",
+      "escopo": "t20-extras",
+      "nome": "Hashmalan, Cardeal da Assimilação",
+      "pagina": "125",
+      "texto": "Em Dobra no Tempo, substitua “padrão ou menor” por “de movimento ou padrão”.",
+      "substituicoes": [
+        {
+          "de": "padrão ou menor",
+          "para": "de movimento ou padrão"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "157",
+      "livro": "Heróis de Arton",
+      "versao": "1ª edição: maio de 2025",
+      "escopo": "t20-extras",
+      "nome": "Tabela 3-1: Armas",
+      "pagina": "218",
+      "texto": "No Espadim, altere o valor da coluna “Crítico” de “20” para “x2”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "158",
+      "livro": "Heróis de Arton",
+      "versao": "1ª edição: maio de 2025",
+      "escopo": "t20-extras",
+      "nome": "Exaurir",
+      "pagina": "201",
+      "texto": "Após “mutagênico”, insira “não exaurido”.",
+      "substituicoes": [],
+      "insercoes": [
+        "não exaurido"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "159",
+      "livro": "Heróis de Arton",
+      "versao": "1ª edição: maio de 2025",
+      "escopo": "t20-extras",
+      "nome": "Capangas",
+      "pagina": "240",
+      "texto": "No quarto parágrafo, após “teste”, insira “de resistência ou”.",
+      "substituicoes": [],
+      "insercoes": [
+        "de resistência ou"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "160",
+      "livro": "Heróis de Arton",
+      "versao": "1ª edição: maio de 2025",
+      "escopo": "t20-extras",
+      "nome": "Relógio do Arcanista",
+      "pagina": "262",
+      "texto": "No início da segunda frase, insira “Uma vez por rodada”.",
+      "substituicoes": [],
+      "insercoes": [
+        "Uma vez por rodada"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "161",
+      "livro": "Heróis de Arton",
+      "versao": "1ª edição: maio de 2025",
+      "escopo": "t20-extras",
+      "nome": "Anel do Pacto Oneroso",
+      "pagina": "263",
+      "texto": "Na segunda linha, após “escolha”, insira “(CD Sab)”.",
+      "substituicoes": [],
+      "insercoes": [
+        "(CD Sab)"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "162",
+      "livro": "Heróis de Arton",
+      "versao": "1ª edição: maio de 2025",
+      "escopo": "t20-extras",
+      "nome": "Tabela 4-7: Pratos Especiais",
+      "pagina": "307",
+      "texto": "Em ensopado reforçado, substitua “-3m” por “-1,5m”.",
+      "substituicoes": [
+        {
+          "de": "-3m",
+          "para": "-1,5m"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "163",
+      "livro": "Deuses de Arton",
+      "versao": "1ª edição: maio de 2025",
+      "escopo": "t20-extras",
+      "nome": "Créditos",
+      "pagina": "2",
+      "texto": "No campo Desenvolvimento, após “Rafael Dei Svaldi”, insira \"Ricardo Berger\".",
+      "substituicoes": [],
+      "insercoes": [
+        "Ricardo Berger"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "164",
+      "livro": "Deuses de Arton",
+      "versao": "1ª edição: maio de 2025",
+      "escopo": "t20-extras",
+      "nome": "O Sol Que Nos Aquece",
+      "pagina": "46",
+      "texto": "Na primeira frase, após “6m”, insira “até o fim da cena”.",
+      "substituicoes": [],
+      "insercoes": [
+        "até o fim da cena"
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "165",
+      "livro": "Deuses de Arton",
+      "versao": "1ª edição: maio de 2025",
+      "escopo": "t20-extras",
+      "nome": "Arma de Jade",
+      "pagina": "60",
+      "texto": "No último aprimoramento, substitua “aprimoramento acima” por “primeiro aprimoramento”. Teurgista Místico (p. 135). Mova o trecho “Entretanto, restrições que afetem qualquer um de seus tipos de magias (como o uso de armaduras e magias arcanas) passam a afetar ambos os tipos.” do poder Conjuração Unificada para o fim da marca da distinção (Princípio Hermético).",
+      "substituicoes": [
+        {
+          "de": "aprimoramento acima",
+          "para": "primeiro aprimoramento"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "166",
+      "livro": "Deuses de Arton",
+      "versao": "1ª edição: maio de 2025",
+      "escopo": "t20-extras",
+      "nome": "Avatar de Wynna",
+      "pagina": "227",
+      "texto": "Em Conjuração Tríplice, substitua “padrão ou menor” por “de movimento ou padrão”.",
+      "substituicoes": [
+        {
+          "de": "padrão ou menor",
+          "para": "de movimento ou padrão"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "167",
+      "livro": "Deuses de Arton",
+      "versao": "1ª edição: maio de 2025",
+      "escopo": "t20-extras",
+      "nome": "Magia Acelerada",
+      "pagina": "256, 296 e 304",
+      "texto": "Substitua “completa ou menor” por “de movimento, padrão ou completa”.",
+      "substituicoes": [
+        {
+          "de": "completa ou menor",
+          "para": "de movimento, padrão ou completa"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "168",
+      "livro": "Deuses de Arton",
+      "versao": "1ª edição: maio de 2025",
+      "escopo": "t20-extras",
+      "nome": "Lamashtu",
+      "pagina": "263",
+      "texto": "Em Ataque Mágico, substitua “padrão ou menor” por “de movimento ou padrão”.",
+      "substituicoes": [
+        {
+          "de": "padrão ou menor",
+          "para": "de movimento ou padrão"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "169",
+      "livro": "Deuses de Arton",
+      "versao": "1ª edição: maio de 2025",
+      "escopo": "t20-extras",
+      "nome": "Orel",
+      "pagina": "283",
+      "texto": "Em Geometria Divina, substitua “padrão ou menor” por “de movimento ou padrão”. Bestiário de Arton",
+      "substituicoes": [
+        {
+          "de": "padrão ou menor",
+          "para": "de movimento ou padrão"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "170",
+      "livro": "Deuses de Arton",
+      "versao": "1ª edição: novembro de 2026",
+      "escopo": "t20-extras",
+      "nome": "Grifilho",
+      "pagina": "88",
+      "texto": "No tipo, substitua “Monstro” por “Animal”.",
+      "substituicoes": [
+        {
+          "de": "Monstro",
+          "para": "Animal"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "171",
+      "livro": "Deuses de Arton",
+      "versao": "1ª edição: novembro de 2026",
+      "escopo": "t20-extras",
+      "nome": "Khelk’kar",
+      "pagina": "98",
+      "texto": "No tipo dos khelk’kar, após “Monstro”, inclua “(khelk’kar)”. Lâmias (pp. 101 a 103). No tipo das lâmias, após “Monstro”, inclua “(lâmia)”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "172",
+      "livro": "Deuses de Arton",
+      "versao": "1ª edição: novembro de 2026",
+      "escopo": "t20-extras",
+      "nome": "Saedius Caecilianus",
+      "pagina": "108",
+      "texto": "Em Equipamento, antes de “certeiro”, inclua “gládio”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "173",
+      "livro": "Deuses de Arton",
+      "versao": "1ª edição: novembro de 2026",
+      "escopo": "t20-extras",
+      "nome": "Manotauro: Habilidades de Raça",
+      "pagina": "113",
+      "texto": "Em atributos, substitua “Sabedoria –2” por “Sabedoria –1”.",
+      "substituicoes": [
+        {
+          "de": "Sabedoria –2",
+          "para": "Sabedoria –1"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "174",
+      "livro": "Deuses de Arton",
+      "versao": "1ª edição: novembro de 2026",
+      "escopo": "t20-extras",
+      "nome": "Nova Magia: Megalon",
+      "pagina": "117",
+      "texto": "Substitua a escola “Encantamento” por “Transmutação”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "175",
+      "livro": "Deuses de Arton",
+      "versao": "1ª edição: novembro de 2026",
+      "escopo": "t20-extras",
+      "nome": "Nogg",
+      "pagina": "127",
+      "texto": "No tipo, substitua “Monstro” por “Construto”.",
+      "substituicoes": [
+        {
+          "de": "Monstro",
+          "para": "Construto"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "176",
+      "livro": "Deuses de Arton",
+      "versao": "1ª edição: novembro de 2026",
+      "escopo": "t20-extras",
+      "nome": "Salamandras",
+      "pagina": "152",
+      "texto": "No tipo das salamandras, após “Espírito”, inclua “(salamandra)”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "177",
+      "livro": "Deuses de Arton",
+      "versao": "1ª edição: novembro de 2026",
+      "escopo": "t20-extras",
+      "nome": "Tabela A-1: Raças para Personagens",
+      "pagina": "183",
+      "texto": "Em Vampiro, substitua “+2 em dois” por “+1 em dois”.",
+      "substituicoes": [
+        {
+          "de": "+2 em dois",
+          "para": "+1 em dois"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "178",
+      "livro": "Deuses de Arton",
+      "versao": "1ª edição: novembro de 2026",
+      "escopo": "t20-extras",
+      "nome": "Tabela A-2: Parceiros",
+      "pagina": "183",
+      "texto": "Em Chacal, substitua o tipo de parceiro por “Montaria (Pequeno)”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "179",
+      "livro": "Guerra Artoniana",
+      "versao": "1ª edição: outubro de 2024",
+      "escopo": "t20-extras",
+      "nome": "Piratas de Khubar",
+      "pagina": "134",
+      "texto": "No último parágrafo desta página, substitua “uma energia” por “ácido, eletricidade, fogo, frio, luz ou trevas”.",
+      "substituicoes": [
+        {
+          "de": "uma energia",
+          "para": "ácido, eletricidade, fogo, frio, luz ou trevas"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "180",
+      "livro": "Guerra Artoniana",
+      "versao": "1ª edição: outubro de 2024",
+      "escopo": "t20-extras",
+      "nome": "Magia Acelerada",
+      "pagina": "221, 223, 261 e 326",
+      "texto": "Substitua “completa ou menor” por “de movimento, padrão ou completa”.",
+      "substituicoes": [
+        {
+          "de": "completa ou menor",
+          "para": "de movimento, padrão ou completa"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "181",
+      "livro": "Guerra Artoniana",
+      "versao": "1ª edição: outubro de 2024",
+      "escopo": "t20-extras",
+      "nome": "Ahik Gravardes",
+      "pagina": "243",
+      "texto": "Em Cavaleiro Conjurador, substitua “padrão ou menor” por “de movimento ou padrão”.",
+      "substituicoes": [
+        {
+          "de": "padrão ou menor",
+          "para": "de movimento ou padrão"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "182",
+      "livro": "Guerra Artoniana",
+      "versao": "1ª edição: outubro de 2024",
+      "escopo": "t20-extras",
+      "nome": "Espada da Galáxia",
+      "pagina": "311",
+      "texto": "Na caixa Espada da Galáxia, remova a formatação em itálico de todas as ocorrências de “Espada da Galáxia”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "183",
+      "livro": "Guia de NPCs",
+      "versao": "1ª edição: abril de 2024",
+      "escopo": "t20-extras",
+      "nome": "Armadura de Crânio Negro",
+      "pagina": "9",
+      "texto": "Ao fim da descrição, antes de “Artefato”, insira “No início de cada combate, você deve fazer um teste de Vontade (CD 25) ou fica atordoado por 1 rodada.” Magia Acelerada (p. 5, 15, 17, 26, 32, 34, 50, 63, 64, 76 e 79). Substitua “completa ou menor” por “de movimento, padrão ou completa”.",
+      "substituicoes": [
+        {
+          "de": "completa ou menor",
+          "para": "de movimento, padrão ou completa"
+        }
+      ],
+      "insercoes": [
+        "No início de cada combate, você deve fazer um teste de Vontade (CD 25) ou fica atordoado por 1 rodada."
+      ],
+      "remocoes": []
+    },
+    {
+      "id": "184",
+      "livro": "Libertação de Valkaria",
+      "versao": "1ª edição: janeiro de 2025",
+      "escopo": "t20-extras",
+      "nome": "Magia Acelerada",
+      "pagina": "70, 125, 126, 132, 133 e 144",
+      "texto": "Substitua “completa ou menor” por “de movimento, padrão ou completa”.",
+      "substituicoes": [
+        {
+          "de": "completa ou menor",
+          "para": "de movimento, padrão ou completa"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "185",
+      "livro": "Libertação de Valkaria",
+      "versao": "1ª edição: janeiro de 2025",
+      "escopo": "t20-extras",
+      "nome": "Karlya",
+      "pagina": "170",
+      "texto": "Em Amor Vingativo, substitua “completa ou menor” por “de movimento, padrão ou completa”.",
+      "substituicoes": [
+        {
+          "de": "completa ou menor",
+          "para": "de movimento, padrão ou completa"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "186",
+      "livro": "Só Aventuras",
+      "versao": "1ª edição: dezembro de 2022",
+      "escopo": "t20-extras",
+      "nome": "Lislah Céu Negro",
+      "pagina": "51",
+      "texto": "Na descrição de parceira iniciante, após “PV”, insira (somente em combate).",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "187",
+      "livro": "Só Aventuras",
+      "versao": "1ª edição: dezembro de 2022",
+      "escopo": "t20-extras",
+      "nome": "Magia Acelerada",
+      "pagina": "89",
+      "texto": "Substitua “completa ou menor” por “de movimento, padrão ou completa”.",
+      "substituicoes": [
+        {
+          "de": "completa ou menor",
+          "para": "de movimento, padrão ou completa"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "188",
+      "livro": "Só Aventuras",
+      "versao": "1ª edição: dezembro de 2022",
+      "escopo": "t20-extras",
+      "nome": "Astos Tivanor",
+      "pagina": "117",
+      "texto": "Em Combinação Insidiosa, substitua “padrão ou menor” por “de movimento ou padrão”.",
+      "substituicoes": [
+        {
+          "de": "padrão ou menor",
+          "para": "de movimento ou padrão"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "189",
+      "livro": "Só Aventuras",
+      "versao": "1ª edição: dezembro de 2022",
+      "escopo": "t20-extras",
+      "nome": "Corda de Teia de Aranha",
+      "pagina": "142",
+      "texto": "Substitua a descrição por “Feita de teia de aranha gigante, esta corda de 10m funciona como uma corda normal, mas é mais resistente. Arrebentá-la exige 5 pontos de dano de corte ou um teste de Força (CD 28).",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "190",
+      "livro": "Só Aventuras",
+      "versao": "1ª edição: dezembro de 2022",
+      "escopo": "t20-extras",
+      "nome": "Garra Feroz",
+      "pagina": "142",
+      "texto": "Substitua a descrição por “Estas pinças de insetos gigantes, presas com tiras de couro, funcionam como uma manopla (Tormenta20, p. 159), mas seus benefícios também se aplicam a uma garra ou a uma arma natural de um personagem sob efeito de habilidades como Forma Selvagem.”",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "191",
+      "livro": "Só Aventuras",
+      "versao": "1ª edição: dezembro de 2022",
+      "escopo": "t20-extras",
+      "nome": "Óleo de Besouro",
+      "pagina": "142",
+      "texto": "Na primeira frase, substitua “lanterna” por “lampiões”.",
+      "substituicoes": [
+        {
+          "de": "lanterna",
+          "para": "lampiões"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "192",
+      "livro": "Só Aventuras",
+      "versao": "1ª edição: dezembro de 2022",
+      "escopo": "t20-extras",
+      "nome": "Tabela 6-3",
+      "pagina": "142",
+      "texto": "Altere o preço do bálsamo de drogadora para “T$ 60”, da garra feroz para “T$ 20”, do pó azul para “T$ 150” e do fígado de lagarto para “T$ 3.000”.",
+      "substituicoes": [],
+      "insercoes": [],
+      "remocoes": []
+    },
+    {
+      "id": "193",
+      "livro": "Só Aventuras",
+      "versao": "1ª edição: dezembro de 2022",
+      "escopo": "t20-extras",
+      "nome": "Veste de Teia de Aranha",
+      "pagina": "140",
+      "texto": "Na última frase, substitua “melhorias ou encantos” por “a melhoria material especial”.",
+      "substituicoes": [
+        {
+          "de": "melhorias ou encantos",
+          "para": "a melhoria material especial"
+        }
+      ],
+      "insercoes": [],
+      "remocoes": []
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "artonian",
+  "label": "Calendário Artoniano (Atlas de Arton)",
+  "descricao": "Calendário oficial de Arton (Atlas de Arton, pp. 30–33): 12 meses de 30 dias, 7 dias da semana, Dias de Nimb (2 a 8 dias intercalares fora dos meses) e 10 Datas Especiais / Feriados.",
+  "anoInicial": 1420,
+  "sufixoAno": "d.C.E.",
+  "meses": [
+    { "num": 1, "nome": "Caravana", "abrev": "Car", "dias": 30, "estacao": "Primavera", "nimbApos": false, "lore": "Início da primavera; homenagem aos refugiados de Lamnor e época de caravanas." },
+    { "num": 2, "nome": "Pomo", "abrev": "Pom", "dias": 30, "estacao": "Primavera", "nimbApos": true, "lore": "Segundo mês da primavera, quando as plantações crescem." },
+    { "num": 3, "nome": "Keenvia", "abrev": "Kee", "dias": 30, "estacao": "Primavera", "nimbApos": false, "lore": "Fim da primavera; honra a Keenn, época de marchas e batalhas." },
+    { "num": 4, "nome": "Sirravia", "abrev": "Sir", "dias": 30, "estacao": "Verão", "nimbApos": true, "lore": "Início do verão; homenagem à Rainha Barda Sirrannamena." },
+    { "num": 5, "nome": "Vigília", "abrev": "Vig", "dias": 30, "estacao": "Verão", "nimbApos": false, "lore": "Meio do verão; Azgher fica alto no céu, observando tudo." },
+    { "num": 6, "nome": "Prussvia", "abrev": "Pru", "dias": 30, "estacao": "Verão", "nimbApos": false, "lore": "Fim do verão; menção a Roramar Pruss e à família real do Reinado." },
+    { "num": 7, "nome": "Ceifa", "abrev": "Cei", "dias": 30, "estacao": "Outono", "nimbApos": false, "lore": "Início do outono e época da colheita." },
+    { "num": 8, "nome": "Contenda", "abrev": "Con", "dias": 30, "estacao": "Outono", "nimbApos": false, "lore": "Meio do outono; mês de julgamentos em castelos e tribunais." },
+    { "num": 9, "nome": "Clausura", "abrev": "Cla", "dias": 30, "estacao": "Outono", "nimbApos": false, "lore": "Fim do outono; preparação de comida e lenha para o inverno." },
+    { "num": 10, "nome": "Pharstyth", "abrev": "Pha", "dias": 30, "estacao": "Inverno", "nimbApos": true, "lore": "Início do inverno; alude à arquimaga do antigo estreito." },
+    { "num": 11, "nome": "Véu", "abrev": "Véu", "dias": 30, "estacao": "Inverno", "nimbApos": false, "lore": "Meio do inverno; noites longas em homenagem a Tenebra." },
+    { "num": 12, "nome": "Pyra", "abrev": "Pyr", "dias": 30, "estacao": "Inverno", "nimbApos": false, "lore": "Fim do inverno e do ano; alusão a Thyatis e piras divinatórias." }
+  ],
+  "diasSemana": ["Valk", "Hedryl", "Luna", "Astar", "Dallia", "Haya", "Leen"],
+  "diasSemanaInfo": [
+    { "nome": "Valk", "divindade": "Valkaria", "nota": "1º dia da semana" },
+    { "nome": "Hedryl", "divindade": "Khalmyr (nome antigo)", "nota": "2º dia da semana" },
+    { "nome": "Luna", "divindade": "Lena (nome antigo)", "nota": "3º dia da semana" },
+    { "nome": "Astar", "divindade": "Azgher (nome feérico)", "nota": "4º dia da semana" },
+    { "nome": "Dallia", "divindade": "Wynna (nome élfico)", "nota": "5º dia da semana" },
+    { "nome": "Haya", "divindade": "Marah (nome feérico)", "nota": "Dia de festas e diversão" },
+    { "nome": "Leen", "divindade": "Ragnar (antiga faceta)", "nota": "Dia de repouso (descanso dos mortos)" }
+  ],
+  "feriados": [
+    {
+      "mes": 0,
+      "diaInicio": 1,
+      "diaFim": 1,
+      "dataTexto": "01/01 (1 de Caravana)",
+      "nome": "Dia do Reencontro",
+      "descricao": "Primeiro e mais importante dia do ano (Equinócio da Primavera). Celebra a chegada da caravana de Lamnor aos pés da estátua de Valkaria."
+    },
+    {
+      "mes": 0,
+      "diaInicio": 15,
+      "diaFim": 15,
+      "dataTexto": "15/01 (15 de Caravana)",
+      "nome": "Cerimônia do Plantio",
+      "descricao": "Feriado popular entre camponeses para celebrar o início do plantio; também a data em que a Ordem de Lena ordena suas jovens clérigas."
+    },
+    {
+      "mes": 2,
+      "diaInicio": 20,
+      "diaFim": 26,
+      "dataTexto": "20–26/03 (20–26 de Keenvia)",
+      "nome": "Sckharal",
+      "descricao": "Sete dias de festividades em Sckharshantallas com dragões de vime, dançarinos, mágicos e teatro; o último dia é reservado à execução de criminosos."
+    },
+    {
+      "mes": 3,
+      "diaInicio": 6,
+      "diaFim": 6,
+      "dataTexto": "06/04 (6 de Sirravia)",
+      "nome": "Dia da Memória",
+      "descricao": "Cerimônia no Reinado para comemorar o fim da Guerra Artoniana e honrar os que caíram frente às tropas puristas."
+    },
+    {
+      "mes": 4,
+      "diaInicio": 12,
+      "diaFim": 12,
+      "dataTexto": "12/05 (12 de Vigília)",
+      "nome": "Cerimônia de Admissão da Ordem da Luz",
+      "descricao": "Norm fica lotada de jovens nobres, escudeiros e aventureiros almejando entrar na Ordem da Luz."
+    },
+    {
+      "mes": 6,
+      "diaInicio": 1,
+      "diaFim": 1,
+      "dataTexto": "01/07 (1 de Ceifa)",
+      "nome": "Exposição de Inventos",
+      "descricao": "Grande mostra de engenhocas no Palácio Imperial de Valkaria, criada por Lorde Niebling, recebendo inventores de todas as raças."
+    },
+    {
+      "mes": 7,
+      "diaInicio": 11,
+      "diaFim": 17,
+      "dataTexto": "11–17/08 (11–17 de Contenda)",
+      "nome": "Grande Feira",
+      "descricao": "Semana de festividades que atrai milhares de aventureiros e visitantes para Nova Malpetrim."
+    },
+    {
+      "mes": 8,
+      "diaInicio": 17,
+      "diaFim": 17,
+      "dataTexto": "17/09 (17 de Clausura)",
+      "nome": "Noite das Máscaras",
+      "descricao": "Fundação de Ahlen; em Thartann todos usam máscaras sem distinção entre nobres e plebeus, culminando no baile do Palácio Rishantor."
+    },
+    {
+      "mes": 9,
+      "diaInicio": 7,
+      "diaFim": 7,
+      "dataTexto": "07/10 (7 de Pharstyth)",
+      "nome": "Noite das Sombras",
+      "descricao": "Noite temida em que espíritos nefastos vagam, seres feéricos cavalgam pelos campos e magias nocivas têm seu poder dobrado."
+    },
+    {
+      "mes": 11,
+      "diaInicio": 3,
+      "diaFim": 3,
+      "dataTexto": "03/12 (3 de Pyra)",
+      "nome": "Dia da Profecia",
+      "descricao": "O povo busca orientação de clérigos; diz-se que as profecias desse dia são mais precisas e anunciam eventos importantes."
+    }
+  ],
+  "fasesLua": [
+    { "nome": "Lua Nova", "inicio": 1, "fim": 1 },
+    { "nome": "Quarto Crescente", "inicio": 2, "fim": 8 },
+    { "nome": "Primeiro Quarto", "inicio": 9, "fim": 9 },
+    { "nome": "Gibosa Crescente", "inicio": 10, "fim": 15 },
+    { "nome": "Lua Cheia", "inicio": 16, "fim": 16 },
+    { "nome": "Gibosa Minguante", "inicio": 17, "fim": 22 },
+    { "nome": "Último Quarto", "inicio": 23, "fim": 23 },
+    { "nome": "Crescente Minguante", "inicio": 24, "fim": 30 }
+  ]
+}

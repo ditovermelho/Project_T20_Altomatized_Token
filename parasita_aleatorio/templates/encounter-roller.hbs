@@ -1,0 +1,333 @@
+<div class="parasita-container">
+  <header class="parasita-header">
+    <div class="parasita-row-between">
+      <div>
+        <strong>Encontros Aleatórios, Calc. ND &amp; Catálogos T20</strong>
+        {{#unless ehCalcND}}
+          <div class="parasita-muted">Exibindo <strong>{{totalFiltrados}}</strong> de <strong>{{totalBruto}}</strong> registros</div>
+        {{else}}
+          <div class="parasita-muted">ND Total Combinado: <strong>ND {{calcRes.ndTotalFmt}}</strong> · {{calcDif.label}}</div>
+        {{/unless}}
+      </div>
+      {{#unless ehCalcND}}
+        <button type="button" data-action="limparFiltros" title="Limpar todos os filtros">
+          <i class="fa-solid fa-filter-circle-xmark"></i> Limpar Filtros
+        </button>
+      {{/unless}}
+    </div>
+
+    <nav class="parasita-tabs">
+      <button type="button" data-action="trocarAba" data-aba="ameacas" class="{{#if ehAmeacas}}active{{/if}}">
+        <i class="fa-solid fa-dragon"></i> Ameaças ({{totais.ameacas}})
+      </button>
+      <button type="button" data-action="trocarAba" data-aba="npcs" class="{{#if ehNpcs}}active{{/if}}">
+        <i class="fa-solid fa-user-tie"></i> NPCs ({{totais.npcs}})
+      </button>
+      <button type="button" data-action="trocarAba" data-aba="aliados" class="{{#if ehAliados}}active{{/if}}">
+        <i class="fa-solid fa-handshake"></i> Aliados ({{totais.aliados}})
+      </button>
+      <button type="button" data-action="trocarAba" data-aba="familiares" class="{{#if ehFamiliares}}active{{/if}}">
+        <i class="fa-solid fa-crow"></i> Familiares ({{totais.familiares}})
+      </button>
+      <button type="button" data-action="trocarAba" data-aba="calcnd" class="{{#if ehCalcND}}active{{/if}}">
+        <i class="fa-solid fa-calculator"></i> Calc. ND
+      </button>
+      <button type="button" data-action="trocarAba" data-aba="perigos" class="{{#if ehPerigos}}active{{/if}}">
+        <i class="fa-solid fa-triangle-exclamation"></i> Perigos ({{totais.perigos}})
+      </button>
+    </nav>
+  </header>
+
+  <div class="parasita-scroll">
+    {{#if ultimoResultado}}
+      <div class="parasita-subpanel" style="margin-bottom:0.5rem; border-color:rgba(232,111,58,0.65);">
+        <div class="parasita-row-between">
+          <div>
+            <strong>{{ultimoResultado.titulo}}</strong>
+            <div style="margin-top:0.2rem;">{{ultimoResultado.resumo}}</div>
+          </div>
+          <button type="button" data-action="enviarResultadoChat" class="primary" title="Enviar resultado no chat (GM)">
+            <i class="fa-solid fa-comment"></i> Chat
+          </button>
+        </div>
+      </div>
+    {{/if}}
+
+    {{#if ehCalcND}}
+      <details class="parasita-accordion" open>
+        <summary>
+          <span class="parasita-accordion-title">Calculadora de ND Combinado (Regras Oficiais T20)</span>
+        </summary>
+        <div class="parasita-accordion-body">
+          <div class="parasita-grid-3">
+            <div class="form-group">
+              <label>Nível Médio do Grupo</label>
+              <input type="number" name="calcNivelGrupo" min="1" max="20" value="{{estado.calcNivelGrupo}}" />
+            </div>
+            <div class="form-group">
+              <label>ND Total Combinado</label>
+              <div style="font-size:1.15rem; font-weight:700;">ND {{calcRes.ndTotalFmt}}</div>
+            </div>
+            <div class="form-group">
+              <label>Dificuldade Estimada</label>
+              <div style="font-weight:700;">{{calcDif.label}}</div>
+            </div>
+          </div>
+
+          <div class="parasita-grid-3" style="margin-top:0.45rem;">
+            <div class="form-group">
+              <label>Criatura (opcional)</label>
+              <input type="text" name="calcNovaCriatura" value="{{estado.calcNovaCriatura}}" placeholder="Ex.: Goblin, Dragão..." />
+            </div>
+            <div class="form-group">
+              <label>ND Unitário</label>
+              <select name="calcNovoND">
+                {{#each ndOpcoesCalc}}
+                  <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Quantidade</label>
+              <input type="number" name="calcNovaQtd" min="1" max="1024" value="{{estado.calcNovaQtd}}" />
+            </div>
+          </div>
+
+          <div class="parasita-btn-group" style="margin-top:0.45rem;">
+            <button type="button" data-action="adicionarLinhaND" class="primary">
+              <i class="fa-solid fa-plus"></i> Adicionar Criaturas
+            </button>
+            <button type="button" data-action="importarCombateND" title="Importar ameaças e nível médio do combate ativo">
+              <i class="fa-solid fa-swords"></i> Importar Combate Ativo
+            </button>
+          </div>
+
+          {{#if calcLinhasView.length}}
+            <div class="parasita-subpanel" style="margin-top:0.5rem;">
+              {{#each calcLinhasView}}
+                <div class="parasita-aloc-row">
+                  <span class="parasita-flex-1"><strong>{{quantidade}}× {{nome}}</strong> <small class="parasita-muted">(ND {{nd}} → efetivo ND {{ndEfetivoFmt}})</small></span>
+                  <button type="button" data-action="removerLinhaND" data-idx="{{idx}}" title="Remover linha">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              {{/each}}
+            </div>
+          {{else}}
+            <p class="parasita-muted" style="margin-top:0.45rem;">Adicione criaturas acima ou importe direto do Combate Ativo.</p>
+          {{/if}}
+        </div>
+      </details>
+    {{/if}}
+
+    {{#unless ehCalcND}}
+      {{#if ehAmeacas}}
+        <details class="parasita-accordion" open>
+          <summary>
+            <span class="parasita-accordion-title">Gerador de Encontro Aleatório (Regras de Combate T20)</span>
+          </summary>
+          <div class="parasita-accordion-body">
+            <div class="parasita-grid-3">
+              <div class="form-group">
+                <label>ND do Grupo (1–20)</label>
+                <input type="number" name="ndGrupo" min="1" max="20" value="{{estado.ndGrupo}}" />
+              </div>
+              <div class="form-group parasita-span-2">
+                <label>Composição do Encontro</label>
+                <select name="composicaoId">
+                  {{#each composicoes}}
+                    <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                  {{/each}}
+                </select>
+              </div>
+            </div>
+            <div class="parasita-btn-group" style="margin-top:0.45rem;">
+              <button type="button" data-action="gerarEncontro" class="primary">
+                <i class="fa-solid fa-dice-d20"></i> Gerar Encontro (Respeitando Filtros)
+              </button>
+              <button type="button" data-action="rolarAleatorio">
+                <i class="fa-solid fa-dice"></i> Rolar 1 Criatura Aleatória (1d{{totalFiltrados}})
+              </button>
+            </div>
+          </div>
+        </details>
+      {{/if}}
+
+      {{#if ehPerigos}}
+        <div class="form-group" style="margin-bottom:0.45rem;">
+          <label>Tipo de Perigo</label>
+          <select name="perigoSubAba">
+            <option value="complexos" {{#if ehPerigosComplexos}}selected{{/if}}>Perigos Complexos (compatível com Ficha hazard)</option>
+            <option value="diversos" {{#unless ehPerigosComplexos}}selected{{/unless}}>Perigos Diversos (Clima, Terrenos, Armadilhas, Doenças, Tormenta)</option>
+          </select>
+        </div>
+      {{/if}}
+
+      <details class="parasita-accordion" open>
+        <summary>
+          <span class="parasita-accordion-title">Filtros Dinâmicos</span>
+        </summary>
+        <div class="parasita-accordion-body">
+          <div class="parasita-grid-2">
+            <div class="form-group">
+              <label>Pesquisar por Nome / Efeito</label>
+              <input type="search" name="busca" value="{{estado.busca}}" placeholder="Digite para filtrar..." />
+            </div>
+            <div class="form-group">
+              <label>Ordenação</label>
+              <select name="ordenacao">
+                <option value="alfabetica" {{#if (eq estado.ordenacao 'alfabetica')}}selected{{/if}}>Ordem Alfabética (A → Z)</option>
+                {{#if temND}}
+                  <option value="nd" {{#if (eq estado.ordenacao 'nd')}}selected{{/if}}>Por ND (Crescente)</option>
+                {{/if}}
+              </select>
+            </div>
+          </div>
+
+          <div class="parasita-grid-3" style="margin-top:0.4rem;">
+            {{#if temND}}
+              <div class="form-group">
+                <label>ND Mínimo</label>
+                <select name="ndMin">
+                  {{#each ndOpcoesMin}}
+                    <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                  {{/each}}
+                </select>
+              </div>
+              <div class="form-group">
+                <label>ND Máximo</label>
+                <select name="ndMax">
+                  {{#each ndOpcoesMax}}
+                    <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                  {{/each}}
+                </select>
+              </div>
+            {{/if}}
+
+            {{#if regioes.length}}
+              <div class="form-group">
+                <label>Região</label>
+                <select name="regiao">
+                  <option value="">Todas as Regiões</option>
+                  {{#each regioes}}
+                    <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                  {{/each}}
+                </select>
+              </div>
+            {{/if}}
+
+            {{#if biomas.length}}
+              <div class="form-group">
+                <label>Bioma</label>
+                <select name="bioma">
+                  <option value="">Todos os Biomas</option>
+                  {{#each biomas}}
+                    <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                  {{/each}}
+                </select>
+              </div>
+            {{/if}}
+
+            {{#if tipos.length}}
+              <div class="form-group">
+                <label>Tipo</label>
+                <select name="tipo">
+                  <option value="">Todos os Tipos</option>
+                  {{#each tipos}}
+                    <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                  {{/each}}
+                </select>
+              </div>
+            {{/if}}
+
+            {{#if categorias.length}}
+              <div class="form-group">
+                <label>Categoria</label>
+                <select name="categoria">
+                  <option value="">Todas as Categorias</option>
+                  {{#each categorias}}
+                    <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                  {{/each}}
+                </select>
+              </div>
+            {{/if}}
+
+            {{#if livros.length}}
+              <div class="form-group">
+                <label>Livro / Fonte</label>
+                <select name="livro">
+                  <option value="">Todos os Livros</option>
+                  {{#each livros}}
+                    <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                  {{/each}}
+                </select>
+              </div>
+            {{/if}}
+          </div>
+
+          {{#unless ehAmeacas}}
+            <div style="margin-top:0.45rem;">
+              <button type="button" data-action="rolarAleatorio" class="primary">
+                <i class="fa-solid fa-dice"></i> Rolar Aleatório na Lista Filtrada (1d{{totalFiltrados}})
+              </button>
+            </div>
+          {{/unless}}
+        </div>
+      </details>
+
+      <details class="parasita-accordion" open>
+        <summary>
+          <span class="parasita-accordion-title">Tabela Filtrada</span>
+          <span class="parasita-accordion-count">{{totalFiltrados}}</span>
+        </summary>
+        <div class="parasita-accordion-body">
+          {{#if exibidos.length}}
+            {{#each exibidos}}
+              <div class="parasita-aloc-row">
+                <span class="parasita-flex-1" style="min-width:0;">
+                  <strong>{{nome}}</strong>
+                  {{#if nd}} <small class="parasita-badge">ND {{nd}}</small>{{/if}}
+                  {{#if tipo}} <small class="parasita-muted">· {{tipo}}{{#if tamanho}} ({{tamanho}}){{/if}}</small>{{/if}}
+                  {{#if categoria}} <small class="parasita-muted">· {{categoria}}</small>{{/if}}
+                  <div class="parasita-muted" style="font-size:0.78rem;">
+                    {{#if regiao}}{{regiao}}{{#if bioma}} / {{bioma}}{{/if}} · {{/if}}{{livro}}{{#if fonte}}{{fonte}}{{/if}}{{#if pagina}} (p. {{pagina}}){{/if}}
+                    {{#if niveis}}<br>{{niveis}}{{/if}}
+                    {{#if objetivo}}<br><strong>Objetivo:</strong> {{objetivo}}{{/if}}
+                    {{#if efeito}}<br><strong>Efeito:</strong> {{efeito}}{{/if}}
+                    {{#if acoes}}<br><strong>Ações:</strong> {{acoes}}{{/if}}
+                  </div>
+                </span>
+                {{#if ../ehPerigosComplexos}}
+                  <button type="button" data-action="criarPerigoHazard" data-nome="{{nome}}" class="primary" title="Criar Ficha oficial de Perigo Complexo (type: hazard) no Mundo">
+                    <i class="fa-solid fa-file-circle-plus"></i> Ficha
+                  </button>
+                {{/if}}
+                <button type="button" data-action="enviarItemChat" data-nome="{{nome}}" data-detalhe="{{#if nd}}ND {{nd}} · {{/if}}{{#if tipo}}{{tipo}} · {{/if}}{{#if objetivo}}Objetivo: {{objetivo}} | {{/if}}{{#if efeito}}{{efeito}}{{/if}}{{#if niveis}}{{niveis}}{{/if}}" title="Enviar no chat (GM)">
+                  <i class="fa-solid fa-comment"></i>
+                </button>
+              </div>
+            {{/each}}
+            {{#if truncado}}
+              <p class="parasita-muted" style="margin-top:0.4rem;">Mostrando os 120 primeiros resultados. Refine os filtros para visualizar os demais.</p>
+            {{/if}}
+          {{else}}
+            <p class="parasita-muted">Nenhum registro encontrado com os filtros atuais.</p>
+          {{/if}}
+        </div>
+      </details>
+    {{/unless}}
+  </div>
+
+  <footer class="parasita-footer">
+    <span class="parasita-muted">Catálogo unificado T20 · Perigos Complexos criam ficha <code>hazard</code> nativa.</span>
+    {{#if ehCalcND}}
+      <button type="button" data-action="rolarTesouroNDTotal" class="primary">
+        <i class="fa-solid fa-coins"></i> Tesouro (ND {{calcRes.ndTesouro}})
+      </button>
+    {{else}}
+      <button type="button" data-action="rolarAleatorio" class="primary">
+        <i class="fa-solid fa-dice"></i> Rolar (1d{{totalFiltrados}})
+      </button>
+    {{/if}}
+  </footer>
+</div>

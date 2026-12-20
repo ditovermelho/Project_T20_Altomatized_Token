@@ -4,6 +4,7 @@ import fitz
 from text_cleaning import (
     REGEX_ENTRADA_PONTO,
     REGEX_TITULO_LINHA,
+    converter_sobrescritos_linha,
     eh_ruido_bloco,
     eh_titulo_secao_valido,
     normalizar_bloco_bruto,
@@ -130,7 +131,7 @@ def _extrair_subblocos_por_estilo(page: fitz.Page) -> list[tuple[float, float, f
             if not spans:
                 continue
 
-            texto_linha = "".join(str(s.get("text", "")) for s in line.get("spans", [])).strip()
+            texto_linha = converter_sobrescritos_linha(line.get("spans", []))
             if not texto_linha:
                 continue
 

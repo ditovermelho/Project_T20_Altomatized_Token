@@ -1,0 +1,160 @@
+<div class="parasita-container">
+  <header class="parasita-header">
+    <div class="parasita-banner" style="margin-bottom:0;">
+      <div style="font-size:1.05rem;"><strong>{{fmt.dataCurta}}</strong></div>
+      <div class="parasita-muted" style="font-size:0.82rem;">
+        <strong>{{fmt.horaFormatada}}</strong> ({{fmt.periodo.label}}) · Estação: <strong>{{fmt.estacao}}</strong> · Lua: <strong>{{fmt.faseLua}}</strong>
+      </div>
+      {{#if fmt.mesLore}}
+        <div class="parasita-muted" style="font-size:0.78rem; margin-top:2px;">{{fmt.mesLore}}</div>
+      {{/if}}
+    </div>
+
+    {{#if estado.ehDiaNimb}}
+      <p class="parasita-badge parasita-badge-warn" style="margin-top:6px;">
+        <strong>Dia de Nimb!</strong> Fora dos meses e da semana — eventos caóticos ocorrem e decretos de clérigos de Nimb ganham peso de lei.
+      </p>
+    {{/if}}
+
+    {{#each fmt.feriadosHoje}}
+      <p class="parasita-badge" style="margin-top:6px;">
+        <strong>★ Feriado Hoje — {{nome}}:</strong> {{descricao}}
+      </p>
+    {{/each}}
+  </header>
+
+  <div class="parasita-scroll">
+    <details class="parasita-accordion" open>
+      <summary>
+        <span class="parasita-accordion-title">Mês de {{fmt.mesNome}} ({{estado.ano}}) — 30 Dias</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        <div class="parasita-cal-weekdays">
+          {{#each diasSemana}}
+            <span>{{this}}</span>
+          {{/each}}
+        </div>
+        <div class="parasita-cal-grid">
+          {{#each gradeDias}}
+            <button
+              type="button"
+              data-action="selecionarDia"
+              data-dia="{{dia}}"
+              class="parasita-cal-day {{#if atual}}active{{/if}} {{#if temFeriado}}holiday{{/if}}"
+              title="{{#if temFeriado}}★ {{feriadoNome}}{{else}}Dia {{dia}}{{/if}}"
+              {{#unless ../ehGM}}disabled{{/unless}}
+            >
+              <span>{{dia}}</span>
+              {{#if temFeriado}}<small>★</small>{{/if}}
+            </button>
+          {{/each}}
+        </div>
+      </div>
+    </details>
+
+    {{#if ehGM}}
+      <details class="parasita-accordion" open>
+        <summary>
+          <span class="parasita-accordion-title">Avançar / Retroceder Tempo</span>
+        </summary>
+        <div class="parasita-accordion-body">
+          <div class="parasita-btn-group">
+            <button type="button" data-action="avancarTempo" data-minutos="-60">-1h</button>
+            <button type="button" data-action="avancarTempo" data-minutos="10">+10 min</button>
+            <button type="button" data-action="avancarTempo" data-minutos="60">+1h</button>
+            <button type="button" data-action="avancarTempo" data-minutos="480">+8h (Descanso)</button>
+            <button type="button" data-action="avancarTempo" data-minutos="1440" class="primary">+1 Dia</button>
+            <button type="button" data-action="alternarDiaNimb" title="Entrar ou sair de um Dia de Nimb">
+              <i class="fa-solid fa-dice"></i> {{#if estado.ehDiaNimb}}Sair do Dia de Nimb{{else}}Dia de Nimb{{/if}}
+            </button>
+          </div>
+        </div>
+      </details>
+
+      <details class="parasita-accordion">
+        <summary>
+          <span class="parasita-accordion-title">Definir Data, Hora &amp; Carta de Nimb do Ano</span>
+        </summary>
+        <div class="parasita-accordion-body">
+          <div class="parasita-grid-3">
+            <div class="form-group">
+              <label>Ano</label>
+              <input type="number" name="ano" value="{{estado.ano}}" min="1" />
+            </div>
+            <div class="form-group">
+              <label>Mês</label>
+              <select name="mes">
+                {{#each meses}}
+                  <option value="{{idx}}" {{#if selected}}selected{{/if}}>{{nome}} ({{estacao}})</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Dia (1–30)</label>
+              <input type="number" name="dia" value="{{estado.dia}}" min="1" max="30" />
+            </div>
+          </div>
+
+          <div class="parasita-grid-2" style="margin-top:0.35rem;">
+            <div class="form-group">
+              <label>Hora (0–23)</label>
+              <input type="number" name="hora" value="{{estado.hora}}" min="0" max="23" />
+            </div>
+            <div class="form-group">
+              <label>Minuto (0–59)</label>
+              <input type="number" name="minuto" value="{{estado.minuto}}" min="0" max="59" />
+            </div>
+          </div>
+
+          <label class="parasita-check" style="margin-top:0.4rem;">
+            <input type="checkbox" name="sincronizarIluminacao" {{#if estado.sincronizarIluminacao}}checked{{/if}} />
+            <span>Sincronizar escuridão da Cena ativa com o período do dia</span>
+          </label>
+
+          <div class="parasita-row-between" style="margin-top:0.45rem;">
+            <button type="button" data-action="sortearCartaNimb">
+              <i class="fa-solid fa-envelope-open-text"></i> Sortear Carta de Nimb (2–8 dias)
+            </button>
+            <button type="button" data-action="salvarDataManual" class="primary">
+              <i class="fa-solid fa-floppy-disk"></i> Salvar Data
+            </button>
+          </div>
+          {{#if estado.cartaNimb}}
+            <p class="parasita-note" style="margin-top:0.35rem;">
+              <strong>Carta de Nimb ({{estado.ano}}):</strong> {{estado.cartaNimb.qtdDias}} Dias de Nimb após o fim de <strong>{{estado.cartaNimb.mesNome}}</strong>.
+            </p>
+          {{/if}}
+        </div>
+      </details>
+    {{/if}}
+
+    <details class="parasita-accordion">
+      <summary>
+        <span class="parasita-accordion-title">Feriados &amp; Datas Especiais de Arton (Atlas de Arton)</span>
+        <span class="parasita-accordion-count">{{feriados.length}}</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        {{#each feriados}}
+          <div class="parasita-aloc-row">
+            <span class="parasita-flex-1" style="min-width:0;">
+              <strong>★ {{nome}}</strong> <small class="parasita-muted">[{{dataTexto}}]</small>
+              <div class="parasita-muted" style="font-size:0.78rem;">{{descricao}}</div>
+            </span>
+            {{#if ../ehGM}}
+              <button type="button" data-action="pularParaFeriado" data-mes="{{mes}}" data-dia="{{diaInicio}}" title="Ir para esta data">
+                <i class="fa-solid fa-forward-step"></i> Ir
+              </button>
+            {{/if}}
+          </div>
+        {{/each}}
+      </div>
+    </details>
+  </div>
+
+  <footer class="parasita-footer">
+    <span class="parasita-muted" style="font-size:0.78rem;">{{fmt.dataCulta}}</span>
+    <button type="button" data-action="anunciarChat" class="primary">
+      <i class="fa-solid fa-comment"></i> Anunciar no Chat
+    </button>
+  </footer>
+</div>

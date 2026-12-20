@@ -268,11 +268,14 @@
       <button type="button" data-action="enviarSussurro">
         <i class="fa-solid fa-eye-slash"></i> Sussurro GM
       </button>
+      <button type="button" data-action="dividirMoedasGrupo" title="Divide TO / T$ / TC igualmente entre os personagens ativos na cena / Monk's TokenBar">
+        <i class="fa-solid fa-users"></i> Dividir Moedas
+      </button>
     </div>
 
     <div class="parasita-row-gap parasita-flex-1">
       <select name="atorDestinoId" class="parasita-flex-1">
-        <option value="">-- Ficha de Destino (Online / Offline / Baú) --</option>
+        <option value="">📦 Baú de Tesouro no Mapa (Padrão)</option>
         {{#if jogadoresAtivos.length}}
         <optgroup label="Jogadores Ativos (Online)">
           {{#each jogadoresAtivos}}

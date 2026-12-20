@@ -1,6 +1,6 @@
 <div class="parasita-container">
   <div class="parasita-scroll">
-    <details class="parasita-accordion" open>
+    <details class="parasita-accordion" data-acc-id="dimensoes" open>
       <summary>
         <span class="parasita-accordion-title">1. Dimensões da Imagem &amp; Escala Tormenta20 (1,5m / quadrado)</span>
         <span class="parasita-accordion-count">{{calc.colunas}}×{{calc.linhas}}</span>
@@ -49,7 +49,7 @@
           {{/if}}
         </div>
 
-        <details class="parasita-accordion parasita-accordion-nested">
+        <details class="parasita-accordion parasita-accordion-nested" data-acc-id="presets-vtt">
           <summary>
             <span class="parasita-accordion-title">Ajustes Avançados: Presets VTT &amp; Padding</span>
           </summary>
@@ -77,9 +77,10 @@
       </div>
     </details>
 
-    <details class="parasita-accordion" {{#if estado.aplicarAmbiente}}open{{/if}}>
+    <details class="parasita-accordion" data-acc-id="iluminacao">
       <summary>
         <span class="parasita-accordion-title">2. Iluminação, Visão &amp; Névoa de Exploração</span>
+        <span class="parasita-accordion-count">{{#if estado.aplicarAmbiente}}{{ambSel.label}}{{else}}Manual{{/if}}</span>
       </summary>
       <div class="parasita-accordion-body">
         <label class="parasita-check">
@@ -96,7 +97,114 @@
             </select>
           </div>
           <p class="parasita-note">{{ambSel.resumo}}</p>
+        {{else}}
+          <p class="parasita-muted">Iluminação da cena mantida como está (marque a opção acima para aplicar um preset).</p>
         {{/if}}
+      </div>
+    </details>
+
+    <details class="parasita-accordion" data-acc-id="fxmaster">
+      <summary>
+        <span class="parasita-accordion-title">3. Clima, Partículas &amp; Filtros (Gambit's FXMaster)</span>
+        <span class="parasita-accordion-count">
+          {{#if fxMasterAtivo}}
+            {{#if fxTotalAtivos}}{{fxTotalAtivos}} ativo(s){{else}}Ativo{{/if}}
+          {{else}}
+            Inativo
+          {{/if}}
+        </span>
+      </summary>
+      <div class="parasita-accordion-body">
+        {{#if fxMasterAtivo}}
+          <div class="parasita-row-between" style="margin-bottom:6px;">
+            <strong>Presets Temáticos de Tormenta20 (1 clique alterna)</strong>
+            <button type="button" data-action="pararFxCena" class="parasita-btn-clear">
+              <i class="fa-solid fa-ban"></i> Limpar Todos os Efeitos
+            </button>
+          </div>
+
+          <div class="parasita-fx-presets">
+            {{#each presetsFxT20}}
+              <button type="button" data-action="aplicarPresetFxT20" data-preset="{{id}}" class="parasita-fx-preset-btn {{#if ativo}}is-active{{/if}}" aria-pressed="{{#if ativo}}true{{else}}false{{/if}}" title="{{descricao}}">
+                <span class="parasita-fx-preset-title">
+                  <span><i class="{{icone}}"></i> {{label}}</span>
+                  <span class="parasita-fx-status-dot {{#if ativo}}is-active{{/if}}" title="{{#if ativo}}Ativo{{else}}Inativo{{/if}}"></span>
+                </span>
+                <span class="parasita-fx-preset-desc">{{descricao}}</span>
+              </button>
+            {{/each}}
+          </div>
+
+          <strong style="display:block; margin: 6px 0 4px;">Partículas FXMaster (por Categoria)</strong>
+          <div class="parasita-fx-groups">
+            {{#each fxGruposParticulas}}
+              <div class="parasita-fx-group-card">
+                <div class="parasita-fx-group-header">
+                  <span><i class="{{icone}}"></i> {{label}}</span>
+                  {{#if ativosQtd}}<small class="parasita-muted">{{ativosQtd}} ativo(s)</small>{{/if}}
+                </div>
+                {{#each itens}}
+                  <div class="parasita-fx-row {{#if ativo}}is-active{{/if}}">
+                    {{#if iconEhImg}}
+                      <img src="{{icon}}" class="parasita-fx-icon" alt="" />
+                    {{else}}
+                      <span class="parasita-fx-icon"><i class="{{#if icon}}{{icon}}{{else}}fa-solid fa-sparkles{{/if}}"></i></span>
+                    {{/if}}
+                    <span class="parasita-fx-label" title="{{label}}">{{label}}</span>
+                    <span class="parasita-fx-status-dot {{#if ativo}}is-active{{/if}}" title="{{#if ativo}}Ativo{{else}}Inativo{{/if}}"></span>
+                    <button type="button" data-action="alternarFxParticula" data-fx-id="{{id}}" class="parasita-fx-power {{#if ativo}}is-active{{/if}}" aria-pressed="{{#if ativo}}true{{else}}false{{/if}}" aria-label="{{#if ativo}}Desativar {{label}}{{else}}Ativar {{label}}{{/if}}" title="{{#if ativo}}Desativar {{label}}{{else}}Ativar {{label}}{{/if}}">
+                      <i class="fa-solid fa-power-off"></i>
+                    </button>
+                  </div>
+                {{/each}}
+              </div>
+            {{/each}}
+          </div>
+
+          <details class="parasita-accordion parasita-accordion-nested" data-acc-id="fxmaster-filtros">
+            <summary>
+              <span class="parasita-accordion-title">Filtros de Cena FXMaster</span>
+              <span class="parasita-accordion-count">{{fxFiltros.length}}</span>
+            </summary>
+            <div class="parasita-accordion-body">
+              <div class="parasita-fx-groups">
+                {{#each fxFiltros}}
+                  <div class="parasita-fx-row {{#if ativo}}is-active{{/if}}">
+                    {{#if iconEhImg}}
+                      <img src="{{icon}}" class="parasita-fx-icon" alt="" />
+                    {{else}}
+                      <span class="parasita-fx-icon"><i class="{{icon}}"></i></span>
+                    {{/if}}
+                    <span class="parasita-fx-label" title="{{label}}">{{label}}</span>
+                    <span class="parasita-fx-status-dot {{#if ativo}}is-active{{/if}}" title="{{#if ativo}}Ativo{{else}}Inativo{{/if}}"></span>
+                    <button type="button" data-action="alternarFxFiltro" data-fx-id="{{id}}" class="parasita-fx-power {{#if ativo}}is-active{{/if}}" aria-pressed="{{#if ativo}}true{{else}}false{{/if}}" aria-label="{{#if ativo}}Desativar {{label}}{{else}}Ativar {{label}}{{/if}}" title="{{#if ativo}}Desativar {{label}}{{else}}Ativar {{label}}{{/if}}">
+                      <i class="fa-solid fa-power-off"></i>
+                    </button>
+                  </div>
+                {{/each}}
+              </div>
+            </div>
+          </details>
+        {{else}}
+          <p class="parasita-muted">Ative o módulo <strong>Gambit's FXMaster</strong> em Gerenciar Módulos para controlar clima, partículas e filtros por aqui.</p>
+        {{/if}}
+      </div>
+    </details>
+
+    <details class="parasita-accordion" data-acc-id="diagnostico">
+      <summary>
+        <span class="parasita-accordion-title">4. Diagnóstico de Integrações (Monk's &amp; FXMaster)</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        <ul style="margin:0; padding-left:1.1rem; font-size:0.9em;">
+          <li><strong>Gambit's FXMaster:</strong> {{#if integracoes.fxmaster}}✅ Ativo e integrado{{else}}⚪ Inativo{{/if}}</li>
+          <li><strong>Monk's Active Tiles:</strong> {{#if integracoes.monksActiveTiles}}✅ Ativo ({{#if integracoes.monksTileActionRegistrada}}ação "Rolar Tesouro T20" registrada{{else}}aguardando setupTileActions{{/if}}){{else}}⚪ Inativo{{/if}}</li>
+          <li><strong>Monk's TokenBar:</strong> {{#if integracoes.monksTokenBar}}✅ Ativo ({{qtdAtoresTokenBar}} PJ(s) detectado(s)){{else}}⚪ Inativo ({{qtdAtoresTokenBar}} PJ(s) via fallback){{/if}}</li>
+          <li><strong>Monk's Little Details:</strong> {{#if integracoes.monksLittleDetails}}✅ Ativo{{else}}⚪ Inativo{{/if}}</li>
+          <li><strong>Monk's Scene Navigation:</strong> {{#if integracoes.monksSceneNavigation}}✅ Ativo{{else}}⚪ Inativo{{/if}}</li>
+          <li><strong>Monk's Wall Enhancement:</strong> {{#if integracoes.monksWallEnhancement}}✅ Ativo{{else}}⚪ Inativo{{/if}}</li>
+          <li><strong>Carousel Combat Tracker:</strong> {{#if integracoes.carouselCombatTracker}}✅ Ativo{{else}}⚪ Inativo{{/if}}</li>
+        </ul>
       </div>
     </details>
   </div>

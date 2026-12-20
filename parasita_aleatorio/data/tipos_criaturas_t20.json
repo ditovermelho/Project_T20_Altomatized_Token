@@ -1,0 +1,257 @@
+{
+  "versao": "1.0.0",
+  "fonte": "T20 Jogo do Ano (pp. 285, 315) + Ameaças de Arton (pp. 15-19, 382-384, 403) + Deuses de Arton (p. 301) + Bestiário de Arton (pp. 12-15)",
+  "tipos_e_subtipos": {
+    "construto": {
+      "label": "Construto",
+      "categoria": "tipo",
+      "sentidos": ["visão no escuro"],
+      "imunidades_condicao": ["cansaco", "metabolismo", "veneno"],
+      "habilidades": [
+        {
+          "nome": "Traços de Construto",
+          "execucao": "passivo",
+          "descricao": "<p><strong>Visão no Escuro.</strong> Enxerga no escuro perfeitamente.</p><p><strong>Imunidades de Construto.</strong> Imune a cansaço, efeitos de metabolismo e veneno.</p><p><strong>Recuperação Artificial.</strong> Não recupera PV por descanso; efeitos de cura e a perícia Cura não funcionam nele, mas a perícia <em>Ofício (artesão)</em> pode ser usada no lugar de Cura com os mesmos efeitos.</p>"
+        }
+      ]
+    },
+    "morto-vivo": {
+      "label": "Morto-Vivo",
+      "categoria": "tipo",
+      "sentidos": ["visão no escuro"],
+      "imunidades_condicao": ["cansaco", "metabolismo", "veneno"],
+      "imunidades_dano": ["trevas"],
+      "habilidades": [
+        {
+          "nome": "Traços de Morto-Vivo",
+          "execucao": "passivo",
+          "descricao": "<p><strong>Visão no Escuro.</strong> Enxerga no escuro perfeitamente.</p><p><strong>Imunidades de Morto-Vivo.</strong> Imune a cansaço, efeitos de metabolismo, dano de trevas e veneno.</p><p><strong>Energia Negativa.</strong> Sofre dano por efeitos mágicos de cura de luz (Vontade CD do efeito reduz à metade) e recupera PV com dano de trevas.</p>"
+        }
+      ]
+    },
+    "lefeu": {
+      "label": "Lefeu (Subtipo)",
+      "categoria": "subtipo",
+      "sentidos": ["visão no escuro"],
+      "imunidades_condicao": ["cansaco", "metabolismo", "metamorfose", "paralisia", "veneno"],
+      "imunidades_dano": ["acido", "eletricidade", "fogo", "frio", "luz", "trevas"],
+      "habilidades": [
+        {
+          "nome": "Imunidades Lefeu",
+          "execucao": "passivo",
+          "descricao": "<p>Lefeu são imunes a acertos críticos, ácido, cansaço, eletricidade, fogo, frio, luz, paralisia, metabolismo, metamorfose, trevas e veneno (Tormenta20, p. 315).</p>"
+        },
+        {
+          "nome": "Insanidade da Tormenta",
+          "execucao": "passivo",
+          "descricao": "<p>Uma criatura que veja um ou mais lefeu deve fazer um teste de Vontade contra o lefeu de maior ND. Se falhar, perde os PM indicados na ficha (+1 PM para cada lefeu além do primeiro). Se for reduzida a 0 PM, fica <em>confusa</em>. Uma criatura só é afetada por esta habilidade uma vez por dia.</p>"
+        },
+        {
+          "nome": "Percepção Temporal",
+          "execucao": "passivo",
+          "descricao": "<p>Um lefeu soma sua Sabedoria em testes de ataque, Defesa e Reflexos (já contabilizado na ficha oficial).</p>"
+        },
+        {
+          "nome": "Visão Ampla",
+          "execucao": "passivo",
+          "descricao": "<p>Um lefeu recebe +5 em Percepção e não pode ser flanqueado.</p>"
+        }
+      ]
+    },
+    "genio": {
+      "label": "Gênio (Subtipo)",
+      "categoria": "subtipo",
+      "sentidos": ["visão no escuro"],
+      "habilidades": [
+        {
+          "nome": "Dentro de uma Lampadazinha",
+          "execucao": "passivo",
+          "descricao": "<p>Para cada dia sem um pacto ativo, o total de PM do gênio é reduzido em 1; se for reduzido a 0 PM dessa forma, ele sofre um efeito debilitante (como ficar Minúsculo ou contido em um objeto mundano) até firmar pacto com um amo (Deuses de Arton, p. 301).</p>"
+        },
+        {
+          "nome": "Poderes Cósmicos Fenomenais",
+          "execucao": "completa",
+          "descricao": "<p>O gênio estabelece um pacto com uma criatura inteligente (Int –3 ou maior) voluntária em alcance curto, que se torna seu amo, passando a atuar como parceiro.</p>"
+        }
+      ]
+    },
+    "bando": {
+      "label": "Bando (Subtipo)",
+      "categoria": "subtipo",
+      "habilidades": [
+        {
+          "nome": "Bando",
+          "execucao": "passivo",
+          "descricao": "<p>Se um ataque do bando exceder a Defesa do inimigo por 10 ou mais, causa o dobro do dano. Se errar, ainda causa metade do dano. Imune a manobras de combate e efeitos que afetam apenas uma criatura sem causar dano, mas possui <strong>vulnerabilidade a dano de área</strong>. Trespassar pode ser usado contra o bando (1x por turno).</p>"
+        }
+      ]
+    },
+    "enxame": {
+      "label": "Enxame (Subtipo)",
+      "categoria": "subtipo",
+      "habilidades": [
+        {
+          "nome": "Enxame",
+          "execucao": "passivo",
+          "descricao": "<p>Pode entrar no espaço de outras criaturas. No fim do turno, causa dano automático a criaturas em seu espaço. Sofre apenas metade do dano de armas (ou imune se especificado), mas sofre +50% de dano de efeitos de área. Imune a manobras de combate e efeitos que afetam apenas uma criatura.</p>"
+        }
+      ]
+    },
+    "dragao": {
+      "label": "Dragão (Subtipo)",
+      "categoria": "subtipo",
+      "sentidos": ["visão no escuro", "percepção às cegas"],
+      "habilidades": [
+        {
+          "nome": "Energia Dracônica",
+          "execucao": "passivo",
+          "descricao": "<p>Possui uma energia elemental (ácido, eletricidade, fogo, frio, luz ou trevas) que concede <strong>imunidade</strong> a esse tipo de dano, define o dano/efeito do seu Sopro e impõe <strong>vulnerabilidade</strong> ao elemento oposto (Ameaças de Arton, p. 75).</p>"
+        },
+        {
+          "nome": "Sentidos Dracônicos",
+          "execucao": "passivo",
+          "descricao": "<p>Dragões possuem <strong>visão no escuro</strong> e <strong>percepção às cegas</strong>.</p>"
+        }
+      ]
+    },
+    "elemental": {
+      "label": "Elemental (Subtipo)",
+      "categoria": "subtipo",
+      "sentidos": ["visão no escuro"],
+      "imunidades_condicao": ["cansaco", "metabolismo", "veneno"],
+      "habilidades": [
+        {
+          "nome": "Traços de Elemental",
+          "execucao": "passivo",
+          "descricao": "<p>Imune a acertos críticos, cansaço, efeitos de metabolismo, veneno e ao dano de seu elemento nativo; vulnerável ao elemento oposto (Ameaças de Arton, p. 90).</p>"
+        }
+      ]
+    },
+    "incorporeo": {
+      "label": "Incorpóreo (Subtipo)",
+      "categoria": "subtipo",
+      "habilidades": [
+        {
+          "nome": "Incorpóreo",
+          "execucao": "passivo",
+          "descricao": "<p>Não possui corpo físico: só pode ser ferido por armas mágicas, magias ou outras criaturas incorpóreas. Pode atravessar objetos sólidos, mas não terminar seu movimento dentro deles (Ameaças de Arton, p. 18).</p>"
+        }
+      ]
+    },
+    "espirito": {
+      "label": "Espírito",
+      "categoria": "tipo",
+      "sentidos": ["visão no escuro"],
+      "habilidades": []
+    },
+    "monstro": {
+      "label": "Monstro",
+      "categoria": "tipo",
+      "sentidos": ["visão no escuro"],
+      "habilidades": []
+    },
+    "animal": {
+      "label": "Animal",
+      "categoria": "tipo",
+      "sentidos": [],
+      "habilidades": []
+    },
+    "humanoide": {
+      "label": "Humanoide",
+      "categoria": "tipo",
+      "sentidos": [],
+      "habilidades": []
+    }
+  },
+  "parametros_nd": {
+    "solo": [
+      { "patamar": "Iniciante", "nd": "1/4", "ataque": 6, "dano": 8, "defesa": 11, "resForte": 3, "resMedia": 0, "resFraca": -2, "pv": 7, "cd": 12 },
+      { "patamar": "Iniciante", "nd": "1/2", "ataque": 7, "dano": 10, "defesa": 14, "resForte": 6, "resMedia": 3, "resFraca": -1, "pv": 15, "cd": 13 },
+      { "patamar": "Iniciante", "nd": "1", "ataque": 9, "dano": 15, "defesa": 16, "resForte": 11, "resMedia": 5, "resFraca": 0, "pv": 35, "cd": 14 },
+      { "patamar": "Iniciante", "nd": "2", "ataque": 12, "dano": 18, "defesa": 19, "resForte": 13, "resMedia": 7, "resFraca": 2, "pv": 70, "cd": 16 },
+      { "patamar": "Iniciante", "nd": "3", "ataque": 14, "dano": 21, "defesa": 21, "resForte": 15, "resMedia": 9, "resFraca": 3, "pv": 105, "cd": 17 },
+      { "patamar": "Iniciante", "nd": "4", "ataque": 16, "dano": 24, "defesa": 23, "resForte": 16, "resMedia": 10, "resFraca": 4, "pv": 140, "cd": 18 },
+      { "patamar": "Veterano", "nd": "5", "ataque": 17, "dano": 40, "defesa": 24, "resForte": 17, "resMedia": 11, "resFraca": 5, "pv": 200, "cd": 20 },
+      { "patamar": "Veterano", "nd": "6", "ataque": 20, "dano": 56, "defesa": 27, "resForte": 18, "resMedia": 12, "resFraca": 6, "pv": 240, "cd": 22 },
+      { "patamar": "Veterano", "nd": "7", "ataque": 24, "dano": 62, "defesa": 31, "resForte": 20, "resMedia": 14, "resFraca": 7, "pv": 280, "cd": 24 },
+      { "patamar": "Veterano", "nd": "8", "ataque": 26, "dano": 68, "defesa": 33, "resForte": 21, "resMedia": 15, "resFraca": 8, "pv": 320, "cd": 26 },
+      { "patamar": "Veterano", "nd": "9", "ataque": 27, "dano": 74, "defesa": 34, "resForte": 21, "resMedia": 15, "resFraca": 9, "pv": 360, "cd": 28 },
+      { "patamar": "Veterano", "nd": "10", "ataque": 29, "dano": 80, "defesa": 36, "resForte": 22, "resMedia": 16, "resFraca": 10, "pv": 400, "cd": 30 },
+      { "patamar": "Campeão", "nd": "11", "ataque": 34, "dano": 130, "defesa": 41, "resForte": 24, "resMedia": 18, "resFraca": 11, "pv": 550, "cd": 31 },
+      { "patamar": "Campeão", "nd": "12", "ataque": 36, "dano": 144, "defesa": 43, "resForte": 26, "resMedia": 20, "resFraca": 12, "pv": 600, "cd": 33 },
+      { "patamar": "Campeão", "nd": "13", "ataque": 37, "dano": 158, "defesa": 44, "resForte": 26, "resMedia": 20, "resFraca": 13, "pv": 650, "cd": 35 },
+      { "patamar": "Campeão", "nd": "14", "ataque": 39, "dano": 172, "defesa": 46, "resForte": 28, "resMedia": 22, "resFraca": 14, "pv": 700, "cd": 38 },
+      { "patamar": "Campeão", "nd": "15", "ataque": 43, "dano": 186, "defesa": 50, "resForte": 28, "resMedia": 22, "resFraca": 15, "pv": 750, "cd": 40 },
+      { "patamar": "Campeão", "nd": "16", "ataque": 46, "dano": 200, "defesa": 53, "resForte": 30, "resMedia": 24, "resFraca": 16, "pv": 800, "cd": 42 },
+      { "patamar": "Lenda", "nd": "17", "ataque": 47, "dano": 270, "defesa": 54, "resForte": 30, "resMedia": 24, "resFraca": 17, "pv": 1020, "cd": 44 },
+      { "patamar": "Lenda", "nd": "18", "ataque": 49, "dano": 288, "defesa": 56, "resForte": 32, "resMedia": 26, "resFraca": 18, "pv": 1080, "cd": 47 },
+      { "patamar": "Lenda", "nd": "19", "ataque": 52, "dano": 306, "defesa": 59, "resForte": 32, "resMedia": 26, "resFraca": 19, "pv": 1140, "cd": 47 },
+      { "patamar": "Lenda", "nd": "20", "ataque": 54, "dano": 324, "defesa": 61, "resForte": 34, "resMedia": 28, "resFraca": 20, "pv": 1200, "cd": 49 },
+      { "patamar": "L+", "nd": "S", "ataque": 58, "dano": 360, "defesa": 65, "resForte": 36, "resMedia": 30, "resFraca": 22, "pv": 2500, "cd": 51 },
+      { "patamar": "L+", "nd": "S+", "ataque": 65, "dano": 500, "defesa": 70, "resForte": 38, "resMedia": 33, "resFraca": 25, "pv": 4000, "cd": 55 }
+    ],
+    "lacaio": [
+      { "patamar": "Iniciante", "nd": "1/4", "ataque": 7, "dano": 9, "defesa": 10, "resForte": 2, "resMedia": 0, "resFraca": -1, "pv": 4, "cd": 12 },
+      { "patamar": "Iniciante", "nd": "1/2", "ataque": 9, "dano": 11, "defesa": 13, "resForte": 5, "resMedia": 3, "resFraca": 0, "pv": 6, "cd": 13 },
+      { "patamar": "Iniciante", "nd": "1", "ataque": 11, "dano": 17, "defesa": 15, "resForte": 10, "resMedia": 5, "resFraca": 1, "pv": 9, "cd": 14 },
+      { "patamar": "Iniciante", "nd": "2", "ataque": 14, "dano": 21, "defesa": 18, "resForte": 12, "resMedia": 7, "resFraca": 3, "pv": 14, "cd": 16 },
+      { "patamar": "Iniciante", "nd": "3", "ataque": 16, "dano": 24, "defesa": 20, "resForte": 14, "resMedia": 9, "resFraca": 4, "pv": 21, "cd": 17 },
+      { "patamar": "Iniciante", "nd": "4", "ataque": 17, "dano": 32, "defesa": 22, "resForte": 15, "resMedia": 10, "resFraca": 5, "pv": 28, "cd": 18 },
+      { "patamar": "Veterano", "nd": "5", "ataque": 20, "dano": 56, "defesa": 23, "resForte": 16, "resMedia": 11, "resFraca": 6, "pv": 40, "cd": 20 },
+      { "patamar": "Veterano", "nd": "6", "ataque": 24, "dano": 62, "defesa": 26, "resForte": 17, "resMedia": 12, "resFraca": 7, "pv": 48, "cd": 22 },
+      { "patamar": "Veterano", "nd": "7", "ataque": 26, "dano": 68, "defesa": 30, "resForte": 19, "resMedia": 14, "resFraca": 8, "pv": 56, "cd": 24 },
+      { "patamar": "Veterano", "nd": "8", "ataque": 27, "dano": 74, "defesa": 32, "resForte": 20, "resMedia": 15, "resFraca": 9, "pv": 64, "cd": 26 },
+      { "patamar": "Veterano", "nd": "9", "ataque": 29, "dano": 80, "defesa": 33, "resForte": 20, "resMedia": 15, "resFraca": 10, "pv": 72, "cd": 28 },
+      { "patamar": "Veterano", "nd": "10", "ataque": 34, "dano": 105, "defesa": 35, "resForte": 21, "resMedia": 16, "resFraca": 11, "pv": 80, "cd": 30 },
+      { "patamar": "Campeão", "nd": "11", "ataque": 36, "dano": 144, "defesa": 40, "resForte": 23, "resMedia": 18, "resFraca": 12, "pv": 110, "cd": 31 },
+      { "patamar": "Campeão", "nd": "12", "ataque": 37, "dano": 158, "defesa": 42, "resForte": 25, "resMedia": 20, "resFraca": 13, "pv": 120, "cd": 33 },
+      { "patamar": "Campeão", "nd": "13", "ataque": 39, "dano": 172, "defesa": 43, "resForte": 25, "resMedia": 20, "resFraca": 14, "pv": 130, "cd": 35 },
+      { "patamar": "Campeão", "nd": "14", "ataque": 43, "dano": 186, "defesa": 45, "resForte": 27, "resMedia": 22, "resFraca": 15, "pv": 140, "cd": 38 },
+      { "patamar": "Campeão", "nd": "15", "ataque": 46, "dano": 200, "defesa": 49, "resForte": 27, "resMedia": 22, "resFraca": 16, "pv": 150, "cd": 40 },
+      { "patamar": "Campeão", "nd": "16", "ataque": 47, "dano": 235, "defesa": 52, "resForte": 29, "resMedia": 24, "resFraca": 17, "pv": 160, "cd": 42 },
+      { "patamar": "Lenda", "nd": "17", "ataque": 49, "dano": 288, "defesa": 53, "resForte": 29, "resMedia": 24, "resFraca": 18, "pv": 204, "cd": 44 },
+      { "patamar": "Lenda", "nd": "18", "ataque": 52, "dano": 306, "defesa": 55, "resForte": 31, "resMedia": 26, "resFraca": 19, "pv": 216, "cd": 47 },
+      { "patamar": "Lenda", "nd": "19", "ataque": 54, "dano": 324, "defesa": 58, "resForte": 31, "resMedia": 26, "resFraca": 20, "pv": 228, "cd": 47 },
+      { "patamar": "Lenda", "nd": "20", "ataque": 56, "dano": 344, "defesa": 60, "resForte": 33, "resMedia": 28, "resFraca": 21, "pv": 240, "cd": 49 },
+      { "patamar": "L+", "nd": "S", "ataque": 60, "dano": 385, "defesa": 64, "resForte": 35, "resMedia": 30, "resFraca": 23, "pv": 500, "cd": 51 },
+      { "patamar": "L+", "nd": "S+", "ataque": 67, "dano": 540, "defesa": 69, "resForte": 37, "resMedia": 33, "resFraca": 26, "pv": 800, "cd": 55 }
+    ],
+    "especial": [
+      { "patamar": "Iniciante", "nd": "1/4", "ataque": 4, "dano": 8, "defesa": 11, "resForte": 3, "resMedia": 0, "resFraca": -2, "pv": 5, "cd": 14 },
+      { "patamar": "Iniciante", "nd": "1/2", "ataque": 5, "dano": 10, "defesa": 12, "resForte": 6, "resMedia": 3, "resFraca": -1, "pv": 11, "cd": 15 },
+      { "patamar": "Iniciante", "nd": "1", "ataque": 7, "dano": 15, "defesa": 14, "resForte": 11, "resMedia": 5, "resFraca": 0, "pv": 25, "cd": 16 },
+      { "patamar": "Iniciante", "nd": "2", "ataque": 10, "dano": 18, "defesa": 17, "resForte": 13, "resMedia": 7, "resFraca": 2, "pv": 49, "cd": 18 },
+      { "patamar": "Iniciante", "nd": "3", "ataque": 12, "dano": 21, "defesa": 19, "resForte": 15, "resMedia": 9, "resFraca": 3, "pv": 74, "cd": 19 },
+      { "patamar": "Iniciante", "nd": "4", "ataque": 14, "dano": 24, "defesa": 21, "resForte": 16, "resMedia": 10, "resFraca": 4, "pv": 98, "cd": 20 },
+      { "patamar": "Veterano", "nd": "5", "ataque": 15, "dano": 40, "defesa": 22, "resForte": 17, "resMedia": 11, "resFraca": 5, "pv": 140, "cd": 22 },
+      { "patamar": "Veterano", "nd": "6", "ataque": 18, "dano": 56, "defesa": 25, "resForte": 18, "resMedia": 12, "resFraca": 6, "pv": 168, "cd": 24 },
+      { "patamar": "Veterano", "nd": "7", "ataque": 22, "dano": 62, "defesa": 29, "resForte": 20, "resMedia": 14, "resFraca": 7, "pv": 196, "cd": 26 },
+      { "patamar": "Veterano", "nd": "8", "ataque": 24, "dano": 68, "defesa": 31, "resForte": 21, "resMedia": 15, "resFraca": 8, "pv": 224, "cd": 28 },
+      { "patamar": "Veterano", "nd": "9", "ataque": 25, "dano": 74, "defesa": 32, "resForte": 21, "resMedia": 15, "resFraca": 9, "pv": 252, "cd": 30 },
+      { "patamar": "Veterano", "nd": "10", "ataque": 27, "dano": 80, "defesa": 34, "resForte": 22, "resMedia": 16, "resFraca": 10, "pv": 280, "cd": 32 },
+      { "patamar": "Campeão", "nd": "11", "ataque": 32, "dano": 130, "defesa": 39, "resForte": 24, "resMedia": 18, "resFraca": 11, "pv": 385, "cd": 33 },
+      { "patamar": "Campeão", "nd": "12", "ataque": 34, "dano": 144, "defesa": 41, "resForte": 26, "resMedia": 20, "resFraca": 12, "pv": 420, "cd": 35 },
+      { "patamar": "Campeão", "nd": "13", "ataque": 35, "dano": 158, "defesa": 42, "resForte": 26, "resMedia": 20, "resFraca": 13, "pv": 455, "cd": 37 },
+      { "patamar": "Campeão", "nd": "14", "ataque": 37, "dano": 172, "defesa": 44, "resForte": 28, "resMedia": 22, "resFraca": 14, "pv": 490, "cd": 40 },
+      { "patamar": "Campeão", "nd": "15", "ataque": 41, "dano": 186, "defesa": 48, "resForte": 28, "resMedia": 22, "resFraca": 15, "pv": 525, "cd": 42 },
+      { "patamar": "Campeão", "nd": "16", "ataque": 44, "dano": 200, "defesa": 51, "resForte": 30, "resMedia": 24, "resFraca": 16, "pv": 560, "cd": 44 },
+      { "patamar": "Lenda", "nd": "17", "ataque": 45, "dano": 270, "defesa": 52, "resForte": 30, "resMedia": 24, "resFraca": 17, "pv": 714, "cd": 46 },
+      { "patamar": "Lenda", "nd": "18", "ataque": 47, "dano": 288, "defesa": 54, "resForte": 32, "resMedia": 26, "resFraca": 18, "pv": 756, "cd": 49 },
+      { "patamar": "Lenda", "nd": "19", "ataque": 50, "dano": 306, "defesa": 57, "resForte": 32, "resMedia": 26, "resFraca": 19, "pv": 798, "cd": 49 },
+      { "patamar": "Lenda", "nd": "20", "ataque": 52, "dano": 324, "defesa": 59, "resForte": 34, "resMedia": 28, "resFraca": 20, "pv": 840, "cd": 51 },
+      { "patamar": "L+", "nd": "S", "ataque": 55, "dano": 360, "defesa": 63, "resForte": 36, "resMedia": 30, "resFraca": 22, "pv": 1750, "cd": 55 },
+      { "patamar": "L+", "nd": "S+", "ataque": 60, "dano": 500, "defesa": 67, "resForte": 38, "resMedia": 33, "resFraca": 25, "pv": 2800, "cd": 60 }
+    ]
+  },
+  "recursos_naturais": {
+    "regra": "Extrair um recurso de uma criatura abatida exige 1 hora de trabalho e um teste de Sobrevivência ou Ofício relacionado (CD 15 + ND da criatura). Em caso de falha, o recurso é estragado (Ameaças de Arton, pp. 15 e 403).",
+    "exemplos": [
+      { "nome": "Couro / Carapaça de Monstro", "pericia": "Sobrevivência ou Ofício (coureiro)", "uso": "Matéria-prima para armaduras/escudos de couro de monstro ou casca de monstro.", "precoBase": 100 },
+      { "nome": "Sangue / Peçonha Concentrada", "pericia": "Sobrevivência ou Ofício (alquimista)", "uso": "Matéria-prima para venenos, ácidos e catalisadores alquímicos.", "precoBase": 150 },
+      { "nome": "Presas / Garras / Chifres", "pericia": "Sobrevivência ou Ofício (armeiro)", "uso": "Matéria-prima para armas naturais aprimoradas ou itens esotéricos.", "precoBase": 120 },
+      { "nome": "Essência Elemental / Planar", "pericia": "Misticismo ou Ofício (alquimista)", "uso": "Catalisador mágico ou ingrediente para encantamentos.", "precoBase": 300 },
+      { "nome": "Matéria Vermelha / Quitina Lefeu", "pericia": "Sobrevivência ou Ofício (armeiro)", "uso": "Matéria-prima para itens de matéria vermelha (Ameaças/Básico).", "precoBase": 500 },
+      { "nome": "Carne Exótica (Culinária Avançada)", "pericia": "Sobrevivência ou Ofício (cozinheiro)", "uso": "Ingrediente especial para pratos de Culinária Avançada (Heróis de Arton).", "precoBase": 50 }
+    ]
+  }
+}

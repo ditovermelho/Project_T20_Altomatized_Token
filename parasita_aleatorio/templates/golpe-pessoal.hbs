@@ -1,0 +1,173 @@
+<div class="parasita-container">
+  <header class="parasita-header">
+    <div class="parasita-row-between">
+      <div>
+        <strong>Construtor de Golpe Pessoal (T20)</strong>
+        <div class="parasita-muted">
+          {{#if temAtor}}Ficha: <strong>{{atorNome}}</strong>{{else}}Modo avulso (selecione um token para criar na ficha){{/if}}
+        </div>
+      </div>
+      <div class="parasita-row-gap">
+        <span class="parasita-badge">Custo: {{calculo.custoPM}} PM</span>
+        <span class="parasita-badge">Crít: {{calculo.margemFinal}}/×{{calculo.multFinal}}</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="parasita-scroll">
+    {{#if alertaLimitePM}}
+      <div class="parasita-subpanel" style="margin-bottom:0.45rem; border-color:#e86f3a;">
+        <strong>Aviso:</strong> o custo ({{calculo.custoPM}} PM) excede o nível atual do personagem ({{nivelAtor}}).
+      </div>
+    {{/if}}
+
+    <details class="parasita-accordion" open>
+      <summary>
+        <span class="parasita-accordion-title">1. Arma &amp; Nome da Técnica</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        <div class="parasita-grid-2">
+          <div class="form-group">
+            <label>Nome do Golpe Pessoal</label>
+            <input type="text" name="nomeGolpe" value="{{estado.nomeGolpe}}" placeholder="Ex.: Corte Devastador" />
+          </div>
+          {{#if armasAtor.length}}
+            <div class="form-group">
+              <label>Importar Arma da Ficha</label>
+              <select name="armaItemId">
+                <option value="">-- Manual --</option>
+                {{#each armasAtor}}
+                  <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+                {{/each}}
+              </select>
+            </div>
+          {{else}}
+            <div class="form-group">
+              <label>Nome da Arma</label>
+              <input type="text" name="nomeArma" value="{{estado.nomeArma}}" />
+            </div>
+          {{/if}}
+        </div>
+
+        <div class="parasita-grid-3" style="margin-top:0.4rem;">
+          <div class="form-group">
+            <label>Dano Base (ex.: 1d8)</label>
+            <input type="text" name="danoBase" value="{{estado.danoBase}}" />
+          </div>
+          <div class="form-group">
+            <label>Margem Crít. (ex.: 19)</label>
+            <input type="number" name="critMargem" min="2" max="20" value="{{estado.critMargem}}" />
+          </div>
+          <div class="form-group">
+            <label>Mult. Crít. (ex.: 2)</label>
+            <input type="number" name="critMult" min="2" max="6" value="{{estado.critMult}}" />
+          </div>
+        </div>
+        <div class="parasita-grid-2" style="margin-top:0.4rem;">
+          <div class="form-group">
+            <label>Bônus Fixo de Dano (For/Des/Melhorias)</label>
+            <input type="number" name="bonusFixo" value="{{estado.bonusFixo}}" />
+          </div>
+          <label class="parasita-check" style="align-self:end;">
+            <input type="checkbox" name="mostrarDB" {{#if estado.mostrarDB}}checked{{/if}} />
+            <span>Incluir opções de Dragão Brasil (DB)</span>
+          </label>
+        </div>
+      </div>
+    </details>
+
+    <details class="parasita-accordion" open>
+      <summary>
+        <span class="parasita-accordion-title">2. Efeitos do Golpe Pessoal</span>
+        <span class="parasita-accordion-count">{{calculo.efeitosAtivos.length}} ativo(s)</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        {{#each efeitosLista}}
+          <div class="parasita-aloc-row">
+            <label class="parasita-check parasita-flex-1" style="min-width:0;">
+              <input type="checkbox" data-ef-check="{{id}}" {{#if ativo}}checked{{/if}} />
+              <span>
+                <strong>{{nome}}</strong> <small class="parasita-muted">(+{{custo}} PM · {{fonte}})</small>
+                <div class="parasita-muted" style="font-size:0.76rem;">{{resumo}}</div>
+              </span>
+            </label>
+            {{#if escalavel}}
+              {{#if ativo}}
+                <input type="number" data-ef-qtd="{{id}}" min="1" max="{{maxQtd}}" value="{{qtd}}" style="width:58px;" title="Vezes escolhido" />
+              {{/if}}
+            {{/if}}
+          </div>
+        {{/each}}
+
+        <div class="parasita-grid-3" style="margin-top:0.45rem;">
+          <div class="form-group">
+            <label>Elemento (Elemental)</label>
+            <select name="tipoElemental">
+              <option value="Fogo" {{#if (eq estado.tipoElemental 'Fogo')}}selected{{/if}}>Fogo</option>
+              <option value="Frio" {{#if (eq estado.tipoElemental 'Frio')}}selected{{/if}}>Frio</option>
+              <option value="Eletricidade" {{#if (eq estado.tipoElemental 'Eletricidade')}}selected{{/if}}>Eletricidade</option>
+              <option value="Ácido" {{#if (eq estado.tipoElemental 'Ácido')}}selected{{/if}}>Ácido</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>PM da Magia (Conjurador)</label>
+            <input type="number" name="custoMagiaConjurador" min="0" max="20" value="{{estado.custoMagiaConjurador}}" />
+          </div>
+          <div class="form-group">
+            <label>Acertos na Cena (Sequencial)</label>
+            <input type="number" name="acertosSequencial" min="1" max="6" value="{{estado.acertosSequencial}}" />
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="parasita-accordion">
+      <summary>
+        <span class="parasita-accordion-title">3. Redução de Custo (Máx. 1)</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        <div class="form-group">
+          <label>Redução Escolhida</label>
+          <select name="reducaoId">
+            {{#each reducoesLista}}
+              <option value="{{id}}" {{#if selected}}selected{{/if}}>{{nome}} ({{custo}} PM · {{fonte}})</option>
+            {{/each}}
+          </select>
+        </div>
+        <p class="parasita-muted" style="margin-top:0.3rem;">{{calculo.reducao.resumo}}</p>
+      </div>
+    </details>
+
+    <details class="parasita-accordion" open>
+      <summary>
+        <span class="parasita-accordion-title">4. Resultado do Golpe Forjado (Regra Oficial T20)</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        <div class="parasita-grid-2">
+          <div class="parasita-subpanel">
+            <strong>Dano Normal: {{calculo.formulaNormal}}</strong>
+            <div class="parasita-muted">Mín: {{calculo.normal.min}} · Média: <strong>{{calculo.normal.med}}</strong> · Máx: {{calculo.normal.max}}</div>
+          </div>
+          <div class="parasita-subpanel">
+            <strong>Crítico ({{calculo.margemFinal}}/×{{calculo.multFinal}}): {{calculo.formulaCritico}}</strong>
+            <div class="parasita-muted">Mín: {{calculo.critico.min}} · Média: <strong>{{calculo.critico.med}}</strong> · Máx: {{calculo.critico.max}}</div>
+          </div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <footer class="parasita-footer">
+    <button type="button" data-action="resetarGolpe">
+      <i class="fa-solid fa-rotate-left"></i> Limpar
+    </button>
+    <div class="parasita-row-gap">
+      <button type="button" data-action="enviarNoChat">
+        <i class="fa-solid fa-comment"></i> Chat
+      </button>
+      <button type="button" data-action="criarNaFicha" class="primary">
+        <i class="fa-solid fa-burst"></i> Criar Poder na Ficha
+      </button>
+    </div>
+  </footer>
+</div>

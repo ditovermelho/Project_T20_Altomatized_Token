@@ -33,8 +33,39 @@ def eh_linha_de_tabela(linha: str) -> bool:
     return False
 
 
+MAPA_SOBRESCRITO = str.maketrans("0123456789oaOA", "⁰¹²³⁴⁵⁶⁷⁸⁹ºªºª")
+
+
+def converter_sobrescritos_linha(spans: list[dict]) -> str:
+    """
+    Reconstrói o texto de uma linha PyMuPDF preservando sobrescritos reais
+    (flags & 1 ou fonte muito reduzida <= 5.5pt em relação ao corpo da linha)
+    como caracteres Unicode (¹ ² ³ º ª), evitando corrupções como '1d82' ou 'Floresta1'.
+    """
+    if not spans:
+        return ""
+    tamanhos = [float(s.get("size", 0.0)) for s in spans if str(s.get("text", "")).strip()]
+    tam_max = max(tamanhos) if tamanhos else 0.0
+    partes: list[str] = []
+    for sp in spans:
+        txt = str(sp.get("text", ""))
+        if not txt:
+            continue
+        fl = int(sp.get("flags", 0))
+        sz = float(sp.get("size", 0.0))
+        stripped = txt.strip()
+        eh_sup_flag = bool(fl & 1)
+        eh_sup_tam = bool(stripped) and sz > 0 and sz <= 5.5 and (tam_max - sz >= 1.5)
+        if (eh_sup_flag or eh_sup_tam) and re.fullmatch(r"[0-9oaOA,\-\u2013/\s]+", stripped):
+            partes.append(txt.translate(MAPA_SOBRESCRITO))
+        else:
+            partes.append(txt)
+    return "".join(partes).strip()
+
+
 def normalizar_bloco_bruto(texto: str, manter_tabelas: bool = False) -> str:
-    texto = unicodedata.normalize("NFKC", texto)
+    # Usa NFC (e NÃO NFKC) para preservar ¹, ², ³, º, ª, ° sem degradar para 1, 2, 3, o, a
+    texto = unicodedata.normalize("NFC", texto)
     texto = texto.replace("\r\n", "\n").replace("\r", "\n")
 
     if not manter_tabelas:
@@ -44,7 +75,19 @@ def normalizar_bloco_bruto(texto: str, manter_tabelas: bool = False) -> str:
     # Junta letra capitular isolada no início do bloco (ex.: "C\n\nom esta regra" -> "Com esta regra")
     texto = re.sub(r"(?m)^([A-ZÁÉÍÓÚÂÊÔÃÕÇ])\n+\s*([a-záéíóúâêôãõç])", r"\1\2", texto)
 
-    # Junta hifenização em quebras de linha (incluindo hífen duplicado como "afastá- -lo")
+    # Junta hifenização em quebras de linha preservando ênclises (-lo, -la, -se...) e prefixos compostos (pré-, pós-...)
+    texto = re.sub(
+        r"(\w+)-\s*-?\s*\n+\s*(lo|la|los|las|no|na|nos|nas|se|me|te|lhe|lhes|nos|vos)\b",
+        r"\1-\2",
+        texto,
+        flags=re.IGNORECASE,
+    )
+    texto = re.sub(
+        r"\b(pr[eé]|p[oó]s|pr[oó]|sub|anti|auto|semi|ex|vice|rec[eé]m|al[eé]m|aqu[eé]m)-\s*\n+\s*(\w+)",
+        r"\1-\2",
+        texto,
+        flags=re.IGNORECASE,
+    )
     texto = re.sub(r"(\w+)-\s*-?\s*\n+\s*(\w+)", r"\1\2", texto)
     texto = re.sub(r"(\w+)-\s+-\s*(\w+)", r"\1-\2", texto)
     texto = re.sub(r"(?<!\n)\n(?!\n)", " ", texto)

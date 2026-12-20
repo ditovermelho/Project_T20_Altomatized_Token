@@ -25,8 +25,8 @@ O fluxo é dividido em estágios desacoplados para evitar reprocessamento desnec
    - Mantém `efeitos_sugeridos` em `flags.t20-automatized` para revisão/aplicação humana no Foundry.
    - Gera os JSONs finais em `foundrymodule/` e alimenta o manifesto de ícones em `image_queue/fila_imagens_*.json` (`nome`, `descricao_visual`, `arquivo_saida` em `.webp`).
 4. **QA, Assets e Importação no Foundry VTT (v12 / v13 / v14):**
-   - `qa_assets/validar_foundry.py` valida schema, HTML, tipos/packs e caminhos `img` dos JSONs em `foundrymodule/`.
-   - `qa_assets/processar_icones.py` pós-processa ícones gerados externamente para `670×670px` em `.webp` (`assets/img/icones_webp/`).
+   - `qa_assets/validar_foundry.py` valida schema, HTML, tipos/packs (incluindo `ActiveEffect` v14 e `hazard`) e caminhos `img` dos JSONs em `foundrymodule/`.
+   - `qa_assets/processar_icones.py` pós-processa ícones gerados externamente para `670×670px` em `.webp` (`assets/img/icones_webp/`), com remoção opcional de fundo sem perda de qualidade (`--remover-fundo --lossless --manter-resolucao`).
    - `foundry_macros/importar_t20_mundo.js` (`DialogV2`) importa os documentos no **Mundo** do Foundry VTT organizados em **pastas por categoria** (sem inserir diretamente em compêndios).
 
 ---
@@ -35,14 +35,15 @@ O fluxo é dividido em estágios desacoplados para evitar reprocessamento desnec
 
 - `agentes/`: Prompts e memórias indexadas dos agentes especializados ([`agentes/README.md`](agentes/README.md) — `t20-rules-architect` com índice completo dos 9 PDFs e `t20-foundry-rules-architect` com schemas reais do Foundry VTT v14 + `tormenta20` v1.6.7, atualizáveis via `build_memorias.py`).
 - `Data_Extract/`: Scripts de extração e segmentação em Python (`extrator_bruto.py`, `segmentador.py`, `extrator_imagens.py`, `slicing.py`, `table_parser.py`, `text_cleaning.py`) e PDFs locais em `Data_Extract/data/` (fora do versionamento público).
-- `LLM_Structurer/`: Orquestração da estruturação (`structurer.py`), handlers por tipo de item (`item_handlers.py`, incluindo `ActiveEffect` v14), cliente Ollama (`ollama_client.py`) e configurações (`config.py`).
+- `LLM_Structurer/`: Orquestração da estruturação (`structurer.py`, com separação automática de tabelas em Journals dedicados `<Título> — Tabelas`), handlers por tipo de item (`item_handlers.py`, incluindo `ActiveEffect` v14 e `hazard`), cliente Ollama (`ollama_client.py`) e configurações (`config.py`).
 - `templates_e_regras/`: Gabaritos JSON por tipo/subtipo de documento, `module.json`, `resumo_templates.json`, extrator de efeitos (`extrair_active_effects.mjs`), inspetor (`inspecionar_templates.py`) e regras específicas em Markdown (`templates_e_regras/regras/`).
 - `database/`: Arquivos `.jsonl` intermediários organizados em `database/bruto/` e `database/extraido/`.
 - `foundrymodule/`: Documentos JSON consolidados prontos para validação e importação no Foundry VTT.
 - `image_queue/`: Manifestos `fila_imagens_*.json` em português para geração e pós-processamento de ícones `.webp` (`670×670px`).
 - `qa_assets/`: Validador Python de schema/HTML/packs/ícones (`validar_foundry.py`) e pós-processador de ícones `670×670 .webp` (`processar_icones.py`).
 - `foundry_macros/`: Macro JS para Foundry VTT v12/v13/v14 (`importar_t20_mundo.js`) que importa `foundry_*.json` no Mundo em pastas por categoria, sem alterar compêndios.
-- `parasita_aleatorio/`: Suíte completa para Foundry VTT v14 (`ApplicationV2`) acoplada ao módulo `t20-extras` ([`parasita_aleatorio/README.md`](parasita_aleatorio/README.md)) — Assistente de Criação/Evolução, Regras Opcionais da Campanha, Inspetor Universal (Active Effects, Superiores & Encantos, `@UUID`, Imagens e Ameaças), Sincronização Ficha ↔ Token, Assistente de Mapas/Cenas, **Rolagem & Configurador Interativo de Tesouros**, 8 catálogos JSON determinísticos, deploy (`deploy_foundry.ps1`) e suíte de testes (`npm test`).
+- `parasita_aleatorio/`: Suíte completa para Foundry VTT v14 (`ApplicationV2`, 10 janelas responsivas) acoplada ao módulo `t20-extras` ([`parasita_aleatorio/README.md`](parasita_aleatorio/README.md)) — Assistente de Criação/Evolução, Regras Opcionais da Campanha (com trava de visibilidade), Inspetor Universal (Active Effects, Superiores & Encantos, Texto/`@UUID`, Imagens, Script T20 e Nomes), **Erratas Oficiais T20** (193 erratas + alerta `!`), **Utilitários de Mesa** (Condições, Descanso, Sangrando/Confuso, **Transformação com Perfis & Personalização**, Minhas Convocações, **Hostilidades** e Iniciativa Única), **Dock Flutuante + Hooks Nativos v14**, Assistente de Mapas/Cenas (com **FXMaster** categorizado), **Tesouros & Baú no Mapa**, **Calendário de Arton**, **Montaria Leve**, **Campanha & Manutenção QA**, integrações (*Monk's TokenBar*, *Carousel Combat Tracker*, *Monk's Active Tiles*, *Quick Insert*), catálogos JSON determinísticos, deploy (`deploy_foundry.ps1`) e suíte de testes (`npm test` — 66 testes).
+- `requirements.txt`: Dependências Python pinadas do pipeline (`PyMuPDF`, `Pillow`).
 - `pipeline_manifest.json`: Manifesto central por seção registrando parâmetros e status de cada etapa do pipeline.
 
 ---
@@ -66,7 +67,7 @@ O fluxo é dividido em estágios desacoplados para evitar reprocessamento desnec
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-pip install PyMuPDF Pillow
+pip install -r requirements.txt
 ```
 
 ### 2. Executar o pipeline completo de uma seção (`pipeline_manifest.json`)
@@ -95,6 +96,9 @@ python .\Data_Extract\extrator_imagens.py --offset 2 --livro "Herois de Arton"
 
 # Pós-processar ícones gerados externamente para 670x670 .webp -> assets/img/icones_webp/
 python .\qa_assets\processar_icones.py --origem .\pasta_com_icones --fila .\image_queue\fila_imagens_tipos_de_objetivos_heroicos.json
+
+# (Opcional) Remover fundo sólido sem perda de qualidade e manter resolução original em .webp
+python .\qa_assets\processar_icones.py --origem .\assets\img\"para processar" --saida .\assets\img\icones_webp --remover-fundo --lossless --manter-resolucao
 ```
 
 Por fim, execute a macro [foundry_macros/importar_t20_mundo.js](foundry_macros/importar_t20_mundo.js) no Foundry VTT para importar os arquivos de `foundrymodule/` diretamente em **pastas por categoria no Mundo** (sem alterar compêndios).

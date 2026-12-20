@@ -2,6 +2,7 @@ import argparse
 import json
 import re
 import unicodedata
+from collections import deque
 from pathlib import Path
 from typing import Any
 
@@ -59,59 +60,157 @@ def slugify(texto: str) -> str:
     return slug or "icone_sem_nome"
 
 
+def remover_fundo_sem_perda(
+    rgba: Image.Image,
+    tolerancia: int = 14,
+    suavizar_borda: bool = True,
+) -> Image.Image:
+    """
+    Remove o fundo sólido/uniforme a partir das 4 bordas usando flood-fill BFS estrito,
+    sem tocar em detalhes internos e preservando 100% da resolução e qualidade dos pixels do objeto.
+    """
+    im = rgba.convert("RGBA").copy()
+    w, h = im.size
+    if w < 2 or h < 2:
+        return im
+    px = im.load()
+
+    # Coleta cores de referência da borda (cantos + perímetro)
+    visitado = bytearray(w * h)
+    fila: deque[tuple[int, int, int, int, int]] = deque()
+
+    def _enfileirar_borda(x: int, y: int) -> None:
+        idx = y * w + x
+        if visitado[idx]:
+            return
+        r, g, b, a = px[x, y]
+        if a == 0:
+            visitado[idx] = 1
+            fila.append((x, y, r, g, b))
+            return
+        visitado[idx] = 1
+        fila.append((x, y, r, g, b))
+
+    # Amostra cor mediana das bordas para evitar invadir o objeto se ele encostar na borda
+    borda_transp, borda_unif, cor_med = _analisar_borda(im)
+    if borda_transp:
+        return im
+    mr, mg, mb, _ = cor_med
+    tol = max(1, int(tolerancia))
+    tol_semente = max(tol, 24) if borda_unif else tol
+
+    for x in range(w):
+        for y in (0, h - 1):
+            r, g, b, a = px[x, y]
+            if a == 0 or (abs(r - mr) <= tol_semente and abs(g - mg) <= tol_semente and abs(b - mb) <= tol_semente):
+                _enfileirar_borda(x, y)
+    for y in range(h):
+        for x in (0, w - 1):
+            r, g, b, a = px[x, y]
+            if a == 0 or (abs(r - mr) <= tol_semente and abs(g - mg) <= tol_semente and abs(b - mb) <= tol_semente):
+                _enfileirar_borda(x, y)
+
+    removido = bytearray(w * h)
+    while fila:
+        x, y, _sr, _sg, _sb = fila.popleft()
+        idx = y * w + x
+        removido[idx] = 1
+        px[x, y] = (0, 0, 0, 0)
+        for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+            if 0 <= nx < w and 0 <= ny < h:
+                nidx = ny * w + nx
+                if visitado[nidx]:
+                    continue
+                nr, ng, nb, na = px[nx, ny]
+                # Compara ESTRITAMENTE com a cor mediana da borda (mr, mg, mb) para nunca derivar para dentro do objeto
+                if na == 0 or (
+                    abs(nr - mr) <= tol and abs(ng - mg) <= tol and abs(nb - mb) <= tol
+                ):
+                    visitado[nidx] = 1
+                    fila.append((nx, ny, nr, ng, nb))
+
+    # Suavização leve (1px) apenas nos pixels de fronteira com cor próxima ao fundo
+    if suavizar_borda:
+        tol_borda = tol * 2
+        for y in range(1, h - 1):
+            for x in range(1, w - 1):
+                idx = y * w + x
+                if removido[idx]:
+                    continue
+                if removido[idx - 1] or removido[idx + 1] or removido[idx - w] or removido[idx + w]:
+                    r, g, b, a = px[x, y]
+                    dist = max(abs(r - mr), abs(g - mg), abs(b - mb))
+                    if dist <= tol_borda and a > 0:
+                        fator = dist / float(tol_borda)
+                        px[x, y] = (r, g, b, int(a * fator))
+
+    return im
+
+
 def converter_para_webp_quadrado(
     origem: Path,
     destino: Path,
     tamanho: int = 670,
     modo_recorte: str = "auto",
     qualidade: int = 90,
+    remover_fundo: bool = False,
+    tolerancia_fundo: int = 14,
+    lossless: bool = False,
+    manter_resolucao: bool = False,
 ) -> tuple[int, int]:
     """
-    Redimensiona uma imagem para tamanho x tamanho (padrão 670x670px) e salva em .webp.
-    - 'auto' (padrão): se a borda for transparente usa 'contain'; se tiver fundo sólido uniforme
-      estende a cor do fundo até 670x670 sem lacunas nem cortes ('borda'); se tiver fundo
-      texturizado/cênico usa 'cover' (preenchimento total sem lacunas).
-    - 'cover': preenche o quadrado com recorte centralizado (zero lacunas).
-    - 'borda': estende a cor mediana das bordas para preencher o quadrado sem cortar o objeto.
-    - 'contain': preserva 100% da silhueta centralizada em canvas RGBA transparente.
+    Converte uma imagem para .webp (ou .png se destino terminar em .png).
+    Com `remover_fundo=True`, remove o fundo sólido a partir das bordas sem perda de qualidade
+    (usando WebP Lossless quando `lossless=True` e preservando a resolução original se `manter_resolucao=True`).
     """
     with Image.open(origem) as im:
         im_orientada = ImageOps.exif_transpose(im)
         rgba = im_orientada.convert("RGBA")
 
-        modo_efetivo = modo_recorte
-        cor_fundo = (0, 0, 0, 0)
-        if modo_recorte in ("auto", "borda"):
-            borda_transp, borda_unif, cor_med = _analisar_borda(rgba)
-            if modo_recorte == "auto":
-                if borda_transp:
-                    modo_efetivo = "contain"
-                    cor_fundo = (0, 0, 0, 0)
-                elif borda_unif:
-                    modo_efetivo = "borda"
-                    cor_fundo = cor_med
-                else:
-                    modo_efetivo = "cover"
-            else:
-                cor_fundo = (0, 0, 0, 0) if borda_transp else cor_med
+        if remover_fundo:
+            rgba = remover_fundo_sem_perda(rgba, tolerancia=tolerancia_fundo, suavizar_borda=True)
 
-        if modo_efetivo == "cover":
-            saida = ImageOps.fit(
-                rgba,
-                (tamanho, tamanho),
-                method=Image.Resampling.LANCZOS,
-                centering=(0.5, 0.5),
-            )
+        if manter_resolucao:
+            saida = rgba
         else:
-            copia = rgba.copy()
-            copia.thumbnail((tamanho, tamanho), Image.Resampling.LANCZOS)
-            saida = Image.new("RGBA", (tamanho, tamanho), cor_fundo)
-            offset_x = (tamanho - copia.width) // 2
-            offset_y = (tamanho - copia.height) // 2
-            saida.paste(copia, (offset_x, offset_y), copia)
+            modo_efetivo = "contain" if remover_fundo else modo_recorte
+            cor_fundo = (0, 0, 0, 0)
+            if not remover_fundo and modo_recorte in ("auto", "borda"):
+                borda_transp, borda_unif, cor_med = _analisar_borda(rgba)
+                if modo_recorte == "auto":
+                    if borda_transp:
+                        modo_efetivo = "contain"
+                        cor_fundo = (0, 0, 0, 0)
+                    elif borda_unif:
+                        modo_efetivo = "borda"
+                        cor_fundo = cor_med
+                    else:
+                        modo_efetivo = "cover"
+                else:
+                    cor_fundo = (0, 0, 0, 0) if borda_transp else cor_med
+
+            if modo_efetivo == "cover":
+                saida = ImageOps.fit(
+                    rgba,
+                    (tamanho, tamanho),
+                    method=Image.Resampling.LANCZOS,
+                    centering=(0.5, 0.5),
+                )
+            else:
+                copia = rgba.copy()
+                copia.thumbnail((tamanho, tamanho), Image.Resampling.LANCZOS)
+                saida = Image.new("RGBA", (tamanho, tamanho), cor_fundo)
+                offset_x = (tamanho - copia.width) // 2
+                offset_y = (tamanho - copia.height) // 2
+                saida.paste(copia, (offset_x, offset_y), copia)
 
         destino.parent.mkdir(parents=True, exist_ok=True)
-        saida.save(destino, format="WEBP", quality=qualidade, method=6)
+        if destino.suffix.lower() == ".png":
+            saida.save(destino, format="PNG", compress_level=6)
+        elif lossless:
+            saida.save(destino, format="WEBP", lossless=True, quality=100, exact=True, method=6)
+        else:
+            saida.save(destino, format="WEBP", quality=qualidade, method=6)
         return saida.width, saida.height
 
 
@@ -123,6 +222,10 @@ def processar_diretorio_icones(
     qualidade: int = 90,
     sobrescrever: bool = False,
     fila_path: Path | None = None,
+    remover_fundo: bool = False,
+    tolerancia_fundo: int = 14,
+    lossless: bool = False,
+    manter_resolucao: bool = False,
 ) -> dict[str, Any]:
     if not origem_dir.exists():
         raise FileNotFoundError(f"Diretório de origem não encontrado: {origem_dir}")
@@ -149,6 +252,10 @@ def processar_diretorio_icones(
                 tamanho=tamanho,
                 modo_recorte=modo_recorte,
                 qualidade=qualidade,
+                remover_fundo=remover_fundo,
+                tolerancia_fundo=tolerancia_fundo,
+                lossless=lossless,
+                manter_resolucao=manter_resolucao,
             )
             convertidos += 1
         except Exception as exc:
@@ -203,6 +310,10 @@ def main() -> None:
         help="auto (padrão: estende fundo sólido ou usa cover sem lacunas; mantém alpha se transparente), cover, borda ou contain",
     )
     parser.add_argument("--qualidade", type=int, default=90, help="Qualidade WebP 1..100 (padrão: 90)")
+    parser.add_argument("--remover-fundo", action="store_true", help="Remove fundo sólido a partir das bordas sem perda de detalhes internos")
+    parser.add_argument("--tolerancia-fundo", type=int, default=14, help="Tolerância RGB da remoção de fundo (padrão: 14)")
+    parser.add_argument("--lossless", action="store_true", help="Salva WebP sem perda (lossless=True, exact=True)")
+    parser.add_argument("--manter-resolucao", action="store_true", help="Mantém exatamente a resolução original sem redimensionar")
     parser.add_argument("--sobrescrever", action="store_true", help="Reprocessa arquivos .webp já existentes no destino")
     parser.add_argument(
         "--fila",
@@ -220,6 +331,10 @@ def main() -> None:
         qualidade=args.qualidade,
         sobrescrever=args.sobrescrever,
         fila_path=args.fila,
+        remover_fundo=args.remover_fundo,
+        tolerancia_fundo=args.tolerancia_fundo,
+        lossless=args.lossless or args.remover_fundo,
+        manter_resolucao=args.manter_resolucao,
     )
     print(f"Imagens encontradas na origem: {res['encontrados_origem']}")
     print(f"Convertidas ({args.tamanho}x{args.tamanho} .webp): {res['convertidos']} | Puladas: {res['pulados']}")

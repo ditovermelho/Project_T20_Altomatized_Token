@@ -13,7 +13,59 @@ import {
   SETTING_INCLUIR_MUNDO,
   invalidarCacheIndices,
 } from "./catalog-loader.mjs";
+import {
+  ESTADO_CALENDARIO_PADRAO,
+  ParasitaCalendarApp,
+  SETTING_CALENDARIO_ARTON,
+} from "./arton-calendar.mjs";
+import {
+  dividirMoedasEntreGrupo,
+  obterIntegracoesAtivas,
+  registrarHooksIntegracoes,
+  rolarTesouroDoCombateAtual,
+  solicitarTesteTokenBar,
+} from "./integrations.mjs";
+import {
+  SETTING_ITEM_SCRIPT_ATIVO,
+  registrarWrapperItemScript,
+} from "./item-script.mjs";
 import { ParasitaInspectorApp } from "./inspector-app.mjs";
+import { ParasitaNewActorApp } from "./new-actor-app.mjs";
+import { ParasitaEncounterApp } from "./encounter-roller.mjs";
+import { ParasitaGolpePessoalApp } from "./golpe-pessoal.mjs";
+import { abrirFerramentasCampanha as _abrirCampanhaApp } from "./campaign-tools.mjs";
+import { registrarHooksNativosFoundry } from "./foundry-hooks.mjs";
+import {
+  abrirDialogoErrataItem,
+  aplicarErratasNoDocumento,
+  auditarErratasPacks,
+  carregarErratasT20,
+  importarErratasExtrasParaFilaQA,
+  obterIndiceErratasSincrono,
+  verificarErrataNoDocumento,
+} from "./errata-manager.mjs";
+import {
+  autoConfigurarPastaQA,
+  importarECorrigirEfeitosPacks,
+  reaplicarPastaQANosCompendios,
+  registrarHooksEscolhasItens,
+} from "./effect-repair.mjs";
+import {
+  contarPoderesDistincaoNoAtor,
+  registrarHooksDistincoes,
+  sincronizarEfeitosDistincaoDoAtor,
+} from "./distinction-tracker.mjs";
+import {
+  SETTING_QI_JOURNALS,
+  indexarJournalsNoQuickInsert,
+  registrarIntegracaoQuickInsert,
+} from "./quick-insert-journals.mjs";
+import {
+  ESTADO_DOCK_PADRAO,
+  SETTING_DOCK_ESTADO,
+  SETTING_EXIBIR_DOCK,
+  renderizarDockParasita,
+} from "./parasita-dock.mjs";
 import {
   REGRAS_OPCIONAIS_PADRAO,
   RegrasOpcionaisMenuApp,
@@ -21,6 +73,30 @@ import {
   lerRegrasOpcionais,
 } from "./regras-opcionais.mjs";
 import { ParasitaSceneAssistantApp } from "./scene-assistant.mjs";
+import {
+  ParasitaUtilitiesApp,
+  adicionarMultiplaIniciativa,
+  executarDescansoGrupo,
+  executarIniciativaUnicaInimigos,
+  executarMacroConfuso,
+  executarMacroSangrando,
+} from "./t20-utilities.mjs";
+import {
+  SETTING_AGRUPAR_CONDICOES,
+  reaplicarAgrupamentoEmTodosTokens,
+  registrarHooksAgrupamentoCondicoes,
+} from "./token-effects-cluster.mjs";
+import {
+  alternarMontariaSelecionados,
+  desmontarToken,
+  montarToken,
+  registrarHooksMontaria,
+} from "./token-mount.mjs";
+import {
+  aplicarTransformacaoToken,
+  registrarGatilhosTransformacao,
+  reverterTransformacaoToken,
+} from "./token-transform.mjs";
 import { ParasitaTreasureApp } from "./treasure-app.mjs";
 import {
   SETTING_SYNC_TOKENS,
@@ -48,11 +124,27 @@ export function abrirParasita(actorOpcional = null) {
   let actor = actorOpcional;
   if (!actor) {
     const controlado = canvas?.tokens?.controlled?.[0]?.actor;
-    if (controlado?.type === "character") {
+    const placeables = canvas?.tokens?.placeables || [];
+    const userChar = game.user?.character;
+    const emCenaUserChar = userChar?.type === "character"
+      ? placeables.find((t) => t.actor?.id === userChar.id)?.actor
+      : null;
+    const emCenaDono = placeables.find(
+      (t) =>
+        t.actor?.type === "character" &&
+        Number(t.document?.disposition ?? 1) !== -1 &&
+        (game.user?.isGM ? t.actor.hasPlayerOwner : t.actor.isOwner)
+    )?.actor;
+
+    if (controlado?.type === "character" && (controlado.isOwner || game.user?.isGM)) {
       actor = controlado;
-    } else if (game.user.character?.type === "character") {
-      actor = game.user.character;
-    } else {
+    } else if (emCenaUserChar) {
+      actor = emCenaUserChar;
+    } else if (emCenaDono) {
+      actor = emCenaDono;
+    } else if (userChar?.type === "character") {
+      actor = userChar;
+    } else if (!game.user?.isGM) {
       actor = game.actors.find((a) => a.type === "character" && a.isOwner) || null;
     }
   }
@@ -103,7 +195,7 @@ export function abrirAssistenteCena(scene) {
   return app;
 }
 
-export function abrirRoladorTesouros(actorOpcional = null) {
+export function abrirRoladorTesouros(actorOpcional = null, opcoes = {}) {
   if (!estaAtivo()) {
     ui.notifications.warn("ParasitaAleatório está desativado em Configurações do Jogo (Game Settings).");
     return null;
@@ -112,10 +204,84 @@ export function abrirRoladorTesouros(actorOpcional = null) {
     ui.notifications.warn("A Rolagem de Tesouros do ParasitaAleatório é restrita ao Mestre.");
     return null;
   }
-  const actor = actorOpcional || canvas?.tokens?.controlled?.[0]?.actor || null;
-  const app = new ParasitaTreasureApp(actor);
+  const actor = actorOpcional || (!opcoes.resultadoInicial ? canvas?.tokens?.controlled?.[0]?.actor : null) || null;
+  const app = new ParasitaTreasureApp(actor, opcoes);
   app.render(true);
   return app;
+}
+
+export function abrirCalendarioArton() {
+  if (!estaAtivo()) {
+    ui.notifications.warn("ParasitaAleatório está desativado em Configurações do Jogo (Game Settings).");
+    return null;
+  }
+  const app = new ParasitaCalendarApp();
+  app.render(true);
+  return app;
+}
+
+export function abrirUtilitarios(abaInicial = "condicoes") {
+  if (!estaAtivo()) {
+    ui.notifications.warn("ParasitaAleatório está desativado em Configurações do Jogo (Game Settings).");
+    return null;
+  }
+  const app = new ParasitaUtilitiesApp({ abaInicial });
+  app.render(true);
+  return app;
+}
+
+export function abrirNovaFicha() {
+  if (!estaAtivo()) {
+    ui.notifications.warn("ParasitaAleatório está desativado em Configurações do Jogo (Game Settings).");
+    return null;
+  }
+  if (!game.user.isGM) {
+    ui.notifications.warn("A criação de novas fichas pelo ParasitaAleatório é restrita ao Mestre.");
+    return null;
+  }
+  const app = new ParasitaNewActorApp({ abrirWizard: (ator) => abrirParasita(ator) });
+  app.render(true);
+  return app;
+}
+
+export function abrirEncontros(abaInicial = "ameacas") {
+  if (!estaAtivo()) {
+    ui.notifications.warn("ParasitaAleatório está desativado em Configurações do Jogo (Game Settings).");
+    return null;
+  }
+  const app = new ParasitaEncounterApp({ abaInicial, abrirTesouro: abrirRoladorTesouros });
+  app.render(true);
+  return app;
+}
+
+export function abrirGolpePessoal(actorOpcional = null) {
+  if (!estaAtivo()) {
+    ui.notifications.warn("ParasitaAleatório está desativado em Configurações do Jogo (Game Settings).");
+    return null;
+  }
+  const app = new ParasitaGolpePessoalApp(actorOpcional);
+  app.render(true);
+  return app;
+}
+
+export function abrirFerramentasCampanha(options = {}) {
+  if (!estaAtivo()) {
+    ui.notifications.warn("ParasitaAleatório está desativado em Configurações do Jogo (Game Settings).");
+    return null;
+  }
+  return _abrirCampanhaApp(options);
+}
+
+export async function rolarTesouroCombate(combatOpcional = null) {
+  if (!estaAtivo()) {
+    ui.notifications.warn("ParasitaAleatório está desativado em Configurações do Jogo (Game Settings).");
+    return null;
+  }
+  if (!game.user.isGM) {
+    ui.notifications.warn("A Rolagem de Tesouro do Combate é restrita ao Mestre.");
+    return null;
+  }
+  return rolarTesouroDoCombateAtual(abrirRoladorTesouros, combatOpcional);
 }
 
 Hooks.once("init", () => {
@@ -189,7 +355,128 @@ Hooks.once("init", () => {
     onChange: () => invalidarCacheIndices(),
   });
 
+  game.settings.register(MODULE_ID, SETTING_ITEM_SCRIPT_ATIVO, {
+    name: "Executar Scripts em Itens ao Rolar (Item Script T20)",
+    hint: "Quando ativado, itens com script JS configurado na aba 'Script' do Inspetor executam automaticamente ao serem rolados.",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+  });
+
+  game.settings.register(MODULE_ID, SETTING_CALENDARIO_ARTON, {
+    name: "Calendário de Arton (Estado)",
+    scope: "world",
+    config: false,
+    type: Object,
+    default: ESTADO_CALENDARIO_PADRAO,
+  });
+
+  game.settings.register(MODULE_ID, SETTING_AGRUPAR_CONDICOES, {
+    name: "Agrupar Múltiplas Condições no Token (Ícone Único Expansível)",
+    hint: "Quando um token possui 2 ou mais condições/efeitos ativos, substitui os vários ícones sobre o token por um único badge clicável (✦ N) que expande ao clicar.",
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: true,
+    onChange: () => reaplicarAgrupamentoEmTodosTokens(),
+  });
+
+  game.settings.register(MODULE_ID, SETTING_QI_JOURNALS, {
+    name: "Integrar Páginas de Diários (Journals) no Quick Insert",
+    hint: "Quando o módulo Quick Insert - Search Widget estiver ativo, injeta automaticamente todas as páginas e subtítulos (h2/h3) de Diários do Mundo e Compêndios na busca rápida (Ctrl+Espaço).",
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: true,
+    onChange: (ativo) => {
+      if (ativo) indexarJournalsNoQuickInsert();
+    },
+  });
+
+  const _acoesDock = {
+    wizard: () => abrirParasita(),
+    condicoes: () => abrirUtilitarios("condicoes"),
+    descanso: () => abrirUtilitarios("descanso"),
+    turnos: () => abrirUtilitarios("turnos"),
+    calendario: () => abrirCalendarioArton(),
+    montar: () => alternarMontariaSelecionados(),
+    transformacao: () => abrirUtilitarios("transformacao"),
+    golpePessoal: () => abrirGolpePessoal(),
+    convocacoes: () => abrirUtilitarios("convocacoes"),
+    hostilidades: () => abrirUtilitarios("hostilidades"),
+    tesouro: () => abrirRoladorTesouros(),
+    iniciativa: () => abrirUtilitarios("iniciativa"),
+    cena: () => {
+      if (canvas?.scene) abrirAssistenteCena(canvas.scene);
+      else ui.notifications.warn("Nenhuma cena ativa encontrada.");
+    },
+    novaFicha: () => abrirNovaFicha(),
+    encontros: () => abrirEncontros("ameacas"),
+    campanha: () => abrirFerramentasCampanha(),
+  };
+
+  const atualizarDock = () => renderizarDockParasita(_acoesDock);
+
+  game.settings.register(MODULE_ID, SETTING_EXIBIR_DOCK, {
+    name: "Exibir Menu Flutuante do Parasita (Dock)",
+    hint: "Exibe uma barra flutuante compacta, arrastável e retrátil (estilo Monk's TokenBar) com atalhos rápidos para todas as funções do ParasitaAleatório.",
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: true,
+    onChange: () => atualizarDock(),
+  });
+
+  game.settings.register(MODULE_ID, SETTING_DOCK_ESTADO, {
+    name: "Posição e Estado do Menu Flutuante do Parasita",
+    scope: "client",
+    config: false,
+    type: Object,
+    default: ESTADO_DOCK_PADRAO,
+  });
+
+  let _dockTimer = null;
+  const _agendarAtualizacaoDock = () => {
+    clearTimeout(_dockTimer);
+    _dockTimer = setTimeout(() => atualizarDock(), 120);
+  };
+
+  Hooks.once("ready", () => atualizarDock());
+  Hooks.on("canvasReady", _agendarAtualizacaoDock);
+  Hooks.on("createToken", _agendarAtualizacaoDock);
+  Hooks.on("updateToken", _agendarAtualizacaoDock);
+  Hooks.on("deleteToken", _agendarAtualizacaoDock);
+  Hooks.on("updateActor", _agendarAtualizacaoDock);
+  Hooks.on("createCombatant", _agendarAtualizacaoDock);
+  Hooks.on("deleteCombatant", _agendarAtualizacaoDock);
+  Hooks.on("updateCombat", _agendarAtualizacaoDock);
+  Hooks.on("deleteCombat", _agendarAtualizacaoDock);
+  Hooks.on("userConnected", _agendarAtualizacaoDock);
+
+  // Ao pegar o poder "Golpe Pessoal" em uma ficha de personagem, abre o Construtor de Golpe Pessoal automaticamente
+  Hooks.on("createItem", (item, _opts, userId) => {
+    if (!estaAtivo()) return;
+    if (game.user?.id && userId && userId !== game.user.id) return;
+    const actor = item?.parent;
+    if (!actor || actor.documentName !== "Actor" || actor.type !== "character") return;
+    const nomeNorm = String(item.name || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    if (item.type === "poder" && nomeNorm === "golpe pessoal") {
+      abrirGolpePessoal(actor);
+    }
+  });
+
   registrarHooksSincronizacaoTokens();
+  registrarHooksAgrupamentoCondicoes();
+  registrarWrapperItemScript();
+  registrarHooksMontaria();
+  registrarHooksIntegracoes({ abrirRoladorTesouros });
+  registrarIntegracaoQuickInsert();
+  registrarHooksDistincoes();
+  registrarHooksEscolhasItens();
+  registrarGatilhosTransformacao({ abrirTransformacao: () => abrirUtilitarios("transformacao") });
+  registrarHooksNativosFoundry(estaAtivo);
+  carregarErratasT20().catch(() => {});
 
   // Invalida cache de índices quando itens soltos do Mundo são criados/editados/removidos
   const _aoMudarItemMundo = (item) => {
@@ -207,6 +494,36 @@ Hooks.once("init", () => {
       abrirInspetorParasita,
       abrirAssistenteCena,
       abrirRoladorTesouros,
+      abrirCalendarioArton,
+      abrirUtilitarios,
+      abrirNovaFicha,
+      abrirEncontros,
+      abrirGolpePessoal,
+      abrirFerramentasCampanha,
+      importarECorrigirEfeitosPacks,
+      autoConfigurarPastaQA,
+      reaplicarPastaQANosCompendios,
+      auditarErratasPacks,
+      importarErratasExtrasParaFilaQA,
+      aplicarErratasNoDocumento,
+      contarDistincoes: contarPoderesDistincaoNoAtor,
+      sincronizarDistincoes: sincronizarEfeitosDistincaoDoAtor,
+      indexarJournalsNoQuickInsert,
+      atualizarDock,
+      rolarTesouroCombate,
+      executarDescansoGrupo,
+      executarMacroConfuso,
+      executarMacroSangrando,
+      executarIniciativaUnicaInimigos,
+      adicionarMultiplaIniciativa,
+      alternarMontaria: alternarMontariaSelecionados,
+      montarToken,
+      desmontarToken,
+      aplicarTransformacaoToken,
+      reverterTransformacaoToken,
+      dividirMoedasGrupo: dividirMoedasEntreGrupo,
+      solicitarTesteTokenBar,
+      obterIntegracoesAtivas,
       sincronizarTokenDoAtor,
       lerRegrasOpcionais,
     };
@@ -217,6 +534,35 @@ Hooks.once("init", () => {
     inspetor: abrirInspetorParasita,
     cena: abrirAssistenteCena,
     tesouro: abrirRoladorTesouros,
+    tesouroCombate: rolarTesouroCombate,
+    rolarTesouroCombate,
+    calendario: abrirCalendarioArton,
+    novaFicha: abrirNovaFicha,
+    encontros: abrirEncontros,
+    golpePessoal: abrirGolpePessoal,
+    campanha: abrirFerramentasCampanha,
+    corrigirEfeitosPacks: importarECorrigirEfeitosPacks,
+    autoConfigurarQA: autoConfigurarPastaQA,
+    devolverQAAosCompendios: reaplicarPastaQANosCompendios,
+    contarDistincoes: contarPoderesDistincaoNoAtor,
+    sincronizarDistincoes: sincronizarEfeitosDistincaoDoAtor,
+    indexarJournalsQuickInsert: indexarJournalsNoQuickInsert,
+    dock: atualizarDock,
+    utilitarios: abrirUtilitarios,
+    condicoes: () => abrirUtilitarios("condicoes"),
+    descanso: () => abrirUtilitarios("descanso"),
+    confuso: executarMacroConfuso,
+    sangrando: executarMacroSangrando,
+    iniciativa: () => abrirUtilitarios("iniciativa"),
+    iniciativaUnica: executarIniciativaUnicaInimigos,
+    multiplaIniciativa: adicionarMultiplaIniciativa,
+    montar: alternarMontariaSelecionados,
+    transformacao: () => abrirUtilitarios("transformacao"),
+    aplicarTransformacaoToken,
+    reverterTransformacaoToken,
+    dividirMoedas: dividirMoedasEntreGrupo,
+    pedirTeste: solicitarTesteTokenBar,
+    integracoes: obterIntegracoesAtivas,
     sincronizarToken: sincronizarTokenDoAtor,
   };
 });
@@ -296,6 +642,10 @@ Hooks.on("getItemSheetHeaderButtons", (sheet, buttons) => {
   if (!estaAtivo()) return;
   const doc = sheet?.item || sheet?.document;
   if (!doc) return;
+  const indErr = obterIndiceErratasSincrono();
+  if (indErr && verificarErrataNoDocumento(doc, indErr).temPendente) {
+    _adicionarBotaoV1(buttons, "parasita-btn-errata-item", "! Errata", () => abrirDialogoErrataItem(doc), "fas fa-exclamation");
+  }
   if (game.user.isGM) {
     _adicionarBotaoV1(buttons, "parasita-btn-validar-item", "Parasita", () => abrirInspetorParasita(doc), "fas fa-bolt");
   } else if (["arma", "equipamento"].includes(doc.type) && doc.isOwner) {
@@ -343,6 +693,12 @@ Hooks.on("getHeaderControlsApplicationV2", (app, controls) => {
   if (!estaAtivo()) return;
   const doc = app?.document;
   if (!doc) return;
+  if (doc.documentName === "Item") {
+    const indErr = obterIndiceErratasSincrono();
+    if (indErr && verificarErrataNoDocumento(doc, indErr).temPendente) {
+      _adicionarControleV2(controls, "parasita-errata-item", "! Errata T20", () => abrirDialogoErrataItem(doc), "fa-solid fa-exclamation");
+    }
+  }
   if (game.user.isGM) {
     if (doc.documentName === "Scene") {
       _adicionarControleV2(controls, "parasita-cena", "Parasita (Mapa/Grid T20)", () => abrirAssistenteCena(doc), "fa-solid fa-map");

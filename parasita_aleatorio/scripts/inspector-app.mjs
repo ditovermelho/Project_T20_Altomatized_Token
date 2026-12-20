@@ -8,7 +8,13 @@
  * 4. Verificador & Corretor de Caminho de Imagem (`.png/.jpg/.webp` / pré-padronização) + Validador Geral.
  */
 
-import { MODULE_ID, normalizarNome } from "./catalog-loader.mjs";
+import {
+  MODULE_ID,
+  normalizarNome,
+  obterConfiguracaoFontes,
+} from "./catalog-loader.mjs";
+import { escapeHtml } from "./text-utils.mjs";
+import { slugDistincao } from "./distinction-tracker.mjs";
 import {
   calcularCustoSuperioresEncantos,
   carregarCatalogoEfeitos,
@@ -19,6 +25,23 @@ import {
   sugerirChangesDeTexto,
   validarDocumentoT20,
 } from "./effect-validator.mjs";
+import {
+  FLAG_EFFECT_SCRIPT,
+  PRESETS_ITEM_SCRIPT,
+  executarScriptDoEfeito,
+  executarScriptDoItem,
+  lerScriptDoEfeito,
+  lerScriptDoItem,
+  salvarScriptNoItem,
+} from "./item-script.mjs";
+import {
+  carregarCatalogoNomes,
+  detectarRacaParaNomes,
+  listarOpcoesRacasNomes,
+  rolarNomePersonagem,
+  rolarPerfilCompleto,
+  rolarTabelaExtra,
+} from "./name-generator.mjs";
 import { sincronizarTokenDoAtor } from "./token-sync.mjs";
 import { filtrarOpcoesPorTipo } from "./treasure-roller.mjs";
 import {
@@ -49,28 +72,118 @@ export const SUGESTOES_VALORES_POR_CHAVE = {
   "system.pericias.pilo.pda": { modo: 5, valores: ["0"] },
   cd: { modo: 2, valores: ["@sab", "@int", "@car", "2"] },
   "system.attributes.cd": { modo: 2, valores: ["1", "2", "@sab", "@int", "@car"] },
+  passos: { modo: 0, valores: ["1", "2", "-1"] },
+  roll: { modo: 2, valores: ["+2", "+5", "+10", "1d6", "2d20kh", "2d20kl"] },
 };
 
+export const PERICIAS_T20_ESPECIFICAS = [
+  { nome: "Acrobacia", sigla: "acro", atributo: "Des", pda: true },
+  { nome: "Adestramento", sigla: "ades", atributo: "Car" },
+  { nome: "Atletismo", sigla: "atle", atributo: "For", pda: true },
+  { nome: "Atuação", sigla: "atua", atributo: "Car" },
+  { nome: "Cavalgar", sigla: "cava", atributo: "Des" },
+  { nome: "Conhecimento", sigla: "conh", atributo: "Int" },
+  { nome: "Cura", sigla: "cura", atributo: "Sab" },
+  { nome: "Diplomacia", sigla: "dipl", atributo: "Car" },
+  { nome: "Enganação", sigla: "enga", atributo: "Car" },
+  { nome: "Fortitude", sigla: "fort", atributo: "Con", resistencia: true },
+  { nome: "Furtividade", sigla: "furt", atributo: "Des", pda: true },
+  { nome: "Guerra", sigla: "guer", atributo: "Int" },
+  { nome: "Iniciativa", sigla: "inic", atributo: "Des" },
+  { nome: "Intimidação", sigla: "inti", atributo: "Car" },
+  { nome: "Intuição", sigla: "intu", atributo: "Sab" },
+  { nome: "Investigação", sigla: "inve", atributo: "Int" },
+  { nome: "Jogatina", sigla: "joga", atributo: "Car" },
+  { nome: "Ladinagem", sigla: "ladi", atributo: "Des", pda: true },
+  { nome: "Luta", sigla: "luta", atributo: "For" },
+  { nome: "Misticismo", sigla: "mist", atributo: "Int" },
+  { nome: "Nobreza", sigla: "nobr", atributo: "Int" },
+  { nome: "Ofício", sigla: "ofic", atributo: "Int" },
+  { nome: "Percepção", sigla: "perc", atributo: "Sab" },
+  { nome: "Pilotagem", sigla: "pilo", atributo: "Des" },
+  { nome: "Pontaria", sigla: "pont", atributo: "Des" },
+  { nome: "Reflexos", sigla: "refl", atributo: "Des", resistencia: true },
+  { nome: "Religião", sigla: "reli", atributo: "Sab" },
+  { nome: "Sobrevivência", sigla: "sobr", atributo: "Sab" },
+  { nome: "Vontade", sigla: "vont", atributo: "Sab", resistencia: true },
+];
+
 export const GRUPOS_ITENS_ESPECIFICOS = [
-  { id: "espadas", label: "Todas as Espadas", tipos: ["arma"], termos: ["espada", "montante", "florete", "cimitarra", "katana", "alfange", "sabre", "gladio"] },
-  { id: "martelos", label: "Todos os Martelos & Marretas", tipos: ["arma"], termos: ["martelo", "marreta"] },
-  { id: "machados", label: "Todos os Machados", tipos: ["arma"], termos: ["machado", "machadinha"] },
-  { id: "lancas", label: "Todas as Lanças & Hastes", tipos: ["arma"], termos: ["lanca", "pique", "alabarda", "tridente", "azagaia", "gadanho"] },
-  { id: "arcos_bestas", label: "Todos os Arcos & Bestas", tipos: ["arma"], termos: ["arco", "besta"] },
-  { id: "armas_fogo", label: "Todas as Armas de Fogo", tipos: ["arma"], termos: ["pistola", "mosquete", "bacamarte", "arcabuz", "canhao"] },
-  { id: "armas_anas", label: "Armas Tradicionais Anãs", tipos: ["arma"], termos: ["machado", "machadinha", "martelo", "marreta", "picareta"] },
-  { id: "adagas", label: "Todas as Adagas & Facas", tipos: ["arma"], termos: ["adaga", "faca", "punhal", "kukri", "estilete"] },
-  { id: "escudos", label: "Todos os Escudos", tipos: ["equipamento"], termos: ["escudo"] },
-  { id: "esotericos", label: "Todos os Esotéricos", tipos: ["equipamento"], termos: ["cajado", "cetro", "varinha", "orbe", "tomo", "medalhao", "luva de ferro", "bolsa de po", "costela de lich", "dedo de ente"] },
+  // Grupos de Perícias & Resistências T20
+  { id: "resistencias", label: "Perícias: Testes de Resistência (Fort/Ref/Von)", nomesFixos: ["Fortitude", "Reflexos", "Vontade"] },
+  { id: "pericias_for", label: "Perícias baseadas em Força", nomesFixos: ["Atletismo", "Luta"] },
+  { id: "pericias_des", label: "Perícias baseadas em Destreza", nomesFixos: ["Acrobacia", "Cavalgar", "Furtividade", "Iniciativa", "Ladinagem", "Pilotagem", "Pontaria", "Reflexos"] },
+  { id: "pericias_con", label: "Perícias baseadas em Constituição", nomesFixos: ["Fortitude"] },
+  { id: "pericias_int", label: "Perícias baseadas em Inteligência", nomesFixos: ["Conhecimento", "Guerra", "Investigação", "Misticismo", "Nobreza", "Ofício"] },
+  { id: "pericias_sab", label: "Perícias baseadas em Sabedoria", nomesFixos: ["Cura", "Intuição", "Percepção", "Religião", "Sobrevivência", "Vontade"] },
+  { id: "pericias_car", label: "Perícias baseadas em Carisma", nomesFixos: ["Adestramento", "Atuação", "Diplomacia", "Enganação", "Intimidação", "Jogatina"] },
+  { id: "pericias_car_sem_inti", label: "Perícias baseadas em Carisma (exceto Intimidação)", nomesFixos: ["Adestramento", "Atuação", "Diplomacia", "Enganação", "Jogatina"] },
+  { id: "pericias_pda", label: "Perícias com Penalidade de Armadura (PDA)", nomesFixos: ["Acrobacia", "Atletismo", "Furtividade", "Ladinagem"] },
+  { id: "todas_pericias", label: "Todas as Perícias (T20)", nomesFixos: PERICIAS_T20_ESPECIFICAS.map((p) => p.nome) },
+  // Grupos de Magias T20
+  { id: "magias_truque", label: "Magias: 1º Círculo com Truque", filtroMagia: "truque" },
+  { id: "magias_1_circulo", label: "Magias: Todas de 1º Círculo", filtroMagia: "circulo1" },
+  // Grupos de Armas & Equipamentos T20
+  { id: "espadas", label: "Armas: Todas as Espadas", tipos: ["arma"], termos: ["espada", "montante", "florete", "cimitarra", "katana", "alfange", "sabre", "gladio"] },
+  { id: "martelos", label: "Armas: Todos os Martelos & Marretas", tipos: ["arma"], termos: ["martelo", "marreta"] },
+  { id: "machados", label: "Armas: Todos os Machados", tipos: ["arma"], termos: ["machado", "machadinha"] },
+  { id: "lancas", label: "Armas: Todas as Lanças & Hastes", tipos: ["arma"], termos: ["lanca", "pique", "alabarda", "tridente", "azagaia", "gadanho"] },
+  { id: "arcos_bestas", label: "Armas: Todos os Arcos & Bestas", tipos: ["arma"], termos: ["arco", "besta"] },
+  { id: "armas_fogo", label: "Armas: Todas as Armas de Fogo", tipos: ["arma"], termos: ["pistola", "mosquete", "bacamarte", "arcabuz", "canhao"] },
+  { id: "armas_anas", label: "Armas: Tradicionais Anãs", tipos: ["arma"], termos: ["machado", "machadinha", "martelo", "marreta", "picareta"] },
+  { id: "adagas", label: "Armas: Todas as Adagas & Facas", tipos: ["arma"], termos: ["adaga", "faca", "punhal", "kukri", "estilete"] },
+  { id: "escudos", label: "Equipamentos: Todos os Escudos", tipos: ["equipamento"], termos: ["escudo"] },
+  { id: "esotericos", label: "Equipamentos: Todos os Esotéricos", tipos: ["equipamento"], termos: ["cajado", "cetro", "varinha", "orbe", "tomo", "medalhao", "luva de ferro", "bolsa de po", "costela de lich", "dedo de ente"] },
 ];
 
 /**
- * Resolve os nomes únicos de itens que pertencem a um grupo (ex.: "espadas", "martelos")
- * ou que contenham um termo livre de busca, a partir do índice de compêndios + Mundo.
+ * Verifica se um documento de magia (ou entrada indexada) é uma magia de 1º círculo
+ * que oferece o aprimoramento "Truque" (nos seus ActiveEffects/aprimoramentos ou descrição).
+ */
+export function ehMagiaComTruque(doc) {
+  if (!doc || doc.type !== "magia") return false;
+  const circulo = Number(doc.system?.circulo ?? doc.circulo ?? 0);
+  if (circulo !== 1) return false;
+  if (doc.temTruque === true) return true;
+
+  const efeitos = doc.effects?.contents || (Array.isArray(doc.effects) ? doc.effects : []);
+  for (const ef of efeitos) {
+    const txtEf = [
+      ef?.name,
+      ef?.description,
+      ef?.system?.abilityUse?.description,
+      ef?.flags?.tormenta20?.abilityUse?.description,
+    ]
+      .filter(Boolean)
+      .join(" ");
+    if (/\btruque\b/i.test(txtEf)) return true;
+  }
+
+  const desc = String(doc.system?.description?.value || doc.description || "");
+  if (/\btruque\s*[:.]/i.test(desc)) return true;
+  return false;
+}
+
+/**
+ * Resolve os nomes únicos de itens/perícias/magias que pertencem a um grupo (ex.: "resistencias",
+ * "magias_truque", "pericias_car", "espadas", "martelos") ou que contenham um termo livre de busca.
  */
 export function resolverGrupoItensEspecificos(grupoIdOuTermo, indiceItens = []) {
-  const lista = Array.isArray(indiceItens) ? indiceItens : [];
   const grupo = GRUPOS_ITENS_ESPECIFICOS.find((g) => g.id === grupoIdOuTermo);
+  if (grupo?.nomesFixos?.length) {
+    return [...grupo.nomesFixos];
+  }
+
+  const termoNorm = normalizarNome(grupoIdOuTermo);
+  const ehFiltroTruque =
+    grupo?.filtroMagia === "truque" ||
+    (!grupo && (termoNorm === "truque" || termoNorm === "truques" || termoNorm === "magias com truque"));
+  const ehFiltroCirculo1 = grupo?.filtroMagia === "circulo1";
+
+  const lista = [
+    ...PERICIAS_T20_ESPECIFICAS.map((p) => ({ name: p.nome, type: "pericia" })),
+    ...(Array.isArray(indiceItens) ? indiceItens : []),
+  ];
   const nomes = [];
   const vistos = new Set();
 
@@ -80,18 +193,31 @@ export function resolverGrupoItensEspecificos(grupoIdOuTermo, indiceItens = []) 
     const norm = normalizarNome(nome);
     if (!norm || vistos.has(norm)) continue;
 
+    if (ehFiltroTruque) {
+      if (ehMagiaComTruque(entry)) {
+        vistos.add(norm);
+        nomes.push(nome);
+      }
+      continue;
+    }
+
+    if (ehFiltroCirculo1) {
+      if (entry.type === "magia" && Number(entry.system?.circulo ?? entry.circulo ?? 0) === 1) {
+        vistos.add(norm);
+        nomes.push(nome);
+      }
+      continue;
+    }
+
     if (grupo) {
       if (grupo.tipos?.length && entry.type && !grupo.tipos.includes(entry.type)) continue;
       if (grupo.termos.some((t) => norm.includes(t))) {
         vistos.add(norm);
         nomes.push(nome);
       }
-    } else {
-      const termoNorm = normalizarNome(grupoIdOuTermo);
-      if (termoNorm && norm.includes(termoNorm)) {
-        vistos.add(norm);
-        nomes.push(nome);
-      }
+    } else if (termoNorm && norm.includes(termoNorm)) {
+      vistos.add(norm);
+      nomes.push(nome);
     }
   }
   return nomes.sort((a, b) => a.localeCompare(b, "pt-BR"));
@@ -155,35 +281,309 @@ const MODOS_CHANGE = [
   { value: 4, label: "Upgrade (Máx)" },
   { value: 3, label: "Downgrade (Mín)" },
   { value: 1, label: "Multiply (×)" },
+  { value: 0, label: "Custom" },
 ];
 
 let _cacheTodosCompendios = null;
+let _cacheMagiasCompletas = null;
+
+async function _carregarMagiasCompletasParaGrupo(forcar = false) {
+  if (_cacheMagiasCompletas && !forcar) return _cacheMagiasCompletas;
+  const magias = [];
+  const cfgFontes = obterConfiguracaoFontes();
+  const listaEspSet = new Set(cfgFontes.listaEspecificos || []);
+
+  const packsItem = [...(globalThis.game?.packs || [])].filter((pack) => {
+    if ((pack.documentName || "Item") !== "Item") return false;
+    const id = pack.collection;
+    if (cfgFontes.modo === "todos") return true;
+    if (cfgFontes.modo === "especificos" && listaEspSet.size > 0) {
+      return listaEspSet.has(id) || id.startsWith("tormenta20.") || id.startsWith(`${MODULE_ID}.`);
+    }
+    return id.startsWith("tormenta20.") || id.startsWith(`${MODULE_ID}.`);
+  });
+
+  for (const pack of packsItem) {
+    try {
+      const idx = await pack.getIndex({ fields: ["type"] });
+      if (!idx.some((e) => e.type === "magia")) continue;
+      const docs = typeof pack.getDocuments === "function" ? await pack.getDocuments({ type: "magia" }) : [];
+      for (const d of docs) {
+        if (d?.type === "magia") magias.push(d);
+      }
+    } catch {
+      // Ignora pack indisponível
+    }
+  }
+
+  for (const it of globalThis.game?.items || []) {
+    if (it?.type === "magia") magias.push(it);
+  }
+
+  _cacheMagiasCompletas = magias;
+  return _cacheMagiasCompletas;
+}
+
+function _extrairTextoPlano(html) {
+  return String(html || "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Insere `@UUID[uuid]{label}` na posição do cursor ou substituindo a seleção atual no texto.
+ * Quando há texto selecionado (`fim > inicio`), usa o próprio texto selecionado como label do link
+ * para preservar a naturalidade da frase; caso contrário, usa `nomeFallback`.
+ */
+export function inserirHyperlinkNoTexto(texto, inicio, fim, uuid, nomeFallback = "") {
+  const src = String(texto ?? "");
+  const len = src.length;
+  const start = Number.isFinite(Number(inicio)) ? Math.max(0, Math.min(len, Number(inicio))) : len;
+  const end = Number.isFinite(Number(fim)) ? Math.max(start, Math.min(len, Number(fim))) : start;
+  const selecionado = src.slice(start, end);
+  const label = selecionado.trim() ? selecionado.trim() : String(nomeFallback || "").trim();
+  const link = formatarHyperlinkUUID(uuid, label);
+
+  // Preserva espaços nas extremidades da seleção (se o usuário selecionou com espaço extra)
+  const prefixoEspaco = selecionado.match(/^\s+/)?.[0] || "";
+  const sufixoEspaco = selecionado.match(/\s+$/)?.[0] || "";
+  const insercao = `${prefixoEspaco}${link}${sufixoEspaco}`;
+  const textoNovo = `${src.slice(0, start)}${insercao}${src.slice(end)}`;
+  return {
+    textoNovo,
+    link,
+    novoCursor: start + insercao.length,
+  };
+}
+
+/**
+ * Filtra e ordena o índice global de hyperlinks (Itens, Poderes, Magias, Ameaças, Journals e Páginas).
+ * Não despeja toda a base quando não há termo de busca nem filtro ativo.
+ */
+export function filtrarIndiceHyperlinks(indice, { termo = "", filtroTipo = "", limite = 60 } = {}) {
+  const termoNorm = normalizarNome(termo);
+  const tipo = String(filtroTipo || "").trim();
+  if (!termoNorm && !tipo) return [];
+
+  const tokens = termoNorm ? termoNorm.split(/\s+/).filter(Boolean) : [];
+  const resultados = [];
+
+  for (const item of Array.isArray(indice) ? indice : []) {
+    if (tipo) {
+      const bateTipo =
+        tipo === "JournalEntry"
+          ? item.docType === "JournalEntry" || item.type === "JournalEntryPage"
+          : tipo === "magias_truque"
+            ? ehMagiaComTruque(item)
+            : item.type === tipo || item.docType === tipo;
+      if (!bateTipo) continue;
+    }
+
+    if (!tokens.length) {
+      resultados.push({ ...item, score: 1, trecho: "" });
+      continue;
+    }
+
+    const nomeNorm = item.norm || normalizarNome(item.name || "");
+    const journalNorm = item.journalNorm || "";
+    const conteudoNorm = item.conteudoNorm || "";
+    const ehTruqueMatch =
+      (termoNorm === "truque" || termoNorm === "truques" || termoNorm === "magias com truque") &&
+      ehMagiaComTruque(item);
+    const tudo = `${nomeNorm} ${journalNorm} ${conteudoNorm}`;
+    if (!ehTruqueMatch && !tokens.every((t) => tudo.includes(t))) continue;
+
+    let score = 0;
+    if (nomeNorm === termoNorm) score += 100;
+    else if (nomeNorm.startsWith(termoNorm)) score += 70;
+    else if (ehTruqueMatch) score += 65;
+    else if (nomeNorm.includes(termoNorm)) score += 50;
+    else if (tokens.every((t) => nomeNorm.includes(t))) score += 40;
+    else if (journalNorm && tokens.every((t) => journalNorm.includes(t))) score += 25;
+    else score += 15; // Encontrado dentro do conteúdo da página do Journal
+
+    let trecho = "";
+    if (score < 40 && item.conteudoTexto) {
+      const idx = normalizarNome(item.conteudoTexto).indexOf(tokens[0]);
+      if (idx >= 0) {
+        const ini = Math.max(0, idx - 35);
+        const fim = Math.min(item.conteudoTexto.length, idx + 85);
+        trecho = `${ini > 0 ? "…" : ""}${item.conteudoTexto.slice(ini, fim).trim()}${fim < item.conteudoTexto.length ? "…" : ""}`;
+      }
+    }
+
+    resultados.push({ ...item, score, trecho });
+  }
+
+  resultados.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, "pt-BR"));
+  return resultados.slice(0, limite);
+}
 
 async function _carregarIndiceGlobalCompendios(forcar = false) {
   if (_cacheTodosCompendios && !forcar) return _cacheTodosCompendios;
   const lista = [];
-  for (const pack of game.packs) {
+  const vistos = new Set();
+
+  const registrar = (entry) => {
+    if (!entry?.uuid || vistos.has(entry.uuid)) return;
+    vistos.add(entry.uuid);
+    lista.push(entry);
+  };
+
+  // 1. Compêndios permitidos (respeitando configuração do usuário: Padrão / Todos / Específicos)
+  const cfgFontes = obterConfiguracaoFontes();
+  const listaEspSet = new Set(cfgFontes.listaEspecificos || []);
+  const packsPermitidos = [...(globalThis.game?.packs || [])].filter((pack) => {
+    const docName = pack.documentName || "Item";
+    if (!["Item", "Actor", "JournalEntry"].includes(docName)) return false;
     const id = pack.collection;
-    if (!id.startsWith("tormenta20.") && !id.startsWith(`${MODULE_ID}.`)) continue;
+    if (cfgFontes.modo === "todos") return true;
+    if (cfgFontes.modo === "especificos" && listaEspSet.size > 0) {
+      return listaEspSet.has(id) || id.startsWith("tormenta20.") || id.startsWith(`${MODULE_ID}.`);
+    }
+    return id.startsWith("tormenta20.") || id.startsWith(`${MODULE_ID}.`);
+  });
+
+  for (const pack of packsPermitidos) {
+    const id = pack.collection;
+    const origem = id.startsWith(MODULE_ID) ? "t20-extras" : id.startsWith("tormenta20.") ? "Base" : "Módulo";
+    const docType = pack.documentName || "Item";
+    const packLabel = pack.metadata?.label || id;
+
     try {
-      const idx = await pack.getIndex({ fields: ["type", "img"] });
-      const origem = id.startsWith(MODULE_ID) ? "t20-extras" : "Base";
-      const docType = pack.documentName || "Item";
-      for (const e of idx) {
-        lista.push({
-          uuid: e.uuid,
-          name: String(e.name || ""),
-          norm: normalizarNome(e.name || ""),
-          type: e.type || docType,
-          docType,
-          packLabel: pack.metadata?.label || id,
-          origem,
-        });
+      if (docType === "JournalEntry") {
+        // Carrega os documentos do compêndio de Diários para indexar todas as páginas + conteúdo textual
+        const docs = typeof pack.getDocuments === "function" ? await pack.getDocuments() : [];
+        for (const j of docs) {
+          const jNome = String(j.name || "");
+          const jNorm = normalizarNome(jNome);
+          registrar({
+            uuid: j.uuid,
+            name: jNome,
+            norm: jNorm,
+            type: "JournalEntry",
+            docType: "JournalEntry",
+            packLabel,
+            origem,
+          });
+          const paginas = j.pages?.contents || (Array.isArray(j.pages) ? j.pages : []);
+          for (const p of paginas) {
+            const pId = p.id || p._id;
+            const pNome = String(p.name || "").trim();
+            if (!pId || !pNome) continue;
+            const pTexto = _extrairTextoPlano(p.text?.content || "");
+            registrar({
+              uuid: p.uuid || `${j.uuid}.JournalEntryPage.${pId}`,
+              name: `${pNome} (${jNome})`,
+              nomePuro: pNome,
+              norm: normalizarNome(pNome),
+              journalNome: jNome,
+              journalNorm: jNorm,
+              conteudoTexto: pTexto,
+              conteudoNorm: normalizarNome(pTexto),
+              type: "JournalEntryPage",
+              docType: "JournalEntry",
+              packLabel,
+              origem,
+            });
+          }
+        }
+      } else {
+        const idx = await pack.getIndex({ fields: ["type", "img", "system.circulo"] });
+        const temMagias = docType === "Item" && idx.some((e) => e.type === "magia");
+        const mapaTruquePorId = new Map();
+        if (temMagias && typeof pack.getDocuments === "function") {
+          try {
+            const docsMagia = await pack.getDocuments({ type: "magia" });
+            for (const dm of docsMagia) {
+              if (ehMagiaComTruque(dm)) mapaTruquePorId.set(dm.id, true);
+            }
+          } catch {
+            // Fallback silencioso
+          }
+        }
+        for (const e of idx) {
+          registrar({
+            uuid: e.uuid,
+            name: String(e.name || ""),
+            norm: normalizarNome(e.name || ""),
+            type: e.type || docType,
+            docType,
+            circulo: e.system?.circulo ?? null,
+            temTruque: mapaTruquePorId.get(e._id) === true,
+            packLabel,
+            origem,
+          });
+        }
       }
     } catch {
       // Ignora packs indisponíveis
     }
   }
+
+  // 2. Documentos do Mundo (Journals + Páginas com conteúdo completo sempre, Itens/Atores se habilitado)
+  for (const j of globalThis.game?.journal || []) {
+    const jNome = String(j.name || "");
+    const jNorm = normalizarNome(jNome);
+    registrar({
+      uuid: j.uuid,
+      name: jNome,
+      norm: jNorm,
+      type: "JournalEntry",
+      docType: "JournalEntry",
+      packLabel: "Diários do Mundo",
+      origem: "Mundo",
+    });
+    for (const p of j.pages?.contents || j.pages || []) {
+      const pNome = String(p.name || "").trim();
+      if (!pNome) continue;
+      const pTexto = _extrairTextoPlano(p.text?.content || "");
+      registrar({
+        uuid: p.uuid || `${j.uuid}.JournalEntryPage.${p.id}`,
+        name: `${pNome} (${jNome})`,
+        nomePuro: pNome,
+        norm: normalizarNome(pNome),
+        journalNome: jNome,
+        journalNorm: jNorm,
+        conteudoTexto: pTexto,
+        conteudoNorm: normalizarNome(pTexto),
+        type: "JournalEntryPage",
+        docType: "JournalEntry",
+        packLabel: "Diários do Mundo",
+        origem: "Mundo",
+      });
+    }
+  }
+
+  if (cfgFontes.incluirItensMundo) {
+    for (const it of globalThis.game?.items || []) {
+      registrar({
+        uuid: it.uuid,
+        name: String(it.name || ""),
+        norm: normalizarNome(it.name || ""),
+        type: it.type || "Item",
+        docType: "Item",
+        circulo: it.system?.circulo ?? null,
+        temTruque: it.type === "magia" ? ehMagiaComTruque(it) : false,
+        packLabel: "Itens do Mundo",
+        origem: "Mundo",
+      });
+    }
+
+    for (const ac of globalThis.game?.actors || []) {
+      registrar({
+        uuid: ac.uuid,
+        name: String(ac.name || ""),
+        norm: normalizarNome(ac.name || ""),
+        type: ac.type || "Actor",
+        docType: "Actor",
+        packLabel: "Atores do Mundo",
+        origem: "Mundo",
+      });
+    }
+  }
+
   lista.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
   _cacheTodosCompendios = lista;
   return _cacheTodosCompendios;
@@ -275,7 +675,7 @@ export class ParasitaInspectorApp extends BaseAppV2 {
     classes: ["parasita-aleatorio", "parasita-inspector"],
     tag: "form",
     window: {
-      title: "ParasitaAleatório — Efeitos, Superiores, Links & Validação",
+      title: "ParasitaAleatório — Efeitos, Superiores, Texto & Validação",
       icon: "fa-solid fa-wand-magic-sparkles",
       resizable: true,
     },
@@ -288,20 +688,40 @@ export class ParasitaInspectorApp extends BaseAppV2 {
       adicionarChangeManual: ParasitaInspectorApp._onAdicionarChangeManual,
       aplicarSugestaoValor: ParasitaInspectorApp._onAplicarSugestaoValor,
       aplicarIgnorarPda: ParasitaInspectorApp._onAplicarIgnorarPda,
+      inserirFormulaDistincao: ParasitaInspectorApp._onInserirFormulaDistincao,
       adicionarItemEspecifico: ParasitaInspectorApp._onAdicionarItemEspecifico,
       adicionarGrupoEspecifico: ParasitaInspectorApp._onAdicionarGrupoEspecifico,
       limparItensEspecificos: ParasitaInspectorApp._onLimparItensEspecificos,
       adicionarSugestao: ParasitaInspectorApp._onAdicionarSugestao,
       aplicarTodasSugestoes: ParasitaInspectorApp._onAplicarTodasSugestoes,
       removerChange: ParasitaInspectorApp._onRemoverChange,
+      editarEfeitoExistente: ParasitaInspectorApp._onEditarEfeitoExistente,
+      cancelarEdicaoEfeito: ParasitaInspectorApp._onCancelarEdicaoEfeito,
+      duplicarEfeitoExistente: ParasitaInspectorApp._onDuplicarEfeitoExistente,
+      excluirEfeitoExistente: ParasitaInspectorApp._onExcluirEfeitoExistente,
+      aplicarScriptNoEfeito: ParasitaInspectorApp._onAplicarScriptNoEfeito,
+      testarScriptDoEfeito: ParasitaInspectorApp._onTestarScriptDoEfeito,
+      limparScriptDoEfeito: ParasitaInspectorApp._onLimparScriptDoEfeito,
       salvarEfeito: ParasitaInspectorApp._onSalvarEfeito,
       aplicarSuperioresEncantos: ParasitaInspectorApp._onAplicarSuperioresEncantos,
       copiarLink: ParasitaInspectorApp._onCopiarLink,
       inserirLink: ParasitaInspectorApp._onInserirLink,
+      abrirDocumentoLink: ParasitaInspectorApp._onAbrirDocumentoLink,
+      buscarSelecaoLink: ParasitaInspectorApp._onBuscarSelecaoLink,
+      salvarTextoHyperlinks: ParasitaInspectorApp._onSalvarTextoHyperlinks,
+      recarregarTextoHyperlinks: ParasitaInspectorApp._onRecarregarTextoHyperlinks,
       verificarImagem: ParasitaInspectorApp._onVerificarImagem,
       pesquisarImagens: ParasitaInspectorApp._onPesquisarImagens,
       aplicarImagem: ParasitaInspectorApp._onAplicarImagem,
       sincronizarTokenAgora: ParasitaInspectorApp._onSincronizarTokenAgora,
+      aplicarPresetScript: ParasitaInspectorApp._onAplicarPresetScript,
+      testarScriptItem: ParasitaInspectorApp._onTestarScriptItem,
+      salvarScriptItem: ParasitaInspectorApp._onSalvarScriptItem,
+      rolarNomeActor: ParasitaInspectorApp._onRolarNomeActor,
+      aplicarNomeActor: ParasitaInspectorApp._onAplicarNomeActor,
+      rolarTabelaExtraActor: ParasitaInspectorApp._onRolarTabelaExtraActor,
+      rolarPerfilCompletoActor: ParasitaInspectorApp._onRolarPerfilCompletoActor,
+      inserirTracosBiografiaActor: ParasitaInspectorApp._onInserirTracosBiografiaActor,
     },
   };
 
@@ -323,13 +743,18 @@ export class ParasitaInspectorApp extends BaseAppV2 {
     this.estado = {
       abaAtiva: abaPadrao,
       // Aba 1: Efeitos
+      efeitoEditandoId: null,
+      efeitoScriptPreset: ehEffect ? lerScriptDoEfeito(doc).presetId : "",
+      efeitoScriptCodigo: ehEffect ? lerScriptDoEfeito(doc).codigo : "",
       efeitoNome: ehEffect ? doc.name : `Efeito: ${doc.name}`,
       efeitoDescricao: ehEffect
         ? String(doc.description || doc.system?.abilityUse?.description || "").replace(/<[^>]+>/g, "").trim()
         : "",
       efeitoCustoPM: ehEffect && doc.system?.abilityUse?.custo != null ? String(doc.system.abilityUse.custo) : "",
       efeitoAumenta: ehEffect ? Boolean(doc.system?.abilityUse?.aumenta) : false,
-      efeitoAutomatic: ehEffect ? Boolean(doc.system?.abilityUse?.automatic) : false,
+      efeitoAutomatic: ehEffect
+        ? Boolean(doc.system?.abilityUse?.automatic ?? ((doc.system?.onuse ?? doc.flags?.tormenta20?.onuse) ? !doc.disabled : false))
+        : false,
       efeitoAbilityTypes: ehEffect
         ? Array.from(doc.system?.abilityUse?.types || ["self"])
         : ["self"],
@@ -338,6 +763,24 @@ export class ParasitaInspectorApp extends BaseAppV2 {
         : "",
       buscaItemEspecifico: "",
       grupoItemEspecificoSel: "espadas",
+      // Aba 5: Item Script T20 (GM, apenas Item)
+      itemScriptCodigo: doc.documentName === "Item" ? lerScriptDoItem(doc) : "",
+      itemScriptPreset: PRESETS_ITEM_SCRIPT[0]?.id || "",
+      // Aba 6: Nomes & Tabelas (Actor / NPC / Ameaça)
+      nomeAtorEdit: doc.name || "",
+      tabelaNomeRaca: detectarRacaParaNomes(
+        doc.system?.detalhes?.raca || doc.items?.find?.((i) => i.type === "raca")?.name || doc.name || ""
+      ),
+      fonteNome: "mesclado",
+      generoNome: "qualquer",
+      ultimoNomeRoladoInfo: "",
+      tracosRolados: {
+        aparencia: "",
+        trejeito: "",
+        objetivo: "",
+        montaria: "",
+        guilda: "",
+      },
       tipoEfeito: ehEffect
         ? ((doc.system?.onuse ?? doc.flags?.tormenta20?.onuse)
             ? (doc.flags?.tormenta20?.durationScene ? "uso_temporario" : "uso")
@@ -350,6 +793,13 @@ export class ParasitaInspectorApp extends BaseAppV2 {
       novaChave: "system.attributes.defesa.bonus",
       novoModo: 2,
       novoValor: "1",
+      distincaoNome: ehEffect ? String(doc.flags?.[MODULE_ID]?.distincaoEscala?.distincao || "") : String(doc.system?.subtipo || ""),
+      distincaoBase: ehEffect ? String(doc.flags?.[MODULE_ID]?.distincaoEscala?.base ?? "0") : "0",
+      distincaoMult: ehEffect ? String(doc.flags?.[MODULE_ID]?.distincaoEscala?.multiplicador ?? "1") : "1",
+      distincaoDiv: ehEffect ? String(doc.flags?.[MODULE_ID]?.distincaoEscala?.divisor ?? "1") : "1",
+      distincaoFormato: ehEffect ? String(doc.flags?.[MODULE_ID]?.distincaoEscala?.formato || "numero") : "numero",
+      distincaoDado: ehEffect ? String(doc.flags?.[MODULE_ID]?.distincaoEscala?.dado || "d6") : "d6",
+      distincaoAutoEscala: ehEffect ? Boolean(doc.flags?.[MODULE_ID]?.distincaoEscala?.distincao) : false,
       changesFila: ehEffect
         ? foundry.utils.deepClone(doc.system?.changes || doc.changes || [])
         : [],
@@ -358,6 +808,12 @@ export class ParasitaInspectorApp extends BaseAppV2 {
       encantosSel: [],
       // Aba 3: Links
       filtroTipoLink: "",
+      termoBuscaLink: "",
+      paginaJournalId: ehJournal ? (doc.pages?.contents?.[0]?.id || "") : "",
+      textoHyperlink: "",
+      textoHyperlinkAlterado: false,
+      cursorInicio: null,
+      cursorFim: null,
       // Aba 4: Imagem
       statusImagem: "nao_verificada",
       candidatosImagem: [],
@@ -365,6 +821,26 @@ export class ParasitaInspectorApp extends BaseAppV2 {
       caminhoManualImg: doc.img || "",
       atualizarTokenTambem: doc.documentName === "Actor",
     };
+    this.estado.textoHyperlink = this._obterTextoEditavelAtual();
+    this._ultimoIndiceLinks = [];
+  }
+
+  _obterTextoEditavelAtual() {
+    if (this.doc.documentName === "Item") {
+      return String(this.doc.system?.description?.value || "");
+    }
+    if (this.doc.documentName === "ActiveEffect") {
+      return String(this.doc.description || "");
+    }
+    if (this.doc.documentName === "Actor") {
+      return String(this.doc.system?.detalhes?.biography?.value || "");
+    }
+    if (this.doc.documentName === "JournalEntry") {
+      const pags = this.doc.pages?.contents || [];
+      const pag = pags.find((p) => p.id === this.estado.paginaJournalId) || pags[0];
+      return String(pag?.text?.content || "");
+    }
+    return "";
   }
 
   _obterDescricaoAlvo() {
@@ -381,10 +857,12 @@ export class ParasitaInspectorApp extends BaseAppV2 {
     const precisaIndiceComp =
       this.estado.abaAtiva === "links" ||
       (this.estado.abaAtiva === "efeitos" && ["uso", "uso_temporario"].includes(this.estado.tipoEfeito));
-    const [catalogo, indiceLinks] = await Promise.all([
+    const [catalogo, indiceLinks, catalogoNomes] = await Promise.all([
       carregarCatalogoEfeitos(),
       precisaIndiceComp ? _carregarIndiceGlobalCompendios() : Promise.resolve([]),
+      this.doc.documentName === "Actor" ? carregarCatalogoNomes().catch(() => null) : Promise.resolve(null),
     ]);
+    this._catalogoNomes = catalogoNomes;
 
     const chavesTodas = catalogo.chaves || [];
     const chaves = filtrarChavesPorTipoEfeito(chavesTodas, this.estado.tipoEfeito);
@@ -409,9 +887,20 @@ export class ParasitaInspectorApp extends BaseAppV2 {
       catalogo
     );
 
-    const linksFiltrados = this.estado.filtroTipoLink
-      ? indiceLinks.filter((l) => l.type === this.estado.filtroTipoLink || l.docType === this.estado.filtroTipoLink)
-      : indiceLinks;
+    this._ultimoIndiceLinks = indiceLinks;
+    const linksFiltrados = filtrarIndiceHyperlinks(indiceLinks, {
+      termo: this.estado.termoBuscaLink,
+      filtroTipo: this.estado.filtroTipoLink,
+      limite: 60,
+    });
+    const paginasJournal =
+      this.doc.documentName === "JournalEntry"
+        ? (this.doc.pages?.contents || []).map((p) => ({
+            id: p.id,
+            name: p.name,
+            selected: p.id === this.estado.paginaJournalId,
+          }))
+        : [];
 
     return {
       doc: this.doc,
@@ -419,8 +908,61 @@ export class ParasitaInspectorApp extends BaseAppV2 {
       ehGM: Boolean(game.user?.isGM),
       ehCompendio: Boolean(this.doc.pack),
       ehActiveEffect: this.doc.documentName === "ActiveEffect",
+      podeGerenciarEfeitos: ["Item", "Actor"].includes(this.doc.documentName),
+      editandoEfeitoExistente: Boolean(this.estado.efeitoEditandoId),
+      efeitosExistentes: ["Item", "Actor"].includes(this.doc.documentName)
+        ? Array.from(this.doc.effects?.values ? this.doc.effects.values() : this.doc.effects || []).map((ef) => {
+            const onuse = Boolean(ef.system?.onuse ?? ef.flags?.tormenta20?.onuse);
+            const temp = Boolean(
+              ef.system?.abilityUse?.durationScene === true ||
+                ef.flags?.tormenta20?.durationScene === true ||
+                Number(ef.duration?.rounds || 0) > 0 ||
+                Number(ef.duration?.seconds || 0) > 0 ||
+                Number(ef.duration?.turns || 0) > 0
+            );
+            const tipoLabel = onuse
+              ? (temp ? "Uso Temporário" : "Efeito de Uso")
+              : (ef.transfer ? "Passivo" : "Temporário");
+            const custo = ef.system?.abilityUse?.custo;
+            const custoLabel = custo !== null && custo !== undefined && custo !== "" ? `${custo} PM` : "";
+            const qtdChanges = (ef.system?.changes || ef.changes || []).length;
+            return {
+              id: ef.id,
+              name: ef.name || "(Sem nome)",
+              tipoLabel,
+              custoLabel,
+              qtdChanges,
+              disabled: Boolean(ef.disabled),
+              editando: ef.id === this.estado.efeitoEditandoId,
+            };
+          })
+        : [],
+      ehItem: this.doc.documentName === "Item",
       ehItemEquipavel: this.doc.documentName === "Item" && ["arma", "equipamento"].includes(this.doc.type),
       ehActor: this.doc.documentName === "Actor",
+      opcoesRacasNomes: listarOpcoesRacasNomes(catalogoNomes).map((o) => ({
+        ...o,
+        selected: o.id === this.estado.tabelaNomeRaca,
+      })),
+      presetsItemScript: PRESETS_ITEM_SCRIPT.map((p) => ({
+        ...p,
+        selected: p.id === this.estado.itemScriptPreset,
+      })),
+      opcoesScriptEfeito: [
+        ...PRESETS_ITEM_SCRIPT.map((p) => ({
+          id: `preset:${p.id}`,
+          label: `Preset: ${p.label}`,
+          selected: `preset:${p.id}` === this.estado.efeitoScriptPreset,
+        })),
+        ...Array.from(globalThis.game?.macros?.values ? globalThis.game.macros.values() : globalThis.game?.macros || [])
+          .filter((m) => m.type === "script")
+          .sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "pt-BR"))
+          .map((m) => ({
+            id: `macro:${m.uuid}`,
+            label: `Macro do Mundo: ${m.name}`,
+            selected: `macro:${m.uuid}` === this.estado.efeitoScriptPreset,
+          })),
+      ],
       estado: this.estado,
       chaves,
       sugestoesValorAtual: obterSugestoesValoresChave(this.estado.novaChave)?.valores || [],
@@ -439,9 +981,24 @@ export class ParasitaInspectorApp extends BaseAppV2 {
         ...g,
         selected: g.id === this.estado.grupoItemEspecificoSel,
       })),
-      itensEspecificosOpcoes: indiceLinks
-        .filter((l) => ["arma", "equipamento", "consumivel", "poder", "magia"].includes(l.type))
-        .slice(0, 600),
+      itensEspecificosOpcoes: (() => {
+        const vistos = new Set();
+        const opcoes = [];
+        for (const p of PERICIAS_T20_ESPECIFICAS) {
+          const k = normalizarNome(p.nome);
+          if (vistos.has(k)) continue;
+          vistos.add(k);
+          opcoes.push({ name: p.nome, type: `Perícia · ${p.atributo}` });
+        }
+        for (const l of indiceLinks) {
+          if (!["arma", "equipamento", "consumivel", "poder", "magia"].includes(l.type)) continue;
+          const k = l.norm || normalizarNome(l.name);
+          if (!k || vistos.has(k)) continue;
+          vistos.add(k);
+          opcoes.push({ name: l.name, type: l.type });
+        }
+        return opcoes;
+      })(),
       modosChange: MODOS_CHANGE,
       sugestoes,
       changesFila: this.estado.changesFila.map((c, idx) => {
@@ -488,7 +1045,11 @@ export class ParasitaInspectorApp extends BaseAppV2 {
         return { ...e, checked, disabled: !checked && this.estado.encantosSel.length >= 3 };
       }),
       custosSup,
-      linksLista: linksFiltrados.slice(0, 250),
+      ehJournal: this.doc.documentName === "JournalEntry",
+      paginasJournal,
+      temBuscaLinkAtiva: Boolean(String(this.estado.termoBuscaLink || "").trim() || this.estado.filtroTipoLink),
+      linksLista: linksFiltrados,
+      totalIndiceLinks: indiceLinks.length,
       totalLinks: linksFiltrados.length,
       problemas,
       qtdErros,
@@ -585,14 +1146,105 @@ export class ParasitaInspectorApp extends BaseAppV2 {
           this.estado[name] = name === "novoModo" ? Number(t.value) : t.value;
           if (name === "novaChave") {
             const sug = obterSugestoesValoresChave(t.value);
-            if (sug?.modo) this.estado.novoModo = sug.modo;
+            if (sug?.modo !== undefined) this.estado.novoModo = sug.modo;
             this.render();
           } else if (name === "filtroTipoLink") {
+            this._atualizarListaLinksDOM();
+          } else if (name === "paginaJournalId") {
+            this.estado.textoHyperlink = this._obterTextoEditavelAtual();
+            this.estado.textoHyperlinkAlterado = false;
             this.render();
           }
         }
       });
     });
+
+    // Rastreia posição do cursor/seleção no editor de texto de Hyperlinks
+    const editorLinkEl = root.querySelector('textarea[name="textoHyperlink"]');
+    if (editorLinkEl) {
+      const salvarSelecao = () => {
+        this.estado.cursorInicio = editorLinkEl.selectionStart;
+        this.estado.cursorFim = editorLinkEl.selectionEnd;
+      };
+      editorLinkEl.addEventListener("select", salvarSelecao);
+      editorLinkEl.addEventListener("keyup", salvarSelecao);
+      editorLinkEl.addEventListener("mouseup", salvarSelecao);
+      editorLinkEl.addEventListener("input", () => {
+        this.estado.textoHyperlink = editorLinkEl.value;
+        this.estado.textoHyperlinkAlterado = true;
+        salvarSelecao();
+      });
+    }
+
+    // Busca dinâmica de hyperlinks (sem perder foco nem despejar todos os itens ao abrir)
+    const buscaLinkEl = root.querySelector('input[name="termoBuscaLink"]');
+    if (buscaLinkEl) {
+      buscaLinkEl.addEventListener("input", () => {
+        this.estado.termoBuscaLink = buscaLinkEl.value;
+        this._atualizarListaLinksDOM();
+      });
+    }
+  }
+
+  _atualizarListaLinksDOM() {
+    const root = this.element;
+    if (!root) return;
+    const container = root.querySelector("#parasita-links-lista");
+    const contador = root.querySelector("#parasita-links-contador");
+    if (!container) return;
+
+    const termo = String(this.estado.termoBuscaLink || "").trim();
+    const filtroTipo = String(this.estado.filtroTipoLink || "").trim();
+    const resultados = filtrarIndiceHyperlinks(this._ultimoIndiceLinks || [], {
+      termo,
+      filtroTipo,
+      limite: 60,
+    });
+
+    if (contador) {
+      contador.textContent = termo || filtroTipo ? `${resultados.length} encontrado(s)` : `0 exibido(s)`;
+    }
+
+    if (!termo && !filtroTipo) {
+      container.innerHTML = `<p class="parasita-muted" style="margin: 0.35rem 0;">Digite na busca acima ou selecione uma palavra no texto e clique em <strong>Buscar Seleção</strong> para encontrar itens, poderes, magias, ameaças ou páginas de Diários (Journals).</p>`;
+      return;
+    }
+
+    if (!resultados.length) {
+      container.innerHTML = `<p class="parasita-muted" style="margin: 0.35rem 0;">Nenhuma referência encontrada para "<strong>${escapeHtml(termo || filtroTipo)}</strong>".</p>`;
+      return;
+    }
+
+    const disabledAttr = this.doc.pack ? "disabled" : "";
+    container.innerHTML = resultados
+      .map((r) => {
+        const nomeExib = escapeHtml(r.name);
+        const nomeLink = escapeHtml(r.nomePuro || r.name);
+        const uuidEsc = escapeHtml(r.uuid);
+        const meta = escapeHtml(`${r.origem} · ${r.packLabel}`);
+        const trechoHtml = r.trecho
+          ? `<div class="parasita-muted" style="font-size:0.76rem; margin-top:2px;"><em>${escapeHtml(r.trecho)}</em></div>`
+          : "";
+        return `
+          <div class="parasita-aloc-row">
+            <span style="flex:1; min-width:0;">
+              <strong>${nomeExib}</strong>
+              <small class="parasita-muted">[${meta}]</small>
+              ${trechoHtml}
+            </span>
+            <button type="button" data-action="abrirDocumentoLink" data-uuid="${uuidEsc}" title="Abrir ficha/diário para conferir antes de criar o link">
+              <i class="fa-solid fa-up-right-from-square"></i> Abrir
+            </button>
+            <button type="button" data-action="copiarLink" data-uuid="${uuidEsc}" data-nome="${nomeLink}" title="Copiar @UUID">
+              <i class="fa-solid fa-copy"></i> Copiar
+            </button>
+            <button type="button" data-action="inserirLink" data-uuid="${uuidEsc}" data-nome="${nomeLink}" ${disabledAttr} class="primary" title="Inserir no cursor ou substituir texto selecionado">
+              <i class="fa-solid fa-plus"></i> Inserir
+            </button>
+          </div>
+        `;
+      })
+      .join("");
   }
 
   static _onTrocarAba(_event, target) {
@@ -720,15 +1372,22 @@ export class ParasitaInspectorApp extends BaseAppV2 {
       const buscaEl = this.element?.querySelector('input[data-filter-target=\'select[name="itemEspecificoSelect"]\']');
       const termo = String(buscaEl?.value || "").trim();
       if (!termo) {
-        ui.notifications.warn("Digite um termo na busca (ex.: Espada, Martelo, Anel) para adicionar todos os correspondentes.");
+        ui.notifications.warn("Digite um termo na busca (ex.: Espada, Martelo, Truque) para adicionar todos os correspondentes.");
         return;
       }
-      nomes = resolverGrupoItensEspecificos(termo, apenasItens);
+      const termoNorm = normalizarNome(termo);
+      const fonte =
+        termoNorm === "truque" || termoNorm === "truques" || termoNorm === "magias com truque"
+          ? await _carregarMagiasCompletasParaGrupo()
+          : apenasItens;
+      nomes = resolverGrupoItensEspecificos(termo, fonte);
       label = `"${termo}"`;
     } else {
       const grpId = this.element?.querySelector('select[name="grupoItemEspecificoSel"]')?.value || this.estado.grupoItemEspecificoSel;
-      nomes = resolverGrupoItensEspecificos(grpId, apenasItens);
-      label = GRUPOS_ITENS_ESPECIFICOS.find((g) => g.id === grpId)?.label || grpId;
+      const grpObj = GRUPOS_ITENS_ESPECIFICOS.find((g) => g.id === grpId);
+      const fonte = grpObj?.filtroMagia ? await _carregarMagiasCompletasParaGrupo() : apenasItens;
+      nomes = resolverGrupoItensEspecificos(grpId, fonte);
+      label = grpObj?.label || grpId;
     }
 
     if (!nomes.length) {
@@ -776,6 +1435,169 @@ export class ParasitaInspectorApp extends BaseAppV2 {
     }
   }
 
+  _carregarEfeitoNoEditor(ef) {
+    if (!ef) return;
+    const onuse = Boolean(ef.system?.onuse ?? ef.flags?.tormenta20?.onuse);
+    const temp = Boolean(ef.flags?.tormenta20?.durationScene || ef.duration?.rounds || ef.duration?.seconds);
+    this.estado.efeitoEditandoId = ef.id;
+    this.estado.efeitoNome = ef.name || "";
+    this.estado.efeitoDescricao = String(ef.system?.abilityUse?.description || ef.description || "")
+      .replace(/<[^>]+>/g, "")
+      .trim();
+    this.estado.efeitoCustoPM =
+      ef.system?.abilityUse?.custo !== null && ef.system?.abilityUse?.custo !== undefined
+        ? String(ef.system.abilityUse.custo)
+        : "";
+    this.estado.efeitoAumenta = Boolean(ef.system?.abilityUse?.aumenta);
+    this.estado.efeitoAutomatic = Boolean(ef.system?.abilityUse?.automatic ?? (onuse ? !ef.disabled : false));
+    this.estado.efeitoAbilityTypes = Array.from(ef.system?.abilityUse?.types || []);
+    this.estado.efeitoItensEspecificos = Array.from(ef.system?.abilityUse?.names || []).join(", ");
+    this.estado.tipoEfeito = onuse
+      ? (temp ? "uso_temporario" : "uso")
+      : (ef.transfer ? "passivo" : "temporario");
+    this.estado.efeitoTransfer = Boolean(ef.transfer);
+    this.estado.efeitoDisabled = Boolean(ef.disabled);
+    this.estado.efeitoDuracaoRodadas = Number(ef.duration?.rounds || 1);
+    const rawChanges = ef.system?.changes || ef.changes || [];
+    this.estado.changesFila = globalThis.foundry?.utils?.deepClone
+      ? foundry.utils.deepClone(rawChanges)
+      : JSON.parse(JSON.stringify(rawChanges));
+    const scriptCfg = lerScriptDoEfeito(ef);
+    this.estado.efeitoScriptPreset = scriptCfg.presetId || "";
+    this.estado.efeitoScriptCodigo = scriptCfg.codigo || "";
+  }
+
+  _resetarEditorNovoEfeito() {
+    this.estado.efeitoEditandoId = null;
+    this.estado.efeitoScriptPreset = "";
+    this.estado.efeitoScriptCodigo = "";
+    this.estado.efeitoNome = `Efeito: ${this.doc.name}`;
+    this.estado.efeitoDescricao = "";
+    this.estado.efeitoCustoPM = "";
+    this.estado.efeitoAumenta = false;
+    this.estado.efeitoAutomatic = false;
+    this.estado.efeitoAbilityTypes = ["self"];
+    this.estado.efeitoItensEspecificos = "";
+    this.estado.tipoEfeito = ["consumivel", "magia"].includes(this.doc.type) ? "temporario" : "passivo";
+    this.estado.efeitoTransfer = !["consumivel", "magia"].includes(this.doc.type);
+    this.estado.efeitoDisabled = false;
+    this.estado.efeitoDuracaoRodadas = 1;
+    this.estado.changesFila = [];
+  }
+
+  static _onEditarEfeitoExistente(_event, target) {
+    const id = target.dataset.id;
+    const ef = this.doc.effects?.get?.(id);
+    if (!ef) return;
+    this._carregarEfeitoNoEditor(ef);
+    this.render();
+  }
+
+  static _onCancelarEdicaoEfeito() {
+    this._resetarEditorNovoEfeito();
+    this.render();
+  }
+
+  static async _onDuplicarEfeitoExistente(_event, target) {
+    if (this.doc.pack) {
+      ui.notifications.warn("Importe o documento para o Mundo antes de duplicar efeitos.");
+      return;
+    }
+    const id = target.dataset.id;
+    const ef = this.doc.effects?.get?.(id);
+    if (!ef) return;
+    const dados = ef.toObject ? ef.toObject() : JSON.parse(JSON.stringify(ef));
+    delete dados._id;
+    dados.name = `${dados.name || "Efeito"} (Cópia)`;
+    await this.doc.createEmbeddedDocuments("ActiveEffect", [dados]);
+    ui.notifications.info(`Efeito "${ef.name}" duplicado em "${this.doc.name}".`);
+    this.render();
+  }
+
+  static async _onExcluirEfeitoExistente(_event, target) {
+    if (this.doc.pack) {
+      ui.notifications.warn("Importe o documento para o Mundo antes de excluir efeitos.");
+      return;
+    }
+    const id = target.dataset.id;
+    const ef = this.doc.effects?.get?.(id);
+    if (!ef) return;
+    const nome = ef.name;
+    await this.doc.deleteEmbeddedDocuments("ActiveEffect", [id]);
+    if (this.estado.efeitoEditandoId === id) {
+      this._resetarEditorNovoEfeito();
+    }
+    ui.notifications.info(`Efeito "${nome}" removido de "${this.doc.name}".`);
+    this.render();
+  }
+
+  static _onAplicarScriptNoEfeito() {
+    this._sincronizarFormularioEfeito();
+    const sel = String(this.estado.efeitoScriptPreset || "");
+    if (!sel) {
+      this.estado.efeitoScriptCodigo = "";
+      this.render();
+      return;
+    }
+    if (sel.startsWith("preset:")) {
+      const id = sel.slice("preset:".length);
+      const preset = PRESETS_ITEM_SCRIPT.find((p) => p.id === id);
+      if (preset) this.estado.efeitoScriptCodigo = preset.codigo;
+    } else if (sel.startsWith("macro:")) {
+      const uuid = sel.slice("macro:".length);
+      this.estado.efeitoScriptCodigo = `const macro = await fromUuid("${uuid}");\nif (macro) await macro.execute({ actor, item, effect, rollResult });`;
+    }
+    this.render();
+  }
+
+  static async _onTestarScriptDoEfeito() {
+    this._sincronizarFormularioEfeito();
+    const codigo = String(this.estado.efeitoScriptCodigo || "").trim();
+    if (!codigo) {
+      ui.notifications.warn("Selecione um preset/macro ou escreva um código antes de testar.");
+      return;
+    }
+    const efFake =
+      this.doc.documentName === "ActiveEffect"
+        ? this.doc
+        : { name: this.estado.efeitoNome || this.doc.name, parent: this.doc };
+    const ok = await executarScriptDoEfeito(efFake, {
+      item: this.doc.documentName === "Item" ? this.doc : null,
+      actor: this.doc.documentName === "Actor" ? this.doc : this.doc.actor || this.doc.parent || null,
+      codigoOverride: codigo,
+    });
+    if (ok) ui.notifications.info("Script do efeito executado com sucesso!");
+  }
+
+  static _onLimparScriptDoEfeito() {
+    this.estado.efeitoScriptPreset = "";
+    this.estado.efeitoScriptCodigo = "";
+    this.render();
+  }
+
+  static _onInserirFormulaDistincao() {
+    const dist = String(this.estado.distincaoNome || "").trim();
+    if (!dist) {
+      ui.notifications?.warn("Informe ou selecione uma Distinção primeiro.");
+      return;
+    }
+    const sl = slugDistincao(dist);
+    const base = Number(this.estado.distincaoBase) || 0;
+    const mult = Number(this.estado.distincaoMult) || 1;
+    const div = Math.max(1, Number(this.estado.distincaoDiv) || 1);
+    const fmt = String(this.estado.distincaoFormato || "numero");
+    const dado = String(this.estado.distincaoDado || "d6").trim().replace(/^\d+/, "");
+
+    let expr = `@distincoes.${sl}`;
+    if (mult !== 1) expr = `${mult} * ${expr}`;
+    if (div > 1) expr = `floor((${expr}) / ${div})`;
+    if (base !== 0) expr = `${base} + ${expr}`;
+    if (fmt === "dado") expr = `(${expr})${dado}`;
+
+    this.estado.novoValor = expr;
+    this.render();
+  }
+
   static async _onSalvarEfeito() {
     this._sincronizarFormularioEfeito();
     if (this.doc.pack) {
@@ -788,15 +1610,40 @@ export class ParasitaInspectorApp extends BaseAppV2 {
     const ehTemp = tipoEf === "temporario" || tipoEf === "uso_temporario";
     const transfer = Boolean(this.estado.efeitoTransfer);
     const custoRaw = String(this.estado.efeitoCustoPM ?? "").trim();
-    const custoPM = custoRaw === "" ? null : Math.max(0, Number(custoRaw) || 0);
+    const custoNum = Number(custoRaw);
+    const custoPM = custoRaw === "" || !Number.isFinite(custoNum) ? null : custoNum;
     const descTexto = String(this.estado.efeitoDescricao || "").trim();
     const descHtml = descTexto ? (descTexto.includes("<") ? descTexto : `<p>${descTexto}</p>`) : "";
+
+    const scriptEfCodigo = String(this.estado.efeitoScriptCodigo || "").trim();
+    const flagsModulo = {};
+    if (scriptEfCodigo) {
+      flagsModulo[FLAG_EFFECT_SCRIPT] = {
+        presetId: String(this.estado.efeitoScriptPreset || ""),
+        codigo: scriptEfCodigo,
+      };
+    } else {
+      flagsModulo[`-=${FLAG_EFFECT_SCRIPT}`] = null;
+    }
+    if (this.estado.distincaoAutoEscala && String(this.estado.distincaoNome || "").trim()) {
+      flagsModulo.distincaoEscala = {
+        distincao: slugDistincao(this.estado.distincaoNome),
+        base: Number(this.estado.distincaoBase) || 0,
+        multiplicador: Number(this.estado.distincaoMult) || 1,
+        divisor: Math.max(1, Number(this.estado.distincaoDiv) || 1),
+        formato: this.estado.distincaoFormato || "numero",
+        dado: this.estado.distincaoDado || "d6",
+      };
+    } else {
+      flagsModulo["-=distincaoEscala"] = null;
+    }
 
     const flagsT20 = {
       tormenta20: {
         onuse: ehOnUse,
         durationScene: ehTemp,
       },
+      [MODULE_ID]: flagsModulo,
     };
     const duration = ehTemp ? { rounds: Math.max(1, Number(this.estado.efeitoDuracaoRodadas) || 1) } : {};
 
@@ -834,32 +1681,52 @@ export class ParasitaInspectorApp extends BaseAppV2 {
       changes: changesV14,
     };
 
+    const disabledFinal = ehOnUse
+      ? !Boolean(this.estado.efeitoAutomatic)
+      : Boolean(this.estado.efeitoDisabled);
+
     if (this.doc.documentName === "ActiveEffect") {
       await this.doc.update({
         name: this.estado.efeitoNome || this.doc.name,
         description: descHtml,
         transfer,
-        disabled: this.estado.efeitoDisabled,
+        disabled: disabledFinal,
         duration,
         flags: flagsT20,
         system: systemPayload,
       });
       ui.notifications.info(`ParasitaAleatório: Active Effect '${this.estado.efeitoNome}' atualizado (${tipoEf}).`);
     } else if (["Item", "Actor"].includes(this.doc.documentName)) {
-      await this.doc.createEmbeddedDocuments("ActiveEffect", [
-        {
-          name: this.estado.efeitoNome || `Efeito: ${this.doc.name}`,
-          type: "base",
-          img: this.doc.img || "icons/svg/aura.svg",
+      const efAlvo = this.estado.efeitoEditandoId
+        ? this.doc.effects?.get?.(this.estado.efeitoEditandoId)
+        : null;
+      if (efAlvo) {
+        await efAlvo.update({
+          name: this.estado.efeitoNome || efAlvo.name,
           description: descHtml,
           transfer,
-          disabled: this.estado.efeitoDisabled,
+          disabled: disabledFinal,
           duration,
           flags: flagsT20,
           system: systemPayload,
-        },
-      ]);
-      ui.notifications.info(`ParasitaAleatório: Active Effect (${tipoEf}) criado em '${this.doc.name}'.`);
+        });
+        ui.notifications.info(`ParasitaAleatório: Active Effect '${this.estado.efeitoNome}' atualizado em '${this.doc.name}'.`);
+      } else {
+        await this.doc.createEmbeddedDocuments("ActiveEffect", [
+          {
+            name: this.estado.efeitoNome || `Efeito: ${this.doc.name}`,
+            type: "base",
+            img: this.doc.img || "icons/svg/aura.svg",
+            description: descHtml,
+            transfer,
+            disabled: disabledFinal,
+            duration,
+            flags: flagsT20,
+            system: systemPayload,
+          },
+        ]);
+        ui.notifications.info(`ParasitaAleatório: Active Effect (${tipoEf}) criado em '${this.doc.name}'.`);
+      }
     }
     this.render();
   }
@@ -1012,29 +1879,115 @@ export class ParasitaInspectorApp extends BaseAppV2 {
     }
   }
 
+  static async _onAbrirDocumentoLink(_event, target) {
+    const uuid = target.dataset.uuid;
+    if (!uuid || typeof globalThis.fromUuid !== "function") return;
+    try {
+      const doc = await globalThis.fromUuid(uuid);
+      if (!doc) {
+        ui.notifications.warn("Documento não encontrado para este UUID.");
+        return;
+      }
+      if (doc.documentName === "JournalEntryPage" && doc.parent?.sheet) {
+        doc.parent.sheet.render(true, { pageId: doc.id });
+      } else if (doc.sheet) {
+        doc.sheet.render(true);
+      } else {
+        ui.notifications.info(`Documento localizado: ${doc.name}`);
+      }
+    } catch (err) {
+      ui.notifications.warn(`Não foi possível abrir o documento: ${err.message}`);
+    }
+  }
+
+  static _onBuscarSelecaoLink() {
+    const root = this.element;
+    const editor = root?.querySelector('textarea[name="textoHyperlink"]');
+    const start = editor ? editor.selectionStart : this.estado.cursorInicio;
+    const end = editor ? editor.selectionEnd : this.estado.cursorFim;
+    const texto = editor ? editor.value : String(this.estado.textoHyperlink || "");
+    const sel = Number.isFinite(start) && Number.isFinite(end) && end > start
+      ? texto.slice(start, end).trim()
+      : "";
+    if (!sel) {
+      ui.notifications.warn("Selecione primeiro uma palavra ou trecho no texto do documento acima.");
+      return;
+    }
+    this.estado.cursorInicio = start;
+    this.estado.cursorFim = end;
+    this.estado.termoBuscaLink = sel;
+    const inputEl = root?.querySelector('input[name="termoBuscaLink"]');
+    if (inputEl) inputEl.value = sel;
+    this._atualizarListaLinksDOM();
+  }
+
   static async _onInserirLink(_event, target) {
     if (this.doc.pack) {
       ui.notifications.warn("Documento em compêndio (somente leitura). Use 'Copiar @UUID' ou importe primeiro.");
       return;
     }
-    const link = formatarHyperlinkUUID(target.dataset.uuid, target.dataset.nome);
+    const root = this.element;
+    const editor = root?.querySelector('textarea[name="textoHyperlink"]');
+    const textoAtual = editor ? editor.value : String(this.estado.textoHyperlink || "");
+    const inicio = this.estado.cursorInicio ?? (editor ? editor.selectionStart : textoAtual.length);
+    const fim = this.estado.cursorFim ?? (editor ? editor.selectionEnd : inicio);
+
+    const { textoNovo, link, novoCursor } = inserirHyperlinkNoTexto(
+      textoAtual,
+      inicio,
+      fim,
+      target.dataset.uuid,
+      target.dataset.nome
+    );
+
+    this.estado.textoHyperlink = textoNovo;
+    this.estado.textoHyperlinkAlterado = true;
+    this.estado.cursorInicio = novoCursor;
+    this.estado.cursorFim = novoCursor;
+
+    if (editor) {
+      editor.value = textoNovo;
+      editor.focus();
+      editor.setSelectionRange(novoCursor, novoCursor);
+    }
+    const avisoSalvar = root?.querySelector("#parasita-links-status");
+    if (avisoSalvar) {
+      avisoSalvar.textContent = "Alterações pendentes — clique em 'Salvar Texto no Documento' abaixo.";
+    }
+    ui.notifications.info(`Hyperlink inserido no texto: ${link}. Clique em "Salvar Texto" quando terminar.`);
+  }
+
+  static async _onSalvarTextoHyperlinks() {
+    if (this.doc.pack) {
+      ui.notifications.warn("Documento em compêndio (somente leitura). Importe antes de salvar.");
+      return;
+    }
+    const editor = this.element?.querySelector('textarea[name="textoHyperlink"]');
+    const novoTexto = editor ? editor.value : String(this.estado.textoHyperlink || "");
+
     if (this.doc.documentName === "Item") {
-      const atual = String(this.doc.system?.description?.value || "");
-      await this.doc.update({ "system.description.value": `${atual}<p>${link}</p>` });
+      await this.doc.update({ "system.description.value": novoTexto });
     } else if (this.doc.documentName === "ActiveEffect") {
-      const atual = String(this.doc.description || "");
-      await this.doc.update({ description: `${atual}<p>${link}</p>` });
+      await this.doc.update({ description: novoTexto });
     } else if (this.doc.documentName === "Actor") {
-      const atual = String(this.doc.system?.detalhes?.biography?.value || "");
-      await this.doc.update({ "system.detalhes.biography.value": `${atual}<p>${link}</p>` });
+      await this.doc.update({ "system.detalhes.biography.value": novoTexto });
     } else if (this.doc.documentName === "JournalEntry") {
-      const pag = this.doc.pages?.contents?.[0];
+      const pags = this.doc.pages?.contents || [];
+      const pag = pags.find((p) => p.id === this.estado.paginaJournalId) || pags[0];
       if (pag) {
-        const atual = String(pag.text?.content || "");
-        await pag.update({ "text.content": `${atual}<p>${link}</p>` });
+        await pag.update({ "text.content": novoTexto });
       }
     }
-    ui.notifications.info(`Hyperlink inserido na descrição: ${link}`);
+    this.estado.textoHyperlink = novoTexto;
+    this.estado.textoHyperlinkAlterado = false;
+    ui.notifications.info(`Texto com hyperlinks salvo em "${this.doc.name}"!`);
+    this.render();
+  }
+
+  static _onRecarregarTextoHyperlinks() {
+    this.estado.textoHyperlink = this._obterTextoEditavelAtual();
+    this.estado.textoHyperlinkAlterado = false;
+    this.render();
   }
 
   static async _onVerificarImagem() {
@@ -1082,5 +2035,126 @@ export class ParasitaInspectorApp extends BaseAppV2 {
     this.estado.statusImagem = (await _verificarUrlImagemExiste(novoCaminho)) ? "ok" : "quebrada";
     ui.notifications.info(`Imagem atualizada para: ${novoCaminho}`);
     this.render();
+  }
+
+  static _onAplicarPresetScript() {
+    const preset = PRESETS_ITEM_SCRIPT.find((p) => p.id === this.estado.itemScriptPreset);
+    if (!preset) return;
+    this.estado.itemScriptCodigo = preset.codigo;
+    this.render();
+  }
+
+  static async _onTestarScriptItem() {
+    if (this.doc.documentName !== "Item") return;
+    const codigo = String(this.estado.itemScriptCodigo || "").trim();
+    if (!codigo) {
+      ui.notifications.warn("Escreva um script ou aplique um preset antes de testar.");
+      return;
+    }
+    const ok = await executarScriptDoItem(this.doc, codigo);
+    if (ok) {
+      ui.notifications.info(`Script de "${this.doc.name}" executado com sucesso!`);
+    }
+  }
+
+  static async _onSalvarScriptItem() {
+    if (this.doc.documentName !== "Item") return;
+    if (this.doc.pack) {
+      ui.notifications.warn("Importe o item para o Mundo antes de salvar o script.");
+      return;
+    }
+    await salvarScriptNoItem(this.doc, this.estado.itemScriptCodigo || "");
+    ui.notifications.info(`Script salvo em "${this.doc.name}"!`);
+    this.render();
+  }
+
+  static async _onRolarNomeActor() {
+    if (this.doc.documentName !== "Actor") return;
+    const cat = this._catalogoNomes || (await carregarCatalogoNomes());
+    this._catalogoNomes = cat;
+    const res = rolarNomePersonagem(cat, {
+      racaId: this.estado.tabelaNomeRaca,
+      fonte: this.estado.fonteNome,
+      genero: this.estado.generoNome,
+    });
+    this.estado.nomeAtorEdit = res.nome;
+    this.estado.ultimoNomeRoladoInfo = res.detalhes;
+    this.render();
+  }
+
+  static async _onAplicarNomeActor() {
+    if (this.doc.documentName !== "Actor") return;
+    if (this.doc.pack) {
+      ui.notifications.warn("Importe o ator para o Mundo antes de renomear.");
+      return;
+    }
+    const input = this.element?.querySelector('input[name="nomeAtorEdit"]');
+    if (input) this.estado.nomeAtorEdit = input.value;
+    const novoNome = String(this.estado.nomeAtorEdit || "").trim();
+    if (!novoNome) {
+      ui.notifications.warn("Digite ou role um nome antes de aplicar.");
+      return;
+    }
+    await this.doc.update({
+      name: novoNome,
+      "prototypeToken.name": novoNome,
+    });
+    await sincronizarTokenDoAtor(this.doc, { notificar: false });
+    ui.notifications.info(`Nome atualizado para "${novoNome}" (ficha + token)!`);
+    this.render();
+  }
+
+  static async _onRolarTabelaExtraActor(_event, target) {
+    const tabId = target.dataset.tabela;
+    if (!tabId) return;
+    const cat = this._catalogoNomes || (await carregarCatalogoNomes());
+    this._catalogoNomes = cat;
+    const res = rolarTabelaExtra(cat, tabId);
+    const mapa = {
+      aparencia: "aparencia",
+      trejeitos: "trejeito",
+      objetivos: "objetivo",
+      montarias_mascotes: "montaria",
+      guildas_bandos: "guilda",
+    };
+    const campo = mapa[tabId];
+    if (campo) this.estado.tracosRolados[campo] = `${res.valor} (1d100=${res.rolagem})`;
+    this.render();
+  }
+
+  static async _onRolarPerfilCompletoActor() {
+    const cat = this._catalogoNomes || (await carregarCatalogoNomes());
+    this._catalogoNomes = cat;
+    const p = rolarPerfilCompleto(cat, {
+      racaId: this.estado.tabelaNomeRaca,
+      fonte: this.estado.fonteNome,
+      genero: this.estado.generoNome,
+    });
+    this.estado.nomeAtorEdit = p.nome.nome;
+    this.estado.ultimoNomeRoladoInfo = p.nome.detalhes;
+    this.estado.tracosRolados.aparencia = `${p.aparencia.valor} (1d100=${p.aparencia.rolagem})`;
+    this.estado.tracosRolados.trejeito = `${p.trejeito.valor} (1d100=${p.trejeito.rolagem})`;
+    this.estado.tracosRolados.objetivo = `${p.objetivo.valor} (1d100=${p.objetivo.rolagem})`;
+    this.render();
+  }
+
+  static async _onInserirTracosBiografiaActor() {
+    if (this.doc.documentName !== "Actor" || this.doc.pack) return;
+    const t = this.estado.tracosRolados || {};
+    const linhas = [];
+    if (t.aparencia) linhas.push(`<p><strong>Aparência:</strong> ${escapeHtml(t.aparencia)}</p>`);
+    if (t.trejeito) linhas.push(`<p><strong>Trejeito:</strong> ${escapeHtml(t.trejeito)}</p>`);
+    if (t.objetivo) linhas.push(`<p><strong>Objetivo:</strong> ${escapeHtml(t.objetivo)}</p>`);
+    if (t.montaria) linhas.push(`<p><strong>Montaria/Mascote:</strong> ${escapeHtml(t.montaria)}</p>`);
+    if (t.guilda) linhas.push(`<p><strong>Guilda/Bando:</strong> ${escapeHtml(t.guilda)}</p>`);
+    if (!linhas.length) {
+      ui.notifications.warn("Role ao menos uma tabela extra antes de inserir na biografia.");
+      return;
+    }
+    const atual = String(this.doc.system?.detalhes?.biography?.value || "");
+    await this.doc.update({
+      "system.detalhes.biography.value": `${atual}${linhas.join("")}`,
+    });
+    ui.notifications.info(`Traços inseridos na biografia de "${this.doc.name}"!`);
   }
 }

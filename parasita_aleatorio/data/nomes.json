@@ -1,0 +1,4563 @@
+{
+  "_meta": {
+    "versao": "1.0",
+    "fontes": [
+      "Heróis de Arton (v1.1) — Tabelas 1-24 a 1-29 (pp. 96–101)",
+      "Escudo do Mestre Tormenta20 — Nomes Aleatórios (p. 2)"
+    ],
+    "regra_geral": "Role 1d100 (Heróis de Arton) ou o dado da raça (Escudo do Mestre), ou use o modo Mesclado. Para Lefou, role duas vezes (1d10 Substantivo + 1d10 Adjetivo).",
+    "total_racas": 12,
+    "total_tabelas_extras": 5
+  },
+  "nomes_por_raca": {
+    "humano": {
+      "id": "humano",
+      "label": "Humano",
+      "herois_d100": [
+        {
+          "min": 1,
+          "max": 3,
+          "nome": "Hekker"
+        },
+        {
+          "min": 4,
+          "max": 6,
+          "nome": "Dinlana"
+        },
+        {
+          "min": 7,
+          "max": 9,
+          "nome": "Mouvo"
+        },
+        {
+          "min": 10,
+          "max": 12,
+          "nome": "Khalmyrian"
+        },
+        {
+          "min": 13,
+          "max": 15,
+          "nome": "Pidder"
+        },
+        {
+          "min": 16,
+          "max": 18,
+          "nome": "Baziare"
+        },
+        {
+          "min": 19,
+          "max": 21,
+          "nome": "Vikkander"
+        },
+        {
+          "min": 22,
+          "max": 24,
+          "nome": "Andara"
+        },
+        {
+          "min": 25,
+          "max": 27,
+          "nome": "Darezio"
+        },
+        {
+          "min": 28,
+          "max": 30,
+          "nome": "Natuwa"
+        },
+        {
+          "min": 31,
+          "max": 33,
+          "nome": "Orsen"
+        },
+        {
+          "min": 34,
+          "max": 36,
+          "nome": "Kevan"
+        },
+        {
+          "min": 37,
+          "max": 39,
+          "nome": "Tariana"
+        },
+        {
+          "min": 40,
+          "max": 42,
+          "nome": "Valk"
+        },
+        {
+          "min": 43,
+          "max": 45,
+          "nome": "Ergol"
+        },
+        {
+          "min": 46,
+          "max": 48,
+          "nome": "Rilena"
+        },
+        {
+          "min": 49,
+          "max": 51,
+          "nome": "Neria"
+        },
+        {
+          "min": 52,
+          "max": 54,
+          "nome": "Vosser"
+        },
+        {
+          "min": 55,
+          "max": 57,
+          "nome": "Zilth"
+        },
+        {
+          "min": 58,
+          "max": 60,
+          "nome": "Xandara"
+        },
+        {
+          "min": 61,
+          "max": 63,
+          "nome": "Belazio"
+        },
+        {
+          "min": 64,
+          "max": 66,
+          "nome": "Egriana"
+        },
+        {
+          "min": 67,
+          "max": 69,
+          "nome": "Molden"
+        },
+        {
+          "min": 70,
+          "max": 72,
+          "nome": "Nilga"
+        },
+        {
+          "min": 73,
+          "max": 75,
+          "nome": "Phadra"
+        },
+        {
+          "min": 76,
+          "max": 78,
+          "nome": "Riales"
+        },
+        {
+          "min": 79,
+          "max": 81,
+          "nome": "Portina"
+        },
+        {
+          "min": 82,
+          "max": 84,
+          "nome": "Holdavir"
+        },
+        {
+          "min": 85,
+          "max": 87,
+          "nome": "Yohll"
+        },
+        {
+          "min": 88,
+          "max": 90,
+          "nome": "Astri"
+        },
+        {
+          "min": 91,
+          "max": 93,
+          "nome": "Merthik"
+        },
+        {
+          "min": 94,
+          "max": 96,
+          "nome": "Zasdre"
+        },
+        {
+          "min": 97,
+          "max": 99,
+          "nome": "Agnigg"
+        },
+        {
+          "min": 100,
+          "max": 100,
+          "nome": "Shivar"
+        }
+      ],
+      "escudo": {
+        "dado": "1d20",
+        "tipo": "par_genero",
+        "rotulos": [
+          "Feminino",
+          "Masculino"
+        ],
+        "itens": [
+          {
+            "num": 1,
+            "col1": "Alysia",
+            "col2": "Aldor"
+          },
+          {
+            "num": 2,
+            "col1": "Avelin",
+            "col2": "Aran"
+          },
+          {
+            "num": 3,
+            "col1": "Braya",
+            "col2": "Beren"
+          },
+          {
+            "num": 4,
+            "col1": "Catryn",
+            "col2": "Cyriac"
+          },
+          {
+            "num": 5,
+            "col1": "Darna",
+            "col2": "Darik"
+          },
+          {
+            "num": 6,
+            "col1": "Elenya",
+            "col2": "Dravor"
+          },
+          {
+            "num": 7,
+            "col1": "Emeria",
+            "col2": "Drystan"
+          },
+          {
+            "num": 8,
+            "col1": "Glenda",
+            "col2": "Eldred"
+          },
+          {
+            "num": 9,
+            "col1": "Gylda",
+            "col2": "Ghart"
+          },
+          {
+            "num": 10,
+            "col1": "Isolda",
+            "col2": "Gryffen"
+          },
+          {
+            "num": 11,
+            "col1": "Jeanne",
+            "col2": "Jarad"
+          },
+          {
+            "num": 12,
+            "col1": "Kiara",
+            "col2": "Holdred"
+          },
+          {
+            "num": 13,
+            "col1": "Kathelyn",
+            "col2": "Khellus"
+          },
+          {
+            "num": 14,
+            "col1": "Linette",
+            "col2": "Pelim"
+          },
+          {
+            "num": 15,
+            "col1": "Lora",
+            "col2": "Nalan"
+          },
+          {
+            "num": 16,
+            "col1": "Malin",
+            "col2": "Radan"
+          },
+          {
+            "num": 17,
+            "col1": "Merewyn",
+            "col2": "Thedon"
+          },
+          {
+            "num": 18,
+            "col1": "Rianna",
+            "col2": "Thulin"
+          },
+          {
+            "num": 19,
+            "col1": "Tedwyn",
+            "col2": "Varn"
+          },
+          {
+            "num": 20,
+            "col1": "Tila",
+            "col2": "Warin"
+          }
+        ]
+      }
+    },
+    "anao": {
+      "id": "anao",
+      "label": "Anão",
+      "herois_d100": [
+        {
+          "min": 1,
+          "max": 3,
+          "nome": "Bobrum"
+        },
+        {
+          "min": 4,
+          "max": 6,
+          "nome": "Arthoram"
+        },
+        {
+          "min": 7,
+          "max": 9,
+          "nome": "Dharumm"
+        },
+        {
+          "min": 10,
+          "max": 12,
+          "nome": "Dharva"
+        },
+        {
+          "min": 13,
+          "max": 15,
+          "nome": "Khodharann"
+        },
+        {
+          "min": 16,
+          "max": 18,
+          "nome": "Thyrmah"
+        },
+        {
+          "min": 19,
+          "max": 21,
+          "nome": "Movadhimm"
+        },
+        {
+          "min": 22,
+          "max": 24,
+          "nome": "Kharadhan"
+        },
+        {
+          "min": 25,
+          "max": 27,
+          "nome": "Vosthanum"
+        },
+        {
+          "min": 28,
+          "max": 30,
+          "nome": "Dhenomm"
+        },
+        {
+          "min": 31,
+          "max": 33,
+          "nome": "Khetradann"
+        },
+        {
+          "min": 34,
+          "max": 36,
+          "nome": "Vorthrerem"
+        },
+        {
+          "min": 37,
+          "max": 39,
+          "nome": "Theratra"
+        },
+        {
+          "min": 40,
+          "max": 42,
+          "nome": "Mondhom"
+        },
+        {
+          "min": 43,
+          "max": 45,
+          "nome": "Dhozardhum"
+        },
+        {
+          "min": 46,
+          "max": 48,
+          "nome": "Hiradramm"
+        },
+        {
+          "min": 49,
+          "max": 51,
+          "nome": "Ghoridri"
+        },
+        {
+          "min": 52,
+          "max": 54,
+          "nome": "Mondharum"
+        },
+        {
+          "min": 55,
+          "max": 57,
+          "nome": "Dhervadhara"
+        },
+        {
+          "min": 58,
+          "max": 60,
+          "nome": "Heredrimatrim"
+        },
+        {
+          "min": 61,
+          "max": 63,
+          "nome": "Dhorelonn"
+        },
+        {
+          "min": 64,
+          "max": 66,
+          "nome": "Khedrurenn"
+        },
+        {
+          "min": 67,
+          "max": 69,
+          "nome": "Thovattor"
+        },
+        {
+          "min": 70,
+          "max": 72,
+          "nome": "Mortherimm"
+        },
+        {
+          "min": 73,
+          "max": 75,
+          "nome": "Vothramin"
+        },
+        {
+          "min": 76,
+          "max": 78,
+          "nome": "Gaudrimm"
+        },
+        {
+          "min": 79,
+          "max": 81,
+          "nome": "Darandor"
+        },
+        {
+          "min": 82,
+          "max": 84,
+          "nome": "Vormmir"
+        },
+        {
+          "min": 85,
+          "max": 87,
+          "nome": "Dondarann"
+        },
+        {
+          "min": 88,
+          "max": 90,
+          "nome": "Thammira"
+        },
+        {
+          "min": 91,
+          "max": 93,
+          "nome": "Gadhara"
+        },
+        {
+          "min": 94,
+          "max": 96,
+          "nome": "Rhommar"
+        },
+        {
+          "min": 97,
+          "max": 99,
+          "nome": "Drovathir"
+        },
+        {
+          "min": 100,
+          "max": 100,
+          "nome": "Bovidharimm"
+        }
+      ],
+      "escudo": {
+        "dado": "1d10",
+        "tipo": "par_genero",
+        "rotulos": [
+          "Feminino",
+          "Masculino"
+        ],
+        "itens": [
+          {
+            "num": 1,
+            "col1": "Artrudda",
+            "col2": "Arduramm"
+          },
+          {
+            "num": 2,
+            "col1": "Burgala",
+            "col2": "Bartarinn"
+          },
+          {
+            "num": 3,
+            "col1": "Dorotha",
+            "col2": "Doragramm"
+          },
+          {
+            "num": 4,
+            "col1": "Durdala",
+            "col2": "Dastoroc"
+          },
+          {
+            "num": 5,
+            "col1": "Gardrina",
+            "col2": "Gardrumm"
+          },
+          {
+            "num": 6,
+            "col1": "Ragardda",
+            "col2": "Guldaramm"
+          },
+          {
+            "num": 7,
+            "col1": "Thratilga",
+            "col2": "Hortroc"
+          },
+          {
+            "num": 8,
+            "col1": "Thorkala",
+            "col2": "Kradug"
+          },
+          {
+            "num": 9,
+            "col1": "Thundrila",
+            "col2": "Khovarinn"
+          },
+          {
+            "num": 10,
+            "col1": "Urdresia",
+            "col2": "Thardaramm"
+          }
+        ]
+      }
+    },
+    "dahllan": {
+      "id": "dahllan",
+      "label": "Dahllan",
+      "herois_d100": [
+        {
+          "min": 1,
+          "max": 3,
+          "nome": "Calixta"
+        },
+        {
+          "min": 4,
+          "max": 6,
+          "nome": "Tulipa"
+        },
+        {
+          "min": 7,
+          "max": 9,
+          "nome": "Briara"
+        },
+        {
+          "min": 10,
+          "max": 12,
+          "nome": "Nalia"
+        },
+        {
+          "min": 13,
+          "max": 15,
+          "nome": "Íris"
+        },
+        {
+          "min": 16,
+          "max": 18,
+          "nome": "Lily"
+        },
+        {
+          "min": 19,
+          "max": 21,
+          "nome": "Suyane"
+        },
+        {
+          "min": 22,
+          "max": 24,
+          "nome": "Rennia"
+        },
+        {
+          "min": 25,
+          "max": 27,
+          "nome": "Asteria"
+        },
+        {
+          "min": 28,
+          "max": 30,
+          "nome": "Dahl"
+        },
+        {
+          "min": 31,
+          "max": 33,
+          "nome": "Ione"
+        },
+        {
+          "min": 34,
+          "max": 36,
+          "nome": "Estrelícia"
+        },
+        {
+          "min": 37,
+          "max": 39,
+          "nome": "Fresia"
+        },
+        {
+          "min": 40,
+          "max": 42,
+          "nome": "Ianth"
+        },
+        {
+          "min": 43,
+          "max": 45,
+          "nome": "Gardenia"
+        },
+        {
+          "min": 46,
+          "max": 48,
+          "nome": "Ninfania"
+        },
+        {
+          "min": 49,
+          "max": 51,
+          "nome": "Zandedia"
+        },
+        {
+          "min": 52,
+          "max": 54,
+          "nome": "Dianthia"
+        },
+        {
+          "min": 55,
+          "max": 57,
+          "nome": "Calen"
+        },
+        {
+          "min": 58,
+          "max": 60,
+          "nome": "Neruma"
+        },
+        {
+          "min": 61,
+          "max": 63,
+          "nome": "Flora"
+        },
+        {
+          "min": 64,
+          "max": 66,
+          "nome": "Gerbera"
+        },
+        {
+          "min": 67,
+          "max": 69,
+          "nome": "Hortensia"
+        },
+        {
+          "min": 70,
+          "max": 72,
+          "nome": "Ixare"
+        },
+        {
+          "min": 73,
+          "max": 75,
+          "nome": "Choe"
+        },
+        {
+          "min": 76,
+          "max": 78,
+          "nome": "Trelitzia"
+        },
+        {
+          "min": 79,
+          "max": 81,
+          "nome": "Echaea"
+        },
+        {
+          "min": 82,
+          "max": 84,
+          "nome": "Alpinia"
+        },
+        {
+          "min": 85,
+          "max": 87,
+          "nome": "Limeria"
+        },
+        {
+          "min": 88,
+          "max": 90,
+          "nome": "Crisântemo"
+        },
+        {
+          "min": 91,
+          "max": 93,
+          "nome": "Ergilla"
+        },
+        {
+          "min": 94,
+          "max": 96,
+          "nome": "Hedera"
+        },
+        {
+          "min": 97,
+          "max": 99,
+          "nome": "Ocarya"
+        },
+        {
+          "min": 100,
+          "max": 100,
+          "nome": "Lisana"
+        }
+      ],
+      "escudo": {
+        "dado": "1d10",
+        "tipo": "unico",
+        "rotulos": [
+          "Dahllan"
+        ],
+        "itens": [
+          {
+            "num": 1,
+            "col1": "Aster"
+          },
+          {
+            "num": 2,
+            "col1": "Azalia"
+          },
+          {
+            "num": 3,
+            "col1": "Celandine"
+          },
+          {
+            "num": 4,
+            "col1": "Dhala"
+          },
+          {
+            "num": 5,
+            "col1": "Galya"
+          },
+          {
+            "num": 6,
+            "col1": "Lhyria"
+          },
+          {
+            "num": 7,
+            "col1": "Lura"
+          },
+          {
+            "num": 8,
+            "col1": "Tulipa"
+          },
+          {
+            "num": 9,
+            "col1": "Tyka"
+          },
+          {
+            "num": 10,
+            "col1": "Violeta"
+          }
+        ]
+      }
+    },
+    "elfo": {
+      "id": "elfo",
+      "label": "Elfo",
+      "herois_d100": [
+        {
+          "min": 1,
+          "max": 3,
+          "nome": "Assalan"
+        },
+        {
+          "min": 4,
+          "max": 6,
+          "nome": "Dandalla"
+        },
+        {
+          "min": 7,
+          "max": 9,
+          "nome": "Thissalorian"
+        },
+        {
+          "min": 10,
+          "max": 12,
+          "nome": "Yollaria"
+        },
+        {
+          "min": 13,
+          "max": 15,
+          "nome": "Mivandre"
+        },
+        {
+          "min": 16,
+          "max": 18,
+          "nome": "Aerillodala"
+        },
+        {
+          "min": 19,
+          "max": 21,
+          "nome": "Phasdalian"
+        },
+        {
+          "min": 22,
+          "max": 24,
+          "nome": "Govandar"
+        },
+        {
+          "min": 25,
+          "max": 27,
+          "nome": "Morvalane"
+        },
+        {
+          "min": 28,
+          "max": 30,
+          "nome": "Cissalia"
+        },
+        {
+          "min": 31,
+          "max": 33,
+          "nome": "Erhamadoren"
+        },
+        {
+          "min": 34,
+          "max": 36,
+          "nome": "Tallamasser"
+        },
+        {
+          "min": 37,
+          "max": 39,
+          "nome": "Nielerendalan"
+        },
+        {
+          "min": 40,
+          "max": 42,
+          "nome": "Yavallan"
+        },
+        {
+          "min": 43,
+          "max": 45,
+          "nome": "Manalliare"
+        },
+        {
+          "min": 46,
+          "max": 48,
+          "nome": "Ellanva"
+        },
+        {
+          "min": 49,
+          "max": 51,
+          "nome": "Gillianare"
+        },
+        {
+          "min": 52,
+          "max": 54,
+          "nome": "Narallandan"
+        },
+        {
+          "min": 55,
+          "max": 57,
+          "nome": "Ansalloron"
+        },
+        {
+          "min": 58,
+          "max": 60,
+          "nome": "Ollarandhan"
+        },
+        {
+          "min": 61,
+          "max": 63,
+          "nome": "Gandolarane"
+        },
+        {
+          "min": 64,
+          "max": 66,
+          "nome": "Glorillaniavar"
+        },
+        {
+          "min": 67,
+          "max": 69,
+          "nome": "Nidallarian"
+        },
+        {
+          "min": 70,
+          "max": 72,
+          "nome": "Denore"
+        },
+        {
+          "min": 73,
+          "max": 75,
+          "nome": "Allava"
+        },
+        {
+          "min": 76,
+          "max": 78,
+          "nome": "Ceris"
+        },
+        {
+          "min": 79,
+          "max": 81,
+          "nome": "Mantalla"
+        },
+        {
+          "min": 82,
+          "max": 84,
+          "nome": "Dallantalla"
+        },
+        {
+          "min": 85,
+          "max": 87,
+          "nome": "Talleslena"
+        },
+        {
+          "min": 88,
+          "max": 90,
+          "nome": "Allarandre"
+        },
+        {
+          "min": 91,
+          "max": 93,
+          "nome": "Vallissaris"
+        },
+        {
+          "min": 94,
+          "max": 96,
+          "nome": "Nillandra"
+        },
+        {
+          "min": 97,
+          "max": 99,
+          "nome": "Missariel"
+        },
+        {
+          "min": 100,
+          "max": 100,
+          "nome": "Yanara"
+        }
+      ],
+      "escudo": {
+        "dado": "1d10",
+        "tipo": "par_genero",
+        "rotulos": [
+          "Feminino",
+          "Masculino"
+        ],
+        "itens": [
+          {
+            "num": 1,
+            "col1": "Allora",
+            "col2": "Avoldar"
+          },
+          {
+            "num": 2,
+            "col1": "Auruel",
+            "col2": "Ellandor"
+          },
+          {
+            "num": 3,
+            "col1": "Calaena",
+            "col2": "Felarin"
+          },
+          {
+            "num": 4,
+            "col1": "Eloen",
+            "col2": "Glorandal"
+          },
+          {
+            "num": 5,
+            "col1": "Faunalyn",
+            "col2": "Farandhil"
+          },
+          {
+            "num": 6,
+            "col1": "Kethryllia",
+            "col2": "Kirrion"
+          },
+          {
+            "num": 7,
+            "col1": "Laurena",
+            "col2": "Lurienthel"
+          },
+          {
+            "num": 8,
+            "col1": "Merethy",
+            "col2": "Myrthallar"
+          },
+          {
+            "num": 9,
+            "col1": "Thassalya",
+            "col2": "Thassarion"
+          },
+          {
+            "num": 10,
+            "col1": "Yathanallia",
+            "col2": "Zharian"
+          }
+        ]
+      }
+    },
+    "goblin": {
+      "id": "goblin",
+      "label": "Goblin",
+      "herois_d100": [
+        {
+          "min": 1,
+          "max": 3,
+          "nome": "Molon"
+        },
+        {
+          "min": 4,
+          "max": 6,
+          "nome": "Kralik"
+        },
+        {
+          "min": 7,
+          "max": 9,
+          "nome": "Tarak"
+        },
+        {
+          "min": 10,
+          "max": 12,
+          "nome": "Blakon"
+        },
+        {
+          "min": 13,
+          "max": 15,
+          "nome": "Xismo"
+        },
+        {
+          "min": 16,
+          "max": 18,
+          "nome": "Zakor"
+        },
+        {
+          "min": 19,
+          "max": 21,
+          "nome": "Takor"
+        },
+        {
+          "min": 22,
+          "max": 24,
+          "nome": "Tuzu"
+        },
+        {
+          "min": 25,
+          "max": 27,
+          "nome": "Tapak"
+        },
+        {
+          "min": 28,
+          "max": 30,
+          "nome": "Kinika"
+        },
+        {
+          "min": 31,
+          "max": 33,
+          "nome": "Tavog"
+        },
+        {
+          "min": 34,
+          "max": 36,
+          "nome": "Golak"
+        },
+        {
+          "min": 37,
+          "max": 39,
+          "nome": "Bogg"
+        },
+        {
+          "min": 40,
+          "max": 42,
+          "nome": "Zitt"
+        },
+        {
+          "min": 43,
+          "max": 45,
+          "nome": "Vulma"
+        },
+        {
+          "min": 46,
+          "max": 48,
+          "nome": "Karcar"
+        },
+        {
+          "min": 49,
+          "max": 51,
+          "nome": "Gogola"
+        },
+        {
+          "min": 52,
+          "max": 54,
+          "nome": "Gork"
+        },
+        {
+          "min": 55,
+          "max": 57,
+          "nome": "Pakkug"
+        },
+        {
+          "min": 58,
+          "max": 60,
+          "nome": "Dondon"
+        },
+        {
+          "min": 61,
+          "max": 63,
+          "nome": "Raska"
+        },
+        {
+          "min": 64,
+          "max": 66,
+          "nome": "Digg"
+        },
+        {
+          "min": 67,
+          "max": 69,
+          "nome": "Pottak"
+        },
+        {
+          "min": 70,
+          "max": 72,
+          "nome": "Kazunk"
+        },
+        {
+          "min": 73,
+          "max": 75,
+          "nome": "Bink"
+        },
+        {
+          "min": 76,
+          "max": 78,
+          "nome": "Fahuk"
+        },
+        {
+          "min": 79,
+          "max": 81,
+          "nome": "Matran"
+        },
+        {
+          "min": 82,
+          "max": 84,
+          "nome": "Xesto"
+        },
+        {
+          "min": 85,
+          "max": 87,
+          "nome": "Kovvo"
+        },
+        {
+          "min": 88,
+          "max": 90,
+          "nome": "Badum"
+        },
+        {
+          "min": 91,
+          "max": 93,
+          "nome": "Geria"
+        },
+        {
+          "min": 94,
+          "max": 96,
+          "nome": "Kekke"
+        },
+        {
+          "min": 97,
+          "max": 99,
+          "nome": "Orgg"
+        },
+        {
+          "min": 100,
+          "max": 100,
+          "nome": "Nithuk"
+        }
+      ],
+      "escudo": {
+        "dado": "1d10",
+        "tipo": "par_genero",
+        "rotulos": [
+          "Feminino",
+          "Masculino"
+        ],
+        "itens": [
+          {
+            "num": 1,
+            "col1": "Ashi",
+            "col2": "Ark"
+          },
+          {
+            "num": 2,
+            "col1": "Floba",
+            "col2": "Barg"
+          },
+          {
+            "num": 3,
+            "col1": "Grin",
+            "col2": "Buduc"
+          },
+          {
+            "num": 4,
+            "col1": "Iga",
+            "col2": "Crag"
+          },
+          {
+            "num": 5,
+            "col1": "Mikhi",
+            "col2": "Krig"
+          },
+          {
+            "num": 6,
+            "col1": "Prixa",
+            "col2": "Rasg"
+          },
+          {
+            "num": 7,
+            "col1": "Pylda",
+            "col2": "Tabo"
+          },
+          {
+            "num": 8,
+            "col1": "Shug",
+            "col2": "Ulerc"
+          },
+          {
+            "num": 9,
+            "col1": "Sizz",
+            "col2": "Vrix"
+          },
+          {
+            "num": 10,
+            "col1": "Vruga",
+            "col2": "Vrug"
+          }
+        ]
+      }
+    },
+    "hynne": {
+      "id": "hynne",
+      "label": "Hynne",
+      "herois_d100": [
+        {
+          "min": 1,
+          "max": 3,
+          "nome": "Dulla"
+        },
+        {
+          "min": 4,
+          "max": 6,
+          "nome": "Donatto"
+        },
+        {
+          "min": 7,
+          "max": 9,
+          "nome": "Minna"
+        },
+        {
+          "min": 10,
+          "max": 12,
+          "nome": "Colita"
+        },
+        {
+          "min": 13,
+          "max": 15,
+          "nome": "Melano"
+        },
+        {
+          "min": 16,
+          "max": 18,
+          "nome": "Ortho"
+        },
+        {
+          "min": 19,
+          "max": 21,
+          "nome": "Guévio"
+        },
+        {
+          "min": 22,
+          "max": 24,
+          "nome": "Lelia"
+        },
+        {
+          "min": 25,
+          "max": 27,
+          "nome": "Diggo"
+        },
+        {
+          "min": 28,
+          "max": 30,
+          "nome": "Bolim"
+        },
+        {
+          "min": 31,
+          "max": 33,
+          "nome": "Everla"
+        },
+        {
+          "min": 34,
+          "max": 36,
+          "nome": "Nando"
+        },
+        {
+          "min": 37,
+          "max": 39,
+          "nome": "Moringa"
+        },
+        {
+          "min": 40,
+          "max": 42,
+          "nome": "Basil"
+        },
+        {
+          "min": 43,
+          "max": 45,
+          "nome": "Tenga"
+        },
+        {
+          "min": 46,
+          "max": 48,
+          "nome": "Malvio"
+        },
+        {
+          "min": 49,
+          "max": 51,
+          "nome": "Tom"
+        },
+        {
+          "min": 52,
+          "max": 54,
+          "nome": "Dida"
+        },
+        {
+          "min": 55,
+          "max": 57,
+          "nome": "Gelisa"
+        },
+        {
+          "min": 58,
+          "max": 60,
+          "nome": "Binoto"
+        },
+        {
+          "min": 61,
+          "max": 63,
+          "nome": "Tutu"
+        },
+        {
+          "min": 64,
+          "max": 66,
+          "nome": "Lanito"
+        },
+        {
+          "min": 67,
+          "max": 69,
+          "nome": "Aggario"
+        },
+        {
+          "min": 70,
+          "max": 72,
+          "nome": "Prilla"
+        },
+        {
+          "min": 73,
+          "max": 75,
+          "nome": "Poltan"
+        },
+        {
+          "min": 76,
+          "max": 78,
+          "nome": "Bilda"
+        },
+        {
+          "min": 79,
+          "max": 81,
+          "nome": "Moira"
+        },
+        {
+          "min": 82,
+          "max": 84,
+          "nome": "Vanne"
+        },
+        {
+          "min": 85,
+          "max": 87,
+          "nome": "Gombo"
+        },
+        {
+          "min": 88,
+          "max": 90,
+          "nome": "Erdesta"
+        },
+        {
+          "min": 91,
+          "max": 93,
+          "nome": "Lazzo"
+        },
+        {
+          "min": 94,
+          "max": 96,
+          "nome": "Pimb"
+        },
+        {
+          "min": 97,
+          "max": 99,
+          "nome": "Orrs"
+        },
+        {
+          "min": 100,
+          "max": 100,
+          "nome": "Ollir"
+        }
+      ],
+      "escudo": {
+        "dado": "1d8",
+        "tipo": "par_genero",
+        "rotulos": [
+          "Feminino",
+          "Masculino"
+        ],
+        "itens": [
+          {
+            "num": 1,
+            "col1": "Arabella",
+            "col2": "Arno"
+          },
+          {
+            "num": 2,
+            "col1": "Ghyla",
+            "col2": "Flippo"
+          },
+          {
+            "num": 3,
+            "col1": "Joly",
+            "col2": "Glepin"
+          },
+          {
+            "num": 4,
+            "col1": "Lili",
+            "col2": "Guido"
+          },
+          {
+            "num": 5,
+            "col1": "Lobelia",
+            "col2": "Haldo"
+          },
+          {
+            "num": 6,
+            "col1": "Malva",
+            "col2": "Meric"
+          },
+          {
+            "num": 7,
+            "col1": "Prinna",
+            "col2": "Pippo"
+          },
+          {
+            "num": 8,
+            "col1": "Nyra",
+            "col2": "Saruc"
+          }
+        ]
+      }
+    },
+    "lefou": {
+      "id": "lefou",
+      "label": "Lefou (Epítetos)",
+      "herois_d100": [],
+      "escudo": {
+        "dado": "1d10",
+        "tipo": "epiteto_lefou",
+        "rotulos": [
+          "Substantivo",
+          "Adjetivo"
+        ],
+        "regra": "Para gerar epítetos lefou, role duas vezes (1d10 + 1d10): uma para o substantivo (primeira palavra) e outra para o adjetivo (segunda palavra).",
+        "itens": [
+          {
+            "num": 1,
+            "col1": "Alma",
+            "col2": "Afiada(o)"
+          },
+          {
+            "num": 2,
+            "col1": "Eco",
+            "col2": "Cadavérica(o)"
+          },
+          {
+            "num": 3,
+            "col1": "Estrela",
+            "col2": "da Perdição"
+          },
+          {
+            "num": 4,
+            "col1": "Fulgor",
+            "col2": "do Ocaso"
+          },
+          {
+            "num": 5,
+            "col1": "Furacão",
+            "col2": "Eterna(o)"
+          },
+          {
+            "num": 6,
+            "col1": "Sol",
+            "col2": "Herege"
+          },
+          {
+            "num": 7,
+            "col1": "Tempestade",
+            "col2": "Imortal"
+          },
+          {
+            "num": 8,
+            "col1": "Tremor",
+            "col2": "Maldita(o)"
+          },
+          {
+            "num": 9,
+            "col1": "Uivo",
+            "col2": "Rubra(o)"
+          },
+          {
+            "num": 10,
+            "col1": "Zênite",
+            "col2": "Serrilhada(o)"
+          }
+        ]
+      }
+    },
+    "minotauro": {
+      "id": "minotauro",
+      "label": "Minotauro",
+      "herois_d100": [
+        {
+          "min": 1,
+          "max": 3,
+          "nome": "Caius"
+        },
+        {
+          "min": 4,
+          "max": 6,
+          "nome": "Lorcus"
+        },
+        {
+          "min": 7,
+          "max": 9,
+          "nome": "Crassis"
+        },
+        {
+          "min": 10,
+          "max": 12,
+          "nome": "Tissius"
+        },
+        {
+          "min": 13,
+          "max": 15,
+          "nome": "Mantorio"
+        },
+        {
+          "min": 16,
+          "max": 18,
+          "nome": "Astilus"
+        },
+        {
+          "min": 19,
+          "max": 21,
+          "nome": "Khoskar"
+        },
+        {
+          "min": 22,
+          "max": 24,
+          "nome": "Blarandus"
+        },
+        {
+          "min": 25,
+          "max": 27,
+          "nome": "Taelio"
+        },
+        {
+          "min": 28,
+          "max": 30,
+          "nome": "Cradus"
+        },
+        {
+          "min": 31,
+          "max": 33,
+          "nome": "Zhabur"
+        },
+        {
+          "min": 34,
+          "max": 36,
+          "nome": "Halssinos"
+        },
+        {
+          "min": 37,
+          "max": 39,
+          "nome": "Ianaris"
+        },
+        {
+          "min": 40,
+          "max": 42,
+          "nome": "Iosalis"
+        },
+        {
+          "min": 43,
+          "max": 45,
+          "nome": "Tarkan"
+        },
+        {
+          "min": 46,
+          "max": 48,
+          "nome": "Erius"
+        },
+        {
+          "min": 49,
+          "max": 51,
+          "nome": "Eradorio"
+        },
+        {
+          "min": 52,
+          "max": 54,
+          "nome": "Ocretio"
+        },
+        {
+          "min": 55,
+          "max": 57,
+          "nome": "Maxandus"
+        },
+        {
+          "min": 58,
+          "max": 60,
+          "nome": "Issius"
+        },
+        {
+          "min": 61,
+          "max": 63,
+          "nome": "Lekariu"
+        },
+        {
+          "min": 64,
+          "max": 66,
+          "nome": "Pallis"
+        },
+        {
+          "min": 67,
+          "max": 69,
+          "nome": "Ghandor"
+        },
+        {
+          "min": 70,
+          "max": 72,
+          "nome": "Quindalio"
+        },
+        {
+          "min": 73,
+          "max": 75,
+          "nome": "Spurtius"
+        },
+        {
+          "min": 76,
+          "max": 78,
+          "nome": "Pondus"
+        },
+        {
+          "min": 79,
+          "max": 81,
+          "nome": "Sarius"
+        },
+        {
+          "min": 82,
+          "max": 84,
+          "nome": "Tenalidis"
+        },
+        {
+          "min": 85,
+          "max": 87,
+          "nome": "Lortamus"
+        },
+        {
+          "min": 88,
+          "max": 90,
+          "nome": "Gaellio"
+        },
+        {
+          "min": 91,
+          "max": 93,
+          "nome": "Daxidus"
+        },
+        {
+          "min": 94,
+          "max": 96,
+          "nome": "Flanattus"
+        },
+        {
+          "min": 97,
+          "max": 99,
+          "nome": "Maxxius"
+        },
+        {
+          "min": 100,
+          "max": 100,
+          "nome": "Avenius"
+        }
+      ],
+      "escudo": {
+        "dado": "1d10",
+        "tipo": "unico",
+        "rotulos": [
+          "Minotauro"
+        ],
+        "itens": [
+          {
+            "num": 1,
+            "col1": "Asterius"
+          },
+          {
+            "num": 2,
+            "col1": "Aulus"
+          },
+          {
+            "num": 3,
+            "col1": "Caelus"
+          },
+          {
+            "num": 4,
+            "col1": "Glabus"
+          },
+          {
+            "num": 5,
+            "col1": "Jartus"
+          },
+          {
+            "num": 6,
+            "col1": "Kargan"
+          },
+          {
+            "num": 7,
+            "col1": "Orgun"
+          },
+          {
+            "num": 8,
+            "col1": "Tiberius"
+          },
+          {
+            "num": 9,
+            "col1": "Tyraxus"
+          },
+          {
+            "num": 10,
+            "col1": "Vobius"
+          }
+        ]
+      }
+    },
+    "qareen": {
+      "id": "qareen",
+      "label": "Qareen",
+      "herois_d100": [
+        {
+          "min": 1,
+          "max": 3,
+          "nome": "Narav"
+        },
+        {
+          "min": 4,
+          "max": 6,
+          "nome": "Quedan"
+        },
+        {
+          "min": 7,
+          "max": 9,
+          "nome": "Sarid"
+        },
+        {
+          "min": 10,
+          "max": 12,
+          "nome": "Ahtan"
+        },
+        {
+          "min": 13,
+          "max": 15,
+          "nome": "Alzon"
+        },
+        {
+          "min": 16,
+          "max": 18,
+          "nome": "Maquet"
+        },
+        {
+          "min": 19,
+          "max": 21,
+          "nome": "Arid"
+        },
+        {
+          "min": 22,
+          "max": 24,
+          "nome": "Bihalla"
+        },
+        {
+          "min": 25,
+          "max": 27,
+          "nome": "Tahid"
+        },
+        {
+          "min": 28,
+          "max": 30,
+          "nome": "Ubb"
+        },
+        {
+          "min": 31,
+          "max": 33,
+          "nome": "Rahllira"
+        },
+        {
+          "min": 34,
+          "max": 36,
+          "nome": "Jehel"
+        },
+        {
+          "min": 37,
+          "max": 39,
+          "nome": "Murad"
+        },
+        {
+          "min": 40,
+          "max": 42,
+          "nome": "Zilla"
+        },
+        {
+          "min": 43,
+          "max": 45,
+          "nome": "Hesan"
+        },
+        {
+          "min": 46,
+          "max": 48,
+          "nome": "Pharid"
+        },
+        {
+          "min": 49,
+          "max": 51,
+          "nome": "Narud"
+        },
+        {
+          "min": 52,
+          "max": 54,
+          "nome": "Suhed"
+        },
+        {
+          "min": 55,
+          "max": 57,
+          "nome": "Dazalid"
+        },
+        {
+          "min": 58,
+          "max": 60,
+          "nome": "Zorima"
+        },
+        {
+          "min": 61,
+          "max": 63,
+          "nome": "Quotora"
+        },
+        {
+          "min": 64,
+          "max": 66,
+          "nome": "Ynari"
+        },
+        {
+          "min": 67,
+          "max": 69,
+          "nome": "Jolid"
+        },
+        {
+          "min": 70,
+          "max": 72,
+          "nome": "Tazif"
+        },
+        {
+          "min": 73,
+          "max": 75,
+          "nome": "Palan"
+        },
+        {
+          "min": 76,
+          "max": 78,
+          "nome": "Zaldonay"
+        },
+        {
+          "min": 79,
+          "max": 81,
+          "nome": "Alnari"
+        },
+        {
+          "min": 82,
+          "max": 84,
+          "nome": "Jeddar"
+        },
+        {
+          "min": 85,
+          "max": 87,
+          "nome": "Ishazar"
+        },
+        {
+          "min": 88,
+          "max": 90,
+          "nome": "Belnira"
+        },
+        {
+          "min": 91,
+          "max": 93,
+          "nome": "Haddan"
+        },
+        {
+          "min": 94,
+          "max": 96,
+          "nome": "Olara"
+        },
+        {
+          "min": 97,
+          "max": 99,
+          "nome": "Persite"
+        },
+        {
+          "min": 100,
+          "max": 100,
+          "nome": "Razzi"
+        }
+      ],
+      "escudo": {
+        "dado": "1d10",
+        "tipo": "par_genero",
+        "rotulos": [
+          "Feminino",
+          "Masculino"
+        ],
+        "itens": [
+          {
+            "num": 1,
+            "col1": "Aliyah",
+            "col2": "Ahad"
+          },
+          {
+            "num": 2,
+            "col1": "Batuhla",
+            "col2": "Barakat"
+          },
+          {
+            "num": 3,
+            "col1": "Hanifa",
+            "col2": "Dawud"
+          },
+          {
+            "num": 4,
+            "col1": "Jahira",
+            "col2": "Hossam"
+          },
+          {
+            "num": 5,
+            "col1": "Lalyla",
+            "col2": "Jaffah"
+          },
+          {
+            "num": 6,
+            "col1": "Mhyla",
+            "col2": "Kirud"
+          },
+          {
+            "num": 7,
+            "col1": "Nirad",
+            "col2": "Nizur"
+          },
+          {
+            "num": 8,
+            "col1": "Safirah",
+            "col2": "Sulid"
+          },
+          {
+            "num": 9,
+            "col1": "Sahla",
+            "col2": "Tariq"
+          },
+          {
+            "num": 10,
+            "col1": "Zakiya",
+            "col2": "Wassim"
+          }
+        ]
+      }
+    },
+    "sereia_tritao": {
+      "id": "sereia_tritao",
+      "label": "Sereia / Tritão",
+      "herois_d100": [],
+      "escudo": {
+        "dado": "1d8",
+        "tipo": "par_genero",
+        "rotulos": [
+          "Sereia (Feminino)",
+          "Tritão (Masculino)"
+        ],
+        "itens": [
+          {
+            "num": 1,
+            "col1": "Alda",
+            "col2": "Alon"
+          },
+          {
+            "num": 2,
+            "col1": "Darya",
+            "col2": "Dalax"
+          },
+          {
+            "num": 3,
+            "col1": "Layna",
+            "col2": "Kairus"
+          },
+          {
+            "num": 4,
+            "col1": "Meri",
+            "col2": "Malik"
+          },
+          {
+            "num": 5,
+            "col1": "Murgen",
+            "col2": "Nereus"
+          },
+          {
+            "num": 6,
+            "col1": "Nerissa",
+            "col2": "Octopian"
+          },
+          {
+            "num": 7,
+            "col1": "Onna",
+            "col2": "Orin"
+          },
+          {
+            "num": 8,
+            "col1": "Sedna",
+            "col2": "Tempestus"
+          }
+        ]
+      }
+    },
+    "silfide": {
+      "id": "silfide",
+      "label": "Sílfide",
+      "herois_d100": [],
+      "escudo": {
+        "dado": "1d8",
+        "tipo": "par_genero",
+        "rotulos": [
+          "Feminino",
+          "Masculino"
+        ],
+        "itens": [
+          {
+            "num": 1,
+            "col1": "Céu",
+            "col2": "Cecil"
+          },
+          {
+            "num": 2,
+            "col1": "Bedra",
+            "col2": "Burble"
+          },
+          {
+            "num": 3,
+            "col1": "Flama",
+            "col2": "Flax"
+          },
+          {
+            "num": 4,
+            "col1": "Gerânia",
+            "col2": "Ginko"
+          },
+          {
+            "num": 5,
+            "col1": "Liri",
+            "col2": "Novus"
+          },
+          {
+            "num": 6,
+            "col1": "Luriel",
+            "col2": "Olmo"
+          },
+          {
+            "num": 7,
+            "col1": "Marly",
+            "col2": "Pingo"
+          },
+          {
+            "num": 8,
+            "col1": "Pétala",
+            "col2": "Rolyn"
+          }
+        ]
+      }
+    },
+    "trog": {
+      "id": "trog",
+      "label": "Trog",
+      "herois_d100": [],
+      "escudo": {
+        "dado": "1d8",
+        "tipo": "par_genero",
+        "rotulos": [
+          "Feminino",
+          "Masculino"
+        ],
+        "itens": [
+          {
+            "num": 1,
+            "col1": "Arxsa",
+            "col2": "Atszo"
+          },
+          {
+            "num": 2,
+            "col1": "Bakzha",
+            "col2": "Bhaz"
+          },
+          {
+            "num": 3,
+            "col1": "Chask",
+            "col2": "Crosk"
+          },
+          {
+            "num": 4,
+            "col1": "Darsza",
+            "col2": "Drurg"
+          },
+          {
+            "num": 5,
+            "col1": "Jacha",
+            "col2": "Glulg"
+          },
+          {
+            "num": 6,
+            "col1": "Shuruh",
+            "col2": "Orzok"
+          },
+          {
+            "num": 7,
+            "col1": "Thuji",
+            "col2": "Qrux"
+          },
+          {
+            "num": 8,
+            "col1": "Urla",
+            "col2": "Truusz"
+          }
+        ]
+      }
+    }
+  },
+  "tabelas_extras": {
+    "aparencia": {
+      "id": "aparencia",
+      "titulo": "Tabela 1-25: Aparência",
+      "dado": "1d100",
+      "fonte": "Heróis de Arton, p. 98",
+      "itens": [
+        {
+          "min": 1,
+          "max": 1,
+          "valor": "Cabelo muito longo"
+        },
+        {
+          "min": 2,
+          "max": 2,
+          "valor": "Cicatriz em forma de X no rosto"
+        },
+        {
+          "min": 3,
+          "max": 3,
+          "valor": "Dentes de metal"
+        },
+        {
+          "min": 4,
+          "max": 4,
+          "valor": "Parece muito fraco (independente de For ou Con)"
+        },
+        {
+          "min": 5,
+          "max": 5,
+          "valor": "Muito alto"
+        },
+        {
+          "min": 6,
+          "max": 6,
+          "valor": "Manchas na pele"
+        },
+        {
+          "min": 7,
+          "max": 7,
+          "valor": "Careca lustrosa"
+        },
+        {
+          "min": 8,
+          "max": 8,
+          "valor": "Barba ou seios grandes"
+        },
+        {
+          "min": 9,
+          "max": 9,
+          "valor": "Tatuagem do deus do qual é devoto"
+        },
+        {
+          "min": 10,
+          "max": 10,
+          "valor": "Parece muito forte (independente de For ou Con)"
+        },
+        {
+          "min": 11,
+          "max": 11,
+          "valor": "Corpo troncudo"
+        },
+        {
+          "min": 12,
+          "max": 12,
+          "valor": "Orelhas maiores que o normal"
+        },
+        {
+          "min": 13,
+          "max": 13,
+          "valor": "Cabelos grisalhos"
+        },
+        {
+          "min": 14,
+          "max": 14,
+          "valor": "Olhos totalmente brancos"
+        },
+        {
+          "min": 15,
+          "max": 15,
+          "valor": "Parece mais velho do que é"
+        },
+        {
+          "min": 16,
+          "max": 16,
+          "valor": "Parece mais novo do que é"
+        },
+        {
+          "min": 17,
+          "max": 17,
+          "valor": "Usa sombra nos olhos"
+        },
+        {
+          "min": 18,
+          "max": 18,
+          "valor": "Corcunda, mas musculoso"
+        },
+        {
+          "min": 19,
+          "max": 19,
+          "valor": "Um olho branco (mas enxerga normalmente)"
+        },
+        {
+          "min": 20,
+          "max": 20,
+          "valor": "Sempre usa chapéu"
+        },
+        {
+          "min": 21,
+          "max": 21,
+          "valor": "Bochechas rosadas"
+        },
+        {
+          "min": 22,
+          "max": 22,
+          "valor": "Orelhas pontudas (ou arredondadas, se o normal da raça for serem pontudas)"
+        },
+        {
+          "min": 23,
+          "max": 23,
+          "valor": "Postura impecável"
+        },
+        {
+          "min": 24,
+          "max": 24,
+          "valor": "Voz muito grossa"
+        },
+        {
+          "min": 25,
+          "max": 25,
+          "valor": "Sardento"
+        },
+        {
+          "min": 26,
+          "max": 26,
+          "valor": "Nariz quebrado"
+        },
+        {
+          "min": 27,
+          "max": 27,
+          "valor": "Unhas muito compridas"
+        },
+        {
+          "min": 28,
+          "max": 28,
+          "valor": "Usa muitas joias"
+        },
+        {
+          "min": 29,
+          "max": 29,
+          "valor": "Calvo ou laterais raspadas"
+        },
+        {
+          "min": 30,
+          "max": 30,
+          "valor": "Tatuagens no rosto"
+        },
+        {
+          "min": 31,
+          "max": 31,
+          "valor": "Cabelo trançado"
+        },
+        {
+          "min": 32,
+          "max": 32,
+          "valor": "Cicatriz no pescoço"
+        },
+        {
+          "min": 33,
+          "max": 33,
+          "valor": "Usa penteados exuberantes"
+        },
+        {
+          "min": 34,
+          "max": 34,
+          "valor": "Olhos de cores diferentes"
+        },
+        {
+          "min": 35,
+          "max": 35,
+          "valor": "Pata de animal (coelho, gato) no lugar dos pés"
+        },
+        {
+          "min": 36,
+          "max": 36,
+          "valor": "Perna protética"
+        },
+        {
+          "min": 37,
+          "max": 37,
+          "valor": "Grande cicatriz no peito"
+        },
+        {
+          "min": 38,
+          "max": 38,
+          "valor": "Usa roupas da moda"
+        },
+        {
+          "min": 39,
+          "max": 39,
+          "valor": "Penduricalhos nos cabelos ou na barba"
+        },
+        {
+          "min": 40,
+          "max": 40,
+          "valor": "Nariz longo e pontudo"
+        },
+        {
+          "min": 41,
+          "max": 41,
+          "valor": "Cabelo naturalmente de duas cores"
+        },
+        {
+          "min": 42,
+          "max": 42,
+          "valor": "Sinal de nascença misterioso"
+        },
+        {
+          "min": 43,
+          "max": 43,
+          "valor": "Muito magro, ainda que saudável"
+        },
+        {
+          "min": 44,
+          "max": 44,
+          "valor": "Manca por conta de uma flechada no joelho"
+        },
+        {
+          "min": 45,
+          "max": 45,
+          "valor": "Usa óculos"
+        },
+        {
+          "min": 46,
+          "max": 46,
+          "valor": "Pernas longas"
+        },
+        {
+          "min": 47,
+          "max": 47,
+          "valor": "Perdeu um dedo do pé (um cavalo pisou, uma carroça passou por cima)"
+        },
+        {
+          "min": 48,
+          "max": 48,
+          "valor": "Rosto de fada"
+        },
+        {
+          "min": 49,
+          "max": 49,
+          "valor": "Voz muito fina"
+        },
+        {
+          "min": 50,
+          "max": 50,
+          "valor": "Olheiras constantes"
+        },
+        {
+          "min": 51,
+          "max": 51,
+          "valor": "Olhos estreitos"
+        },
+        {
+          "min": 52,
+          "max": 52,
+          "valor": "Sempre se veste de preto"
+        },
+        {
+          "min": 53,
+          "max": 53,
+          "valor": "Mãos grandes"
+        },
+        {
+          "min": 54,
+          "max": 54,
+          "valor": "Usa uma aliança (mas aparentemente nunca casou)"
+        },
+        {
+          "min": 55,
+          "max": 55,
+          "valor": "Sorriso brilhante"
+        },
+        {
+          "min": 56,
+          "max": 56,
+          "valor": "Mãos enrugadas"
+        },
+        {
+          "min": 57,
+          "max": 57,
+          "valor": "Piercings pelo corpo"
+        },
+        {
+          "min": 58,
+          "max": 58,
+          "valor": "Tatuagens nas mãos"
+        },
+        {
+          "min": 59,
+          "max": 59,
+          "valor": "Verruga em alguma parte do corpo"
+        },
+        {
+          "min": 60,
+          "max": 60,
+          "valor": "Perdeu um olho (na guerra, numa briga, num acidente)"
+        },
+        {
+          "min": 61,
+          "max": 61,
+          "valor": "Unhas pintadas"
+        },
+        {
+          "min": 62,
+          "max": 62,
+          "valor": "Tem um terceiro mamilo"
+        },
+        {
+          "min": 63,
+          "max": 63,
+          "valor": "Cabelo bem curto"
+        },
+        {
+          "min": 64,
+          "max": 64,
+          "valor": "Sempre lacrimejando"
+        },
+        {
+          "min": 65,
+          "max": 65,
+          "valor": "Só usa roupas muito coloridas"
+        },
+        {
+          "min": 66,
+          "max": 66,
+          "valor": "Não tem sobrancelhas"
+        },
+        {
+          "min": 67,
+          "max": 67,
+          "valor": "Cabelos sempre de uma cor diferente"
+        },
+        {
+          "min": 68,
+          "max": 68,
+          "valor": "Um dedo a mais em uma das mãos"
+        },
+        {
+          "min": 69,
+          "max": 69,
+          "valor": "Cabelo afro, dos grandes"
+        },
+        {
+          "min": 70,
+          "max": 70,
+          "valor": "Língua bipartida"
+        },
+        {
+          "min": 71,
+          "max": 71,
+          "valor": "Pele lilás"
+        },
+        {
+          "min": 72,
+          "max": 72,
+          "valor": "Perdeu um dedo da mão (na guerra, no trabalho, de um jeito idiota)"
+        },
+        {
+          "min": 73,
+          "max": 73,
+          "valor": "Orelhas de gato"
+        },
+        {
+          "min": 74,
+          "max": 74,
+          "valor": "Queixo com covinha"
+        },
+        {
+          "min": 75,
+          "max": 75,
+          "valor": "Caninos pontudos"
+        },
+        {
+          "min": 76,
+          "max": 76,
+          "valor": "Queixo pontudo"
+        },
+        {
+          "min": 77,
+          "max": 77,
+          "valor": "Mandíbula proeminente"
+        },
+        {
+          "min": 78,
+          "max": 78,
+          "valor": "Não pisca"
+        },
+        {
+          "min": 79,
+          "max": 79,
+          "valor": "Cabelo (ou pelagem, se possuir) cheio de tranças"
+        },
+        {
+          "min": 80,
+          "max": 80,
+          "valor": "Albino"
+        },
+        {
+          "min": 81,
+          "max": 81,
+          "valor": "Banguela"
+        },
+        {
+          "min": 82,
+          "max": 82,
+          "valor": "Usa capa, sempre"
+        },
+        {
+          "min": 83,
+          "max": 83,
+          "valor": "Barriga muito proeminente"
+        },
+        {
+          "min": 84,
+          "max": 84,
+          "valor": "Nasceu com um rabo (ou mais um)"
+        },
+        {
+          "min": 85,
+          "max": 85,
+          "valor": "Tatuagem que não se lembra de ter feito"
+        },
+        {
+          "min": 86,
+          "max": 86,
+          "valor": "Pés grandes"
+        },
+        {
+          "min": 87,
+          "max": 87,
+          "valor": "Buço ou bigode grosso"
+        },
+        {
+          "min": 88,
+          "max": 88,
+          "valor": "Peludo"
+        },
+        {
+          "min": 89,
+          "max": 89,
+          "valor": "Muito corado"
+        },
+        {
+          "min": 90,
+          "max": 90,
+          "valor": "Dedos longos e elegantes"
+        },
+        {
+          "min": 91,
+          "max": 91,
+          "valor": "Pintura de caveira no rosto"
+        },
+        {
+          "min": 92,
+          "max": 92,
+          "valor": "Calvo de cabelo comprido"
+        },
+        {
+          "min": 93,
+          "max": 93,
+          "valor": "Nariz pequeno, de batatinha"
+        },
+        {
+          "min": 94,
+          "max": 94,
+          "valor": "Olhos completamente pretos"
+        },
+        {
+          "min": 95,
+          "max": 95,
+          "valor": "Voz rouca"
+        },
+        {
+          "min": 96,
+          "max": 96,
+          "valor": "Queixo quadrado"
+        },
+        {
+          "min": 97,
+          "max": 97,
+          "valor": "Nasceu com dois chifres pequenos (se já tem chifres, nasceu com mais dois)"
+        },
+        {
+          "min": 98,
+          "max": 98,
+          "valor": "Muito baixo"
+        },
+        {
+          "min": 99,
+          "max": 99,
+          "valor": "Usa brincos grandes"
+        },
+        {
+          "min": 100,
+          "max": 100,
+          "valor": "Cabelo moicano"
+        }
+      ]
+    },
+    "trejeitos": {
+      "id": "trejeitos",
+      "titulo": "Tabela 1-26: Trejeitos",
+      "dado": "1d100",
+      "fonte": "Heróis de Arton, p. 99",
+      "itens": [
+        {
+          "min": 1,
+          "max": 1,
+          "valor": "Sovina"
+        },
+        {
+          "min": 2,
+          "max": 2,
+          "valor": "Fuma cachimbo"
+        },
+        {
+          "min": 3,
+          "max": 3,
+          "valor": "Adora carne"
+        },
+        {
+          "min": 4,
+          "max": 4,
+          "valor": "Mente mal"
+        },
+        {
+          "min": 5,
+          "max": 5,
+          "valor": "Supersticioso"
+        },
+        {
+          "min": 6,
+          "max": 6,
+          "valor": "Odeia chuva"
+        },
+        {
+          "min": 7,
+          "max": 7,
+          "valor": "Fraco para bebida"
+        },
+        {
+          "min": 8,
+          "max": 8,
+          "valor": "Exagera nas histórias"
+        },
+        {
+          "min": 9,
+          "max": 9,
+          "valor": "Desconfia de nobres"
+        },
+        {
+          "min": 10,
+          "max": 10,
+          "valor": "Fala pouco"
+        },
+        {
+          "min": 11,
+          "max": 11,
+          "valor": "Usa bengala, só por estilo"
+        },
+        {
+          "min": 12,
+          "max": 12,
+          "valor": "Toma chá todos os dias"
+        },
+        {
+          "min": 13,
+          "max": 13,
+          "valor": "Inventa citações de gente famosa"
+        },
+        {
+          "min": 14,
+          "max": 14,
+          "valor": "Gosta (muito) de fofocas"
+        },
+        {
+          "min": 15,
+          "max": 15,
+          "valor": "Guarda um tibar da sorte no bolso"
+        },
+        {
+          "min": 16,
+          "max": 16,
+          "valor": "Pisca um olho quando diz algo esperto"
+        },
+        {
+          "min": 17,
+          "max": 17,
+          "valor": "Parente (muito) distante de um herói famoso"
+        },
+        {
+          "min": 18,
+          "max": 18,
+          "valor": "Está sempre mascando algo"
+        },
+        {
+          "min": 19,
+          "max": 19,
+          "valor": "Diz conhecer o Reinado inteiro"
+        },
+        {
+          "min": 20,
+          "max": 20,
+          "valor": "Gosta de brincar com adagas (mesmo que não as use)"
+        },
+        {
+          "min": 21,
+          "max": 21,
+          "valor": "Está sempre mexendo os dedos"
+        },
+        {
+          "min": 22,
+          "max": 22,
+          "valor": "Amarra um fita no pulso quando completa uma missão"
+        },
+        {
+          "min": 23,
+          "max": 23,
+          "valor": "Adora dormir depois do almoço"
+        },
+        {
+          "min": 24,
+          "max": 24,
+          "valor": "Sabe equilibrar coisas"
+        },
+        {
+          "min": 25,
+          "max": 25,
+          "valor": "Coleciona pedras"
+        },
+        {
+          "min": 26,
+          "max": 26,
+          "valor": "Odeia insetos"
+        },
+        {
+          "min": 27,
+          "max": 27,
+          "valor": "Gasta demais"
+        },
+        {
+          "min": 28,
+          "max": 28,
+          "valor": "Usa muitas gírias"
+        },
+        {
+          "min": 29,
+          "max": 29,
+          "valor": "Odeia o sol"
+        },
+        {
+          "min": 30,
+          "max": 30,
+          "valor": "Gosta de dançar"
+        },
+        {
+          "min": 31,
+          "max": 31,
+          "valor": "Está sempre lendo"
+        },
+        {
+          "min": 32,
+          "max": 32,
+          "valor": "Tem algum sotaque"
+        },
+        {
+          "min": 33,
+          "max": 33,
+          "valor": "Fala rimando"
+        },
+        {
+          "min": 34,
+          "max": 34,
+          "valor": "Dorminhoco"
+        },
+        {
+          "min": 35,
+          "max": 35,
+          "valor": "Adora contar piadas"
+        },
+        {
+          "min": 36,
+          "max": 36,
+          "valor": "Chama todos de tio ou tia"
+        },
+        {
+          "min": 37,
+          "max": 37,
+          "valor": "Gosta de mortos-vivos"
+        },
+        {
+          "min": 38,
+          "max": 38,
+          "valor": "Sonha em tocar um instrumento"
+        },
+        {
+          "min": 39,
+          "max": 39,
+          "valor": "Chama todo mundo de “meu querido”"
+        },
+        {
+          "min": 40,
+          "max": 40,
+          "valor": "Faz mesuras ao se apresentar"
+        },
+        {
+          "min": 41,
+          "max": 41,
+          "valor": "Usa símbolos de dois deuses diferentes"
+        },
+        {
+          "min": 42,
+          "max": 42,
+          "valor": "Guarda um pouco de terra de cada lugar que visita"
+        },
+        {
+          "min": 43,
+          "max": 43,
+          "valor": "Sempre sorri, mesmo quando está triste"
+        },
+        {
+          "min": 44,
+          "max": 44,
+          "valor": "Mantém tudo sempre limpo"
+        },
+        {
+          "min": 45,
+          "max": 45,
+          "valor": "Não gosta das cores preto, vermelho, azul e branco"
+        },
+        {
+          "min": 46,
+          "max": 46,
+          "valor": "Gosta de fingir que é de outra raça"
+        },
+        {
+          "min": 47,
+          "max": 47,
+          "valor": "Cita provérbios inventados por ele mesmo"
+        },
+        {
+          "min": 48,
+          "max": 48,
+          "valor": "Ama doces, odeia frutas"
+        },
+        {
+          "min": 49,
+          "max": 49,
+          "valor": "Sabe canções de piratas"
+        },
+        {
+          "min": 50,
+          "max": 50,
+          "valor": "Odeia se molhar"
+        },
+        {
+          "min": 51,
+          "max": 51,
+          "valor": "Anda descalço"
+        },
+        {
+          "min": 52,
+          "max": 52,
+          "valor": "Muito calmo"
+        },
+        {
+          "min": 53,
+          "max": 53,
+          "valor": "Madrugador"
+        },
+        {
+          "min": 54,
+          "max": 54,
+          "valor": "Sabe desenhar"
+        },
+        {
+          "min": 55,
+          "max": 55,
+          "valor": "Usa monóculo"
+        },
+        {
+          "min": 56,
+          "max": 56,
+          "valor": "Facilmente distraído"
+        },
+        {
+          "min": 57,
+          "max": 57,
+          "valor": "Ama cantar. Sempre!"
+        },
+        {
+          "min": 58,
+          "max": 58,
+          "valor": "Rosna toda hora"
+        },
+        {
+          "min": 59,
+          "max": 59,
+          "valor": "Espirra alto"
+        },
+        {
+          "min": 60,
+          "max": 60,
+          "valor": "Desconfiado"
+        },
+        {
+          "min": 61,
+          "max": 61,
+          "valor": "Fica furioso quando está com fome"
+        },
+        {
+          "min": 62,
+          "max": 62,
+          "valor": "Confere todo tibar que recebe"
+        },
+        {
+          "min": 63,
+          "max": 63,
+          "valor": "Sente dor no joelho quando vai chover"
+        },
+        {
+          "min": 64,
+          "max": 64,
+          "valor": "Estala a lingua em vez de dizer “sim”"
+        },
+        {
+          "min": 65,
+          "max": 65,
+          "valor": "Está sempre se mexendo"
+        },
+        {
+          "min": 66,
+          "max": 66,
+          "valor": "Fica lembrando de uma história triste do passado"
+        },
+        {
+          "min": 67,
+          "max": 67,
+          "valor": "Declama um poema quando vence um combate"
+        },
+        {
+          "min": 68,
+          "max": 68,
+          "valor": "Fascinado rapidamente por outras pessoas"
+        },
+        {
+          "min": 69,
+          "max": 69,
+          "valor": "Escreve poemas e os espalha por aí"
+        },
+        {
+          "min": 70,
+          "max": 70,
+          "valor": "Sempre mexendo com algo (dado, moeda, pião)"
+        },
+        {
+          "min": 71,
+          "max": 71,
+          "valor": "Fala alto até quando não devia"
+        },
+        {
+          "min": 72,
+          "max": 72,
+          "valor": "É fã de todos os deuses, como se fossem celebridades"
+        },
+        {
+          "min": 73,
+          "max": 73,
+          "valor": "Fica enrolando a ponta dos cabelos"
+        },
+        {
+          "min": 74,
+          "max": 74,
+          "valor": "Trata todo mundo por “senhor(a)”"
+        },
+        {
+          "min": 75,
+          "max": 75,
+          "valor": "Coça o nariz"
+        },
+        {
+          "min": 76,
+          "max": 76,
+          "valor": "Vegetariano"
+        },
+        {
+          "min": 77,
+          "max": 77,
+          "valor": "Confia em nobres"
+        },
+        {
+          "min": 78,
+          "max": 78,
+          "valor": "Ama café"
+        },
+        {
+          "min": 79,
+          "max": 79,
+          "valor": "Ama queijos"
+        },
+        {
+          "min": 80,
+          "max": 80,
+          "valor": "Adora joias"
+        },
+        {
+          "min": 81,
+          "max": 81,
+          "valor": "Odeia galinhas"
+        },
+        {
+          "min": 82,
+          "max": 82,
+          "valor": "Sempre com fome"
+        },
+        {
+          "min": 83,
+          "max": 83,
+          "valor": "Fala muito rápido"
+        },
+        {
+          "min": 84,
+          "max": 84,
+          "valor": "Não gosta de banho"
+        },
+        {
+          "min": 85,
+          "max": 85,
+          "valor": "Tem medo de animais"
+        },
+        {
+          "min": 86,
+          "max": 86,
+          "valor": "Bate palmas quando algo dá certo"
+        },
+        {
+          "min": 87,
+          "max": 87,
+          "valor": "Carrega uma marionete quebrada"
+        },
+        {
+          "min": 88,
+          "max": 88,
+          "valor": "Reclama muito quando está frio"
+        },
+        {
+          "min": 89,
+          "max": 89,
+          "valor": "Empolga-se com qualquer missão"
+        },
+        {
+          "min": 90,
+          "max": 90,
+          "valor": "Chama todo guerreiro de “campeão”"
+        },
+        {
+          "min": 91,
+          "max": 91,
+          "valor": "Tem uma verruga… e acha que ela pode falar"
+        },
+        {
+          "min": 92,
+          "max": 92,
+          "valor": "Sempre se oferece para ser o ombro amigo do grupo"
+        },
+        {
+          "min": 93,
+          "max": 93,
+          "valor": "Só aceita pagamentos em joias"
+        },
+        {
+          "min": 94,
+          "max": 94,
+          "valor": "Gosta de estalar os dedos"
+        },
+        {
+          "min": 95,
+          "max": 95,
+          "valor": "Veste roupas pesadas (ou armadura) e nunca as tira"
+        },
+        {
+          "min": 96,
+          "max": 96,
+          "valor": "Ri até de piada sem graça"
+        },
+        {
+          "min": 97,
+          "max": 97,
+          "valor": "Começa todas as frases com “Pois bem...”"
+        },
+        {
+          "min": 98,
+          "max": 98,
+          "valor": "Troca o nome das pessoas"
+        },
+        {
+          "min": 99,
+          "max": 99,
+          "valor": "Adora uma magia específica"
+        },
+        {
+          "min": 100,
+          "max": 100,
+          "valor": "Fala sozinho"
+        }
+      ]
+    },
+    "objetivos": {
+      "id": "objetivos",
+      "titulo": "Tabela 1-27: Objetivos",
+      "dado": "1d100",
+      "fonte": "Heróis de Arton, p. 100",
+      "itens": [
+        {
+          "min": 1,
+          "max": 2,
+          "valor": "Encontrar seu irmão gêmeo, raptado quando criança."
+        },
+        {
+          "min": 3,
+          "max": 4,
+          "valor": "Juntar ouro suficiente para reerguer um orfanato."
+        },
+        {
+          "min": 5,
+          "max": 6,
+          "valor": "Ser um aventureiro famoso em três reinos diferentes."
+        },
+        {
+          "min": 7,
+          "max": 8,
+          "valor": "Visitar todos os reinos de Arton."
+        },
+        {
+          "min": 9,
+          "max": 10,
+          "valor": "Retomar a vila onde cresceu, agora dominada por malfeitores."
+        },
+        {
+          "min": 11,
+          "max": 12,
+          "valor": "Descobrir de quem é a coroa que foi confiada à sua família há séculos."
+        },
+        {
+          "min": 13,
+          "max": 14,
+          "valor": "Tornar-se guarda pessoal da Rainha-Imperatriz."
+        },
+        {
+          "min": 15,
+          "max": 16,
+          "valor": "Ter o próprio navio e encontrar o Coração do Oceano."
+        },
+        {
+          "min": 17,
+          "max": 18,
+          "valor": "Tomar a identidade de alguém sem ser descoberto."
+        },
+        {
+          "min": 19,
+          "max": 20,
+          "valor": "Tornar-se nobre em dois reinos diferentes."
+        },
+        {
+          "min": 21,
+          "max": 22,
+          "valor": "Levar o General Supremo à justiça."
+        },
+        {
+          "min": 23,
+          "max": 24,
+          "valor": "Vencer Arsenal e se tornar o novo Deus da Guerra."
+        },
+        {
+          "min": 25,
+          "max": 26,
+          "valor": "Escrever o livro de receitas mais completo de Arton."
+        },
+        {
+          "min": 27,
+          "max": 28,
+          "valor": "Ter um filho, plantar uma árvore e matar um dragão."
+        },
+        {
+          "min": 29,
+          "max": 30,
+          "valor": "Descobrir quem são seus pais verdadeiros."
+        },
+        {
+          "min": 31,
+          "max": 32,
+          "valor": "Vingar a morte de seu bicho de estimação."
+        },
+        {
+          "min": 33,
+          "max": 34,
+          "valor": "Conhecer três cidades de Doherimm."
+        },
+        {
+          "min": 35,
+          "max": 36,
+          "valor": "Ter um(a) filho(a) e aventurar-se com ele."
+        },
+        {
+          "min": 37,
+          "max": 38,
+          "valor": "Encontrar uma pessoa de coração puro e realizar um desejo dela."
+        },
+        {
+          "min": 39,
+          "max": 40,
+          "valor": "Entrar em uma área de Tormenta e sair vivo."
+        },
+        {
+          "min": 41,
+          "max": 42,
+          "valor": "Escrever um livro com os feitos do seu grupo."
+        },
+        {
+          "min": 43,
+          "max": 44,
+          "valor": "Tornar famosa uma magia, invenção ou comida que carregue seu nome."
+        },
+        {
+          "min": 45,
+          "max": 46,
+          "valor": "Roubar o tesouro de um Dragão-Real."
+        },
+        {
+          "min": 47,
+          "max": 48,
+          "valor": "Montar uma lojinha em Vectora."
+        },
+        {
+          "min": 49,
+          "max": 50,
+          "valor": "Mapear todo o continente de Arton."
+        },
+        {
+          "min": 51,
+          "max": 52,
+          "valor": "Dançar com a Rainha das Fadas."
+        },
+        {
+          "min": 53,
+          "max": 53,
+          "valor": "Encontrar dois artefatos."
+        },
+        {
+          "min": 54,
+          "max": 54,
+          "valor": "Devolver a divindade de Tilliann."
+        },
+        {
+          "min": 55,
+          "max": 55,
+          "valor": "Ganhar um beijo de Tenebra."
+        },
+        {
+          "min": 56,
+          "max": 56,
+          "valor": "Tornar-se general e vencer uma grande batalha."
+        },
+        {
+          "min": 57,
+          "max": 57,
+          "valor": "Debater teoria da magia com Talude."
+        },
+        {
+          "min": 58,
+          "max": 58,
+          "valor": "Desmascarar o impostor que roubou o nome e o brasão de sua família."
+        },
+        {
+          "min": 59,
+          "max": 59,
+          "valor": "Participar de uma cerimônia do chá com o Imperador Tekametsu."
+        },
+        {
+          "min": 60,
+          "max": 60,
+          "valor": "Casar com seu amor de infância… Que se tornou um grande vilão!"
+        },
+        {
+          "min": 61,
+          "max": 61,
+          "valor": "Reunir pelo menos três Rubis da Virtude."
+        },
+        {
+          "min": 62,
+          "max": 62,
+          "valor": "Tornar-se duyshidakk."
+        },
+        {
+          "min": 63,
+          "max": 63,
+          "valor": "Construir uma grande biblioteca."
+        },
+        {
+          "min": 64,
+          "max": 64,
+          "valor": "Visitar o reino do deus do qual você é devoto. Em vida."
+        },
+        {
+          "min": 65,
+          "max": 65,
+          "valor": "Tornar-se um deus menor."
+        },
+        {
+          "min": 66,
+          "max": 66,
+          "valor": "Escapar de seu tio, que o jurou de morte."
+        },
+        {
+          "min": 67,
+          "max": 67,
+          "valor": "Descobrir onde os tibares são cunhados."
+        },
+        {
+          "min": 68,
+          "max": 68,
+          "valor": "Adotar a cultura de uma raça diferente da sua até ser aceito como um deles."
+        },
+        {
+          "min": 69,
+          "max": 69,
+          "valor": "Enriquecer o suficiente para que Vectorius lhe peça um empréstimo."
+        },
+        {
+          "min": 70,
+          "max": 70,
+          "valor": "Se morrer, voltar à vida como osteon."
+        },
+        {
+          "min": 71,
+          "max": 71,
+          "valor": "Ter sua própria companhia mercenária."
+        },
+        {
+          "min": 72,
+          "max": 72,
+          "valor": "Converter seu grupo em devotos do seu deus."
+        },
+        {
+          "min": 73,
+          "max": 73,
+          "valor": "Viver entre as fadas por um tempo e voltar ileso."
+        },
+        {
+          "min": 74,
+          "max": 74,
+          "valor": "Conseguir um item inteligente e virar amigo dele."
+        },
+        {
+          "min": 75,
+          "max": 75,
+          "valor": "Criar uma nova raça de seres inteligentes."
+        },
+        {
+          "min": 76,
+          "max": 76,
+          "valor": "Tornar-se membro da realeza (de qualquer reino)."
+        },
+        {
+          "min": 77,
+          "max": 77,
+          "valor": "Criar cabras numa fazenda tranquila."
+        },
+        {
+          "min": 78,
+          "max": 78,
+          "valor": "Vencer um grande torneio na Arena de Valkaria."
+        },
+        {
+          "min": 79,
+          "max": 79,
+          "valor": "Conhecer todos os Campeões de Svalas."
+        },
+        {
+          "min": 80,
+          "max": 80,
+          "valor": "Descobrir quem assassinou o Rei de Salistick."
+        },
+        {
+          "min": 81,
+          "max": 81,
+          "valor": "Correr nu entre os animais em Arbória."
+        },
+        {
+          "min": 82,
+          "max": 82,
+          "valor": "Tornar-se um Príncipe/Princesa Mercante das Repúblicas Livres de Sambúrdia."
+        },
+        {
+          "min": 83,
+          "max": 83,
+          "valor": "Tornar-se o melhor caçador das Sanguinárias."
+        },
+        {
+          "min": 84,
+          "max": 84,
+          "valor": "Ter seu próprio feudo em Trebuck."
+        },
+        {
+          "min": 85,
+          "max": 85,
+          "valor": "Livrar-se de um item amaldiçoado, mas sem causar mal a ninguém."
+        },
+        {
+          "min": 86,
+          "max": 86,
+          "valor": "Virar professor da Academia Arcana."
+        },
+        {
+          "min": 87,
+          "max": 87,
+          "valor": "Descobrir o paradeiro do vilão Camaleão."
+        },
+        {
+          "min": 88,
+          "max": 88,
+          "valor": "Participar de uma festa com Marah."
+        },
+        {
+          "min": 89,
+          "max": 89,
+          "valor": "Nadar até as profundezas do oceano."
+        },
+        {
+          "min": 90,
+          "max": 90,
+          "valor": "Cavalgar o deus Hippion."
+        },
+        {
+          "min": 91,
+          "max": 91,
+          "valor": "Construir uma academia de aventureiros."
+        },
+        {
+          "min": 92,
+          "max": 92,
+          "valor": "Vencer o Torneio Deus do Duelo."
+        },
+        {
+          "min": 93,
+          "max": 93,
+          "valor": "Tornar-se um triúnviro do Império de Tauron."
+        },
+        {
+          "min": 94,
+          "max": 94,
+          "valor": "Tornar-se Alto Comandante da Ordem da Luz."
+        },
+        {
+          "min": 95,
+          "max": 95,
+          "valor": "Comprar uma mansão no bairro mais nobre de Valkaria."
+        },
+        {
+          "min": 96,
+          "max": 96,
+          "valor": "Casar mesmo sendo devoto de Valkaria (desafiando-a se for necessário)."
+        },
+        {
+          "min": 97,
+          "max": 97,
+          "valor": "Voltar ao passado longínquo e visitar a Cidade Dourada de Nhardmaran."
+        },
+        {
+          "min": 98,
+          "max": 98,
+          "valor": "Tornar-se um divinauta."
+        },
+        {
+          "min": 99,
+          "max": 99,
+          "valor": "Vencer uma aposta contra Nimb."
+        },
+        {
+          "min": 100,
+          "max": 100,
+          "valor": "Tornar-se um deus maior."
+        }
+      ]
+    },
+    "montarias_mascotes": {
+      "id": "montarias_mascotes",
+      "titulo": "Tabela 1-28: Nomes para Montarias e Mascotes",
+      "dado": "1d100",
+      "fonte": "Heróis de Arton, p. 101",
+      "itens": [
+        {
+          "min": 1,
+          "max": 1,
+          "valor": "Tocho"
+        },
+        {
+          "min": 2,
+          "max": 2,
+          "valor": "Clavícula"
+        },
+        {
+          "min": 3,
+          "max": 3,
+          "valor": "Duquesa"
+        },
+        {
+          "min": 4,
+          "max": 4,
+          "valor": "Nimbinho"
+        },
+        {
+          "min": 5,
+          "max": 5,
+          "valor": "Mortífero"
+        },
+        {
+          "min": 6,
+          "max": 6,
+          "valor": "Nito"
+        },
+        {
+          "min": 7,
+          "max": 7,
+          "valor": "Teneba"
+        },
+        {
+          "min": 8,
+          "max": 8,
+          "valor": "Inna"
+        },
+        {
+          "min": 9,
+          "max": 9,
+          "valor": "Perninha"
+        },
+        {
+          "min": 10,
+          "max": 10,
+          "valor": "Veloz"
+        },
+        {
+          "min": 11,
+          "max": 11,
+          "valor": "Músculo"
+        },
+        {
+          "min": 12,
+          "max": 12,
+          "valor": "Cabeçudo"
+        },
+        {
+          "min": 13,
+          "max": 13,
+          "valor": "Popita"
+        },
+        {
+          "min": 14,
+          "max": 14,
+          "valor": "Cascudo"
+        },
+        {
+          "min": 15,
+          "max": 15,
+          "valor": "Dentão"
+        },
+        {
+          "min": 16,
+          "max": 16,
+          "valor": "Alishe"
+        },
+        {
+          "min": 17,
+          "max": 17,
+          "valor": "Morcega"
+        },
+        {
+          "min": 18,
+          "max": 18,
+          "valor": "Holy"
+        },
+        {
+          "min": 19,
+          "max": 19,
+          "valor": "Empada"
+        },
+        {
+          "min": 20,
+          "max": 20,
+          "valor": "Colosso"
+        },
+        {
+          "min": 21,
+          "max": 21,
+          "valor": "Urro"
+        },
+        {
+          "min": 22,
+          "max": 22,
+          "valor": "Cantrip"
+        },
+        {
+          "min": 23,
+          "max": 23,
+          "valor": "Guerra"
+        },
+        {
+          "min": 24,
+          "max": 24,
+          "valor": "Zarolho"
+        },
+        {
+          "min": 25,
+          "max": 25,
+          "valor": "Rebelde"
+        },
+        {
+          "min": 26,
+          "max": 26,
+          "valor": "Valkinha"
+        },
+        {
+          "min": 27,
+          "max": 27,
+          "valor": "Toron"
+        },
+        {
+          "min": 28,
+          "max": 28,
+          "valor": "Tormento"
+        },
+        {
+          "min": 29,
+          "max": 29,
+          "valor": "Finta"
+        },
+        {
+          "min": 30,
+          "max": 30,
+          "valor": "Barril"
+        },
+        {
+          "min": 31,
+          "max": 31,
+          "valor": "Couraça"
+        },
+        {
+          "min": 32,
+          "max": 32,
+          "valor": "Avesso"
+        },
+        {
+          "min": 33,
+          "max": 33,
+          "valor": "Polvilho"
+        },
+        {
+          "min": 34,
+          "max": 34,
+          "valor": "Torta"
+        },
+        {
+          "min": 35,
+          "max": 35,
+          "valor": "Dora"
+        },
+        {
+          "min": 36,
+          "max": 36,
+          "valor": "Barão"
+        },
+        {
+          "min": 37,
+          "max": 37,
+          "valor": "Chicote"
+        },
+        {
+          "min": 38,
+          "max": 38,
+          "valor": "Guardião"
+        },
+        {
+          "min": 39,
+          "max": 39,
+          "valor": "Tesouro"
+        },
+        {
+          "min": 40,
+          "max": 40,
+          "valor": "Farinha"
+        },
+        {
+          "min": 41,
+          "max": 41,
+          "valor": "Bolovo"
+        },
+        {
+          "min": 42,
+          "max": 42,
+          "valor": "Mara"
+        },
+        {
+          "min": 43,
+          "max": 43,
+          "valor": "Veludo"
+        },
+        {
+          "min": 44,
+          "max": 44,
+          "valor": "Polly"
+        },
+        {
+          "min": 45,
+          "max": 45,
+          "valor": "Fofucho"
+        },
+        {
+          "min": 46,
+          "max": 46,
+          "valor": "Gângster"
+        },
+        {
+          "min": 47,
+          "max": 47,
+          "valor": "Vento"
+        },
+        {
+          "min": 48,
+          "max": 48,
+          "valor": "Terror"
+        },
+        {
+          "min": 49,
+          "max": 49,
+          "valor": "Ameaça"
+        },
+        {
+          "min": 50,
+          "max": 50,
+          "valor": "Pipinho"
+        },
+        {
+          "min": 51,
+          "max": 51,
+          "valor": "Merenda"
+        },
+        {
+          "min": 52,
+          "max": 52,
+          "valor": "Geleia"
+        },
+        {
+          "min": 53,
+          "max": 53,
+          "valor": "Diamante"
+        },
+        {
+          "min": 54,
+          "max": 54,
+          "valor": "Ruivo"
+        },
+        {
+          "min": 55,
+          "max": 55,
+          "valor": "Mancha"
+        },
+        {
+          "min": 56,
+          "max": 56,
+          "valor": "Poeira"
+        },
+        {
+          "min": 57,
+          "max": 57,
+          "valor": "Dodó"
+        },
+        {
+          "min": 58,
+          "max": 58,
+          "valor": "Pangaré"
+        },
+        {
+          "min": 59,
+          "max": 59,
+          "valor": "Safira"
+        },
+        {
+          "min": 60,
+          "max": 60,
+          "valor": "Pulsifer"
+        },
+        {
+          "min": 61,
+          "max": 61,
+          "valor": "Pimenta"
+        },
+        {
+          "min": 62,
+          "max": 62,
+          "valor": "Muralha"
+        },
+        {
+          "min": 63,
+          "max": 63,
+          "valor": "Vendaval"
+        },
+        {
+          "min": 64,
+          "max": 64,
+          "valor": "Orvalho"
+        },
+        {
+          "min": 65,
+          "max": 65,
+          "valor": "Tempesta"
+        },
+        {
+          "min": 66,
+          "max": 66,
+          "valor": "Coragem"
+        },
+        {
+          "min": 67,
+          "max": 67,
+          "valor": "Alvo"
+        },
+        {
+          "min": 68,
+          "max": 68,
+          "valor": "Marmita"
+        },
+        {
+          "min": 69,
+          "max": 69,
+          "valor": "Finn"
+        },
+        {
+          "min": 70,
+          "max": 70,
+          "valor": "Dondonho"
+        },
+        {
+          "min": 71,
+          "max": 71,
+          "valor": "Pé de Pano"
+        },
+        {
+          "min": 72,
+          "max": 72,
+          "valor": "Silwer"
+        },
+        {
+          "min": 73,
+          "max": 73,
+          "valor": "Pandy"
+        },
+        {
+          "min": 74,
+          "max": 74,
+          "valor": "Malhada"
+        },
+        {
+          "min": 75,
+          "max": 75,
+          "valor": "Pequeno"
+        },
+        {
+          "min": 76,
+          "max": 76,
+          "valor": "Bolão"
+        },
+        {
+          "min": 77,
+          "max": 77,
+          "valor": "Rabinho"
+        },
+        {
+          "min": 78,
+          "max": 78,
+          "valor": "Barriga"
+        },
+        {
+          "min": 79,
+          "max": 79,
+          "valor": "Arseno"
+        },
+        {
+          "min": 80,
+          "max": 80,
+          "valor": "Adaga"
+        },
+        {
+          "min": 81,
+          "max": 81,
+          "valor": "Hippinho"
+        },
+        {
+          "min": 82,
+          "max": 82,
+          "valor": "Crítico"
+        },
+        {
+          "min": 83,
+          "max": 83,
+          "valor": "Vinte"
+        },
+        {
+          "min": 84,
+          "max": 84,
+          "valor": "Meloso"
+        },
+        {
+          "min": 85,
+          "max": 85,
+          "valor": "Tibarzinho"
+        },
+        {
+          "min": 86,
+          "max": 86,
+          "valor": "Sereno"
+        },
+        {
+          "min": 87,
+          "max": 87,
+          "valor": "Leleven"
+        },
+        {
+          "min": 88,
+          "max": 88,
+          "valor": "Azedo"
+        },
+        {
+          "min": 89,
+          "max": 89,
+          "valor": "Escudo"
+        },
+        {
+          "min": 90,
+          "max": 90,
+          "valor": "Dado"
+        },
+        {
+          "min": 91,
+          "max": 91,
+          "valor": "Mano"
+        },
+        {
+          "min": 92,
+          "max": 92,
+          "valor": "Sabugo"
+        },
+        {
+          "min": 93,
+          "max": 93,
+          "valor": "Moranga"
+        },
+        {
+          "min": 94,
+          "max": 94,
+          "valor": "Premiado"
+        },
+        {
+          "min": 95,
+          "max": 95,
+          "valor": "Diabo"
+        },
+        {
+          "min": 96,
+          "max": 96,
+          "valor": "Jupp"
+        },
+        {
+          "min": 97,
+          "max": 97,
+          "valor": "Mistura"
+        },
+        {
+          "min": 98,
+          "max": 98,
+          "valor": "Flecha"
+        },
+        {
+          "min": 99,
+          "max": 99,
+          "valor": "Biscoitinho"
+        },
+        {
+          "min": 100,
+          "max": 100,
+          "valor": "Zzssaas"
+        }
+      ]
+    },
+    "guildas_bandos": {
+      "id": "guildas_bandos",
+      "titulo": "Tabela 1-29: Nomes para Guildas e Bandos",
+      "dado": "1d100",
+      "fonte": "Heróis de Arton, p. 101",
+      "itens": [
+        {
+          "min": 1,
+          "max": 1,
+          "valor": "dos Companheiros"
+        },
+        {
+          "min": 2,
+          "max": 2,
+          "valor": "da Chapa Quente"
+        },
+        {
+          "min": 3,
+          "max": 3,
+          "valor": "da Lança Torta"
+        },
+        {
+          "min": 4,
+          "max": 4,
+          "valor": "do Vulto Invisível"
+        },
+        {
+          "min": 5,
+          "max": 5,
+          "valor": "das Adagas Voadoras"
+        },
+        {
+          "min": 6,
+          "max": 6,
+          "valor": "do Gorlogg Insano"
+        },
+        {
+          "min": 7,
+          "max": 7,
+          "valor": "das Varinhas de Mitral"
+        },
+        {
+          "min": 8,
+          "max": 8,
+          "valor": "dos Caminhos Cruzados"
+        },
+        {
+          "min": 9,
+          "max": 9,
+          "valor": "da Balança de Khalmyr"
+        },
+        {
+          "min": 10,
+          "max": 10,
+          "valor": "Antitormenta"
+        },
+        {
+          "min": 11,
+          "max": 11,
+          "valor": "dos Justos"
+        },
+        {
+          "min": 12,
+          "max": 12,
+          "valor": "do Aleatório"
+        },
+        {
+          "min": 13,
+          "max": 13,
+          "valor": "do Manto Negro"
+        },
+        {
+          "min": 14,
+          "max": 14,
+          "valor": "das Cascas de Árvore"
+        },
+        {
+          "min": 15,
+          "max": 15,
+          "valor": "do Panteão"
+        },
+        {
+          "min": 16,
+          "max": 16,
+          "valor": "do Martelo Amassado"
+        },
+        {
+          "min": 17,
+          "max": 17,
+          "valor": "dos Olhos Díspares"
+        },
+        {
+          "min": 18,
+          "max": 18,
+          "valor": "dos Machados Cruéis"
+        },
+        {
+          "min": 19,
+          "max": 19,
+          "valor": "do Terrier"
+        },
+        {
+          "min": 20,
+          "max": 20,
+          "valor": "da Vitória Gloriosa"
+        },
+        {
+          "min": 21,
+          "max": 21,
+          "valor": "da Falha Suprema"
+        },
+        {
+          "min": 22,
+          "max": 22,
+          "valor": "da Botinada"
+        },
+        {
+          "min": 23,
+          "max": 23,
+          "valor": "da Cadeia"
+        },
+        {
+          "min": 24,
+          "max": 24,
+          "valor": "da Ferradura"
+        },
+        {
+          "min": 25,
+          "max": 25,
+          "valor": "dos Filhos da Arena"
+        },
+        {
+          "min": 26,
+          "max": 26,
+          "valor": "da Folha Seca"
+        },
+        {
+          "min": 27,
+          "max": 27,
+          "valor": "do Ódio"
+        },
+        {
+          "min": 28,
+          "max": 28,
+          "valor": "do Abismo"
+        },
+        {
+          "min": 29,
+          "max": 29,
+          "valor": "do Cão Raivoso"
+        },
+        {
+          "min": 30,
+          "max": 30,
+          "valor": "da Masmorra"
+        },
+        {
+          "min": 31,
+          "max": 31,
+          "valor": "das Correntes"
+        },
+        {
+          "min": 32,
+          "max": 32,
+          "valor": "do Tufão"
+        },
+        {
+          "min": 33,
+          "max": 33,
+          "valor": "das Segundas Chances"
+        },
+        {
+          "min": 34,
+          "max": 34,
+          "valor": "da Flor de Allihanna"
+        },
+        {
+          "min": 35,
+          "max": 35,
+          "valor": "das Lâminas"
+        },
+        {
+          "min": 36,
+          "max": 36,
+          "valor": "da Derrota Sublime"
+        },
+        {
+          "min": 37,
+          "max": 37,
+          "valor": "das Feras"
+        },
+        {
+          "min": 38,
+          "max": 38,
+          "valor": "do Tibar Infinito"
+        },
+        {
+          "min": 39,
+          "max": 39,
+          "valor": "do Punho de Thwor"
+        },
+        {
+          "min": 40,
+          "max": 40,
+          "valor": "da Paciência Perene"
+        },
+        {
+          "min": 41,
+          "max": 41,
+          "valor": "do Coração Sangrento"
+        },
+        {
+          "min": 42,
+          "max": 42,
+          "valor": "do Glop"
+        },
+        {
+          "min": 43,
+          "max": 43,
+          "valor": "das Areias Infindáveis"
+        },
+        {
+          "min": 44,
+          "max": 44,
+          "valor": "do Alaúde"
+        },
+        {
+          "min": 45,
+          "max": 45,
+          "valor": "da Traição"
+        },
+        {
+          "min": 46,
+          "max": 46,
+          "valor": "da Luva Cinzenta"
+        },
+        {
+          "min": 47,
+          "max": 47,
+          "valor": "do Caolho"
+        },
+        {
+          "min": 48,
+          "max": 48,
+          "valor": "do Silêncio e Sussurro"
+        },
+        {
+          "min": 49,
+          "max": 49,
+          "valor": "da Manada"
+        },
+        {
+          "min": 50,
+          "max": 50,
+          "valor": "do Ogro Erudito"
+        },
+        {
+          "min": 51,
+          "max": 51,
+          "valor": "dos Pés Descalços"
+        },
+        {
+          "min": 52,
+          "max": 52,
+          "valor": "do Escudo Reluzente"
+        },
+        {
+          "min": 53,
+          "max": 53,
+          "valor": "da Orelha"
+        },
+        {
+          "min": 54,
+          "max": 54,
+          "valor": "da Flecha Dourada"
+        },
+        {
+          "min": 55,
+          "max": 55,
+          "valor": "dos Saudosistas"
+        },
+        {
+          "min": 56,
+          "max": 56,
+          "valor": "da Tramoia"
+        },
+        {
+          "min": 57,
+          "max": 57,
+          "valor": "da Noite Turva"
+        },
+        {
+          "min": 58,
+          "max": 58,
+          "valor": "dos Grilhões Quebrados"
+        },
+        {
+          "min": 59,
+          "max": 59,
+          "valor": "do Abismo Sombrio"
+        },
+        {
+          "min": 60,
+          "max": 60,
+          "valor": "da Bola de Fogo"
+        },
+        {
+          "min": 61,
+          "max": 61,
+          "valor": "do Soco na Cara"
+        },
+        {
+          "min": 62,
+          "max": 62,
+          "valor": "da Mordida"
+        },
+        {
+          "min": 63,
+          "max": 63,
+          "valor": "da Torre"
+        },
+        {
+          "min": 64,
+          "max": 64,
+          "valor": "do Elmo de Prata"
+        },
+        {
+          "min": 65,
+          "max": 65,
+          "valor": "dos Vermes"
+        },
+        {
+          "min": 66,
+          "max": 66,
+          "valor": "dos Viajantes Eternos"
+        },
+        {
+          "min": 67,
+          "max": 67,
+          "valor": "das Rosas"
+        },
+        {
+          "min": 68,
+          "max": 68,
+          "valor": "da Vela Incandescente"
+        },
+        {
+          "min": 69,
+          "max": 69,
+          "valor": "das Areias Pálidas"
+        },
+        {
+          "min": 70,
+          "max": 70,
+          "valor": "da Morte Solitária"
+        },
+        {
+          "min": 71,
+          "max": 71,
+          "valor": "do Um"
+        },
+        {
+          "min": 72,
+          "max": 72,
+          "valor": "da Verdade Sublime"
+        },
+        {
+          "min": 73,
+          "max": 73,
+          "valor": "da Cova Rasa"
+        },
+        {
+          "min": 74,
+          "max": 74,
+          "valor": "dos Menores"
+        },
+        {
+          "min": 75,
+          "max": 75,
+          "valor": "dos Impuros"
+        },
+        {
+          "min": 76,
+          "max": 76,
+          "valor": "do Tacape"
+        },
+        {
+          "min": 77,
+          "max": 77,
+          "valor": "da Grande Pedra"
+        },
+        {
+          "min": 78,
+          "max": 78,
+          "valor": "do Divino"
+        },
+        {
+          "min": 79,
+          "max": 79,
+          "valor": "da Rodagem"
+        },
+        {
+          "min": 80,
+          "max": 80,
+          "valor": "do Duplo"
+        },
+        {
+          "min": 81,
+          "max": 81,
+          "valor": "da Coruja Azul"
+        },
+        {
+          "min": 82,
+          "max": 82,
+          "valor": "dos Sem Alma"
+        },
+        {
+          "min": 83,
+          "max": 83,
+          "valor": "da Serenidade de Marah"
+        },
+        {
+          "min": 84,
+          "max": 84,
+          "valor": "da Serpe Sibilante"
+        },
+        {
+          "min": 85,
+          "max": 85,
+          "valor": "da Maça"
+        },
+        {
+          "min": 86,
+          "max": 86,
+          "valor": "das Asas de Dragão"
+        },
+        {
+          "min": 87,
+          "max": 87,
+          "valor": "da Estátua de Pedra"
+        },
+        {
+          "min": 88,
+          "max": 88,
+          "valor": "do Horror"
+        },
+        {
+          "min": 89,
+          "max": 89,
+          "valor": "da Morte em Vida"
+        },
+        {
+          "min": 90,
+          "max": 90,
+          "valor": "do Condor"
+        },
+        {
+          "min": 91,
+          "max": 91,
+          "valor": "da Avalanche"
+        },
+        {
+          "min": 92,
+          "max": 92,
+          "valor": "do Bulette"
+        },
+        {
+          "min": 93,
+          "max": 93,
+          "valor": "das Filhas Uivantes"
+        },
+        {
+          "min": 94,
+          "max": 94,
+          "valor": "das Ondas"
+        },
+        {
+          "min": 95,
+          "max": 95,
+          "valor": "das Serpentes"
+        },
+        {
+          "min": 96,
+          "max": 96,
+          "valor": "da Funda"
+        },
+        {
+          "min": 97,
+          "max": 97,
+          "valor": "da Machadinha"
+        },
+        {
+          "min": 98,
+          "max": 98,
+          "valor": "da Encruzilhada"
+        },
+        {
+          "min": 99,
+          "max": 99,
+          "valor": "dos Insetos Malditos"
+        },
+        {
+          "min": 100,
+          "max": 100,
+          "valor": "do Olho de Azgher"
+        }
+      ]
+    }
+  }
+}

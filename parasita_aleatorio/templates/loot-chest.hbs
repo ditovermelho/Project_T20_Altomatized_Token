@@ -1,0 +1,92 @@
+<div class="parasita-container">
+  <div class="parasita-scroll">
+    <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.65rem;">
+      <img src="{{imgBau}}" alt="{{nomeBau}}" width="56" height="56" style="border-radius:8px; border:1px solid rgba(255,255,255,0.2); object-fit:contain; background:rgba(0,0,0,0.35);" />
+      <div style="flex:1;">
+        <h3 style="margin:0 0 0.2rem;">{{nomeBau}}</h3>
+        <p class="parasita-muted" style="margin:0;">
+          <strong>Moedas:</strong> {{moedasTexto}} (≈ T$ {{moedasTS}}) ·
+          <strong>Itens:</strong> {{itens.length}}
+        </p>
+      </div>
+    </div>
+
+    <details class="parasita-accordion" open>
+      <summary>
+        <span class="parasita-accordion-title">Personagem que vai receber o saque</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        <div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
+          <select name="personagemAlvoId" style="flex:1;">
+            {{#if personagens.length}}
+              {{#each personagens}}
+                <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+              {{/each}}
+            {{else}}
+              <option value="">(Nenhum personagem de jogador disponível)</option>
+            {{/if}}
+          </select>
+          {{#if temMoedas}}
+            <button type="button" data-action="pegarMoedas">
+              <i class="fa-solid fa-coins"></i> Pegar Moedas
+            </button>
+            <button type="button" data-action="dividirMoedas">
+              <i class="fa-solid fa-scale-balanced"></i> Dividir Grupo
+            </button>
+          {{/if}}
+        </div>
+      </div>
+    </details>
+
+    <details class="parasita-accordion" open>
+      <summary>
+        <span class="parasita-accordion-title">Itens &amp; Riquezas no Baú</span>
+        <span class="parasita-accordion-count">{{itens.length}}</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        {{#if itens.length}}
+          <table class="parasita-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Tipo</th>
+                <th>Preço</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {{#each itens}}
+                <tr>
+                  <td>
+                    <div style="display:flex; align-items:center; gap:0.4rem;">
+                      <img src="{{img}}" alt="{{name}}" width="24" height="24" style="border-radius:4px; border:0; object-fit:cover;" />
+                      <span><strong>{{name}}</strong>{{#if qtdEfeitos}} <small class="parasita-muted">({{qtdEfeitos}} ef.)</small>{{/if}}</span>
+                    </div>
+                  </td>
+                  <td>{{type}}</td>
+                  <td>T$ {{preco}}</td>
+                  <td style="text-align:right;">
+                    <button type="button" data-action="pegarItem" data-item-id="{{id}}">
+                      <i class="fa-solid fa-hand"></i> Pegar
+                    </button>
+                  </td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        {{else}}
+          <p class="parasita-muted"><em>Este baú está vazio — todos os itens já foram saqueados!</em></p>
+        {{/if}}
+      </div>
+    </details>
+  </div>
+
+  <footer class="parasita-footer">
+    <span class="parasita-muted">Os itens pegos são transferidos com todos os seus efeitos para a ficha escolhida.</span>
+    {{#if temAlgoNoBau}}
+      <button type="button" class="primary" data-action="pegarTudo">
+        <i class="fa-solid fa-box-open"></i> Pegar Tudo
+      </button>
+    {{/if}}
+  </footer>
+</div>

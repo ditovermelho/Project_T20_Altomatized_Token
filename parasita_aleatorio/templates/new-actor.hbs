@@ -1,0 +1,88 @@
+<div class="parasita-container">
+  <div class="parasita-scroll">
+    <details class="parasita-accordion" open>
+      <summary>
+        <span class="parasita-accordion-title">Dados da Nova Ficha</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        <div class="form-group">
+          <label>Nome da Ficha</label>
+          <div class="parasita-row-gap">
+            <input type="text" name="nome" value="{{estado.nome}}" class="parasita-flex-1" placeholder="Digite o nome ou role nas tabelas..." />
+            <select name="racaNome" style="max-width: 145px;">
+              {{#each opcoesRacasNomes}}
+                <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+              {{/each}}
+            </select>
+            <button type="button" data-action="rolarNome" title="Rolar nome aleatório T20">
+              <i class="fa-solid fa-dice"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="parasita-grid-2" style="margin-top:0.45rem;">
+          <div class="form-group">
+            <label>Tipo de Ficha (Tormenta20)</label>
+            <select name="categoria">
+              {{#each tiposAtor}}
+                <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+              {{/each}}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Pasta de Destino (Atores)</label>
+            <select name="folderId">
+              <option value="">Raiz (Atores)</option>
+              {{#each pastas}}
+                <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+              {{/each}}
+            </select>
+          </div>
+        </div>
+
+        {{#if ehPlayer}}
+          <div class="parasita-subpanel" style="margin-top:0.5rem;">
+            <div class="form-group">
+              <label>Jogador Dono da Ficha (Permissão: Owner)</label>
+              <select name="donoUserId">
+                <option value="">-- Nenhum jogador selecionado --</option>
+                {{#each jogadores}}
+                  <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <label class="parasita-check">
+              <input type="checkbox" name="outrosPlayersVeem" {{#if estado.outrosPlayersVeem}}checked{{/if}} />
+              <span>Permitir que outros jogadores vejam esta ficha (<code>OBSERVER</code>)</span>
+            </label>
+            <label class="parasita-check">
+              <input type="checkbox" name="abrirWizardAposCriar" {{#if estado.abrirWizardAposCriar}}checked{{/if}} />
+              <span>Abrir Assistente T20+ (Wizard) logo após criar</span>
+            </label>
+          </div>
+        {{/if}}
+
+        {{#if ehBase}}
+          <div class="parasita-subpanel" style="margin-top:0.5rem;">
+            <label class="parasita-check">
+              <input type="checkbox" name="outrosPlayersVeem" {{#if estado.outrosPlayersVeem}}checked{{/if}} />
+              <span>Permitir que jogadores vejam esta Base (<code>OBSERVER</code>)</span>
+            </label>
+          </div>
+        {{/if}}
+
+        <label class="parasita-check" style="margin-top:0.45rem;">
+          <input type="checkbox" name="abrirFichaAposCriar" {{#if estado.abrirFichaAposCriar}}checked{{/if}} />
+          <span>Abrir a ficha recém-criada automaticamente</span>
+        </label>
+      </div>
+    </details>
+  </div>
+
+  <footer class="parasita-footer">
+    <span class="parasita-muted">Configura permissões, token vinculado e pasta automaticamente.</span>
+    <button type="button" data-action="criarFicha" class="primary">
+      <i class="fa-solid fa-file-circle-plus"></i> Criar Ficha
+    </button>
+  </footer>
+</div>

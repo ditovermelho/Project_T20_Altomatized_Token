@@ -5,6 +5,7 @@
  */
 
 import { avaliarPrerequisitoPoder } from "./prereq-engine.mjs";
+import { itemPermitidoPorRegrasOpcionais } from "./regras-opcionais.mjs";
 import {
   MAPA_PERICIAS_PT_PARA_SIGLA,
   MAPA_SIGLA_PARA_NOME,
@@ -935,6 +936,8 @@ export function filtrarPoderesElegiveisSubida(
     if (p.type !== "poder") return false;
     // Nunca listar Marcas 🔖 como poder escolhível (são concedidas pela Distinção)
     if (p.ehMarcaDistincao) return false;
+    // Itens/poderes de regras extras só aparecem quando a respectiva regra opcional está ativa
+    if (!itemPermitidoPorRegrasOpcionais(p, opcoesExtras?.regrasOpcionais)) return false;
 
     // Poder explicitamente desbloqueado pela Raça Especial do personagem (ex.: Maravilha Mecânica, Bênçãos, Presentes)
     if (uuidsDesbloqueadosRaca.has(p.uuid)) return true;

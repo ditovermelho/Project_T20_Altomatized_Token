@@ -54,6 +54,78 @@
 
     <div class="parasita-scroll">
       {{#if mostrarPasso1}}
+        <details class="parasita-accordion" open>
+          <summary>
+            <span class="parasita-accordion-title">Nome &amp; Tabelas de Personagem (Tab. 1-24 a 1-29 + Escudo)</span>
+          </summary>
+          <div class="parasita-accordion-body">
+            <div class="parasita-row-gap">
+              <input type="text" name="nomePersonagem" value="{{estado.nomePersonagem}}" class="parasita-flex-1" placeholder="Digite o nome ou role nas tabelas abaixo..." />
+              <button type="button" data-action="rolarNomeWizard" class="primary" title="Rolar nome na tabela selecionada">
+                <i class="fa-solid fa-dice"></i> Rolar Nome
+              </button>
+              <button type="button" data-action="aplicarNomeWizard" title="Aplicar nome imediatamente na ficha e no token">
+                <i class="fa-solid fa-check"></i> Aplicar
+              </button>
+            </div>
+
+            <div class="parasita-grid-3" style="margin-top:0.4rem;">
+              <div class="form-group">
+                <label>Raça / Tabela de Nome</label>
+                <select name="tabelaNomeRaca">
+                  {{#each opcoesRacasNomes}}
+                    <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                  {{/each}}
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Fonte</label>
+                <select name="fonteNome">
+                  <option value="mesclado" {{#if (eq estado.fonteNome 'mesclado')}}selected{{/if}}>Mesclado (Heróis + Escudo)</option>
+                  <option value="herois" {{#if (eq estado.fonteNome 'herois')}}selected{{/if}}>Heróis de Arton (Tab. 1-24 · 1d100)</option>
+                  <option value="escudo" {{#if (eq estado.fonteNome 'escudo')}}selected{{/if}}>Escudo do Mestre (1d20/1d10/1d8)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Gênero (Escudo)</label>
+                <select name="generoNome">
+                  <option value="qualquer" {{#if (eq estado.generoNome 'qualquer')}}selected{{/if}}>Qualquer</option>
+                  <option value="feminino" {{#if (eq estado.generoNome 'feminino')}}selected{{/if}}>Feminino</option>
+                  <option value="masculino" {{#if (eq estado.generoNome 'masculino')}}selected{{/if}}>Masculino</option>
+                </select>
+              </div>
+            </div>
+
+            {{#if estado.ultimoNomeRoladoInfo}}
+              <p class="parasita-badge" style="margin-top:0.35rem;">{{estado.ultimoNomeRoladoInfo}}</p>
+            {{/if}}
+
+            <details class="parasita-accordion parasita-accordion-nested" style="margin-top:0.45rem;">
+              <summary>
+                <span class="parasita-accordion-title">Tabelas Roláveis Extras (1-25 Aparência · 1-26 Trejeitos · 1-27 Objetivos · 1-28 Montarias · 1-29 Guildas)</span>
+              </summary>
+              <div class="parasita-accordion-body">
+                <div class="parasita-btn-group" style="flex-wrap:wrap; margin-bottom:0.4rem;">
+                  <button type="button" data-action="rolarPerfilCompletoWizard" class="primary"><i class="fa-solid fa-dice-d20"></i> Rolar Tudo</button>
+                  <button type="button" data-action="rolarTabelaExtraWizard" data-tabela="aparencia">1-25 Aparência</button>
+                  <button type="button" data-action="rolarTabelaExtraWizard" data-tabela="trejeitos">1-26 Trejeito</button>
+                  <button type="button" data-action="rolarTabelaExtraWizard" data-tabela="objetivos">1-27 Objetivo</button>
+                  <button type="button" data-action="rolarTabelaExtraWizard" data-tabela="montarias_mascotes">1-28 Montaria</button>
+                  <button type="button" data-action="rolarTabelaExtraWizard" data-tabela="guildas_bandos">1-29 Guilda</button>
+                </div>
+                {{#if estado.tracosRolados.aparencia}}<p class="parasita-note"><strong>Aparência (1-25):</strong> {{estado.tracosRolados.aparencia}}</p>{{/if}}
+                {{#if estado.tracosRolados.trejeito}}<p class="parasita-note"><strong>Trejeito (1-26):</strong> {{estado.tracosRolados.trejeito}}</p>{{/if}}
+                {{#if estado.tracosRolados.objetivo}}<p class="parasita-note"><strong>Objetivo (1-27):</strong> {{estado.tracosRolados.objetivo}}</p>{{/if}}
+                {{#if estado.tracosRolados.montaria}}<p class="parasita-note"><strong>Montaria/Mascote (1-28):</strong> {{estado.tracosRolados.montaria}}</p>{{/if}}
+                {{#if estado.tracosRolados.guilda}}<p class="parasita-note"><strong>Guilda/Bando (1-29):</strong> {{estado.tracosRolados.guilda}}</p>{{/if}}
+                <button type="button" data-action="inserirTracosBiografiaWizard" style="margin-top:0.35rem;">
+                  <i class="fa-solid fa-book"></i> Salvar Traços na Biografia
+                </button>
+              </div>
+            </details>
+          </div>
+        </details>
+
         <section class="parasita-card">
           <h3>1. Definindo seus Atributos</h3>
 

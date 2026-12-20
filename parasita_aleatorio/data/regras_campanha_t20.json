@@ -1,0 +1,298 @@
+{
+  "versao": "1.0.0",
+  "fonte": "T20 Jogo do Ano + Heróis de Arton + Deuses de Arton + Guia de Deuses Menores + Ameaças de Arton + Escudo do Mestre",
+  "deuses_menores": [
+    { "nome": "A Espada-Deus", "epiteto": "—", "energia": "Qualquer", "natureza": "Objeto desperto", "status": 1 },
+    { "nome": "Akok", "epiteto": "Deus dos Lobos", "energia": "Positiva", "natureza": "Mortal ascendido", "status": 3 },
+    { "nome": "Altair", "epiteto": "Deus das Montanhas", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 2 },
+    { "nome": "Anilatir", "epiteto": "Deusa da Inspiração", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 3 },
+    { "nome": "Apis", "epiteto": "Deusa das Abelhas", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 3 },
+    { "nome": "Artaphan", "epiteto": "Deus da Amizade", "energia": "Positiva", "natureza": "Conceito vivo", "status": 2 },
+    { "nome": "Ayllana", "epiteto": "Deusa das Sereias", "energia": "Positiva", "natureza": "Mortal ascendido", "status": 3 },
+    { "nome": "Beluhga", "epiteto": "Dragoa-Rainha do Gelo", "energia": "Positiva", "natureza": "Dragão-Real", "status": 4 },
+    { "nome": "Benthos", "epiteto": "Dragão-Rei dos Mares", "energia": "Qualquer", "natureza": "Dragão-Real", "status": 4 },
+    { "nome": "Betsumial", "epiteto": "Deus dos Vigias", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 1 },
+    { "nome": "Blinar", "epiteto": "Deus das Máscaras", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 2 },
+    { "nome": "Caerdellach", "epiteto": "Deus dos Unicórnios", "energia": "Positiva", "natureza": "Mortal ascendido", "status": 3 },
+    { "nome": "Canastra", "epiteto": "Deus das Armadilhas", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 2 },
+    { "nome": "Canora", "epiteto": "Deusa da Canção", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 2 },
+    { "nome": "Cette", "epiteto": "Deus dos Arqueiros", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 3 },
+    { "nome": "Champarr", "epiteto": "Deus dos Jogos", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 3 },
+    { "nome": "Dahriol", "epiteto": "Deus dos Selos", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 1 },
+    { "nome": "Drumak", "epiteto": "Deus do Duelo", "energia": "Qualquer", "natureza": "Conceito vivo", "status": 1 },
+    { "nome": "Dunsark", "epiteto": "Deus dos Mercenários", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 2 },
+    { "nome": "Elrophin", "epiteto": "Deus da Vaidade", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 3 },
+    { "nome": "Escamandra", "epiteto": "Deusa da Permanência", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 1 },
+    { "nome": "Esmeralda", "epiteto": "Deusa das Joias", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 2 },
+    { "nome": "Garanaam", "epiteto": "Deus das Charadas", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 2 },
+    { "nome": "Garth", "epiteto": "Deus da Pólvora", "energia": "Negativa", "natureza": "Mortal ascendido", "status": 2 },
+    { "nome": "Goharom", "epiteto": "Deus dos Machados", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 4 },
+    { "nome": "Granto", "epiteto": "Deus dos Escultores", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 4 },
+    { "nome": "Gratissa", "epiteto": "Deusa da Hospitalidade", "energia": "Positiva", "natureza": "Mortal ascendido", "status": 2 },
+    { "nome": "Hippion", "epiteto": "Deus dos Cavalos", "energia": "Positiva", "natureza": "Mortal ascendido", "status": 4 },
+    { "nome": "Hurlaagh", "epiteto": "Deus dos Hobgoblins", "energia": "Negativa", "natureza": "Entidade primordial", "status": 3 },
+    { "nome": "Hydora", "epiteto": "Dragão-Rei das Nuvens", "energia": "Qualquer", "natureza": "Dragão-Real", "status": 4 },
+    { "nome": "Inghlblhpholstgt", "epiteto": "A Grande Divindade Anfíbia", "energia": "Qualquer", "natureza": "Entidade primordial", "status": 3 },
+    { "nome": "Irione", "epiteto": "Deus da Sedução", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 3 },
+    { "nome": "Jandra", "epiteto": "Deusa das Boas Maneiras", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 2 },
+    { "nome": "Klangor", "epiteto": "Deus das Armaduras", "energia": "Positiva", "natureza": "Mortal ascendido", "status": 4 },
+    { "nome": "Kurur Lianth", "epiteto": "Deus Vulcão de Khubar", "energia": "Negativa", "natureza": "Objeto desperto", "status": 1 },
+    { "nome": "Laan", "epiteto": "Deus das Viagens", "energia": "Positiva", "natureza": "Entidade primordial", "status": 3 },
+    { "nome": "Lamashtu", "epiteto": "Deusa da Matança", "energia": "Negativa", "natureza": "Entidade primordial", "status": 4 },
+    { "nome": "Lupan", "epiteto": "Deus dos Caçadores", "energia": "Positiva", "natureza": "Mortal ascendido", "status": 2 },
+    { "nome": "Luvithy", "epiteto": "Deusa da Peste", "energia": "Negativa", "natureza": "Mortal ascendido", "status": 2 },
+    { "nome": "Marina", "epiteto": "Deusa dos Marinheiros", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 3 },
+    { "nome": "Mzzileyn", "epiteto": "Dragão-Rei das Trevas", "energia": "Negativa", "natureza": "Dragão-Real", "status": 3 },
+    { "nome": "Nerelim", "epiteto": "Deusa da Água Doce", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 2 },
+    { "nome": "Neruíte", "epiteto": "Deusa do Sono", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 2 },
+    { "nome": "O Deus Cristal de Urielka", "epiteto": "—", "energia": "Positiva", "natureza": "Objeto desperto", "status": 1 },
+    { "nome": "O Deus das Cidades", "epiteto": "—", "energia": "Qualquer", "natureza": "Conceito vivo", "status": 4 },
+    { "nome": "O Deus do Medo", "epiteto": "—", "energia": "Negativa", "natureza": "Conceito vivo", "status": 4 },
+    { "nome": "Piscigeros", "epiteto": "Deus dos Homens-Peixes", "energia": "Negativa", "natureza": "Conceito vivo", "status": 1 },
+    { "nome": "Rhond", "epiteto": "Deus das Armas", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 3 },
+    { "nome": "Sartan", "epiteto": "Deus da Desolação", "energia": "Negativa", "natureza": "Entidade primordial", "status": 4 },
+    { "nome": "Sckhar", "epiteto": "Dragão-Rei do Fogo", "energia": "Negativa", "natureza": "Dragão-Real", "status": 5 },
+    { "nome": "Sunnary", "epiteto": "Deusa da Culinária", "energia": "Positiva", "natureza": "Mortal ascendido", "status": 2 },
+    { "nome": "Tamagrah", "epiteto": "Deus da Ilha Viva", "energia": "Qualquer", "natureza": "Entidade primordial", "status": 3 },
+    { "nome": "Teldiskan", "epiteto": "O Gigante Máximo", "energia": "Qualquer", "natureza": "Entidade primordial", "status": 1 },
+    { "nome": "Tessalus", "epiteto": "Deus dos Elfos-do-Mar", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 3 },
+    { "nome": "Toris", "epiteto": "Deusa de Jallar", "energia": "Qualquer", "natureza": "Entidade primordial", "status": 1 },
+    { "nome": "Tukala", "epiteto": "Deusa dos Texugos Alados", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 1 },
+    { "nome": "Ur", "epiteto": "Deus dos Carvalhos", "energia": "Positiva", "natureza": "Entidade primordial", "status": 3 },
+    { "nome": "Yasshara", "epiteto": "Deusa da Opressão", "energia": "Negativa", "natureza": "Mortal ascendido", "status": 3 },
+    { "nome": "Zadbblein", "epiteto": "Dragoa-Rainha das Florestas", "energia": "Negativa", "natureza": "Dragão-Real", "status": 4 },
+    { "nome": "Zakharov", "epiteto": "Deus da Bravura", "energia": "Qualquer", "natureza": "Mortal ascendido", "status": 4 }
+  ],
+  "distincoes": [
+    { "nome": "Aeronauta Goblin", "fonte": "Heróis de Arton", "admissao": "Construir e pilotar um ornitóptero ou balão goblin funcional." },
+    { "nome": "Algoz da Tormenta", "fonte": "Heróis de Arton", "admissao": "Sobreviver a uma área de Tormenta e jurar exterminar lefeu." },
+    { "nome": "Amazona", "fonte": "Heróis de Arton", "admissao": "Passar pelas provações das Amazonas de Hippion ou de uma tribo guerreira." },
+    { "nome": "Armadilheiro Mestre", "fonte": "Heróis de Arton", "admissao": "Construir e desarmar armadilhas letais em campo." },
+    { "nome": "Arqueiro de Lenórienn", "fonte": "Heróis de Arton", "admissao": "Treinar nas tradições élficas de arco e vencer um torneio de pontaria." },
+    { "nome": "Bruxo da Tormenta", "fonte": "Heróis de Arton", "admissao": "Realizar um ritual profano em área de Tormenta absorvendo energia aberrante." },
+    { "nome": "Caçador de Cabeças", "fonte": "Heróis de Arton", "admissao": "Capturar ou abater um alvo procurado de ND relevante." },
+    { "nome": "Caçador de Dragões", "fonte": "Heróis de Arton", "admissao": "Enfrentar e derrotar um dragão verdadeiro." },
+    { "nome": "Campeão de Dojo", "fonte": "Heróis de Arton", "admissao": "Vencer um duelo formal contra um mestre de dojo tamuraniano." },
+    { "nome": "Capitão do Conclave Pirata", "fonte": "Heróis de Arton", "admissao": "Comandar uma embarcação e conquistar respeito nos Três Mares." },
+    { "nome": "Carteador", "fonte": "Heróis de Arton", "admissao": "Vencer uma partida de apostas altíssimas usando astúcia e magia." },
+    { "nome": "Cavaleiro do Corvo", "fonte": "Heróis de Arton", "admissao": "Completar o brutal treinamento secreto da Ordem do Corvo." },
+    { "nome": "Cavaleiro Feérico", "fonte": "Heróis de Arton", "admissao": "Firmar um juramento diante de uma corte fada em Pondsmânia." },
+    { "nome": "Chapéu-Preto", "fonte": "Heróis de Arton", "admissao": "Sobreviver a um duelo ao pôr do sol em Smokestone." },
+    { "nome": "Cobaia dos Médicos Monstros", "fonte": "Heróis de Arton", "admissao": "Sobreviver a um experimento alquímico-cirúrgico radical." },
+    { "nome": "Dracomante Real", "fonte": "Heróis de Arton", "admissao": "Estudar diretamente sob a tutela ou pacto de um Dragão-Real." },
+    { "nome": "Drogadora", "fonte": "Heróis de Arton", "admissao": "Dominar a síntese de preparados e substâncias exóticas de combate." },
+    { "nome": "Engenhoqueiro Goblin", "fonte": "Heróis de Arton", "admissao": "Criar uma engenhoca audaciosa que funcione sem explodir (na primeira vez)." },
+    { "nome": "Escapista Magnífico", "fonte": "Heróis de Arton", "admissao": "Fugir de uma prisão ou armadilha considerada inescapável." },
+    { "nome": "Gigante Furioso", "fonte": "Heróis de Arton", "admissao": "Canalizar fúria ancestral capaz de aumentar sua própria estatura." },
+    { "nome": "Ginete de Namalkah", "fonte": "Heróis de Arton", "admissao": "Domar um cavalo selvagem das planícies de Namalkah." },
+    { "nome": "Guerreiro Mágico", "fonte": "Heróis de Arton", "admissao": "Fundir esgrima e conjuração arcana em treinamento disciplinado." },
+    { "nome": "Infiltrador de Wynlla", "fonte": "Heróis de Arton", "admissao": "Infiltrar-se em uma torre arcana e roubar um segredo sem ser descoberto." },
+    { "nome": "Mago da Ordem do Vazio", "fonte": "Heróis de Arton", "admissao": "Meditar diante do nada absoluto até compreender a magia nula." },
+    { "nome": "Mago de Batalha de Wynlla", "fonte": "Heróis de Arton", "admissao": "Graduar-se nas forças arcanas de combate de Wynlla." },
+    { "nome": "Médico de Salistick", "fonte": "Heróis de Arton", "admissao": "Salvar uma vida sem magia divina usando ciência médica do Colégio Real." },
+    { "nome": "Mestre Bêbado", "fonte": "Heróis de Arton", "admissao": "Aprender o estilo marcial errático sob tutela de um mestre errante." },
+    { "nome": "Mestre Cozinheiro", "fonte": "Heróis de Arton", "admissao": "Preparar um banquete lendário com ingredientes raríssimos." },
+    { "nome": "Mestre dos Desejos", "fonte": "Heróis de Arton", "admissao": "Estudar a magia dos gênios e realizar uma grande barganha planar." },
+    { "nome": "Mestre Mahou-Jutsu", "fonte": "Heróis de Arton", "admissao": "Dominar o fluxo de energia espiritual e técnicas marciais de Tamu-ra." },
+    { "nome": "Mosqueteiro de Rishantor", "fonte": "Heróis de Arton", "admissao": "Servir com honra e precisão com armas de fogo em combate." },
+    { "nome": "Mutagenista", "fonte": "Heróis de Arton", "admissao": "Criar e ingerir um mutágeno estável alterando o próprio corpo." },
+    { "nome": "Pistoleiro de Smokestone", "fonte": "Heróis de Arton", "admissao": "Vencer um desafio de saque rápido nas ruas de Smokestone." },
+    { "nome": "Professor de Magia", "fonte": "Heróis de Arton", "admissao": "Lecionar na Academia Arcana ou formar um aprendiz qualificado." },
+    { "nome": "Senador", "fonte": "Heróis de Arton", "admissao": "Conquistar assento político e influência formal em um reino." },
+    { "nome": "Vigarista", "fonte": "Heróis de Arton", "admissao": "Aplicar um grande golpe digno de lendas urbanas." },
+    { "nome": "Bufão de Hyninn", "fonte": "Deuses de Arton", "admissao": "Devoto de Hyninn; pregar uma peça memorável em uma autoridade." },
+    { "nome": "Cavaleiro da Luz", "fonte": "Deuses de Arton", "admissao": "Ingressar na Ordem da Luz em Bielefeld." },
+    { "nome": "Cavaleiro de Khalmyr", "fonte": "Deuses de Arton", "admissao": "Devoto de Khalmyr; julgar e defender a justiça sem falhar." },
+    { "nome": "Colecionador Monstruoso", "fonte": "Deuses de Arton", "admissao": "Devoto de Megalokk; abater e coletar troféus de monstros raros." },
+    { "nome": "Dançarina de Marah", "fonte": "Deuses de Arton", "admissao": "Devoto de Marah; encerrar um conflito armado apenas com arte e paz." },
+    { "nome": "Detetive de Tanna-Toh", "fonte": "Deuses de Arton", "admissao": "Devoto de Tanna-Toh; desvendar um mistério complexo pela investigação." },
+    { "nome": "Exegeta do Akzath", "fonte": "Deuses de Arton", "admissao": "Devoto de Thwor; compreender e propagar a filosofia do Akzath." },
+    { "nome": "Forjador Litúrgico", "fonte": "Deuses de Arton", "admissao": "Forjar um item sagrado dedicado a sua divindade." },
+    { "nome": "Guardião da Realidade", "fonte": "Deuses de Arton", "admissao": "Combater invasões extraplanares e proteger o tecido de Arton." },
+    { "nome": "Herói Henshin", "fonte": "Deuses de Arton", "admissao": "Receber um foco de transformação heroica de energia espiritual." },
+    { "nome": "Improvisador de Lena", "fonte": "Deuses de Arton", "admissao": "Devoto de Lena; curar e proteger inocentes com recursos improvisados." },
+    { "nome": "Inquisidor de Wynna", "fonte": "Deuses de Arton", "admissao": "Devoto de Wynna; caçar abusos profanos contra a magia." },
+    { "nome": "Mestre de Armearia", "fonte": "Deuses de Arton", "admissao": "Devoto de Arsenal; vencer desafios usando maestria absoluta em armas." },
+    { "nome": "Numeromante", "fonte": "Deuses de Arton", "admissao": "Decifrar padrões arcanos ocultos na matemática da Criação." },
+    { "nome": "Pacificador", "fonte": "Deuses de Arton", "admissao": "Impor trégua e justiça em regiões devastadas por guerra." },
+    { "nome": "Pregador", "fonte": "Deuses de Arton", "admissao": "Converter multidões e liderar sermões que inspiram fé verdadeira." },
+    { "nome": "Sombra de Tenebra", "fonte": "Deuses de Arton", "admissao": "Devoto de Tenebra; cumprir uma missão nas trevas sem ser visto." },
+    { "nome": "Sortudo de Nimb", "fonte": "Deuses de Arton", "admissao": "Devoto de Nimb; sobreviver a um caos absurdo por pura sorte." },
+    { "nome": "Sumo-Sacerdote", "fonte": "Deuses de Arton", "admissao": "Alcançar o mais alto grau de liderança de uma igreja do Panteão." },
+    { "nome": "Taumaturgista", "fonte": "Deuses de Arton", "admissao": "Dominar rituais divinos que ampliam milagres em larga escala." },
+    { "nome": "Teurgista Hermético", "fonte": "Deuses de Arton", "admissao": "Combinar tradição arcana e divina em um único estudo." },
+    { "nome": "Tibarita", "fonte": "Deuses de Arton", "admissao": "Dominar o comércio e a magia ligada à riqueza e contratos." },
+    { "nome": "Tirano do Terceiro", "fonte": "Deuses de Arton", "admissao": "Devoto de Kallyadranoch; impor supremacia dracônica sobre rivais." }
+  ],
+  "escudo_mestre": {
+    "cds_pericia": [
+      { "dificuldade": "Fácil", "cd": 10, "exemplo": "Escalar parede com apoios, lembrar fato comum." },
+      { "dificuldade": "Média", "cd": 15, "exemplo": "Abrir fechadura simples, rastrear em terra úmida." },
+      { "dificuldade": "Difícil", "cd": 20, "exemplo": "Nadar em correnteza forte, arrombar cofre reforçado." },
+      { "dificuldade": "Desafiadora", "cd": 25, "exemplo": "Decifrar código antigo raro, equilibrar-se em corda sob vento." },
+      { "dificuldade": "Heroica", "cd": 30, "exemplo": "Escalar muralha lisa de gelo, convencer inimigo mortal." },
+      { "dificuldade": "Lendária", "cd": 40, "exemplo": "Feitos quase impossíveis dignos de lendas de Arton." }
+    ],
+    "combate": [
+      { "regra": "Cobertura Leve", "efeito": "+5 na Defesa contra ataques à distância." },
+      { "regra": "Cobertura Total", "efeito": "Alvo não pode ser atacado diretamente." },
+      { "regra": "Camuflagem Leve", "efeito": "20% de chance de falha (1 em 1d5 ou 1–2 em 1d10)." },
+      { "regra": "Camuflagem Total", "efeito": "50% de chance de falha (1–5 em 1d10)." },
+      { "regra": "Flanquear", "efeito": "+2 em testes de ataque corpo a corpo contra alvo entre aliados." },
+      { "regra": "Caído", "efeito": "-5 em ataques corpo a corpo e Defesa contra corpo a corpo; +5 na Defesa contra ataques à distância." },
+      { "regra": "Terreno Difícil", "efeito": "Cada quadrado custa o dobro de deslocamento; impede Investida." },
+      { "regra": "Atirar em Combate Corpo a Corpo", "efeito": "-5 no teste de ataque (evitado com Disparo Preciso)." }
+    ],
+    "ambiente": [
+      { "regra": "Queda", "efeito": "1d6 de impacto por cada 1,5m caídos (máx. 40d6). Acrobacia CD 15 reduz 1,5m (+1,5m a cada 5 acima)." },
+      { "regra": "Fome e Sede", "efeito": "Após 1 dia sem água ou 3 dias sem comida: Fortitude CD 15 (+1/dia) ou sofre 1d6 dano não letal e fica fatigado." },
+      { "regra": "Sufocamento", "efeito": "Prende a respiração por Con rodadas (mín. 1). Depois Fortitude CD 10 (+2/rodada) ou cai a 0 PV e morrendo." },
+      { "regra": "Fogo (Em Chamas)", "efeito": "1d6 de dano de fogo no início de cada turno; ação padrão apaga." },
+      { "regra": "Clima Extremo (Frio/Calor)", "efeito": "Fortitude CD 15 (+1/hora) ou sofre 1d6 dano não letal e fica fatigado." }
+    ],
+    "atitudes_npc": [
+      { "atitude": "Hostil", "efeito": "Ataca ou sabota os PJs. Diplomacia CD 25+ para melhorar." },
+      { "atitude": "Inamistoso", "efeito": "Não ajuda, cobra mais caro. Diplomacia CD 20 para Indiferente." },
+      { "atitude": "Indiferente", "efeito": "Comportamento padrão. Diplomacia CD 15 para Amistoso." },
+      { "atitude": "Amistoso", "efeito": "Ajuda em tarefas simples, dá informações. CD 20 para Prestativo." },
+      { "atitude": "Prestativo", "efeito": "Arrisca-se moderadamente pelos PJs, oferece descontos ou abrigo." }
+    ]
+  },
+  "exploracao_masmorras": {
+    "duracao_turno_min": 10,
+    "duracao_tocha_turnos": 6,
+    "acoes_turno": [
+      "Explorar / Avançar (deslocamento tático cauteloso)",
+      "Vasculhar Sala (Investigação / Percepção)",
+      "Mapear / Orientar-se (Sobrevivência)",
+      "Forçar Porta / Desarmar Armadilha (Atletismo / Ladinagem)",
+      "Descanso Curto / Curar Ferimentos (Cura / Magias)",
+      "Montar Guarda / Vigiar Retaguarda (Percepção)"
+    ],
+    "encontro_errante_regra": "A cada 2 turnos de masmorra (ou barulho alto), role 1d6: resultado 1 indica um encontro errante."
+  },
+  "tempo_entre_aventuras": [
+    { "acao": "Treinamento", "custo": "T$ 100 × nível", "teste": "Nenhum", "efeito": "Retreina 1 poder, perícia ou magia conhecida (T20, p. 282)." },
+    { "acao": "Fabricação de Itens", "custo": "1/3 do preço", "teste": "Ofício apropriado", "efeito": "Fabrica equipamento mundano, alquímico, superior ou poção." },
+    { "acao": "Busca / Pesquisa", "custo": "T$ 50", "teste": "Investigação ou Conhecimento (CD 15–25)", "efeito": "Descobre pistas, boatos, fraquezas de monstros ou mapas." },
+    { "acao": "Negócios / Trabalho", "custo": "Nenhum", "teste": "Ofício ou Atuação", "efeito": "Ganha dinheiro igual ao resultado do teste em T$ (ou mais com Base/Domínio)." },
+    { "acao": "Recuperação Completa", "custo": "Estalagem", "teste": "Nenhum", "efeito": "Remove doenças persistentes, maldições leves e restaura todos PV/PM." },
+    { "acao": "Estudar Tomo / Distinção", "custo": "Variável", "teste": "Conforme pré-requisito", "efeito": "Avança admissão em Distinção ou estuda Tomo da Técnica Definitiva." }
+  ],
+  "dominios_e_bases": {
+    "portes_base": [
+      { "porte": "Básica (Simples)", "comodos": 3, "manutencao": 100, "bonus": "Descanso confortável para o grupo." },
+      { "porte": "Modesta", "comodos": 5, "manutencao": 300, "bonus": "+1 ação entre aventuras por personagem." },
+      { "porte": "Confortável", "comodos": 8, "manutencao": 600, "bonus": "Descanso luxuoso + 2 cômodos especializados." },
+      { "porte": "Luxuosa / Fortaleza", "comodos": 12, "manutencao": 1500, "bonus": "Defesa militar, renda passiva e múltiplos bônus de grupo." }
+    ],
+    "acoes_dominio": [
+      "Construir / Expandir (edifica estruturas ou melhorias no domínio)",
+      "Recrutar Tropas (aumenta poder militar do domínio)",
+      "Cobrar Impostos (gera tesouro, pode reduzir Popularidade)",
+      "Promover Festival (aumenta Popularidade do domínio)",
+      "Diplomacia / Comércio (estabelece rotas e alianças)",
+      "Espionagem / Patrulha (protege fronteiras contra ameaças)"
+    ],
+    "eventos_dominio": [
+      "Colheita Abundante (+1d4 × 500 T$ no tesouro do domínio)",
+      "Caravana de Comerciantes (itens superiores disponíveis sem taxa extra)",
+      "Praga ou Seca (teste de Nobreza/Sobrevivência CD 20 ou -1 Popularidade)",
+      "Ataque de Monstros / Bandoleiros nas Fronteiras (gera gancho de aventura)",
+      "Visita de Dignitário do Reinado (oportunidade de aliança diplomática)",
+      "Descoberta de Ruína Antiga nas Terras do Domínio"
+    ]
+  },
+  "culinaria_avancada": {
+    "regra": "Preparar um prato especial exige 1 hora, ingredientes e teste de Ofício (cozinheiro) contra a CD do prato. Cada ingrediente especial adiciona efeitos cumulativos e aumenta a CD em +2 (Heróis de Arton, pp. 307–311).",
+    "pratos": [
+      { "nome": "Ensopado Reforçado", "cd": 15, "preco": 15, "efeito": "+5 PV temporários até o fim do dia." },
+      { "nome": "Assado de Caça Nobre", "cd": 20, "preco": 45, "efeito": "+2 em testes de Fortitude e +10 PV temporários até o fim do dia." },
+      { "nome": "Caldo Arcano de Ervas", "cd": 20, "preco": 60, "efeito": "+3 PM temporários até o fim do dia." },
+      { "nome": "Banquete dos Heróis", "cd": 25, "preco": 150, "efeito": "+1 em todos os testes de perícia e +15 PV temporários até o fim do dia." },
+      { "nome": "Iguaria Exótica de Arton", "cd": 30, "preco": 300, "efeito": "Concede resistência a um tipo de dano 5 e +5 PM temporários até o fim do dia." }
+    ],
+    "ingredientes": [
+      { "nome": "Especiaria de Halak-Tûr", "modCd": 2, "preco": 25, "bonus": "+1 em testes de Vontade até o fim do dia." },
+      { "nome": "Cogumelo Subterrâneo", "modCd": 2, "preco": 30, "bonus": "Visão na penumbra por 1 dia." },
+      { "nome": "Carne de Monstro", "modCd": 2, "preco": 50, "bonus": "+1 em rolagens de dano corpo a corpo até o fim do dia." },
+      { "nome": "Pimenta Dragônica", "modCd": 3, "preco": 80, "bonus": "Redução de fogo 5 até o fim do dia." },
+      { "nome": "Mel Feérico de Pondsmânia", "modCd": 3, "preco": 100, "bonus": "+2 PM temporários adicionais." }
+    ]
+  },
+  "itens_inteligentes": {
+    "personalidades": [
+      "Arrogante e exigente — acredita ser superior ao portador",
+      "Sábio e paciente — aconselha com calma em situações críticas",
+      "Belicoso e impaciente — incentiva o combate direto sem hesitar",
+      "Sarcástico e brincalhão — comenta cada falha do portador",
+      "Protetor e leal — preocupa-se genuinamente com o grupo",
+      "Sombrio e sussurrante — sugere soluções implacáveis"
+    ],
+    "comunicacao": [
+      "Empatia (transmite emoções e impulsos)",
+      "Fala (comunica-se em Valkar e 1 idioma extra)",
+      "Telepatia (fala mentalmente com o portador em alcance curto)"
+    ],
+    "propositos": [
+      "Destruir criaturas da Tormenta",
+      "Defender inocentes e a justiça",
+      "Acumular conhecimento arcano ou segredos antigos",
+      "Buscar glória em batalhas contra inimigos poderosos",
+      "Proteger a natureza e os ermos",
+      "Vingar seu antigo criador"
+    ]
+  },
+  "maldicoes": {
+    "armas": [
+      { "nome": "Carente", "efeito": "Exige ser usada em todo combate; sofre -2 em ataques com outras armas." },
+      { "nome": "Lenta / Pesada", "efeito": "Só pode atacar em rodadas alternadas." },
+      { "nome": "Pró-Criatura", "efeito": "Cura em vez de causar dano a um tipo específico de criatura." },
+      { "nome": "Pueril / Idosa", "efeito": "A cada combate, o usuário rejuvenesce ou envelhece 1 ano." },
+      { "nome": "Temerária", "efeito": "Deixa a guarda aberta: sofre -2 na Defesa enquanto empunhada." },
+      { "nome": "Trágica", "efeito": "Em falha crítica, role duas vezes na tabela de Falhas Críticas e fique com o pior." },
+      { "nome": "Vaidosa", "efeito": "Exige 1h diária de bajulação e polimento ou recusa-se a atacar." }
+    ],
+    "vestiveis": [
+      { "nome": "Amargo", "efeito": "Vontade CD 20 para ingerir qualquer comida, bebida ou poção." },
+      { "nome": "Antipático", "efeito": "Atitude inicial de todos os NPCs encontrados é 1 categoria pior." },
+      { "nome": "Cético", "efeito": "Teste de Misticismo/Religião (CD da magia) ou a magia falha gastando PM." },
+      { "nome": "Desastrado", "efeito": "Ao se mover em combate, Acrobacia (CD 10 + nível) ou cai no chão." },
+      { "nome": "Desengonçado", "efeito": "Ocupa +2 espaços extras no inventário." },
+      { "nome": "Desleixado", "efeito": "Sofre -5 em todas as perícias baseadas em Carisma." },
+      { "nome": "Do Contra", "efeito": "Obrigado a resistir (Vontade) mesmo a magias benéficas de aliados." },
+      { "nome": "Esfomeado", "efeito": "Consome o dobro de comida e exige 2 doses de itens ingeridos." }
+    ]
+  },
+  "tabelas_personagem": {
+    "objetivos_heroicos": [
+      "Desafio — superar um rival ou provação lendária",
+      "Descoberta — desvendar um segredo perdido de Arton",
+      "Liderança — erguer um grupo, ordem ou reino",
+      "Obra — criar uma obra-prima imortal (arma, livro, fortaleza)",
+      "Riqueza — acumular fortuna e influência inigualáveis",
+      "Salvação — proteger ou redimir alguém ou um povo",
+      "Vingança — fazer justiça contra quem destruiu seu passado"
+    ],
+    "papeis_grupo": [
+      "Advogado", "Arquivista", "Bibliotecário", "Cartógrafo",
+      "Enfermeiro", "Estrategista", "Teratólogo", "Tesoureiro", "Xerife"
+    ],
+    "tracos": [
+      "Sempre confere rotas de fuga ao entrar numa taverna",
+      "Coleciona lembranças pequenas de cada cidade visitada",
+      "Fala com sua arma ou foco mágico antes de batalhas difíceis",
+      "Nunca recusa uma aposta justa ou desafio de honra",
+      "Anota nomes de aliados e inimigos em um diário gasto",
+      "Desconfia de magia fácil e prefere soluções práticas"
+    ],
+    "origens_narrativas": [
+      "Sobreviveu a um ataque da Tormenta ou de monstros na juventude",
+      "Foi aprendiz de um mestre famoso que desapareceu misteriosamente",
+      "Fugiu de uma dívida política ou casamento arranjado no Reinado",
+      "Encontrou uma relíquia estranha que mudou o rumo de sua vida",
+      "Cresceu viajando em caravanas mercantes pelas estradas de Arton",
+      "Cumpriu uma promessa feita a um amigo caído em batalha"
+    ]
+  }
+}

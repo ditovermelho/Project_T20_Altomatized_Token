@@ -6,11 +6,13 @@
 .parasita-aleatorio {
   --p-bg-surface: rgba(128, 128, 128, 0.08);
   --p-bg-surface-hover: rgba(128, 128, 128, 0.14);
-  --p-bg-elevated: #1b1822;
-  --p-bg-accent-subtle: rgba(140, 47, 27, 0.12);
+  --p-bg-elevated: var(--color-cool-5, #1b1822);
+  --p-text-elevated: #f3ece7;
+  --p-bg-accent-subtle: rgba(158, 53, 29, 0.14);
   --p-border: var(--color-border-light-tertiary, rgba(128, 128, 128, 0.35));
-  --p-border-accent: rgba(140, 47, 27, 0.45);
-  --p-accent: var(--color-warm-2, #8c2f1b);
+  --p-border-accent: rgba(158, 53, 29, 0.5);
+  --p-accent: #9e351d;
+  --p-accent-hover: #b53f24;
   --p-accent-contrast: #ffffff;
   --p-danger-bg: rgba(180, 38, 38, 0.18);
   --p-danger-border: rgba(210, 60, 60, 0.55);
@@ -181,6 +183,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--p-gap);
+  flex-shrink: 0;
 }
 
 .parasita-aleatorio .parasita-card h3 {
@@ -220,6 +223,7 @@
   border-radius: var(--p-radius);
   background: var(--p-bg-surface);
   overflow: hidden;
+  flex-shrink: 0;
   transition: border-color var(--p-transition);
 }
 
@@ -564,8 +568,9 @@
   max-height: 210px;
   overflow-y: auto;
   background: var(--p-bg-elevated, #1b1822);
+  color: var(--p-text-elevated, #f3ece7);
   border: 1px solid var(--p-border-accent, #c85a32);
-  border-radius: var(--p-radius-sm, 5px);
+  border-radius: var(--p-radius-sm, 4px);
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
   display: flex;
   flex-direction: column;
@@ -797,4 +802,812 @@
 .parasita-aleatorio .parasita-chip:hover {
   background: var(--p-accent, #8c2f1b);
   color: var(--p-accent-contrast, #fff);
+}
+
+/* ── Popover de Condições Agrupadas no Token ──────────────────────────────── */
+
+.parasita-token-cluster-popover {
+  position: fixed;
+  z-index: 9999;
+  width: 276px;
+  max-height: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #1b141a;
+  color: #f3ece7;
+  border: 1px solid #e86f3a;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  font-family: Signika, sans-serif;
+  font-size: 0.88rem;
+}
+
+.parasita-token-cluster-popover .parasita-cluster-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding-bottom: 4px;
+}
+
+.parasita-token-cluster-popover .parasita-cluster-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  max-height: 210px;
+}
+
+.parasita-token-cluster-popover .parasita-cluster-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.parasita-token-cluster-popover .parasita-cluster-row img {
+  border-radius: 4px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.parasita-token-cluster-popover .parasita-cluster-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.parasita-token-cluster-popover button {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f3ece7;
+  border-radius: 4px;
+  padding: 2px 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.parasita-token-cluster-popover button:hover {
+  background: #e86f3a;
+  border-color: #e86f3a;
+  color: #fff;
+}
+
+.parasita-token-cluster-popover .parasita-cluster-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 5px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ── Barra Flutuante Retrátil do Parasita (estilo Monk's TokenBar) ────────── */
+
+.parasita-dock {
+  position: fixed;
+  z-index: 65;
+  display: flex;
+  align-items: stretch;
+  background: rgba(15, 13, 18, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+  color: #efe7df;
+  user-select: none;
+  backdrop-filter: blur(4px);
+}
+
+.parasita-dock.dragging {
+  opacity: 0.88;
+  cursor: grabbing;
+}
+
+.parasita-dock-sidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  padding: 6px 4px;
+  background: rgba(0, 0, 0, 0.35);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 7px 0 0 7px;
+}
+
+.parasita-dock.all-collapsed .parasita-dock-sidebar {
+  border-right: none;
+  border-radius: 7px;
+}
+
+.parasita-dock-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  border-radius: 5px;
+  cursor: grab;
+}
+
+.parasita-dock-handle:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.parasita-dock-logo {
+  border-radius: 4px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.parasita-dock-panels {
+  display: flex;
+  flex-direction: column;
+}
+
+.parasita-dock.all-collapsed .parasita-dock-panels {
+  display: none;
+}
+
+.parasita-dock-toggle {
+  width: 24px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #efe7df;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.parasita-dock-toggle:hover {
+  background: rgba(232, 111, 58, 0.28);
+  color: #fff;
+}
+
+.parasita-dock-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 34px);
+  gap: 5px;
+  padding: 6px;
+  margin: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+}
+
+.parasita-dock.collapsed .parasita-dock-grid {
+  display: none;
+}
+
+.parasita-dock-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #efe7df;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+}
+
+.parasita-dock-btn:hover {
+  background: rgba(200, 90, 50, 0.28);
+  border-color: rgba(232, 111, 58, 0.7);
+  color: #fff;
+}
+
+.parasita-dock-btn.active {
+  background: #c85a32;
+  border-color: #e86f3a;
+  color: #fff;
+  box-shadow: 0 0 10px rgba(200, 90, 50, 0.45);
+}
+
+.parasita-dock-btn.active:hover {
+  background: #d9693f;
+}
+
+.parasita-dock-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.parasita-dock-group + .parasita-dock-group:not(.collapsed) {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.parasita-dock-group-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 26px;
+  padding: 4px 2px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #efe7df;
+  cursor: pointer;
+  font-size: 0.74rem;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.parasita-dock-group-toggle.is-open {
+  border-color: rgba(232, 111, 58, 0.45);
+  background: rgba(232, 111, 58, 0.14);
+}
+
+.parasita-dock-group-toggle:hover {
+  background: rgba(232, 111, 58, 0.28);
+  border-color: rgba(232, 111, 58, 0.75);
+  color: #fff;
+}
+
+.parasita-dock-group.collapsed {
+  display: none;
+}
+
+.parasita-dock-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.parasita-dock-row + .parasita-dock-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 5px;
+  margin-top: 5px;
+}
+
+.parasita-dock-subtoggle {
+  display: flex;
+  align-items: center;
+  padding-left: 4px;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.parasita-dock-tokens-list {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+  max-width: 340px;
+  overflow-x: auto;
+  padding: 2px;
+}
+
+.parasita-dock-token-chip {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 6px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: rgba(16, 13, 18, 0.85);
+  overflow: hidden;
+  cursor: pointer;
+  flex: 0 0 auto;
+  transition: transform 0.12s ease, border-color 0.14s ease;
+}
+
+.parasita-dock-token-chip:hover {
+  transform: translateY(-1px);
+  border-color: #fff;
+}
+
+.parasita-dock-token-chip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.parasita-dock-token-chip.disp-pc {
+  border-color: #38bdf8;
+}
+
+.parasita-dock-token-chip.disp-friendly {
+  border-color: #4ade80;
+}
+
+.parasita-dock-token-chip.disp-neutral {
+  border-color: #facc15;
+}
+
+.parasita-dock-token-chip.disp-hostile {
+  border-color: #f87171;
+}
+
+.parasita-dock-token-chip.is-hidden {
+  opacity: 0.55;
+  border-style: dashed;
+}
+
+.parasita-dock-token-chip.is-defeated img {
+  filter: grayscale(100%) brightness(0.6);
+}
+
+.parasita-dock-token-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.parasita-dock-token-bar > span {
+  display: block;
+  height: 100%;
+  transition: width 0.2s ease;
+}
+
+.parasita-dock-token-badge {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  font-size: 9px;
+  color: #fde047;
+  background: rgba(0, 0, 0, 0.75);
+  border-radius: 3px;
+  padding: 1px 2px;
+  line-height: 1;
+}
+
+/* ── Grade de 30 Dias do Calendário de Arton ──────────────────────────────── */
+
+.parasita-aleatorio .parasita-cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  opacity: 0.8;
+  margin-bottom: 4px;
+}
+
+.parasita-aleatorio .parasita-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.parasita-aleatorio .parasita-cal-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 3px 2px;
+  border-radius: 5px;
+  border: 1px solid var(--p-border, rgba(255, 255, 255, 0.12));
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.82rem;
+  line-height: 1.05;
+  cursor: pointer;
+}
+
+.parasita-aleatorio .parasita-cal-day.holiday {
+  border-color: rgba(232, 175, 58, 0.7);
+  background: rgba(232, 175, 58, 0.14);
+}
+
+.parasita-aleatorio .parasita-cal-day.holiday small {
+  color: #f3c456;
+  font-size: 0.65rem;
+}
+
+.parasita-aleatorio .parasita-cal-day.active {
+  background: var(--p-accent, #c85a32);
+  border-color: #e86f3a;
+  color: #fff;
+  font-weight: 700;
+}
+
+
+/* ── FXMaster Categorias (estilo Particle Effects Management) ─────────────── */
+.parasita-aleatorio .parasita-fx-presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.parasita-aleatorio .parasita-fx-preset-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+  height: auto !important;
+  min-height: 62px;
+  line-height: 1.35;
+  white-space: normal;
+  gap: 4px;
+  padding: 9px 11px;
+  border-radius: var(--p-radius);
+  border: 1px solid var(--p-border);
+  background: var(--p-bg-surface);
+  cursor: pointer;
+  transition: border-color var(--p-transition), background var(--p-transition);
+}
+
+.parasita-aleatorio .parasita-fx-preset-btn:hover {
+  border-color: var(--p-accent);
+  background: var(--p-bg-surface-hover);
+}
+
+.parasita-aleatorio .parasita-fx-preset-btn.is-active {
+  border-color: var(--p-accent);
+  background: var(--p-bg-accent-subtle);
+  box-shadow: inset 3px 0 0 var(--p-accent);
+}
+
+.parasita-aleatorio .parasita-fx-preset-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-weight: 700;
+  font-size: 0.92em;
+  gap: 6px;
+}
+
+.parasita-aleatorio .parasita-fx-preset-desc {
+  font-size: 0.78em;
+  opacity: 0.78;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.parasita-aleatorio .parasita-fx-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.parasita-aleatorio .parasita-fx-group-card {
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-radius);
+  background: var(--p-bg-surface);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.parasita-aleatorio .parasita-fx-group-header {
+  font-weight: 700;
+  font-size: 0.88em;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--p-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.parasita-aleatorio .parasita-fx-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 7px;
+  border-radius: var(--p-radius-sm);
+  border: 1px solid transparent;
+  background: var(--p-bg-surface);
+  transition: background var(--p-transition), border-color var(--p-transition);
+}
+
+.parasita-aleatorio .parasita-fx-row:hover {
+  background: var(--p-bg-surface-hover);
+}
+
+.parasita-aleatorio .parasita-fx-row.is-active {
+  border-color: var(--p-accent);
+  background: var(--p-bg-accent-subtle);
+}
+
+.parasita-aleatorio .parasita-fx-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  border: 0;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.parasita-aleatorio .parasita-fx-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.86em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.parasita-aleatorio .parasita-fx-power {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--p-radius-sm);
+  border: 1px solid var(--p-border);
+  background: var(--p-bg-surface-hover);
+  color: inherit;
+  cursor: pointer;
+  transition: background var(--p-transition), border-color var(--p-transition), color var(--p-transition);
+}
+
+.parasita-aleatorio .parasita-fx-power:hover:not(:disabled) {
+  border-color: var(--p-accent);
+  background: var(--p-bg-accent-subtle);
+}
+
+.parasita-aleatorio .parasita-fx-power.is-active {
+  background: var(--p-accent);
+  color: var(--p-accent-contrast);
+  border-color: transparent;
+}
+
+.parasita-aleatorio .parasita-fx-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(160, 160, 160, 0.45);
+  flex-shrink: 0;
+}
+
+.parasita-aleatorio .parasita-fx-status-dot.is-active {
+  background: #4caf50;
+  box-shadow: 0 0 6px #4caf50;
+}
+
+
+/* ── Auditoria Design Engineer Sênior — Padronização v14, Tabelas, Chat & A11y ── */
+
+/* C2: Proteção global contra height fixa de <button> no Foundry v14 */
+.parasita-aleatorio button {
+  height: auto;
+  min-height: var(--button-size, 30px);
+  line-height: 1.25;
+  white-space: normal;
+}
+
+.parasita-aleatorio button.primary:hover:not(:disabled),
+.parasita-aleatorio .parasita-btn-primary:hover:not(:disabled) {
+  background: var(--p-accent-hover, #b53f24);
+}
+
+.parasita-aleatorio button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.parasita-aleatorio .parasita-cal-day {
+  height: auto;
+  min-height: 36px;
+}
+
+.parasita-aleatorio .parasita-cal-day:hover:not(:disabled):not(.active) {
+  background: var(--p-bg-surface-hover);
+  border-color: var(--p-border-accent);
+}
+
+.parasita-aleatorio .parasita-cal-day.active.holiday small {
+  color: #fff3b0;
+}
+
+.parasita-aleatorio .parasita-ac-item {
+  height: auto;
+  min-height: 28px;
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.parasita-aleatorio .parasita-chip {
+  height: auto;
+  min-height: 24px;
+  line-height: 1.3;
+}
+
+.parasita-dock-group-toggle {
+  height: auto;
+  min-height: 34px;
+}
+
+/* C1: Classes utilitárias, Tabelas Responsivas & Chat Cards */
+.parasita-aleatorio .parasita-btn-primary,
+.parasita-aleatorio .parasita-tabs button.parasita-btn-primary {
+  background: var(--p-accent);
+  color: var(--p-accent-contrast);
+  border-color: transparent;
+}
+
+.parasita-aleatorio .parasita-hint {
+  margin: 0;
+  font-size: 0.88em;
+  line-height: 1.4;
+  opacity: 0.84;
+}
+
+.parasita-aleatorio .parasita-subpanel {
+  flex-shrink: 0;
+}
+
+/* A4: .form-group em coluna dentro dos grids Parasita */
+.parasita-aleatorio .form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  margin: 0;
+  min-width: 0;
+}
+
+.parasita-aleatorio .form-group > label {
+  font-weight: 600;
+  font-size: 0.85em;
+  line-height: 1.25;
+}
+
+/* A2: Span responsivo em Container Queries */
+.parasita-aleatorio .parasita-span-2 {
+  grid-column: span 2;
+}
+
+@container parasita (max-width: 440px) {
+  .parasita-aleatorio .parasita-span-2 {
+    grid-column: span 1;
+  }
+}
+
+.parasita-aleatorio .parasita-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.parasita-aleatorio .parasita-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88em;
+}
+
+.parasita-aleatorio .parasita-table th,
+.parasita-aleatorio .parasita-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--p-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.parasita-aleatorio .parasita-table thead th {
+  font-weight: 700;
+  background: var(--p-bg-surface);
+  white-space: nowrap;
+}
+
+.parasita-aleatorio .parasita-table tbody tr:hover {
+  background: var(--p-bg-surface-hover);
+}
+
+/* M3: Botões semânticos de Hostilidade (alinhados às cores dos chips do Dock) */
+.parasita-aleatorio button.parasita-disp-btn.is-friendly {
+  background: rgba(34, 197, 94, 0.25);
+  border-color: #4ade80;
+  color: inherit;
+  font-weight: 700;
+}
+
+.parasita-aleatorio button.parasita-disp-btn.is-neutral {
+  background: rgba(250, 204, 21, 0.24);
+  border-color: #facc15;
+  color: inherit;
+  font-weight: 700;
+}
+
+.parasita-aleatorio button.parasita-disp-btn.is-hostile {
+  background: rgba(239, 68, 68, 0.3);
+  border-color: #f87171;
+  color: inherit;
+  font-weight: 700;
+}
+
+.parasita-aleatorio button.parasita-disp-btn.is-secret {
+  background: rgba(168, 85, 247, 0.28);
+  border-color: #c084fc;
+  color: inherit;
+  font-weight: 700;
+}
+
+/* C3 & M1: Dock — separadores limpos + scrollbar fina */
+.parasita-dock-group.collapsed + .parasita-dock-subtoggle {
+  border-left: none;
+  padding-left: 0;
+}
+
+.parasita-dock-tokens-list {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(232, 111, 58, 0.55) transparent;
+}
+
+.parasita-dock-tokens-list::-webkit-scrollbar {
+  height: 5px;
+}
+
+.parasita-dock-tokens-list::-webkit-scrollbar-thumb {
+  background: rgba(232, 111, 58, 0.55);
+  border-radius: 999px;
+}
+
+/* C1: Chat Cards do Parasita (fora de .parasita-aleatorio) */
+.parasita-chat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(158, 53, 29, 0.45);
+  border-left: 3px solid #9e351d;
+  background: rgba(158, 53, 29, 0.08);
+  font-size: 0.92em;
+  line-height: 1.4;
+}
+
+.parasita-chat-card h3,
+.parasita-chat-card h4 {
+  margin: 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.28);
+  font-size: 1em;
+}
+
+.parasita-chat-card .parasita-turn-alert-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+/* A3: Foco visível, feedback tátil e reduced-motion (inclui Dock e Popover) */
+.parasita-aleatorio textarea:focus-visible,
+.parasita-dock button:focus-visible,
+.parasita-token-cluster-popover button:focus-visible {
+  outline: 2px solid #e86f3a;
+  outline-offset: 2px;
+}
+
+.parasita-aleatorio button:active:not(:disabled),
+.parasita-dock-btn:active,
+.parasita-dock-group-toggle:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parasita-dock *,
+  .parasita-token-cluster-popover * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

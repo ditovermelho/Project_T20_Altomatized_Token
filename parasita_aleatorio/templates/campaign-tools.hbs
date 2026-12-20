@@ -1,0 +1,423 @@
+<div class="parasita-container">
+  <div class="parasita-tabs" style="display:flex; flex-wrap:wrap; gap:0.35rem; margin-bottom:0.6rem;">
+    <button type="button" class="parasita-btn {{#if abaAmeaca}}parasita-btn-primary{{/if}}" data-action="trocarAba" data-aba="ameaca">
+      <i class="fa-solid fa-dragon"></i> Criador de Ameaças
+    </button>
+    <button type="button" class="parasita-btn {{#if abaCampanha}}parasita-btn-primary{{/if}}" data-action="trocarAba" data-aba="campanha">
+      <i class="fa-solid fa-dungeon"></i> Masmorra &amp; Domínios
+    </button>
+    <button type="button" class="parasita-btn {{#if abaCrafting}}parasita-btn-primary{{/if}}" data-action="trocarAba" data-aba="crafting">
+      <i class="fa-solid fa-utensils"></i> Culinária &amp; Extração
+    </button>
+    <button type="button" class="parasita-btn {{#if abaEscudo}}parasita-btn-primary{{/if}}" data-action="trocarAba" data-aba="escudo">
+      <i class="fa-solid fa-shield-alt"></i> Escudo GM
+    </button>
+    <button type="button" class="parasita-btn {{#if abaReferencia}}parasita-btn-primary{{/if}}" data-action="trocarAba" data-aba="referencia">
+      <i class="fa-solid fa-scroll"></i> Deuses, Distinções &amp; Traços
+    </button>
+  </div>
+
+  <div class="parasita-scroll">
+    {{#if abaAmeaca}}
+    <details class="parasita-accordion" open>
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-calculator"></i> Parâmetros Oficiais de Ameaça (Ameaças de Arton, pp. 382–384)</span></summary>
+      <div class="parasita-accordion-body">
+        <div class="parasita-grid-2">
+          <label>Nome da Ameaça
+            <input type="text" name="ameacaNome" value="{{estado.ameacaNome}}" />
+          </label>
+          <label>Papel em Combate
+            <select name="ameacaPapel">
+              <option value="solo" {{#if (eq estado.ameacaPapel "solo")}}selected{{/if}}>Solo (Tabela 2-3 A)</option>
+              <option value="lacaio" {{#if (eq estado.ameacaPapel "lacaio")}}selected{{/if}}>Lacaio (Tabela 2-3 B)</option>
+              <option value="especial" {{#if (eq estado.ameacaPapel "especial")}}selected{{/if}}>Especial (Tabela 2-3 C)</option>
+            </select>
+          </label>
+          <label>Nível de Desafio (ND)
+            <select name="ameacaNd">
+              {{#each ndsDisponiveis}}
+                <option value="{{nd}}" {{#if selectedAmeaca}}selected{{/if}}>{{label}}</option>
+              {{/each}}
+            </select>
+          </label>
+          <label>Tipo de Criatura
+            <select name="ameacaTipo">
+              {{#each tiposLista}}
+                <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+              {{/each}}
+            </select>
+          </label>
+          <label>Subtipo (Auto-injeta Habilidades)
+            <select name="ameacaSubtipo">
+              {{#each subtiposLista}}
+                <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+              {{/each}}
+            </select>
+          </label>
+          <label>Tamanho
+            <select name="ameacaTamanho">
+              <option value="min" {{#if (eq estado.ameacaTamanho "min")}}selected{{/if}}>Minúsculo</option>
+              <option value="peq" {{#if (eq estado.ameacaTamanho "peq")}}selected{{/if}}>Pequeno</option>
+              <option value="med" {{#if (eq estado.ameacaTamanho "med")}}selected{{/if}}>Médio</option>
+              <option value="gra" {{#if (eq estado.ameacaTamanho "gra")}}selected{{/if}}>Grande</option>
+              <option value="eno" {{#if (eq estado.ameacaTamanho "eno")}}selected{{/if}}>Enorme</option>
+              <option value="col" {{#if (eq estado.ameacaTamanho "col")}}selected{{/if}}>Colossal</option>
+            </select>
+          </label>
+          <label>Resistência Forte (80%)
+            <select name="ameacaResForte">
+              <option value="fort" {{#if (eq estado.ameacaResForte "fort")}}selected{{/if}}>Fortitude</option>
+              <option value="refl" {{#if (eq estado.ameacaResForte "refl")}}selected{{/if}}>Reflexos</option>
+              <option value="vont" {{#if (eq estado.ameacaResForte "vont")}}selected{{/if}}>Vontade</option>
+            </select>
+          </label>
+          <label>Resistência Média (50%)
+            <select name="ameacaResMedia">
+              <option value="refl" {{#if (eq estado.ameacaResMedia "refl")}}selected{{/if}}>Reflexos</option>
+              <option value="fort" {{#if (eq estado.ameacaResMedia "fort")}}selected{{/if}}>Fortitude</option>
+              <option value="vont" {{#if (eq estado.ameacaResMedia "vont")}}selected{{/if}}>Vontade</option>
+            </select>
+          </label>
+        </div>
+
+        <label style="display:flex; align-items:center; gap:0.45rem; margin-top:0.5rem;">
+          <input type="checkbox" name="ameacaUsarPM" {{#if estado.ameacaUsarPM}}checked{{/if}} />
+          Incluir Pontos de Mana (3 × ND = {{paramsAmeaca.pmSugerido}} PM)
+        </label>
+
+        <div class="parasita-stats-strip" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin:0.65rem 0;">
+          <span class="parasita-badge">PV: <strong>{{paramsAmeaca.pv}}</strong></span>
+          <span class="parasita-badge">Defesa: <strong>{{paramsAmeaca.defesa}}</strong></span>
+          <span class="parasita-badge">Ataque: <strong>+{{paramsAmeaca.ataque}}</strong></span>
+          <span class="parasita-badge">Dano Médio: <strong>{{paramsAmeaca.dano}}</strong></span>
+          <span class="parasita-badge">CD: <strong>{{paramsAmeaca.cd}}</strong></span>
+          <span class="parasita-badge">Res: <strong>+{{paramsAmeaca.resForte}} / +{{paramsAmeaca.resMedia}} / {{paramsAmeaca.resFraca}}</strong></span>
+        </div>
+
+        {{#if habsAutoNomes.length}}
+        <p class="parasita-hint">
+          <strong>Habilidades de Tipo/Subtipo injetadas automaticamente:</strong>
+          {{#each habsAutoNomes}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+        </p>
+        {{/if}}
+
+        <div style="margin-top:0.6rem;">
+          <button type="button" class="parasita-btn parasita-btn-primary" data-action="criarAmeaca">
+            <i class="fa-solid fa-plus-circle"></i> Criar Ficha de Ameaça (Actor NPC)
+          </button>
+        </div>
+      </div>
+    </details>
+    {{/if}}
+
+    {{#if abaCampanha}}
+    <details class="parasita-accordion" {{#if regraMasmorrasAtiva}}open{{/if}}>
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-torch"></i> Exploração de Masmorras (Turnos de 10 min &amp; Tochas)</span></summary>
+      <div class="parasita-accordion-body">
+        {{#if regraMasmorrasAtiva}}
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.5rem;">
+          <span class="parasita-badge">Turnos: <strong>{{estado.turnosMasmorra}}</strong> ({{tempoMinutos}} min)</span>
+          <span class="parasita-badge">Tocha: <strong>{{estado.tochasRestantes}} / 6 turnos</strong></span>
+          <button type="button" class="parasita-btn parasita-btn-primary" data-action="avancarTurnoMasmorra">+1 Turno (10 min)</button>
+          <button type="button" class="parasita-btn" data-action="rolarEncontroErrante">Rolar Encontro Errante (1d6)</button>
+          <button type="button" class="parasita-btn" data-action="resetarMasmorra">Resetar</button>
+        </div>
+        {{#if estado.ultimoEncontroErrante}}
+          <p class="parasita-hint"><strong>{{estado.ultimoEncontroErrante}}</strong></p>
+        {{/if}}
+        <p class="parasita-hint">{{masmorra.encontro_errante_regra}}</p>
+        <ul>
+          {{#each masmorra.acoes_turno}}<li>{{this}}</li>{{/each}}
+        </ul>
+        {{else}}
+          <p class="parasita-hint"><em>Regra opcional <strong>Exploração de Masmorras</strong> desativada. Ative em Configurações do Jogo &gt; Regras Opcionais T20.</em></p>
+        {{/if}}
+      </div>
+    </details>
+
+    <details class="parasita-accordion">
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-hourglass-half"></i> Tempo Entre Aventuras (T20 Básico, p. 282)</span></summary>
+      <div class="parasita-accordion-body">
+        <table class="parasita-table">
+          <thead><tr><th>Ação</th><th>Custo</th><th>Teste</th><th>Efeito</th></tr></thead>
+          <tbody>
+            {{#each acoesEntreAventuras}}
+              <tr><td><strong>{{acao}}</strong></td><td>{{custo}}</td><td>{{teste}}</td><td>{{efeito}}</td></tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="parasita-accordion">
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-chess-rook"></i> Bases &amp; Domínios (Heróis de Arton, pp. 246 &amp; 316)</span></summary>
+      <div class="parasita-accordion-body">
+        {{#if regraDominiosAtiva}}
+        <div style="margin-bottom:0.5rem;">
+          <button type="button" class="parasita-btn parasita-btn-primary" data-action="rolarEventoDominio">
+            <i class="fa-solid fa-dice"></i> Rolar Evento de Domínio
+          </button>
+          {{#if estado.ultimoEventoDominio}}
+            <p class="parasita-hint"><strong>Último Evento:</strong> {{estado.ultimoEventoDominio}}</p>
+          {{/if}}
+        </div>
+        <table class="parasita-table">
+          <thead><tr><th>Porte da Base</th><th>Cômodos</th><th>Manutenção</th><th>Bônus</th></tr></thead>
+          <tbody>
+            {{#each dominios.portes_base}}
+              <tr><td><strong>{{porte}}</strong></td><td>{{comodos}}</td><td>T$ {{manutencao}}</td><td>{{bonus}}</td></tr>
+            {{/each}}
+          </tbody>
+        </table>
+        {{else}}
+          <p class="parasita-hint"><em>Regra opcional <strong>Domínios</strong> desativada. Ative em Configurações do Jogo &gt; Regras Opcionais T20.</em></p>
+        {{/if}}
+      </div>
+    </details>
+    {{/if}}
+
+    {{#if abaCrafting}}
+    <details class="parasita-accordion" {{#if regraCulinariaAtiva}}open{{/if}}>
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-utensils"></i> Culinária Avançada (Heróis de Arton, pp. 307–311)</span></summary>
+      <div class="parasita-accordion-body">
+        {{#unless regraCulinariaAtiva}}
+          <p class="parasita-hint"><em>Regra opcional <strong>Culinária Avançada</strong> desativada. Ative em Configurações do Jogo &gt; Regras Opcionais T20 para liberar pratos, ingredientes e poderes culinários.</em></p>
+        {{else}}
+        <p class="parasita-hint">{{culinaria.regra}}</p>
+        <label>Prato Base
+          <select name="pratoSelecionado">
+            {{#each culinaria.pratos}}
+              <option value="{{nome}}" {{#if selected}}selected{{/if}}>{{nome}} (CD {{cd}} · T$ {{preco}})</option>
+            {{/each}}
+          </select>
+        </label>
+        <div style="margin:0.5rem 0;">
+          <strong>Ingredientes Especiais:</strong>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.25rem;">
+            {{#each culinaria.ingredientes}}
+              <label style="display:flex; align-items:center; gap:0.25rem;">
+                <input type="checkbox" name="ingredienteCulinaria" value="{{nome}}" {{#if checked}}checked{{/if}} />
+                {{nome}} (+{{modCd}} CD · T$ {{preco}})
+              </label>
+            {{/each}}
+          </div>
+        </div>
+        <p class="parasita-hint"><strong>Prato Final:</strong> {{culinaria.calculado.nome}} — <strong>CD {{culinaria.calculado.cdTotal}}</strong> · <strong>T$ {{culinaria.calculado.precoTotal}}</strong></p>
+        <button type="button" class="parasita-btn parasita-btn-primary" data-action="criarPratoCulinaria">
+          <i class="fa-solid fa-plus"></i> Criar Prato Consumível (Ator Selecionado ou Mundo)
+        </button>
+        {{/unless}}
+      </div>
+    </details>
+
+    <details class="parasita-accordion">
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-paw"></i> Recursos Naturais — Extração de Monstros (Ameaças, p. 403)</span></summary>
+      <div class="parasita-accordion-body">
+        <p class="parasita-hint">{{recursos.regra}}</p>
+        <div class="parasita-grid-2">
+          <label>ND da Criatura Abatida
+            <select name="recursoNd">
+              {{#each ndsDisponiveis}}
+                <option value="{{nd}}" {{#if selectedRecurso}}selected{{/if}}>{{label}}</option>
+              {{/each}}
+            </select>
+          </label>
+          <label>Tipo de Recurso
+            <select name="recursoSelecionado">
+              {{#each recursos.exemplos}}
+                <option value="{{nome}}" {{#if selected}}selected{{/if}}>{{nome}}</option>
+              {{/each}}
+            </select>
+          </label>
+        </div>
+        <p class="parasita-hint">
+          <strong>CD {{recursos.calculado.cd}}</strong> ({{recursos.calculado.pericia}}, {{recursos.calculado.tempo}}) · Valor estimado: <strong>T$ {{recursos.calculado.precoEstimado}}</strong>
+        </p>
+        <button type="button" class="parasita-btn parasita-btn-primary" data-action="criarRecursoNatural">
+          <i class="fa-solid fa-plus"></i> Criar Item de Recurso Natural
+        </button>
+      </div>
+    </details>
+
+    <details class="parasita-accordion">
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-gem"></i> Itens Inteligentes &amp; Maldições Oficiais (Heróis, pp. 269–275)</span></summary>
+      <div class="parasita-accordion-body">
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+          <button type="button" class="parasita-btn parasita-btn-primary" data-action="gerarItemInteligente">
+            <i class="fa-solid fa-brain"></i> Gerar Item Inteligente
+          </button>
+          <select name="categoriaMaldicao">
+            <option value="armas" {{#if (eq estado.categoriaMaldicao "armas")}}selected{{/if}}>Maldição de Arma</option>
+            <option value="vestiveis" {{#if (eq estado.categoriaMaldicao "vestiveis")}}selected{{/if}}>Maldição de Armadura/Escudo/Acessório</option>
+          </select>
+          <button type="button" class="parasita-btn" data-action="rolarMaldicao">
+            <i class="fa-solid fa-skull"></i> Rolar Maldição
+          </button>
+        </div>
+        {{#if estado.ultimoItemInteligente}}
+          <p class="parasita-hint"><strong>Item Inteligente:</strong> {{estado.ultimoItemInteligente.personalidade}} · {{estado.ultimoItemInteligente.comunicacao}} · Ego {{estado.ultimoItemInteligente.ego}}</p>
+        {{/if}}
+        {{#if estado.ultimaMaldicao}}
+          <p class="parasita-hint"><strong>Maldição ({{estado.ultimaMaldicao.nome}}):</strong> {{estado.ultimaMaldicao.efeito}}</p>
+        {{/if}}
+      </div>
+    </details>
+    {{/if}}
+
+    {{#if abaEscudo}}
+    <details class="parasita-accordion" open>
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-dice-d20"></i> CDs de Perícias</span></summary>
+      <div class="parasita-accordion-body">
+        <table class="parasita-table">
+          <thead><tr><th>Dificuldade</th><th>CD</th><th>Exemplo</th><th></th></tr></thead>
+          <tbody>
+            {{#each escudo.cds_pericia}}
+              <tr>
+                <td><strong>{{dificuldade}}</strong></td><td>{{cd}}</td><td>{{exemplo}}</td>
+                <td><button type="button" class="parasita-btn" data-action="enviarEscudoChat" data-titulo="CD {{dificuldade}} ({{cd}})" data-texto="{{exemplo}}"><i class="fa-solid fa-comment"></i></button></td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="parasita-accordion">
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-swords"></i> Modificadores de Combate</span></summary>
+      <div class="parasita-accordion-body">
+        <table class="parasita-table">
+          <tbody>
+            {{#each escudo.combate}}
+              <tr>
+                <td><strong>{{regra}}</strong></td><td>{{efeito}}</td>
+                <td><button type="button" class="parasita-btn" data-action="enviarEscudoChat" data-titulo="{{regra}}" data-texto="{{efeito}}"><i class="fa-solid fa-comment"></i></button></td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="parasita-accordion">
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-mountain"></i> Ambiente, Perigos &amp; Atitudes de NPCs</span></summary>
+      <div class="parasita-accordion-body">
+        <table class="parasita-table">
+          <tbody>
+            {{#each escudo.ambiente}}
+              <tr><td><strong>{{regra}}</strong></td><td>{{efeito}}</td></tr>
+            {{/each}}
+            {{#each escudo.atitudes_npc}}
+              <tr><td><strong>Atitude: {{atitude}}</strong></td><td>{{efeito}}</td></tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <details class="parasita-accordion">
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-wrench"></i> Manutenção QA — Efeitos dos Compêndios t20-extras</span></summary>
+      <div class="parasita-accordion-body">
+        <p class="parasita-hint">Fluxo completo em 3 passos seguros: (1) importa itens com ActiveEffects quebrados para <strong>QA — Efeitos Corrigidos</strong> e saneia; (2) auto-configura os padrões determinísticos T20 (Distinções, Deslocamento, RollData, Traços); (3) devolve os itens para seus compêndios e pastas originais preservando todos os <code>@UUID</code>.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.5rem;">
+          <button type="button" class="parasita-btn" data-action="corrigirEfeitosPacks">
+            <i class="fa-solid fa-download"></i> 1. Importar &amp; Sanear Quebrados
+          </button>
+          <button type="button" class="parasita-btn" data-action="verificarErratasT20" title="Audita Erratas Oficiais T20 (Sistema Base recebe ! na ficha; t20-extras vai para a fila QA)">
+            <i class="fa-solid fa-triangle-exclamation"></i> 1b. Erratas T20 (Base + Fila QA)
+          </button>
+          <button type="button" class="parasita-btn parasita-btn-primary" data-action="autoConfigurarPastaQA">
+            <i class="fa-solid fa-magic"></i> 2. Auto-Configurar Efeitos &amp; Erratas
+          </button>
+          <button type="button" class="parasita-btn" data-action="devolverQAAosCompendios">
+            <i class="fa-solid fa-upload"></i> 3. Devolver ao Compêndio (Substituir)
+          </button>
+        </div>
+        <label style="display:flex; align-items:center; gap:0.4rem;">
+          <input type="checkbox" name="removerQaAposDevolver" {{#if estado.removerQaAposDevolver}}checked{{/if}} />
+          Remover itens da pasta <code>QA — Efeitos Corrigidos</code> após substituir nos compêndios
+        </label>
+      </div>
+    </details>
+    {{/if}}
+
+    {{#if abaReferencia}}
+    <div style="margin-bottom:0.5rem;">
+      <input type="text" name="filtroRef" value="{{estado.filtroRef}}" placeholder="Filtrar Deuses Menores ({{totalDeuses}}) ou Distinções ({{totalDistincoes}})..." />
+    </div>
+
+    <details class="parasita-accordion" open>
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-medal"></i> Contador de Poderes de Distinção {{#if atorDistincoesNome}}— {{atorDistincoesNome}}{{/if}}</span></summary>
+      <div class="parasita-accordion-body">
+        <p class="parasita-hint">Conta automaticamente os poderes de cada Distinção (excluindo a Marca da Distinção, conforme T20) e expõe <code>@distincoes.&lt;slug&gt;</code> em todas as fórmulas e ActiveEffects.</p>
+        {{#if contagemDistincoesAtor.length}}
+          <table class="parasita-table">
+            <thead><tr><th>Distinção</th><th>Marca</th><th>Poderes</th><th>Fórmula RollData</th></tr></thead>
+            <tbody>
+              {{#each contagemDistincoesAtor}}
+                <tr>
+                  <td><strong>{{nome}}</strong></td>
+                  <td>{{#if temMarca}}Sim{{else}}Não{{/if}}</td>
+                  <td><strong>{{quantidade}}</strong></td>
+                  <td><code>@distincoes.{{slug}}</code></td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        {{else}}
+          <p class="parasita-hint">Nenhum poder de Distinção encontrado no ator selecionado (selecione um token na cena ou vincule seu personagem).</p>
+        {{/if}}
+        <div style="margin-top:0.5rem;">
+          <button type="button" class="parasita-btn parasita-btn-primary" data-action="sincronizarDistincoesAtor">
+            <i class="fa-solid fa-sync-alt"></i> Sincronizar Efeitos de Distinção no Ator
+          </button>
+        </div>
+      </div>
+    </details>
+
+    <details class="parasita-accordion">
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-user-edit"></i> Gerador de Traços, Objetivo Heroico &amp; Papel no Grupo (Heróis, pp. 98–103)</span></summary>
+      <div class="parasita-accordion-body">
+        <div style="display:flex; gap:0.5rem; margin-bottom:0.4rem;">
+          <button type="button" class="parasita-btn parasita-btn-primary" data-action="rolarTracos"><i class="fa-solid fa-dice"></i> Rolar Perfil Narrativo</button>
+          {{#if estado.ultimoTraco}}
+            <button type="button" class="parasita-btn" data-action="enviarTracosChat"><i class="fa-solid fa-comment"></i> Enviar ao Chat</button>
+          {{/if}}
+        </div>
+        {{#if estado.ultimoTraco}}
+          <p class="parasita-hint"><strong>Objetivo:</strong> {{estado.ultimoTraco.objetivo}}</p>
+          <p class="parasita-hint"><strong>Papel no Grupo:</strong> {{estado.ultimoTraco.papel}}</p>
+          <p class="parasita-hint"><strong>Traço:</strong> {{estado.ultimoTraco.traco}}</p>
+          <p class="parasita-hint"><strong>Origem Narrativa:</strong> {{estado.ultimoTraco.origemNarrativa}}</p>
+        {{/if}}
+      </div>
+    </details>
+
+    <details class="parasita-accordion">
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-star"></i> Deuses Menores de Arton ({{deusesFiltrados.length}} / {{totalDeuses}})</span></summary>
+      <div class="parasita-accordion-body">
+        <table class="parasita-table">
+          <thead><tr><th>Deus Menor</th><th>Epíteto</th><th>Energia</th><th>Status</th></tr></thead>
+          <tbody>
+            {{#each deusesFiltrados}}
+              <tr><td><strong>{{nome}}</strong></td><td>{{epiteto}}</td><td>{{energia}}</td><td>{{status}}</td></tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="parasita-accordion">
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-medal"></i> Distinções &amp; Admissão ({{distincoesFiltradas.length}} / {{totalDistincoes}})</span></summary>
+      <div class="parasita-accordion-body">
+        <table class="parasita-table">
+          <thead><tr><th>Distinção</th><th>Fonte</th><th>Admissão / Pré-requisito</th></tr></thead>
+          <tbody>
+            {{#each distincoesFiltradas}}
+              <tr><td><strong>{{nome}}</strong></td><td>{{fonte}}</td><td>{{admissao}}</td></tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    </details>
+    {{/if}}
+  </div>
+</div>

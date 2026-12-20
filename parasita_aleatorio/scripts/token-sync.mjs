@@ -9,6 +9,9 @@
  */
 
 import { MODULE_ID, normalizarNome } from "./catalog-loader.mjs";
+import { obterTransformacaoAtiva } from "./token-transform.mjs";
+
+const IMG_PLACEHOLDER = "icons/svg/mystery-man.svg";
 
 export const SETTING_SYNC_TOKENS = "sincronizarTokens";
 
@@ -50,6 +53,17 @@ export function calcularDadosTokenSincronizado(actor) {
   // 1. Nome da ficha -> nome do token
   if (actor.name && proto.name !== actor.name) {
     updates["prototypeToken.name"] = actor.name;
+  }
+
+  // 1b. Imagem da ficha -> prototypeToken.texture.src (respeita arte customizada quando ficha ainda tem placeholder)
+  const imgAtor = String(actor.img || "").trim();
+  const imgProto = String(proto.texture?.src || proto.img || "").trim();
+  if (imgAtor && imgAtor !== imgProto) {
+    const atorEhPlaceholder = imgAtor === IMG_PLACEHOLDER;
+    const protoTemArte = Boolean(imgProto) && imgProto !== IMG_PLACEHOLDER;
+    if (!atorEhPlaceholder || !protoTemArte) {
+      updates["prototypeToken.texture.src"] = imgAtor;
+    }
   }
 
   // 2. Movimento padrão (Foundry v14): garante deslocamento terrestre ("walk") para o token se mover
@@ -138,14 +152,18 @@ export async function sincronizarTokenDoAtor(actor, { notificar = false } = {}) 
   try {
     await actor.update(updates);
 
-    // Atualiza também tokens ativos vinculados na cena atual
+    // Atualiza também tokens ativos vinculados na cena atual (sem sobrescrever imagem/tamanho de tokens transformados)
     const tokensAtivos = typeof actor.getActiveTokens === "function" ? actor.getActiveTokens(true, true) : [];
     for (const tokDoc of tokensAtivos) {
+      const transformado = Boolean(obterTransformacaoAtiva(tokDoc));
       const tokUp = {};
-      if ("prototypeToken.name" in updates) tokUp.name = updates["prototypeToken.name"];
+      if ("prototypeToken.name" in updates && !transformado) tokUp.name = updates["prototypeToken.name"];
+      if ("prototypeToken.texture.src" in updates && !transformado) {
+        tokUp["texture.src"] = updates["prototypeToken.texture.src"];
+      }
       if ("prototypeToken.movementAction" in updates) tokUp.movementAction = updates["prototypeToken.movementAction"];
-      if ("prototypeToken.width" in updates) tokUp.width = updates["prototypeToken.width"];
-      if ("prototypeToken.height" in updates) tokUp.height = updates["prototypeToken.height"];
+      if ("prototypeToken.width" in updates && !transformado) tokUp.width = updates["prototypeToken.width"];
+      if ("prototypeToken.height" in updates && !transformado) tokUp.height = updates["prototypeToken.height"];
       if ("prototypeToken.sight.enabled" in updates) tokUp["sight.enabled"] = updates["prototypeToken.sight.enabled"];
       if ("prototypeToken.sight.visionMode" in updates) tokUp["sight.visionMode"] = updates["prototypeToken.sight.visionMode"];
       if ("prototypeToken.sight.range" in updates) tokUp["sight.range"] = updates["prototypeToken.sight.range"];
@@ -160,7 +178,7 @@ export async function sincronizarTokenDoAtor(actor, { notificar = false } = {}) 
     }
 
     if (notificar) {
-      ui.notifications.info(`ParasitaAleatório: token de ${actor.name} sincronizado (nome, visão, tamanho e movimento).`);
+      ui.notifications.info(`ParasitaAleatório: token de ${actor.name} sincronizado (nome, imagem, visão, tamanho e movimento).`);
     }
     return true;
   } finally {
@@ -178,9 +196,10 @@ export function registrarHooksSincronizacaoTokens() {
     if (!estaSyncTokensAtivo()) return;
     if (!ehUsuarioAutorizado(actor, userId)) return;
     if (_emSincronizacao.has(actor.id)) return;
-    // Só dispara se mudou nome, sentidos, tamanho ou movimento (ignora updates exclusivos de prototypeToken)
+    // Só dispara se mudou nome, imagem, sentidos, tamanho ou movimento (ignora updates exclusivos de prototypeToken)
     const relevante =
       "name" in changes ||
+      "img" in changes ||
       Boolean(changes.system?.tracos?.sentidos) ||
       Boolean(changes.system?.tracos?.tamanho) ||
       Boolean(changes.system?.attributes?.movement);
@@ -213,6 +232,9 @@ export function registrarHooksSincronizacaoTokens() {
     }
     if (actor.name && tokenDoc.name !== actor.name) {
       patch.name = actor.name;
+    }
+    if (actor.img && actor.img !== IMG_PLACEHOLDER && (!tokenDoc.texture?.src || tokenDoc.texture.src === IMG_PLACEHOLDER)) {
+      patch["texture.src"] = actor.img;
     }
     if (Object.keys(patch).length) {
       tokenDoc.updateSource(patch);

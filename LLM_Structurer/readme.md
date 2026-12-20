@@ -21,7 +21,7 @@ database/extraido/extraido_*.jsonl
 
 ### Princípios Estruturais
 - **HTML 100% Determinístico em Python:** `descricao_html` (`<p>`, `<h2>`, `<ul><li>`, sub-rótulos em `<strong>...</strong>:` e `<table>`) é gerada diretamente em Python a partir de `texto_limpo`, garantindo fidelidade absoluta ao texto original sem risco de truncamento pelo `qwen2.5:3b`.
-- **Bypass Automático do Ollama para `JournalEntry`:** Quando `tipo_padrao` é `JournalEntry` (tanto via `--entrada` quanto via `--secao`), o `structurer.py` monta os documentos **100% em CPU** sem acionar o Ollama/GPU — ideal para regras e tabelas longas.
+- **Bypass Automático do Ollama para `JournalEntry` + Separação de Tabelas:** Quando `tipo_padrao` é `JournalEntry` (tanto via `--entrada` quanto via `--secao`), o `structurer.py` monta os documentos **100% em CPU** sem acionar o Ollama/GPU. Ao consolidar múltiplos registros em `consolidar_journals_multipagina()`, as tabelas são extraídas automaticamente para um **Journal dedicado `<Título> — Tabelas`**, mantendo o texto corrido limpo e sem deslocamento de tabelas.
 - **Foco Semântico da LLM (`qwen2.5:3b`):** Para Itens, Poderes, Magias e Atores, o modelo local é usado exclusivamente para `resumo_mecanico`, `efeitos_sugeridos`, `descricao_visual` e eventuais `--chaves`.
 - **Orientação a Dados e Templates (`templates_e_regras/`):** A lógica de cada categoria fica em arquivos `.md` de instrução (`_base.md`, `_padrao.md` e regras específicas por pack/subpasta) combinados aos templates JSON do módulo.
 - **Manifesto Central (`--secao`):** Ao executar com `--secao <id>`, o `structurer.py` lê todos os alvos de `pipeline_manifest.json` e atualiza automaticamente `status.estruturacao = "concluido"`.
@@ -40,7 +40,7 @@ database/extraido/extraido_*.jsonl
 | :--- | :--- |
 | `config.py` | Centraliza caminhos padrão (`ROOT_DIR`, `DATABASE_DIR`, `OUTPUT_FOUNDRY_DIR`, `IMAGE_QUEUE_DIR`, `REGRAS_DIR`, `TEMPLATES_PACKS_DIR`, `MODULE_JSON_PATH`), constantes de fallback (`JournalEntry`, `regras-efeitos-extras`) e limites de VRAM. |
 | `ollama_client.py` | Cliente HTTP leve (biblioteca padrão `urllib`) para comunicação com a API `/api/chat` do Ollama com saída forçada em JSON e liberação explícita de memória (`keep_alive=0`). |
-| `item_handlers.py` | Carrega regras `.md` por tokenização de caso/subpasta, indexa templates JSON por `(type, subtipo)`, despacha handlers específicos por tipo (`equipamento`, `consumivel`, `arma`, `poder`, `magia`, `classe`, `race`, `npc`, `JournalEntry`), aplica `--chaves` e saneia resumos/efeitos. |
+| `item_handlers.py` | Carrega regras `.md` por tokenização de caso/subpasta, indexa templates JSON por `(type, subtipo)`, despacha handlers específicos por tipo (`equipamento`, `consumivel`, `arma`, `poder`, `magia`, `classe`, `race`, `npc`, `hazard`, `ActiveEffect` v14, `JournalEntry`), aplica `--chaves` e saneia resumos/efeitos. |
 | `structurer.py` | Orquestrador CLI. Lê `.jsonl`, injeta regras do caso no prompt, executa retentativas (`gerar_com_retry`), salva saídas incrementalmente e consolida fatias (`--inicio`/`--limite`) na ordem original. |
 
 ---

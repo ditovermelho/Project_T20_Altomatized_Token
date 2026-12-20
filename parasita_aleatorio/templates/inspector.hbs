@@ -30,17 +30,60 @@
       {{/if}}
       {{#if ehGM}}
         <button type="button" data-action="trocarAba" data-aba="links" class="{{#if (eq estado.abaAtiva 'links')}}active{{/if}}">
-          <i class="fa-solid fa-link"></i> Hyperlinks (@UUID)
+          <i class="fa-solid fa-align-left"></i> Texto
         </button>
         <button type="button" data-action="trocarAba" data-aba="validacao" class="{{#if (eq estado.abaAtiva 'validacao')}}active{{/if}}">
           <i class="fa-solid fa-image"></i> Imagem &amp; Validação ({{qtdErros}}/{{qtdAvisos}})
         </button>
+        {{#if ehItem}}
+          <button type="button" data-action="trocarAba" data-aba="script" class="{{#if (eq estado.abaAtiva 'script')}}active{{/if}}">
+            <i class="fa-solid fa-code"></i> Script
+          </button>
+        {{/if}}
+        {{#if ehActor}}
+          <button type="button" data-action="trocarAba" data-aba="nomes" class="{{#if (eq estado.abaAtiva 'nomes')}}active{{/if}}">
+            <i class="fa-solid fa-signature"></i> Nomes &amp; Tabelas
+          </button>
+        {{/if}}
       {{/if}}
     </nav>
   </header>
 
   <div class="parasita-scroll">
     {{#if (eq estado.abaAtiva 'efeitos')}}
+      {{#if podeGerenciarEfeitos}}
+        <details class="parasita-accordion" {{#if efeitosExistentes.length}}open{{/if}}>
+          <summary>
+            <span class="parasita-accordion-title">Efeitos Existentes neste Documento</span>
+            <span class="parasita-accordion-count">{{efeitosExistentes.length}}</span>
+          </summary>
+          <div class="parasita-accordion-body">
+            {{#if efeitosExistentes.length}}
+              {{#each efeitosExistentes}}
+                <div class="parasita-aloc-row" style="{{#if editando}}outline: 1px solid var(--p-accent); border-radius: 6px; padding: 4px 6px;{{/if}}">
+                  <span class="parasita-flex-1" style="min-width:0;">
+                    <strong>{{name}}</strong>
+                    <small class="parasita-muted">· {{tipoLabel}}{{#if custoLabel}} · {{custoLabel}}{{/if}} · {{qtdChanges}} change(s)</small>
+                    {{#if editando}}<span class="parasita-badge" style="margin-left:4px;">Editando</span>{{/if}}
+                  </span>
+                  <button type="button" data-action="editarEfeitoExistente" data-id="{{id}}" class="{{#if editando}}primary{{/if}}" title="Carregar efeito no editor abaixo para editar">
+                    <i class="fa-solid fa-pen"></i> Editar
+                  </button>
+                  <button type="button" data-action="duplicarEfeitoExistente" data-id="{{id}}" {{#if ../ehCompendio}}disabled{{/if}} title="Duplicar efeito">
+                    <i class="fa-solid fa-copy"></i>
+                  </button>
+                  <button type="button" data-action="excluirEfeitoExistente" data-id="{{id}}" {{#if ../ehCompendio}}disabled{{/if}} title="Excluir efeito">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              {{/each}}
+            {{else}}
+              <p class="parasita-muted">Este documento ainda não possui Active Effects. Use o construtor abaixo para criar o primeiro.</p>
+            {{/if}}
+          </div>
+        </details>
+      {{/if}}
+
       <details class="parasita-accordion" {{#if sugestoes.length}}open{{/if}}>
         <summary>
           <span class="parasita-accordion-title">Sugestões Automáticas (Descrição + Pipeline)</span>
@@ -68,7 +111,20 @@
       </details>
 
       <section class="parasita-card">
-        <h3>Construtor de Changes (Chaves Oficiais Tormenta20)</h3>
+        <div class="parasita-row-between">
+          <h3 style="margin:0;">
+            {{#if editandoEfeitoExistente}}
+              Editando Efeito: {{estado.efeitoNome}}
+            {{else}}
+              Construtor de Changes (Chaves Oficiais Tormenta20)
+            {{/if}}
+          </h3>
+          {{#if editandoEfeitoExistente}}
+            <button type="button" data-action="cancelarEdicaoEfeito">
+              <i class="fa-solid fa-plus"></i> Novo Efeito
+            </button>
+          {{/if}}
+        </div>
         <div class="parasita-effect-types-grid">
           {{#each tiposEfeito}}
             <label class="parasita-check parasita-type-pill {{#if checked}}active{{/if}}" title="{{hint}}">
@@ -97,8 +153,8 @@
 
         <div class="parasita-grid-2">
           <div class="form-group">
-            <label>Custo em PM (opcional)</label>
-            <input type="number" name="efeitoCustoPM" min="0" max="50" value="{{estado.efeitoCustoPM}}" placeholder="Ex.: 1, 2, 3" />
+            <label>Custo em PM (opcional — aceita negativos, ex.: -1)</label>
+            <input type="number" name="efeitoCustoPM" min="-20" max="50" value="{{estado.efeitoCustoPM}}" placeholder="Ex.: -1, 1, 2, 3" />
           </div>
           {{#if ehEfeitoTemporario}}
             <div class="form-group">
@@ -115,8 +171,8 @@
             </summary>
             <div class="parasita-accordion-body">
               <div class="form-group">
-                <label>Buscar Item ou Adicionar Grupo em Itens Específicos</label>
-                <input type="search" class="parasita-search" data-filter-target='select[name="itemEspecificoSelect"]' placeholder="Pesquisar item específico (ex.: Espada, Martelo, Bola de Fogo)..." />
+                <label>Buscar Item / Perícia ou Adicionar Grupo em Itens Específicos</label>
+                <input type="search" class="parasita-search" data-filter-target='select[name="itemEspecificoSelect"]' placeholder="Pesquisar perícia, item, poder ou magia (ex.: Fortitude, Furtividade, Espada)..." />
                 <div class="parasita-row-gap">
                   <select name="itemEspecificoSelect" class="parasita-flex-1">
                     <option value="">-- Selecione um item --</option>
@@ -128,13 +184,16 @@
                   <button type="button" data-action="adicionarGrupoEspecifico" data-modo="termo" title="Adicionar TODOS os itens que contenham o texto digitado na busca">+ Todos c/ termo</button>
                 </div>
 
-                <div class="parasita-row-gap" style="margin-top: 4px;">
-                  <select name="grupoItemEspecificoSel" class="parasita-flex-1">
-                    {{#each gruposItensEspecificos}}
-                      <option value="{{id}}" {{#if selected}}selected{{/if}}>Grupo: {{label}}</option>
-                    {{/each}}
-                  </select>
-                  <button type="button" data-action="adicionarGrupoEspecifico" data-modo="grupo">+ Adicionar Grupo</button>
+                <div style="margin-top: 6px;">
+                  <input type="search" class="parasita-search" data-filter-target='select[name="grupoItemEspecificoSel"]' placeholder="Pesquisar grupo (ex.: Truque, Resistências, Carisma, Espadas)..." />
+                  <div class="parasita-row-gap" style="margin-top: 4px;">
+                    <select name="grupoItemEspecificoSel" class="parasita-flex-1">
+                      {{#each gruposItensEspecificos}}
+                        <option value="{{id}}" {{#if selected}}selected{{/if}}>Grupo: {{label}}</option>
+                      {{/each}}
+                    </select>
+                    <button type="button" data-action="adicionarGrupoEspecifico" data-modo="grupo">+ Adicionar Grupo</button>
+                  </div>
                 </div>
               </div>
 
@@ -202,7 +261,7 @@
           </div>
         {{/if}}
 
-        <details class="parasita-accordion parasita-accordion-nested">
+        <details class="parasita-accordion parasita-accordion-nested" style="margin-top: 0.55rem;">
           <summary>
             <span class="parasita-accordion-title">Atalho: Ignorar Penalidade de Armadura (PDA)</span>
           </summary>
@@ -218,6 +277,71 @@
             <div class="parasita-row-between">
               <small class="parasita-muted">Adiciona <code>Override (=) 0</code> na PDA geral ou nas perícias marcadas.</small>
               <button type="button" data-action="aplicarIgnorarPda">+ Ignorar PDA</button>
+            </div>
+          </div>
+        </details>
+
+        <details class="parasita-accordion parasita-accordion-nested" {{#if estado.distincaoAutoEscala}}open{{/if}}>
+          <summary>
+            <span class="parasita-accordion-title">Escalonar por Poderes de Distinção (T20)</span>
+            <span class="parasita-accordion-count">{{#if estado.distincaoAutoEscala}}Ativo{{else}}Opcional{{/if}}</span>
+          </summary>
+          <div class="parasita-accordion-body">
+            <p class="parasita-muted" style="margin:0 0 0.35rem 0;">
+              Escala o bônus automaticamente pela quantidade de poderes da Distinção no ator (excluindo a Marca da Distinção).
+            </p>
+            <div class="parasita-row-gap" style="flex-wrap:wrap;">
+              <input type="text" name="distincaoNome" value="{{estado.distincaoNome}}" placeholder="Nome da Distinção (ex.: Cavaleiro do Corvo)" class="parasita-flex-1" />
+              <input type="number" name="distincaoBase" value="{{estado.distincaoBase}}" placeholder="Base" title="Valor Base" style="width:4.2rem;" />
+              <input type="number" name="distincaoMult" value="{{estado.distincaoMult}}" placeholder="×" title="Multiplicador por poder" style="width:4.2rem;" />
+              <input type="number" name="distincaoDiv" value="{{estado.distincaoDiv}}" min="1" placeholder="÷" title="Divisor (ex.: 2 para a cada 2 poderes)" style="width:4.2rem;" />
+              <select name="distincaoFormato" style="width:6.5rem;">
+                <option value="numero" {{#if (eq estado.distincaoFormato "numero")}}selected{{/if}}>Número</option>
+                <option value="dado" {{#if (eq estado.distincaoFormato "dado")}}selected{{/if}}>Dado</option>
+              </select>
+              {{#if (eq estado.distincaoFormato "dado")}}
+                <input type="text" name="distincaoDado" value="{{estado.distincaoDado}}" placeholder="d6" style="width:4rem;" />
+              {{/if}}
+            </div>
+            <div class="parasita-row-between" style="margin-top:0.4rem;">
+              <label class="parasita-check">
+                <input type="checkbox" name="distincaoAutoEscala" {{#if estado.distincaoAutoEscala}}checked{{/if}} />
+                <span>Auto-atualizar este Active Effect quando o ator ganhar/perder poderes da Distinção</span>
+              </label>
+              <button type="button" data-action="inserirFormulaDistincao">+ Inserir @distincoes</button>
+            </div>
+          </div>
+        </details>
+
+        <details class="parasita-accordion parasita-accordion-nested" {{#if estado.efeitoScriptCodigo}}open{{/if}}>
+          <summary>
+            <span class="parasita-accordion-title">Script ao Usar / Ativar este Efeito (Opcional)</span>
+            <span class="parasita-accordion-count">{{#if estado.efeitoScriptCodigo}}Ativo{{else}}Nenhum{{/if}}</span>
+          </summary>
+          <div class="parasita-accordion-body">
+            <p class="parasita-muted" style="margin:0 0 0.35rem 0;">
+              Escolha um preset pronto (ex.: <em>Passos em todos os dados</em>) ou uma <strong>Macro do Mundo</strong> para rodar automaticamente quando este efeito for usado/ativado.
+            </p>
+            <div class="parasita-row-gap">
+              <select name="efeitoScriptPreset" class="parasita-flex-1">
+                <option value="">-- Nenhum script --</option>
+                {{#each opcoesScriptEfeito}}
+                  <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                {{/each}}
+              </select>
+              <button type="button" data-action="aplicarScriptNoEfeito" title="Carregar código do preset ou macro selecionada">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Carregar
+              </button>
+              <button type="button" data-action="testarScriptDoEfeito" title="Executar este script agora para testar">
+                <i class="fa-solid fa-play"></i>
+              </button>
+              <button type="button" data-action="limparScriptDoEfeito" title="Remover script deste efeito">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+            <div class="form-group" style="margin-top:0.35rem;">
+              <label>Código JS (variáveis: <code>actor</code>, <code>item</code>, <code>effect</code>, <code>rollResult</code>, <code>speaker</code>)</label>
+              <textarea name="efeitoScriptCodigo" rows="5" style="font-family: monospace; font-size: 0.82rem;" placeholder="// Selecione um preset/macro acima e clique em Carregar, ou escreva seu código JS...">{{estado.efeitoScriptCodigo}}</textarea>
             </div>
           </div>
         </details>
@@ -294,36 +418,86 @@
 
     {{#if (eq estado.abaAtiva 'links')}}
       <section class="parasita-card">
-        <h3>Referências / Hyperlinks (@UUID) — Base + t20-extras ({{totalLinks}} itens)</h3>
-        <div class="parasita-magia-filtros">
-          <input type="search" class="parasita-search" data-filter-target="#parasita-links-lista" placeholder="Pesquisar poder, magia, item, ameaça, regra..." />
+        <div class="parasita-row-between">
+          <h3 style="margin:0;">Texto do Documento — Selecione onde inserir o Hyperlink</h3>
+          <button type="button" data-action="buscarSelecaoLink" title="Usa a palavra/trecho selecionado no texto abaixo para pesquisar referências">
+            <i class="fa-solid fa-magnifying-glass"></i> Buscar Seleção
+          </button>
+        </div>
+
+        {{#if ehJournal}}
+          <div class="form-group" style="margin-top:0.35rem;">
+            <label>Página do Diário (JournalEntryPage)</label>
+            <select name="paginaJournalId">
+              {{#each paginasJournal}}
+                <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+              {{/each}}
+            </select>
+          </div>
+        {{/if}}
+
+        <p class="parasita-muted" style="margin: 0.3rem 0;">
+          Posicione o cursor ou <strong>selecione um trecho</strong> no texto abaixo. Ao clicar em <strong>Inserir</strong> num resultado, o <code>@UUID[...]</code> entra exatamente no local escolhido (substituindo o trecho selecionado).
+        </p>
+
+        <textarea name="textoHyperlink" rows="8" style="font-family: inherit; font-size: 0.88rem; width: 100%;">{{estado.textoHyperlink}}</textarea>
+        <div class="parasita-muted" id="parasita-links-status" style="font-size:0.78rem; margin-top:0.25rem;">
+          {{#if estado.textoHyperlinkAlterado}}Alterações pendentes — clique em "Salvar Texto no Documento" abaixo.{{else}}Texto sincronizado com o documento.{{/if}}
+        </div>
+      </section>
+
+      <section class="parasita-card">
+        <div class="parasita-row-between">
+          <h3 style="margin:0;">Pesquisar Referências (@UUID) — Base + t20-extras + Mundo ({{totalIndiceLinks}} indexados)</h3>
+          <span class="parasita-muted" id="parasita-links-contador">{{totalLinks}} exibido(s)</span>
+        </div>
+
+        <div class="parasita-magia-filtros" style="margin-top:0.4rem;">
+          <input type="search" name="termoBuscaLink" value="{{estado.termoBuscaLink}}" placeholder="Digite para buscar poder, magia, item, ameaça ou conteúdo de Diário (Journal)..." />
           <select name="filtroTipoLink">
             <option value="">Todos os tipos</option>
+            <option value="JournalEntry" {{#if (eq estado.filtroTipoLink 'JournalEntry')}}selected{{/if}}>Diários &amp; Páginas (Journals)</option>
             <option value="poder" {{#if (eq estado.filtroTipoLink 'poder')}}selected{{/if}}>Poderes</option>
             <option value="magia" {{#if (eq estado.filtroTipoLink 'magia')}}selected{{/if}}>Magias</option>
+            <option value="magias_truque" {{#if (eq estado.filtroTipoLink 'magias_truque')}}selected{{/if}}>Magias: 1º Círculo com Truque</option>
             <option value="equipamento" {{#if (eq estado.filtroTipoLink 'equipamento')}}selected{{/if}}>Equipamentos</option>
             <option value="arma" {{#if (eq estado.filtroTipoLink 'arma')}}selected{{/if}}>Armas</option>
             <option value="consumivel" {{#if (eq estado.filtroTipoLink 'consumivel')}}selected{{/if}}>Consumíveis</option>
             <option value="npc" {{#if (eq estado.filtroTipoLink 'npc')}}selected{{/if}}>Ameaças (NPC)</option>
-            <option value="JournalEntry" {{#if (eq estado.filtroTipoLink 'JournalEntry')}}selected{{/if}}>Diários / Regras</option>
           </select>
         </div>
 
-        <div id="parasita-links-lista" class="parasita-poderes-scroll" style="max-height: 360px;">
-          {{#each linksLista}}
-            <div class="parasita-aloc-row" data-filter-item="1">
-              <span style="flex:1;">
-                <strong>{{name}}</strong>
-                <small class="parasita-muted">[{{origem}} · {{packLabel}}]</small>
-              </span>
-              <button type="button" data-action="copiarLink" data-uuid="{{uuid}}" data-nome="{{name}}" title="Copiar @UUID">
-                <i class="fa-solid fa-copy"></i> Copiar
-              </button>
-              <button type="button" data-action="inserirLink" data-uuid="{{uuid}}" data-nome="{{name}}" {{#if ../ehCompendio}}disabled{{/if}} title="Inserir na descrição">
-                <i class="fa-solid fa-plus"></i> Inserir
-              </button>
-            </div>
-          {{/each}}
+        <div id="parasita-links-lista" class="parasita-poderes-scroll" style="max-height: 260px;">
+          {{#if temBuscaLinkAtiva}}
+            {{#if linksLista.length}}
+              {{#each linksLista}}
+                <div class="parasita-aloc-row">
+                  <span style="flex:1; min-width:0;">
+                    <strong>{{name}}</strong>
+                    <small class="parasita-muted">[{{origem}} · {{packLabel}}]</small>
+                    {{#if trecho}}
+                      <div class="parasita-muted" style="font-size:0.76rem; margin-top:2px;"><em>{{trecho}}</em></div>
+                    {{/if}}
+                  </span>
+                  <button type="button" data-action="abrirDocumentoLink" data-uuid="{{uuid}}" title="Abrir ficha/diário para conferir antes de criar o link">
+                    <i class="fa-solid fa-up-right-from-square"></i> Abrir
+                  </button>
+                  <button type="button" data-action="copiarLink" data-uuid="{{uuid}}" data-nome="{{#if nomePuro}}{{nomePuro}}{{else}}{{name}}{{/if}}" title="Copiar @UUID">
+                    <i class="fa-solid fa-copy"></i> Copiar
+                  </button>
+                  <button type="button" data-action="inserirLink" data-uuid="{{uuid}}" data-nome="{{#if nomePuro}}{{nomePuro}}{{else}}{{name}}{{/if}}" {{#if ../ehCompendio}}disabled{{/if}} class="primary" title="Inserir no cursor ou substituir texto selecionado">
+                    <i class="fa-solid fa-plus"></i> Inserir
+                  </button>
+                </div>
+              {{/each}}
+            {{else}}
+              <p class="parasita-muted" style="margin: 0.35rem 0;">Nenhuma referência encontrada para esta busca.</p>
+            {{/if}}
+          {{else}}
+            <p class="parasita-muted" style="margin: 0.35rem 0;">
+              Digite na busca acima ou selecione uma palavra no texto e clique em <strong>Buscar Seleção</strong> para encontrar itens, poderes, magias, ameaças ou páginas de Diários (Journals).
+            </p>
+          {{/if}}
         </div>
       </section>
     {{/if}}
@@ -408,14 +582,116 @@
         </div>
       </details>
     {{/if}}
+
+    {{#if (eq estado.abaAtiva 'script')}}
+      <section class="parasita-card">
+        <h3>Item Script T20 (Executado automaticamente ao rolar o item)</h3>
+        <p class="parasita-muted">
+          Variáveis disponíveis no escopo: <code>item</code>, <code>actor</code>, <code>token</code>, <code>speaker</code>, <code>rollResult</code>.
+          Compatível com scripts gravados pelo antigo <em>item-script-para-tormenta-20</em>.
+        </p>
+
+        <div class="parasita-row-gap" style="margin-bottom: 0.5rem;">
+          <select name="itemScriptPreset" class="parasita-flex-1">
+            {{#each presetsItemScript}}
+              <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+            {{/each}}
+          </select>
+          <button type="button" data-action="aplicarPresetScript">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Inserir Preset
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label>Código JavaScript (async)</label>
+          <textarea name="itemScriptCodigo" rows="12" style="font-family: monospace; font-size: 0.85rem;" placeholder="// Ex.: await ChatMessage.create({ content: item.name });">{{estado.itemScriptCodigo}}</textarea>
+        </div>
+      </section>
+    {{/if}}
+
+    {{#if (eq estado.abaAtiva 'nomes')}}
+      <section class="parasita-card">
+        <h3>Nome do NPC / Ameaça (Tab. 1-24, 1-28, 1-29 + Escudo do Mestre)</h3>
+        <div class="parasita-row-gap">
+          <input type="text" name="nomeAtorEdit" value="{{estado.nomeAtorEdit}}" class="parasita-flex-1" placeholder="Digite o nome ou role nas tabelas..." />
+          <button type="button" data-action="rolarNomeActor" class="primary">
+            <i class="fa-solid fa-dice"></i> Rolar Nome
+          </button>
+        </div>
+
+        <div class="parasita-grid-3" style="margin-top:0.45rem;">
+          <div class="form-group">
+            <label>Raça / Tabela</label>
+            <select name="tabelaNomeRaca">
+              {{#each opcoesRacasNomes}}
+                <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+              {{/each}}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Fonte</label>
+            <select name="fonteNome">
+              <option value="mesclado" {{#if (eq estado.fonteNome 'mesclado')}}selected{{/if}}>Mesclado (Heróis + Escudo)</option>
+              <option value="herois" {{#if (eq estado.fonteNome 'herois')}}selected{{/if}}>Heróis de Arton (Tab. 1-24 · 1d100)</option>
+              <option value="escudo" {{#if (eq estado.fonteNome 'escudo')}}selected{{/if}}>Escudo do Mestre (1d20/1d10/1d8)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Gênero (Escudo)</label>
+            <select name="generoNome">
+              <option value="qualquer" {{#if (eq estado.generoNome 'qualquer')}}selected{{/if}}>Qualquer</option>
+              <option value="feminino" {{#if (eq estado.generoNome 'feminino')}}selected{{/if}}>Feminino</option>
+              <option value="masculino" {{#if (eq estado.generoNome 'masculino')}}selected{{/if}}>Masculino</option>
+            </select>
+          </div>
+        </div>
+
+        {{#if estado.ultimoNomeRoladoInfo}}
+          <p class="parasita-badge" style="margin-top:0.35rem;">{{estado.ultimoNomeRoladoInfo}}</p>
+        {{/if}}
+      </section>
+
+      <details class="parasita-accordion" open>
+        <summary>
+          <span class="parasita-accordion-title">Tabelas Roláveis de Personagens (1-25 Aparência · 1-26 Trejeitos · 1-27 Objetivos · 1-28 Montarias · 1-29 Guildas)</span>
+        </summary>
+        <div class="parasita-accordion-body">
+          <div class="parasita-btn-group" style="flex-wrap:wrap; margin-bottom:0.45rem;">
+            <button type="button" data-action="rolarPerfilCompletoActor" class="primary"><i class="fa-solid fa-dice-d20"></i> Rolar Perfil Completo</button>
+            <button type="button" data-action="rolarTabelaExtraActor" data-tabela="aparencia">1-25 Aparência</button>
+            <button type="button" data-action="rolarTabelaExtraActor" data-tabela="trejeitos">1-26 Trejeito</button>
+            <button type="button" data-action="rolarTabelaExtraActor" data-tabela="objetivos">1-27 Objetivo</button>
+            <button type="button" data-action="rolarTabelaExtraActor" data-tabela="montarias_mascotes">1-28 Montaria</button>
+            <button type="button" data-action="rolarTabelaExtraActor" data-tabela="guildas_bandos">1-29 Guilda</button>
+          </div>
+          {{#if estado.tracosRolados.aparencia}}<p class="parasita-note"><strong>Aparência (1-25):</strong> {{estado.tracosRolados.aparencia}}</p>{{/if}}
+          {{#if estado.tracosRolados.trejeito}}<p class="parasita-note"><strong>Trejeito (1-26):</strong> {{estado.tracosRolados.trejeito}}</p>{{/if}}
+          {{#if estado.tracosRolados.objetivo}}<p class="parasita-note"><strong>Objetivo (1-27):</strong> {{estado.tracosRolados.objetivo}}</p>{{/if}}
+          {{#if estado.tracosRolados.montaria}}<p class="parasita-note"><strong>Montaria/Mascote (1-28):</strong> {{estado.tracosRolados.montaria}}</p>{{/if}}
+          {{#if estado.tracosRolados.guilda}}<p class="parasita-note"><strong>Guilda/Bando (1-29):</strong> {{estado.tracosRolados.guilda}}</p>{{/if}}
+        </div>
+      </details>
+    {{/if}}
   </div>
 
   {{#if (eq estado.abaAtiva 'efeitos')}}
     <footer class="parasita-footer">
-      <span class="parasita-muted">Schema Foundry VTT v14 (<code>type: "base"</code>).</span>
+      {{#if editandoEfeitoExistente}}
+        <button type="button" data-action="cancelarEdicaoEfeito">
+          <i class="fa-solid fa-xmark"></i> Cancelar Edição
+        </button>
+      {{else}}
+        <span class="parasita-muted">Schema Foundry VTT v14 (<code>type: "base"</code>).</span>
+      {{/if}}
       <button type="button" data-action="salvarEfeito" class="primary" {{#if ehCompendio}}disabled{{/if}}>
         <i class="fa-solid fa-floppy-disk"></i>
-        {{#if ehActiveEffect}}Salvar no Active Effect{{else}}Criar Active Effect no Documento{{/if}}
+        {{#if ehActiveEffect}}
+          Salvar no Active Effect
+        {{else if editandoEfeitoExistente}}
+          Salvar Alterações no Efeito
+        {{else}}
+          Criar Active Effect no Documento
+        {{/if}}
       </button>
     </footer>
   {{/if}}
@@ -426,6 +702,39 @@
       <button type="button" data-action="aplicarSuperioresEncantos" class="primary" {{#if ehCompendio}}disabled{{/if}}>
         <i class="fa-solid fa-hammer"></i>
         Aplicar no Item
+      </button>
+    </footer>
+  {{/if}}
+
+  {{#if (eq estado.abaAtiva 'links')}}
+    <footer class="parasita-footer">
+      <button type="button" data-action="recarregarTextoHyperlinks">
+        <i class="fa-solid fa-rotate-left"></i> Recarregar Original
+      </button>
+      <button type="button" data-action="salvarTextoHyperlinks" class="primary" {{#if ehCompendio}}disabled{{/if}}>
+        <i class="fa-solid fa-floppy-disk"></i> Salvar Texto no Documento
+      </button>
+    </footer>
+  {{/if}}
+
+  {{#if (eq estado.abaAtiva 'script')}}
+    <footer class="parasita-footer">
+      <button type="button" data-action="testarScriptItem">
+        <i class="fa-solid fa-play"></i> Testar Script
+      </button>
+      <button type="button" data-action="salvarScriptItem" class="primary" {{#if ehCompendio}}disabled{{/if}}>
+        <i class="fa-solid fa-floppy-disk"></i> Salvar Script no Item
+      </button>
+    </footer>
+  {{/if}}
+
+  {{#if (eq estado.abaAtiva 'nomes')}}
+    <footer class="parasita-footer">
+      <button type="button" data-action="inserirTracosBiografiaActor" {{#if ehCompendio}}disabled{{/if}}>
+        <i class="fa-solid fa-book"></i> Salvar Traços na Biografia
+      </button>
+      <button type="button" data-action="aplicarNomeActor" class="primary" {{#if ehCompendio}}disabled{{/if}}>
+        <i class="fa-solid fa-check"></i> Aplicar Nome na Ficha &amp; Token
       </button>
     </footer>
   {{/if}}

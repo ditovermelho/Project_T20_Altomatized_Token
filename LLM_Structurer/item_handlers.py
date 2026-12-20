@@ -2,8 +2,19 @@ import copy
 import html as html_lib
 import json
 import re
+import sys
 from pathlib import Path
 from typing import Any, Callable
+
+_DATA_EXTRACT_DIR = Path(__file__).resolve().parent.parent / "Data_Extract"
+if str(_DATA_EXTRACT_DIR) not in sys.path:
+    sys.path.insert(0, str(_DATA_EXTRACT_DIR))
+
+try:
+    from table_parser import sanear_tabela_estrutura
+except Exception:
+    def sanear_tabela_estrutura(tab: Any) -> Any:
+        return tab
 
 from config import (
     DEFAULT_CASE,
@@ -327,6 +338,22 @@ def _formatar_subrotulos_html(conteudo_html: str) -> str:
     return html
 
 
+def _limpar_ruido_pdf_bloco(bloco: str) -> str:
+    """Corrige capitular minúscula quebrada ('c omplicações') e legendas de arte duplicadas."""
+    out = re.sub(
+        r"^([bcdfghijklmnpqrstuvwxyzç])\s+([a-záéíóúâêôãõç]{3,})",
+        lambda m: f"{m.group(1).upper()}{m.group(2)}",
+        bloco.strip(),
+    )
+    # Remove frase repetida imediatamente (camada duplicada de legenda em PDF)
+    out = re.sub(
+        r"([A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+(?:\s+[a-zA-ZáéíóúâêôãõçÁÉÍÓÚÂÊÔÃÕÇ]+){2,7}[,.:;!?]?)\s+\1",
+        r"\1",
+        out,
+    )
+    return out
+
+
 def _texto_limpo_para_html(texto_limpo: str) -> str:
     """
     Converte texto_limpo em HTML limpo, balanceado e 100% fiel ao texto extraído,
@@ -349,24 +376,55 @@ def _texto_limpo_para_html(texto_limpo: str) -> str:
     for bloco in blocos:
         if bloco.startswith("## "):
             _descarregar_lista()
-            titulo = html_lib.escape(bloco[3:].strip())
+            titulo_limpo = _limpar_ruido_pdf_bloco(bloco[3:].strip())
+            titulo = html_lib.escape(titulo_limpo)
             partes_html.append(f"<h2>{titulo}</h2>")
             continue
 
         if bloco.startswith("•"):
             linhas_bullet = [ln.strip() for ln in bloco.splitlines() if ln.strip()]
             for ln in linhas_bullet:
-                item_txt = ln.lstrip("•").strip()
+                item_txt = _limpar_ruido_pdf_bloco(ln.lstrip("•").strip())
                 if item_txt:
                     lista_itens.append(html_lib.escape(item_txt))
             continue
 
         _descarregar_lista()
-        par = html_lib.escape(re.sub(r"\s+", " ", bloco).strip())
+        par = html_lib.escape(_limpar_ruido_pdf_bloco(re.sub(r"\s+", " ", bloco).strip()))
         partes_html.append(f"<p>{par}</p>")
 
     _descarregar_lista()
     return _formatar_subrotulos_html("\n".join(partes_html))
+
+
+def _remover_redundancia_preco_espaco(html: str) -> str:
+    """Remove trechos redundantes de Preço e Espaço(s) da descrição HTML de itens que já possuem system.preco/espacos."""
+    if not html:
+        return html
+    out = html
+    # Remove separador + Preço/Espaço dentro de parágrafo de metadados (ex.: "· <strong>Preço:</strong> T$ 15.000")
+    out = re.sub(
+        r"\s*[·•|–—-]?\s*<strong>\s*(?:Pre[çc]o|Espa[çc]os?)\s*:?\s*</strong>[^<]*",
+        "",
+        out,
+        flags=re.IGNORECASE,
+    )
+    # Remove prefixos/trechos inline de Preço e Espaços em texto plano (preservando o resto do parágrafo, ex.: "Cozinhar: ...")
+    out = re.sub(
+        r"(?:Pre[çc]o\s*:\s*T\$\s*[\d.,]+\s*\.?\s*)?(?:Espa[çc]os?\s*:\s*[\d.,]+\s*\.?\s*)",
+        "",
+        out,
+        flags=re.IGNORECASE,
+    )
+    out = re.sub(
+        r"Pre[çc]o\s*:\s*T\$\s*[\d.,]+\s*\.?\s*",
+        "",
+        out,
+        flags=re.IGNORECASE,
+    )
+    # Remove parágrafos vazios resultantes
+    out = re.sub(r"<p>\s*[·•|,;–—.-]*\s*</p>", "", out)
+    return out.strip()
 
 
 def _preencher_descricao_item(doc: dict[str, Any], entrada: dict[str, Any], ia: dict[str, Any]) -> None:
@@ -374,10 +432,13 @@ def _preencher_descricao_item(doc: dict[str, Any], entrada: dict[str, Any], ia: 
     desc = system.setdefault("description", {})
     texto_original = str(entrada.get("texto_limpo", "")).strip()
     if texto_original:
-        desc["value"] = _texto_limpo_para_html(texto_original)
+        html_final = _texto_limpo_para_html(texto_original)
     else:
         html_raw = str(ia.get("descricao_html", ""))
-        desc["value"] = _formatar_subrotulos_html(html_raw)
+        html_final = _formatar_subrotulos_html(html_raw)
+    if str(doc.get("type", "")).lower() in {"equipamento", "consumivel", "arma", "tesouro"}:
+        html_final = _remover_redundancia_preco_espaco(html_final)
+    desc["value"] = html_final
     desc["chat"] = _formatar_resumo_legivel(ia.get("resumo_mecanico", ""))
     desc.setdefault("unidentified", "")
     if entrada.get("source_sugerido"):
@@ -385,16 +446,19 @@ def _preencher_descricao_item(doc: dict[str, Any], entrada: dict[str, Any], ia: 
 
 
 def _anexar_html_tabelas(conteudo_html: str, tabelas: Any) -> str:
-    """Anexa o HTML das tabelas estruturadas ao conteúdo quando ainda não houver <table> no HTML."""
+    """Saneia localmente e anexa o HTML das tabelas estruturadas quando ainda não houver <table> no HTML."""
     if not isinstance(tabelas, list) or not tabelas:
         return conteudo_html
     if "<table" in conteudo_html.lower():
         return conteudo_html
-    blocos_html = [
-        str(tab.get("html", "")).strip()
-        for tab in tabelas
-        if isinstance(tab, dict) and str(tab.get("html", "")).strip()
-    ]
+    blocos_html: list[str] = []
+    for tab in tabelas:
+        if not isinstance(tab, dict):
+            continue
+        tab_saneada = sanear_tabela_estrutura(tab)
+        html_tab = str(tab_saneada.get("html", "")).strip()
+        if html_tab:
+            blocos_html.append(html_tab)
     if not blocos_html:
         return conteudo_html
     base = conteudo_html.strip()
@@ -428,14 +492,19 @@ def handle_journal_entry(
     """JournalEntry é documento textual/de consulta: sem efeitos mecânicos e sem ícone, mas preserva tabelas."""
     doc["type"] = "JournalEntry"
     doc["name"] = normalizar_nome_registro(entrada.get("nome", doc.get("name", "")))
-    tabelas = entrada.get("tabelas", []) if isinstance(entrada.get("tabelas"), list) else []
+    tabelas_raw = entrada.get("tabelas", []) if isinstance(entrada.get("tabelas"), list) else []
+    tabelas = [sanear_tabela_estrutura(t) if isinstance(t, dict) else t for t in tabelas_raw]
     texto_original = str(entrada.get("texto_limpo", "")).strip()
     if texto_original:
         conteudo_html = _texto_limpo_para_html(texto_original)
     else:
         conteudo_html = _converter_marcadores_h2(str(ia.get("descricao_html", "")))
         conteudo_html = _formatar_subrotulos_html(conteudo_html)
-    conteudo_html = _anexar_html_tabelas(conteudo_html, tabelas)
+    # Tabelas são mantidas estruturadas em flags['t20-automatized']['tabelas'] para
+    # geração de Journal separado de Tabelas (evitando tabelas fora de lugar no texto).
+    eh_tabela_avulsa = bool(re.match(r"^Tabela\s+\d", doc["name"], re.IGNORECASE))
+    if eh_tabela_avulsa:
+        conteudo_html = _anexar_html_tabelas(conteudo_html, tabelas)
     paginas = doc.get("pages")
     if isinstance(paginas, list) and paginas and isinstance(paginas[0], dict):
         paginas[0]["name"] = doc["name"]
@@ -604,7 +673,7 @@ def handle_active_effect(
     doc["type"] = "base"
     doc["img"] = icone_relativo or doc.get("img") or "icons/svg/aura.svg"
     texto_original = str(entrada.get("texto_limpo", "")).strip()
-    html_desc = _anexar_html_tabelas(_texto_limpo_para_html(texto_original), entrada)
+    html_desc = _anexar_html_tabelas(_texto_limpo_para_html(texto_original), entrada.get("tabelas", []))
     doc["description"] = html_desc
 
     efeitos = sanear_efeitos_sugeridos(ia.get("efeitos_sugeridos", []))
@@ -630,6 +699,34 @@ def handle_active_effect(
     return doc
 
 
+def handle_hazard(
+    doc: dict[str, Any],
+    entrada: dict[str, Any],
+    ia: dict[str, Any],
+    icone_relativo: str,
+    pack_valido: str,
+) -> dict[str, Any]:
+    """Monta Actor de Perigo Complexo (type='hazard') no schema oficial tormenta20 v1.6.7."""
+    doc["type"] = "hazard"
+    doc["img"] = icone_relativo or "icons/svg/hazard.svg"
+    system = doc.setdefault("system", {})
+    attrs = system.setdefault("attributes", {})
+    attrs.setdefault("nd", str(entrada.get("nd") or ia.get("nd") or "1"))
+    detalhes = system.setdefault("detalhes", {})
+    texto_original = str(entrada.get("texto_limpo", "")).strip()
+    html_desc = _texto_limpo_para_html(texto_original) if texto_original else ""
+    detalhes.setdefault("goal", str(ia.get("objetivo", "")))
+    detalhes["effects"] = str(ia.get("efeitos_perigo", "")) or html_desc
+    detalhes.setdefault("actions", str(ia.get("acoes_perigo", "")))
+    doc.setdefault("prototypeToken", {"actorLink": False, "disposition": -1})
+    doc.setdefault("flags", {})["t20-automatized"] = {
+        "resumo_mecanico": _formatar_resumo_legivel(ia.get("resumo_mecanico", "")),
+        "efeitos_sugeridos": sanear_efeitos_sugeridos(ia.get("efeitos_sugeridos", [])),
+        "pack_sugerido": pack_valido,
+    }
+    return doc
+
+
 HandlerFn = Callable[[dict[str, Any], dict[str, Any], dict[str, Any], str, str], dict[str, Any]]
 
 HANDLERS_POR_TIPO: dict[str, HandlerFn] = {
@@ -647,6 +744,9 @@ HANDLERS_POR_TIPO: dict[str, HandlerFn] = {
     "raca": handle_classe_ou_raca,
     "npc": handle_ator,
     "simple": handle_ator,
+    "character": handle_ator,
+    "hazard": handle_hazard,
+    "perigo": handle_hazard,
 }
 
 

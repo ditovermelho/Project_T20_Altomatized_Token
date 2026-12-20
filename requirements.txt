@@ -1,0 +1,3 @@
+# Dependências Python do pipeline Project_T20_Altomatized_Token (Python >= 3.10)
+PyMuPDF>=1.24.0,<2.0
+Pillow>=10.0.0,<12.0

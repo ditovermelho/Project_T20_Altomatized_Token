@@ -1,5 +1,5 @@
 {
-  "versao_schema": "1.0",
+  "versao_schema": "1.1",
   "livro_padrao": "Herois de Arton",
   "pdf_padrao": "Data_Extract/data/T20-Herois-de-Arton-v1-1.pdf",
   "pasta_icones_foundry": "modules/t20-extras/img/Icones",
@@ -96,6 +96,47 @@
       "status": {
         "extracao": "concluido",
         "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "ameacas_introducao_mundo_ameacador",
+      "titulo": "Ameacas de Arton — Introdução: Mundo Ameaçador",
+      "extracao": {
+        "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Ameacas de Arton",
+        "inicio": 10,
+        "fim": 11,
+        "offset": 0,
+        "categoria": "Introdução: Mundo Ameaçador",
+        "bruto": "database/bruto/bruto_ameacas_introducao_mundo_ameacador.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Introdução: Mundo Ameaçador",
+        "saida_itens": "database/extraido/extraido_ameacas_introducao_mundo_ameacador.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_ameacas_introducao_mundo_ameacador.jsonl",
+          "caso": "convocacoes-extras",
+          "tipo_padrao": "npc",
+          "subtipo": "",
+          "pack": "convocacoes-extras",
+          "pasta_mundo": "Ameaças / Introdução: Mundo Ameaçador",
+          "saida_foundry": "foundrymodule/foundry_ameacas_introducao_mundo_ameacador.json",
+          "fila_imagens": "image_queue/fila_imagens_ameacas_introducao_mundo_ameacador.json"
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
         "estruturacao": "pendente",
         "validacao": "pendente",
         "assets": "pendente",
@@ -103,40 +144,1928 @@
       }
     },
     {
-      "id": "combate_avancado",
-      "titulo": "Combate Avançado",
+      "id": "ameacas_capitulo_1_ameacas",
+      "titulo": "Ameacas de Arton — Capítulo 1: Ameaças",
       "extracao": {
-        "inicio": 296,
-        "fim": 304,
-        "offset": 2,
-        "categoria": "Combate avançado",
-        "bruto": "database/bruto/bruto_combate_avancado.jsonl"
+        "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Ameacas de Arton",
+        "inicio": 12,
+        "fim": 373,
+        "offset": 0,
+        "categoria": "Capítulo 1: Ameaças",
+        "bruto": "database/bruto/bruto_ameacas_capitulo_1_ameacas.jsonl"
       },
       "segmentacao": {
         "modo": "blocos",
         "separar_regras": false,
         "inicio_itens": null,
-        "categoria_itens": "Combate avançado",
-        "saida_itens": "database/extraido/extraido_combate_avancado.jsonl",
+        "categoria_itens": "Capítulo 1: Ameaças",
+        "saida_itens": "database/extraido/extraido_ameacas_capitulo_1_ameacas.jsonl",
         "saida_regras": null
       },
       "estruturacao": [
         {
-          "entrada": "database/extraido/extraido_combate_avancado.jsonl",
+          "entrada": "database/extraido/extraido_ameacas_capitulo_1_ameacas.jsonl",
+          "caso": "convocacoes-extras",
+          "tipo_padrao": "npc",
+          "subtipo": "",
+          "pack": "convocacoes-extras",
+          "pasta_mundo": "Ameaças / Capítulo 1: Ameaças",
+          "saida_foundry": "foundrymodule/foundry_ameacas_capitulo_1_ameacas.json",
+          "fila_imagens": "image_queue/fila_imagens_ameacas_capitulo_1_ameacas.json"
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "ameacas_capitulo_2_regras_avancadas_de_ameacas",
+      "titulo": "Ameacas de Arton — Capítulo 2: Regras Avançadas de Ameaças",
+      "extracao": {
+        "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Ameacas de Arton",
+        "inicio": 374,
+        "fim": 391,
+        "offset": 0,
+        "categoria": "Capítulo 2: Regras Avançadas de Ameaças",
+        "bruto": "database/bruto/bruto_ameacas_capitulo_2_regras_avancadas_de_ameacas.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Capítulo 2: Regras Avançadas de Ameaças",
+        "saida_itens": "database/extraido/extraido_ameacas_capitulo_2_regras_avancadas_de_ameacas.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_ameacas_capitulo_2_regras_avancadas_de_ameacas.jsonl",
+          "caso": "convocacoes-extras",
+          "tipo_padrao": "npc",
+          "subtipo": "",
+          "pack": "convocacoes-extras",
+          "pasta_mundo": "Ameaças / Capítulo 2: Regras Avançadas de Ameaças",
+          "saida_foundry": "foundrymodule/foundry_ameacas_capitulo_2_regras_avancadas_de_ameacas.json",
+          "fila_imagens": "image_queue/fila_imagens_ameacas_capitulo_2_regras_avancadas_de_ameacas.json"
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "ameacas_capitulo_3_bazar_monstruoso",
+      "titulo": "Ameacas de Arton — Capítulo 3: Bazar Monstruoso",
+      "extracao": {
+        "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Ameacas de Arton",
+        "inicio": 392,
+        "fim": 407,
+        "offset": 0,
+        "categoria": "Capítulo 3: Bazar Monstruoso",
+        "bruto": "database/bruto/bruto_ameacas_capitulo_3_bazar_monstruoso.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Capítulo 3: Bazar Monstruoso",
+        "saida_itens": "database/extraido/extraido_ameacas_capitulo_3_bazar_monstruoso.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_ameacas_capitulo_3_bazar_monstruoso.jsonl",
           "caso": "JournalEntry",
           "tipo_padrao": "JournalEntry",
           "subtipo": "",
           "pack": "regras-efeitos-extras",
-          "pasta_mundo": "Regras / Combate Avançado",
-          "saida_foundry": "foundrymodule/foundry_combate_avancado.json",
+          "pasta_mundo": "Regras / Capítulo 3: Bazar Monstruoso",
+          "saida_foundry": "foundrymodule/foundry_ameacas_capitulo_3_bazar_monstruoso.json",
           "fila_imagens": null
         }
       ],
       "status": {
-        "extracao": "concluido",
-        "segmentacao": "concluido",
-        "estruturacao": "concluido",
-        "validacao": "concluido",
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "ameacas_lista_de_apoiadores",
+      "titulo": "Ameacas de Arton — Lista de Apoiadores",
+      "extracao": {
+        "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Ameacas de Arton",
+        "inicio": 408,
+        "fim": 417,
+        "offset": 0,
+        "categoria": "Lista de Apoiadores",
+        "bruto": "database/bruto/bruto_ameacas_lista_de_apoiadores.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Lista de Apoiadores",
+        "saida_itens": "database/extraido/extraido_ameacas_lista_de_apoiadores.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_ameacas_lista_de_apoiadores.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Lista de Apoiadores",
+          "saida_foundry": "foundrymodule/foundry_ameacas_lista_de_apoiadores.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "ameacas_apendice_a_racas_e_parceiros",
+      "titulo": "Ameacas de Arton — Apêndice A: Raças e Parceiros",
+      "extracao": {
+        "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Ameacas de Arton",
+        "inicio": 418,
+        "fim": 419,
+        "offset": 0,
+        "categoria": "Apêndice A: Raças e Parceiros",
+        "bruto": "database/bruto/bruto_ameacas_apendice_a_racas_e_parceiros.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Apêndice A: Raças e Parceiros",
+        "saida_itens": "database/extraido/extraido_ameacas_apendice_a_racas_e_parceiros.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_ameacas_apendice_a_racas_e_parceiros.jsonl",
+          "caso": "raca-extras",
+          "tipo_padrao": "race",
+          "subtipo": "",
+          "pack": "raca-extras",
+          "pasta_mundo": "Raças / Apêndice A: Raças e Parceiros",
+          "saida_foundry": "foundrymodule/foundry_ameacas_apendice_a_racas_e_parceiros.json",
+          "fila_imagens": "image_queue/fila_imagens_ameacas_apendice_a_racas_e_parceiros.json"
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "ameacas_apendice_b_criaturas_por_ordem_alfabetica",
+      "titulo": "Ameacas de Arton — Apêndice B: Criaturas \npor Ordem Alfabética",
+      "extracao": {
+        "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Ameacas de Arton",
+        "inicio": 420,
+        "fim": 421,
+        "offset": 0,
+        "categoria": "Apêndice B: Criaturas \npor Ordem Alfabética",
+        "bruto": "database/bruto/bruto_ameacas_apendice_b_criaturas_por_ordem_alfabetica.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Apêndice B: Criaturas \npor Ordem Alfabética",
+        "saida_itens": "database/extraido/extraido_ameacas_apendice_b_criaturas_por_ordem_alfabetica.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_ameacas_apendice_b_criaturas_por_ordem_alfabetica.jsonl",
+          "caso": "convocacoes-extras",
+          "tipo_padrao": "npc",
+          "subtipo": "",
+          "pack": "convocacoes-extras",
+          "pasta_mundo": "Ameaças / Apêndice B: Criaturas \npor Ordem Alfabética",
+          "saida_foundry": "foundrymodule/foundry_ameacas_apendice_b_criaturas_por_ordem_alfabetica.json",
+          "fila_imagens": "image_queue/fila_imagens_ameacas_apendice_b_criaturas_por_ordem_alfabetica.json"
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "ameacas_apendice_c_criaturas_por_nd",
+      "titulo": "Ameacas de Arton — Apêndice C: Criaturas por ND",
+      "extracao": {
+        "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Ameacas de Arton",
+        "inicio": 422,
+        "fim": 423,
+        "offset": 0,
+        "categoria": "Apêndice C: Criaturas por ND",
+        "bruto": "database/bruto/bruto_ameacas_apendice_c_criaturas_por_nd.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Apêndice C: Criaturas por ND",
+        "saida_itens": "database/extraido/extraido_ameacas_apendice_c_criaturas_por_nd.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_ameacas_apendice_c_criaturas_por_nd.jsonl",
+          "caso": "convocacoes-extras",
+          "tipo_padrao": "npc",
+          "subtipo": "",
+          "pack": "convocacoes-extras",
+          "pasta_mundo": "Ameaças / Apêndice C: Criaturas por ND",
+          "saida_foundry": "foundrymodule/foundry_ameacas_apendice_c_criaturas_por_nd.json",
+          "fila_imagens": "image_queue/fila_imagens_ameacas_apendice_c_criaturas_por_nd.json"
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "ameacas_apendice_d_encontros_aleatorios",
+      "titulo": "Ameacas de Arton — Apêndice D: Encontros Aleatórios",
+      "extracao": {
+        "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Ameacas de Arton",
+        "inicio": 424,
+        "fim": 435,
+        "offset": 0,
+        "categoria": "Apêndice D: Encontros Aleatórios",
+        "bruto": "database/bruto/bruto_ameacas_apendice_d_encontros_aleatorios.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Apêndice D: Encontros Aleatórios",
+        "saida_itens": "database/extraido/extraido_ameacas_apendice_d_encontros_aleatorios.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_ameacas_apendice_d_encontros_aleatorios.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Apêndice D: Encontros Aleatórios",
+          "saida_foundry": "foundrymodule/foundry_ameacas_apendice_d_encontros_aleatorios.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "ameacas_4a_capa",
+      "titulo": "Ameacas de Arton — 4ª Capa",
+      "extracao": {
+        "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Ameacas de Arton",
+        "inicio": 436,
+        "fim": 436,
+        "offset": 0,
+        "categoria": "4ª Capa",
+        "bruto": "database/bruto/bruto_ameacas_4a_capa.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "4ª Capa",
+        "saida_itens": "database/extraido/extraido_ameacas_4a_capa.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_ameacas_4a_capa.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / 4ª Capa",
+          "saida_foundry": "foundrymodule/foundry_ameacas_4a_capa.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "atlas_introducao_boas_vindas_a_arton",
+      "titulo": "Atlas de Arton — Introdução: Boas-vindas a Arton",
+      "extracao": {
+        "pdf": "Data_Extract/data/Atlas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Atlas de Arton",
+        "inicio": 12,
+        "fim": 45,
+        "offset": 0,
+        "categoria": "Introdução: Boas-vindas a Arton",
+        "bruto": "database/bruto/bruto_atlas_introducao_boas_vindas_a_arton.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Introdução: Boas-vindas a Arton",
+        "saida_itens": "database/extraido/extraido_atlas_introducao_boas_vindas_a_arton.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_atlas_introducao_boas_vindas_a_arton.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Introdução: Boas-vindas a Arton",
+          "saida_foundry": "foundrymodule/foundry_atlas_introducao_boas_vindas_a_arton.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "atlas_capitulo_1_o_reinado",
+      "titulo": "Atlas de Arton — Capítulo 1: O Reinado",
+      "extracao": {
+        "pdf": "Data_Extract/data/Atlas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Atlas de Arton",
+        "inicio": 46,
+        "fim": 171,
+        "offset": 0,
+        "categoria": "Capítulo 1: O Reinado",
+        "bruto": "database/bruto/bruto_atlas_capitulo_1_o_reinado.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Capítulo 1: O Reinado",
+        "saida_itens": "database/extraido/extraido_atlas_capitulo_1_o_reinado.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_atlas_capitulo_1_o_reinado.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Capítulo 1: O Reinado",
+          "saida_foundry": "foundrymodule/foundry_atlas_capitulo_1_o_reinado.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "atlas_capitulo_2_alem_do_reinado",
+      "titulo": "Atlas de Arton — Capítulo 2: Além do Reinado",
+      "extracao": {
+        "pdf": "Data_Extract/data/Atlas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Atlas de Arton",
+        "inicio": 172,
+        "fim": 323,
+        "offset": 0,
+        "categoria": "Capítulo 2: Além do Reinado",
+        "bruto": "database/bruto/bruto_atlas_capitulo_2_alem_do_reinado.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Capítulo 2: Além do Reinado",
+        "saida_itens": "database/extraido/extraido_atlas_capitulo_2_alem_do_reinado.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_atlas_capitulo_2_alem_do_reinado.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Capítulo 2: Além do Reinado",
+          "saida_foundry": "foundrymodule/foundry_atlas_capitulo_2_alem_do_reinado.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "atlas_capitulo_3_alem_de_arton",
+      "titulo": "Atlas de Arton — Capítulo 3: Além de Arton",
+      "extracao": {
+        "pdf": "Data_Extract/data/Atlas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Atlas de Arton",
+        "inicio": 324,
+        "fim": 423,
+        "offset": 0,
+        "categoria": "Capítulo 3: Além de Arton",
+        "bruto": "database/bruto/bruto_atlas_capitulo_3_alem_de_arton.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Capítulo 3: Além de Arton",
+        "saida_itens": "database/extraido/extraido_atlas_capitulo_3_alem_de_arton.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_atlas_capitulo_3_alem_de_arton.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Capítulo 3: Além de Arton",
+          "saida_foundry": "foundrymodule/foundry_atlas_capitulo_3_alem_de_arton.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "atlas_capitulo_4_organizacoes",
+      "titulo": "Atlas de Arton — Capítulo 4: Organizações",
+      "extracao": {
+        "pdf": "Data_Extract/data/Atlas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Atlas de Arton",
+        "inicio": 424,
+        "fim": 447,
+        "offset": 0,
+        "categoria": "Capítulo 4: Organizações",
+        "bruto": "database/bruto/bruto_atlas_capitulo_4_organizacoes.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Capítulo 4: Organizações",
+        "saida_itens": "database/extraido/extraido_atlas_capitulo_4_organizacoes.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_atlas_capitulo_4_organizacoes.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Capítulo 4: Organizações",
+          "saida_foundry": "foundrymodule/foundry_atlas_capitulo_4_organizacoes.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "atlas_capitulo_5_vida_em_arton",
+      "titulo": "Atlas de Arton — Capítulo 5: Vida em Arton",
+      "extracao": {
+        "pdf": "Data_Extract/data/Atlas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Atlas de Arton",
+        "inicio": 448,
+        "fim": 471,
+        "offset": 0,
+        "categoria": "Capítulo 5: Vida em Arton",
+        "bruto": "database/bruto/bruto_atlas_capitulo_5_vida_em_arton.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Capítulo 5: Vida em Arton",
+        "saida_itens": "database/extraido/extraido_atlas_capitulo_5_vida_em_arton.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_atlas_capitulo_5_vida_em_arton.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Capítulo 5: Vida em Arton",
+          "saida_foundry": "foundrymodule/foundry_atlas_capitulo_5_vida_em_arton.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "atlas_apendice_origens_regionais",
+      "titulo": "Atlas de Arton — Apêndice: Origens Regionais",
+      "extracao": {
+        "pdf": "Data_Extract/data/Atlas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Atlas de Arton",
+        "inicio": 472,
+        "fim": 483,
+        "offset": 0,
+        "categoria": "Apêndice: Origens Regionais",
+        "bruto": "database/bruto/bruto_atlas_apendice_origens_regionais.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Apêndice: Origens Regionais",
+        "saida_itens": "database/extraido/extraido_atlas_apendice_origens_regionais.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_atlas_apendice_origens_regionais.jsonl",
+          "caso": "poderes-extras",
+          "tipo_padrao": "poder",
+          "subtipo": "",
+          "pack": "poderes-extras",
+          "pasta_mundo": "Poderes / Apêndice: Origens Regionais",
+          "saida_foundry": "foundrymodule/foundry_atlas_apendice_origens_regionais.json",
+          "fila_imagens": "image_queue/fila_imagens_atlas_apendice_origens_regionais.json"
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "atlas_4a_capa",
+      "titulo": "Atlas de Arton — 4ª Capa",
+      "extracao": {
+        "pdf": "Data_Extract/data/Atlas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Atlas de Arton",
+        "inicio": 484,
+        "fim": 484,
+        "offset": 0,
+        "categoria": "4ª Capa",
+        "bruto": "database/bruto/bruto_atlas_4a_capa.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "4ª Capa",
+        "saida_itens": "database/extraido/extraido_atlas_4a_capa.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_atlas_4a_capa.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / 4ª Capa",
+          "saida_foundry": "foundrymodule/foundry_atlas_4a_capa.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "db233_ancestral_ubani",
+      "titulo": "Dragao Brasil 233 — Ancestral Ubani",
+      "extracao": {
+        "pdf": "Data_Extract/data/DB-233-20261124-U4B1N444-1-001.pdf",
+        "livro": "Dragao Brasil 233",
+        "inicio": 10,
+        "fim": 43,
+        "offset": 0,
+        "categoria": "Ancestral Ubani",
+        "bruto": "database/bruto/bruto_db233_ancestral_ubani.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Ancestral Ubani",
+        "saida_itens": "database/extraido/extraido_db233_ancestral_ubani.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_db233_ancestral_ubani.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Ancestral Ubani",
+          "saida_foundry": "foundrymodule/foundry_db233_ancestral_ubani.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "db233_supremo_tribunal_regreiro",
+      "titulo": "Dragao Brasil 233 — Supremo Tribunal Regreiro",
+      "extracao": {
+        "pdf": "Data_Extract/data/DB-233-20261124-U4B1N444-1-001.pdf",
+        "livro": "Dragao Brasil 233",
+        "inicio": 44,
+        "fim": 49,
+        "offset": 0,
+        "categoria": "Supremo Tribunal Regreiro",
+        "bruto": "database/bruto/bruto_db233_supremo_tribunal_regreiro.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Supremo Tribunal Regreiro",
+        "saida_itens": "database/extraido/extraido_db233_supremo_tribunal_regreiro.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_db233_supremo_tribunal_regreiro.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Supremo Tribunal Regreiro",
+          "saida_foundry": "foundrymodule/foundry_db233_supremo_tribunal_regreiro.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "db233_breves_jornadas",
+      "titulo": "Dragao Brasil 233 — Breves Jornadas",
+      "extracao": {
+        "pdf": "Data_Extract/data/DB-233-20261124-U4B1N444-1-001.pdf",
+        "livro": "Dragao Brasil 233",
+        "inicio": 50,
+        "fim": 59,
+        "offset": 0,
+        "categoria": "Breves Jornadas",
+        "bruto": "database/bruto/bruto_db233_breves_jornadas.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Breves Jornadas",
+        "saida_itens": "database/extraido/extraido_db233_breves_jornadas.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_db233_breves_jornadas.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Breves Jornadas",
+          "saida_foundry": "foundrymodule/foundry_db233_breves_jornadas.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "db233_gazeta_do_reinado",
+      "titulo": "Dragao Brasil 233 — Gazeta do Reinado",
+      "extracao": {
+        "pdf": "Data_Extract/data/DB-233-20261124-U4B1N444-1-001.pdf",
+        "livro": "Dragao Brasil 233",
+        "inicio": 60,
+        "fim": 61,
+        "offset": 0,
+        "categoria": "Gazeta do Reinado",
+        "bruto": "database/bruto/bruto_db233_gazeta_do_reinado.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Gazeta do Reinado",
+        "saida_itens": "database/extraido/extraido_db233_gazeta_do_reinado.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_db233_gazeta_do_reinado.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Gazeta do Reinado",
+          "saida_foundry": "foundrymodule/foundry_db233_gazeta_do_reinado.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "escudo_tabelas",
+      "titulo": "Escudo do Mestre — Escudo do Mestre",
+      "extracao": {
+        "pdf": "Data_Extract/data/jamboeditora-t20-escudo-jmlwtu_5fd3c79359b99.pdf",
+        "livro": "Escudo do Mestre",
+        "inicio": 1,
+        "fim": 2,
+        "offset": 0,
+        "categoria": "Escudo do Mestre",
+        "bruto": "database/bruto/bruto_escudo_tabelas.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Escudo do Mestre",
+        "saida_itens": "database/extraido/extraido_escudo_tabelas.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_escudo_tabelas.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Escudo do Mestre",
+          "saida_foundry": "foundrymodule/foundry_escudo_tabelas.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "guia_npcs_completo",
+      "titulo": "Guia de NPCs — Guia de NPCs",
+      "extracao": {
+        "pdf": "Data_Extract/data/jamboeditora-t20-guia-de-npcs-1.1.pdf",
+        "livro": "Guia de NPCs",
+        "inicio": 1,
+        "fim": 25,
+        "offset": 0,
+        "categoria": "Guia de NPCs",
+        "bruto": "database/bruto/bruto_guia_npcs_completo.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Guia de NPCs",
+        "saida_itens": "database/extraido/extraido_guia_npcs_completo.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_guia_npcs_completo.jsonl",
+          "caso": "convocacoes-extras",
+          "tipo_padrao": "npc",
+          "subtipo": "",
+          "pack": "convocacoes-extras",
+          "pasta_mundo": "NPCs / Guia de NPCs",
+          "saida_foundry": "foundrymodule/foundry_guia_npcs_completo.json",
+          "fila_imagens": "image_queue/fila_imagens_guia_npcs_completo.json"
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "bestiario_regras_de_criaturas",
+      "titulo": "Bestiario de Arton — Regras de Criaturas",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
+        "livro": "Bestiario de Arton",
+        "inicio": 11,
+        "fim": 22,
+        "offset": 0,
+        "categoria": "Regras de Criaturas",
+        "bruto": "database/bruto/bruto_bestiario_regras_de_criaturas.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Regras de Criaturas",
+        "saida_itens": "database/extraido/extraido_bestiario_regras_de_criaturas.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_bestiario_regras_de_criaturas.jsonl",
+          "caso": "convocacoes-extras",
+          "tipo_padrao": "npc",
+          "subtipo": "",
+          "pack": "convocacoes-extras",
+          "pasta_mundo": "Ameaças / Regras de Criaturas",
+          "saida_foundry": "foundrymodule/foundry_bestiario_regras_de_criaturas.json",
+          "fila_imagens": "image_queue/fila_imagens_bestiario_regras_de_criaturas.json"
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "bestiario_criaturas",
+      "titulo": "Bestiario de Arton — Criaturas",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
+        "livro": "Bestiario de Arton",
+        "inicio": 23,
+        "fim": 178,
+        "offset": 0,
+        "categoria": "Criaturas",
+        "bruto": "database/bruto/bruto_bestiario_criaturas.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Criaturas",
+        "saida_itens": "database/extraido/extraido_bestiario_criaturas.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_bestiario_criaturas.jsonl",
+          "caso": "convocacoes-extras",
+          "tipo_padrao": "npc",
+          "subtipo": "",
+          "pack": "convocacoes-extras",
+          "pasta_mundo": "Ameaças / Criaturas",
+          "saida_foundry": "foundrymodule/foundry_bestiario_criaturas.json",
+          "fila_imagens": "image_queue/fila_imagens_bestiario_criaturas.json"
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "bestiario_chefes_finais",
+      "titulo": "Bestiario de Arton — Chefes Finais",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
+        "livro": "Bestiario de Arton",
+        "inicio": 179,
+        "fim": 186,
+        "offset": 0,
+        "categoria": "Chefes Finais",
+        "bruto": "database/bruto/bruto_bestiario_chefes_finais.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Chefes Finais",
+        "saida_itens": "database/extraido/extraido_bestiario_chefes_finais.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_bestiario_chefes_finais.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Chefes Finais",
+          "saida_foundry": "foundrymodule/foundry_bestiario_chefes_finais.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "bestiario_apendice_a_racas_e_parceiros",
+      "titulo": "Bestiario de Arton — Apêndice A: Raças e Parceiros",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
+        "livro": "Bestiario de Arton",
+        "inicio": 187,
+        "fim": 187,
+        "offset": 0,
+        "categoria": "Apêndice A: Raças e Parceiros",
+        "bruto": "database/bruto/bruto_bestiario_apendice_a_racas_e_parceiros.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Apêndice A: Raças e Parceiros",
+        "saida_itens": "database/extraido/extraido_bestiario_apendice_a_racas_e_parceiros.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_bestiario_apendice_a_racas_e_parceiros.jsonl",
+          "caso": "raca-extras",
+          "tipo_padrao": "race",
+          "subtipo": "",
+          "pack": "raca-extras",
+          "pasta_mundo": "Raças / Apêndice A: Raças e Parceiros",
+          "saida_foundry": "foundrymodule/foundry_bestiario_apendice_a_racas_e_parceiros.json",
+          "fila_imagens": "image_queue/fila_imagens_bestiario_apendice_a_racas_e_parceiros.json"
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "bestiario_apendice_b_criaturas_por_nd",
+      "titulo": "Bestiario de Arton — Apêndice B: Criaturas por ND",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
+        "livro": "Bestiario de Arton",
+        "inicio": 188,
+        "fim": 189,
+        "offset": 0,
+        "categoria": "Apêndice B: Criaturas por ND",
+        "bruto": "database/bruto/bruto_bestiario_apendice_b_criaturas_por_nd.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Apêndice B: Criaturas por ND",
+        "saida_itens": "database/extraido/extraido_bestiario_apendice_b_criaturas_por_nd.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_bestiario_apendice_b_criaturas_por_nd.jsonl",
+          "caso": "convocacoes-extras",
+          "tipo_padrao": "npc",
+          "subtipo": "",
+          "pack": "convocacoes-extras",
+          "pasta_mundo": "Ameaças / Apêndice B: Criaturas por ND",
+          "saida_foundry": "foundrymodule/foundry_bestiario_apendice_b_criaturas_por_nd.json",
+          "fila_imagens": "image_queue/fila_imagens_bestiario_apendice_b_criaturas_por_nd.json"
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "bestiario_4a_capa",
+      "titulo": "Bestiario de Arton — 4ª Capa",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
+        "livro": "Bestiario de Arton",
+        "inicio": 190,
+        "fim": 190,
+        "offset": 0,
+        "categoria": "4ª Capa",
+        "bruto": "database/bruto/bruto_bestiario_4a_capa.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "4ª Capa",
+        "saida_itens": "database/extraido/extraido_bestiario_4a_capa.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_bestiario_4a_capa.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / 4ª Capa",
+          "saida_foundry": "foundrymodule/foundry_bestiario_4a_capa.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "bestiario_extra_digital_bau_secreto_dos_monstros",
+      "titulo": "Bestiario de Arton — Extra digital: Baú Secreto dos Monstros",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
+        "livro": "Bestiario de Arton",
+        "inicio": 191,
+        "fim": 194,
+        "offset": 0,
+        "categoria": "Extra digital: Baú Secreto dos Monstros",
+        "bruto": "database/bruto/bruto_bestiario_extra_digital_bau_secreto_dos_monstros.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Extra digital: Baú Secreto dos Monstros",
+        "saida_itens": "database/extraido/extraido_bestiario_extra_digital_bau_secreto_dos_monstros.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_bestiario_extra_digital_bau_secreto_dos_monstros.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Extra digital: Baú Secreto dos Monstros",
+          "saida_foundry": "foundrymodule/foundry_bestiario_extra_digital_bau_secreto_dos_monstros.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "deuses_introducao",
+      "titulo": "Deuses de Arton — Introdução",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Deuses-de-Arton-v1-1.pdf",
+        "livro": "Deuses de Arton",
+        "inicio": 7,
+        "fim": 10,
+        "offset": 0,
+        "categoria": "Introdução",
+        "bruto": "database/bruto/bruto_deuses_introducao.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Introdução",
+        "saida_itens": "database/extraido/extraido_deuses_introducao.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_deuses_introducao.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Introdução",
+          "saida_foundry": "foundrymodule/foundry_deuses_introducao.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "deuses_capitulo_1_campeoes_dos_deuses",
+      "titulo": "Deuses de Arton — Capítulo 1: Campeões dos Deuses",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Deuses-de-Arton-v1-1.pdf",
+        "livro": "Deuses de Arton",
+        "inicio": 11,
+        "fim": 68,
+        "offset": 0,
+        "categoria": "Capítulo 1: Campeões dos Deuses",
+        "bruto": "database/bruto/bruto_deuses_capitulo_1_campeoes_dos_deuses.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Capítulo 1: Campeões dos Deuses",
+        "saida_itens": "database/extraido/extraido_deuses_capitulo_1_campeoes_dos_deuses.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_deuses_capitulo_1_campeoes_dos_deuses.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Capítulo 1: Campeões dos Deuses",
+          "saida_foundry": "foundrymodule/foundry_deuses_capitulo_1_campeoes_dos_deuses.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "deuses_capitulo_2_distincoes",
+      "titulo": "Deuses de Arton — Capítulo 2: Distinções",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Deuses-de-Arton-v1-1.pdf",
+        "livro": "Deuses de Arton",
+        "inicio": 69,
+        "fim": 144,
+        "offset": 0,
+        "categoria": "Capítulo 2: Distinções",
+        "bruto": "database/bruto/bruto_deuses_capitulo_2_distincoes.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Capítulo 2: Distinções",
+        "saida_itens": "database/extraido/extraido_deuses_capitulo_2_distincoes.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_deuses_capitulo_2_distincoes.jsonl",
+          "caso": "poderes-extras",
+          "tipo_padrao": "poder",
+          "subtipo": "",
+          "pack": "poderes-extras",
+          "pasta_mundo": "Poderes / Capítulo 2: Distinções",
+          "saida_foundry": "foundrymodule/foundry_deuses_capitulo_2_distincoes.json",
+          "fila_imagens": "image_queue/fila_imagens_deuses_capitulo_2_distincoes.json"
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "deuses_capitulo_3_deuses_e_avatares",
+      "titulo": "Deuses de Arton — Capítulo 3: Deuses e Avatares",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Deuses-de-Arton-v1-1.pdf",
+        "livro": "Deuses de Arton",
+        "inicio": 145,
+        "fim": 252,
+        "offset": 0,
+        "categoria": "Capítulo 3: Deuses e Avatares",
+        "bruto": "database/bruto/bruto_deuses_capitulo_3_deuses_e_avatares.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Capítulo 3: Deuses e Avatares",
+        "saida_itens": "database/extraido/extraido_deuses_capitulo_3_deuses_e_avatares.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_deuses_capitulo_3_deuses_e_avatares.jsonl",
+          "caso": "convocacoes-extras",
+          "tipo_padrao": "npc",
+          "subtipo": "",
+          "pack": "convocacoes-extras",
+          "pasta_mundo": "Ameaças / Capítulo 3: Deuses e Avatares",
+          "saida_foundry": "foundrymodule/foundry_deuses_capitulo_3_deuses_e_avatares.json",
+          "fila_imagens": "image_queue/fila_imagens_deuses_capitulo_3_deuses_e_avatares.json"
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "deuses_capitulo_4_ameacas_divinas",
+      "titulo": "Deuses de Arton — Capítulo 4: Ameaças Divinas",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Deuses-de-Arton-v1-1.pdf",
+        "livro": "Deuses de Arton",
+        "inicio": 253,
+        "fim": 324,
+        "offset": 0,
+        "categoria": "Capítulo 4: Ameaças Divinas",
+        "bruto": "database/bruto/bruto_deuses_capitulo_4_ameacas_divinas.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Capítulo 4: Ameaças Divinas",
+        "saida_itens": "database/extraido/extraido_deuses_capitulo_4_ameacas_divinas.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_deuses_capitulo_4_ameacas_divinas.jsonl",
+          "caso": "convocacoes-extras",
+          "tipo_padrao": "npc",
+          "subtipo": "",
+          "pack": "convocacoes-extras",
+          "pasta_mundo": "Ameaças / Capítulo 4: Ameaças Divinas",
+          "saida_foundry": "foundrymodule/foundry_deuses_capitulo_4_ameacas_divinas.json",
+          "fila_imagens": "image_queue/fila_imagens_deuses_capitulo_4_ameacas_divinas.json"
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "deuses_menores_introducao",
+      "titulo": "Guia de Deuses Menores — Introdução",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Guia-de-Deuses-Menores-v1-1.pdf",
+        "livro": "Guia de Deuses Menores",
+        "inicio": 4,
+        "fim": 6,
+        "offset": 0,
+        "categoria": "Introdução",
+        "bruto": "database/bruto/bruto_deuses_menores_introducao.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Introdução",
+        "saida_itens": "database/extraido/extraido_deuses_menores_introducao.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_deuses_menores_introducao.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Introdução",
+          "saida_foundry": "foundrymodule/foundry_deuses_menores_introducao.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "deuses_menores_deuses_menores_de_arton",
+      "titulo": "Guia de Deuses Menores — Deuses Menores de Arton",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Guia-de-Deuses-Menores-v1-1.pdf",
+        "livro": "Guia de Deuses Menores",
+        "inicio": 7,
+        "fim": 53,
+        "offset": 0,
+        "categoria": "Deuses Menores de Arton",
+        "bruto": "database/bruto/bruto_deuses_menores_deuses_menores_de_arton.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Deuses Menores de Arton",
+        "saida_itens": "database/extraido/extraido_deuses_menores_deuses_menores_de_arton.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_deuses_menores_deuses_menores_de_arton.jsonl",
+          "caso": "convocacoes-extras",
+          "tipo_padrao": "npc",
+          "subtipo": "",
+          "pack": "convocacoes-extras",
+          "pasta_mundo": "Ameaças / Deuses Menores de Arton",
+          "saida_foundry": "foundrymodule/foundry_deuses_menores_deuses_menores_de_arton.json",
+          "fila_imagens": "image_queue/fila_imagens_deuses_menores_deuses_menores_de_arton.json"
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "deuses_menores_deuses_mortos_e_renascidos",
+      "titulo": "Guia de Deuses Menores — Deuses Mortos e Renascidos",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Guia-de-Deuses-Menores-v1-1.pdf",
+        "livro": "Guia de Deuses Menores",
+        "inicio": 54,
+        "fim": 55,
+        "offset": 0,
+        "categoria": "Deuses Mortos e Renascidos",
+        "bruto": "database/bruto/bruto_deuses_menores_deuses_mortos_e_renascidos.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Deuses Mortos e Renascidos",
+        "saida_itens": "database/extraido/extraido_deuses_menores_deuses_mortos_e_renascidos.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_deuses_menores_deuses_mortos_e_renascidos.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Deuses Mortos e Renascidos",
+          "saida_foundry": "foundrymodule/foundry_deuses_menores_deuses_mortos_e_renascidos.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "deuses_menores_apendice_resumo_dos_deuses",
+      "titulo": "Guia de Deuses Menores — Apêndice: Resumo dos Deuses",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Guia-de-Deuses-Menores-v1-1.pdf",
+        "livro": "Guia de Deuses Menores",
+        "inicio": 56,
+        "fim": 57,
+        "offset": 0,
+        "categoria": "Apêndice: Resumo dos Deuses",
+        "bruto": "database/bruto/bruto_deuses_menores_apendice_resumo_dos_deuses.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Apêndice: Resumo dos Deuses",
+        "saida_itens": "database/extraido/extraido_deuses_menores_apendice_resumo_dos_deuses.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_deuses_menores_apendice_resumo_dos_deuses.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Apêndice: Resumo dos Deuses",
+          "saida_foundry": "foundrymodule/foundry_deuses_menores_apendice_resumo_dos_deuses.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "deuses_menores_lista_de_apoiadores",
+      "titulo": "Guia de Deuses Menores — Lista de Apoiadores",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Guia-de-Deuses-Menores-v1-1.pdf",
+        "livro": "Guia de Deuses Menores",
+        "inicio": 58,
+        "fim": 67,
+        "offset": 0,
+        "categoria": "Lista de Apoiadores",
+        "bruto": "database/bruto/bruto_deuses_menores_lista_de_apoiadores.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Lista de Apoiadores",
+        "saida_itens": "database/extraido/extraido_deuses_menores_lista_de_apoiadores.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_deuses_menores_lista_de_apoiadores.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Lista de Apoiadores",
+          "saida_foundry": "foundrymodule/foundry_deuses_menores_lista_de_apoiadores.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "deuses_menores_4a_capa",
+      "titulo": "Guia de Deuses Menores — 4ª Capa",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Guia-de-Deuses-Menores-v1-1.pdf",
+        "livro": "Guia de Deuses Menores",
+        "inicio": 68,
+        "fim": 68,
+        "offset": 0,
+        "categoria": "4ª Capa",
+        "bruto": "database/bruto/bruto_deuses_menores_4a_capa.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "4ª Capa",
+        "saida_itens": "database/extraido/extraido_deuses_menores_4a_capa.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_deuses_menores_4a_capa.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / 4ª Capa",
+          "saida_foundry": "foundrymodule/foundry_deuses_menores_4a_capa.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "herois_sobre_este_livro",
+      "titulo": "Herois de Arton — Sobre este Livro",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Herois-de-Arton-v1-1.pdf",
+        "livro": "Herois de Arton",
+        "inicio": 7,
+        "fim": 7,
+        "offset": 0,
+        "categoria": "Sobre este Livro",
+        "bruto": "database/bruto/bruto_herois_sobre_este_livro.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Sobre este Livro",
+        "saida_itens": "database/extraido/extraido_herois_sobre_este_livro.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_herois_sobre_este_livro.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Sobre este Livro",
+          "saida_foundry": "foundrymodule/foundry_herois_sobre_este_livro.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "herois_capitulo_1_campeoes_de_arton",
+      "titulo": "Herois de Arton — Capítulo 1: Campeões de Arton",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Herois-de-Arton-v1-1.pdf",
+        "livro": "Herois de Arton",
+        "inicio": 8,
+        "fim": 103,
+        "offset": 0,
+        "categoria": "Capítulo 1: Campeões de Arton",
+        "bruto": "database/bruto/bruto_herois_capitulo_1_campeoes_de_arton.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Capítulo 1: Campeões de Arton",
+        "saida_itens": "database/extraido/extraido_herois_capitulo_1_campeoes_de_arton.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_herois_capitulo_1_campeoes_de_arton.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Capítulo 1: Campeões de Arton",
+          "saida_foundry": "foundrymodule/foundry_herois_capitulo_1_campeoes_de_arton.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "herois_capitulo_2_distincoes",
+      "titulo": "Herois de Arton — Capítulo 2: Distinções",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Herois-de-Arton-v1-1.pdf",
+        "livro": "Herois de Arton",
+        "inicio": 104,
+        "fim": 215,
+        "offset": 0,
+        "categoria": "Capítulo 2: Distinções",
+        "bruto": "database/bruto/bruto_herois_capitulo_2_distincoes.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Capítulo 2: Distinções",
+        "saida_itens": "database/extraido/extraido_herois_capitulo_2_distincoes.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_herois_capitulo_2_distincoes.jsonl",
+          "caso": "poderes-extras",
+          "tipo_padrao": "poder",
+          "subtipo": "",
+          "pack": "poderes-extras",
+          "pasta_mundo": "Poderes / Capítulo 2: Distinções",
+          "saida_foundry": "foundrymodule/foundry_herois_capitulo_2_distincoes.json",
+          "fila_imagens": "image_queue/fila_imagens_herois_capitulo_2_distincoes.json"
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "herois_capitulo_3_arsenal_dos_herois",
+      "titulo": "Herois de Arton — Capítulo 3: Arsenal dos Heróis",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Herois-de-Arton-v1-1.pdf",
+        "livro": "Herois de Arton",
+        "inicio": 216,
+        "fim": 279,
+        "offset": 0,
+        "categoria": "Capítulo 3: Arsenal dos Heróis",
+        "bruto": "database/bruto/bruto_herois_capitulo_3_arsenal_dos_herois.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Capítulo 3: Arsenal dos Heróis",
+        "saida_itens": "database/extraido/extraido_herois_capitulo_3_arsenal_dos_herois.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_herois_capitulo_3_arsenal_dos_herois.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Capítulo 3: Arsenal dos Heróis",
+          "saida_foundry": "foundrymodule/foundry_herois_capitulo_3_arsenal_dos_herois.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "herois_capitulo_4_regras_opcionais",
+      "titulo": "Herois de Arton — Capítulo 4: Regras Opcionais",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Herois-de-Arton-v1-1.pdf",
+        "livro": "Herois de Arton",
+        "inicio": 280,
+        "fim": 331,
+        "offset": 0,
+        "categoria": "Capítulo 4: Regras Opcionais",
+        "bruto": "database/bruto/bruto_herois_capitulo_4_regras_opcionais.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Capítulo 4: Regras Opcionais",
+        "saida_itens": "database/extraido/extraido_herois_capitulo_4_regras_opcionais.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_herois_capitulo_4_regras_opcionais.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / Capítulo 4: Regras Opcionais",
+          "saida_foundry": "foundrymodule/foundry_herois_capitulo_4_regras_opcionais.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "herois_4a_capa",
+      "titulo": "Herois de Arton — 4ª Capa",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Herois-de-Arton-v1-1.pdf",
+        "livro": "Herois de Arton",
+        "inicio": 332,
+        "fim": 332,
+        "offset": 0,
+        "categoria": "4ª Capa",
+        "bruto": "database/bruto/bruto_herois_4a_capa.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "4ª Capa",
+        "saida_itens": "database/extraido/extraido_herois_4a_capa.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_herois_4a_capa.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Regras / 4ª Capa",
+          "saida_foundry": "foundrymodule/foundry_herois_4a_capa.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
         "assets": "nao_aplicavel",
         "importacao": "pendente"
       }

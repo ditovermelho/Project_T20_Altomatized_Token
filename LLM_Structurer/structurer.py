@@ -1,5 +1,7 @@
 import argparse
+import functools
 import json
+import os
 import re
 import time
 import unicodedata
@@ -34,6 +36,93 @@ def slugify(texto: str) -> str:
     norm = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode("ascii")
     slug = re.sub(r"[^a-zA-Z0-9]+", "_", norm.lower()).strip("_")
     return slug or "item_sem_nome"
+
+
+@functools.lru_cache(maxsize=1)
+def _carregar_tipos_criaturas() -> dict[str, Any]:
+    caminho = ROOT_DIR / "parasita_aleatorio" / "data" / "tipos_criaturas_t20.json"
+    if not caminho.exists():
+        return {}
+    try:
+        return json.loads(caminho.read_text(encoding="utf-8")).get("tipos_e_subtipos", {})
+    except Exception:
+        return {}
+
+
+def indexar_tokens_existentes(pasta_tokens: Path | None) -> dict[str, str]:
+    """Indexa tokens já existentes em Data/modules/t20-extras/img/Tokens por slug normalizado."""
+    indice: dict[str, str] = {}
+    if not pasta_tokens or not pasta_tokens.exists():
+        return indice
+    exts = {".webp", ".png", ".jpg", ".jpeg"}
+    for arq in pasta_tokens.rglob("*"):
+        if arq.is_file() and arq.suffix.lower() in exts:
+            rel = arq.relative_to(pasta_tokens).as_posix()
+            indice[slugify(arq.stem)] = f"modules/t20-extras/img/Tokens/{rel}"
+    return indice
+
+
+def injetar_habilidades_tipo_criatura(doc_foundry: dict[str, Any], texto_limpo: str) -> None:
+    """Garante que toda ameaça (npc) tenha em sua ficha todas as habilidades de seu Tipo/Subtipo (ex.: Lefeu, Construto, Morto-Vivo, Gênio, Bando, Enxame)."""
+    if str(doc_foundry.get("type", "")).lower() != "npc":
+        return
+    catalogo = _carregar_tipos_criaturas()
+    if not catalogo:
+        return
+
+    detalhes = doc_foundry.get("system", {}).get("detalhes", {}) if isinstance(doc_foundry.get("system"), dict) else {}
+    tipo_raw = str(detalhes.get("tipo", "") or "")
+    raca_raw = str(detalhes.get("raca", "") or "")
+    busca_norm = slugify(f"{tipo_raw} {raca_raw} {texto_limpo[:600]}")
+
+    chaves_detectadas: list[str] = []
+    mapa_padroes = {
+        "construto": ["construto"],
+        "morto-vivo": ["morto_vivo", "morto_vivos", "mortos_vivos"],
+        "lefeu": ["lefeu"],
+        "genio": ["genio", "genios"],
+        "dragao": ["dragao", "dragoes"],
+        "elemental": ["elemental", "elementais"],
+        "incorporeo": ["incorporeo", "incorporea"],
+        "bando": ["bando"],
+        "enxame": ["enxame"],
+    }
+    for chave, termos in mapa_padroes.items():
+        if any(re.search(rf"(^|_){t}(_|$)", busca_norm) for t in termos):
+            chaves_detectadas.append(chave)
+
+    if not chaves_detectadas:
+        return
+
+    items = doc_foundry.setdefault("items", [])
+    nomes_existentes = {slugify(str(it.get("name", ""))) for it in items if isinstance(it, dict)}
+    tracos = doc_foundry.setdefault("system", {}).setdefault("tracos", {})
+    ic_val = tracos.setdefault("ic", {}).setdefault("value", [])
+
+    for chave in chaves_detectadas:
+        info = catalogo.get(chave, {})
+        for hab in info.get("habilidades", []):
+            nome_hab = str(hab.get("nome", "")).strip()
+            if not nome_hab or slugify(nome_hab) in nomes_existentes:
+                continue
+            items.append(
+                {
+                    "name": nome_hab,
+                    "type": "poder",
+                    "img": "icons/svg/aura.svg",
+                    "system": {
+                        "description": {"value": str(hab.get("descricao", "")), "chat": "", "unidentified": ""},
+                        "tipo": "ability",
+                        "subtipo": info.get("label", chave.title()),
+                        "ativacao": {"execucao": str(hab.get("execucao", "passivo")), "custo": 0},
+                    },
+                    "effects": [],
+                }
+            )
+            nomes_existentes.add(slugify(nome_hab))
+        for im in info.get("imunidades_condicao", []):
+            if isinstance(ic_val, list) and im not in ic_val:
+                ic_val.append(im)
 
 
 def carregar_jsonl(caminho: Path) -> list[dict[str, Any]]:
@@ -106,6 +195,148 @@ def gerar_com_retry(
                 print(f"  [Aviso] Tentativa {tentativa}/{tentativas} falhou ({exc}). Tentando novamente...")
                 time.sleep(espera_seg)
     raise ultimo_erro  # type: ignore[misc]
+
+
+def consolidar_journals_multipagina(
+    itens_foundry: list[dict[str, Any]],
+    titulo_journal: str,
+    pack_padrao: str,
+    pasta_mundo: str = "",
+) -> list[dict[str, Any]]:
+    """
+    Consolida múltiplos JournalEntry de uma mesma seção em:
+      1. 1 JournalEntry multi-página de Regras/Texto limpo (sem tabelas embutidas fora de lugar)
+      2. 1 JournalEntry separado `<Título> — Tabelas` contendo TODAS as tabelas extraídas,
+         saneadas e deduplicadas (sem perda e sem ruído).
+    """
+    if not itens_foundry:
+        return itens_foundry
+    if not all(str(d.get("type", "")).lower() == "journalentry" for d in itens_foundry):
+        return itens_foundry
+    if len(itens_foundry) == 1:
+        tabs_unico = ((itens_foundry[0].get("flags") or {}).get("t20-automatized") or {}).get("tabelas") or []
+        if not tabs_unico:
+            return itens_foundry
+
+    paginas_regras: list[dict[str, Any]] = []
+    paginas_tabelas: list[dict[str, Any]] = []
+    tabelas_todas: list[Any] = []
+    html_tabelas_vistos: set[str] = set()
+
+    for doc in itens_foundry:
+        nome_doc = str(doc.get("name", "")).strip()
+        pages = doc.get("pages") or []
+        conteudo = str(pages[0].get("text", {}).get("content", "")).strip() if pages else ""
+        flags_t20 = (doc.get("flags") or {}).get("t20-automatized") or {}
+        tabs_doc = flags_t20.get("tabelas") if isinstance(flags_t20.get("tabelas"), list) else []
+
+        eh_tabela_avulsa = bool(re.match(r"^Tabela\s+\d", nome_doc, re.IGNORECASE))
+        if eh_tabela_avulsa:
+            if conteudo:
+                assinatura = re.sub(r"\s+", " ", conteudo)
+                if assinatura not in html_tabelas_vistos:
+                    html_tabelas_vistos.add(assinatura)
+                    paginas_tabelas.append(
+                        {
+                            "name": nome_doc,
+                            "type": "text",
+                            "title": {"show": True, "level": 1},
+                            "text": {"format": 1, "content": conteudo},
+                        }
+                    )
+            for tab in tabs_doc:
+                if isinstance(tab, dict):
+                    h_t = re.sub(r"\s+", " ", str(tab.get("html", "")).strip())
+                    if h_t:
+                        html_tabelas_vistos.add(h_t)
+                    tabelas_todas.append(tab)
+            continue
+
+        # Coleta todas as tabelas estruturadas anexadas a esta página para o Journal de Tabelas
+        for idx_t, tab in enumerate(tabs_doc, start=1):
+            if not isinstance(tab, dict):
+                continue
+            html_tab = str(tab.get("html", "")).strip()
+            if not html_tab:
+                continue
+            assinatura = re.sub(r"\s+", " ", html_tab)
+            if assinatura in html_tabelas_vistos:
+                continue
+            html_tabelas_vistos.add(assinatura)
+            tabelas_todas.append(tab)
+            pag_num = tab.get("pagina")
+            cab_preview = ", ".join(str(c).strip() for c in (tab.get("cabecalhos") or [])[:3] if str(c).strip())
+            sufixo_pag = f" (p. {pag_num})" if pag_num else ""
+            titulo_tab = f"{nome_doc} — Tabela {idx_t}{sufixo_pag}" if nome_doc else f"Tabela {len(paginas_tabelas) + 1}{sufixo_pag}"
+            if cab_preview and len(titulo_tab) < 60:
+                titulo_tab = f"{titulo_tab} [{cab_preview[:40]}]"
+            paginas_tabelas.append(
+                {
+                    "name": titulo_tab,
+                    "type": "text",
+                    "title": {"show": True, "level": 1},
+                    "text": {"format": 1, "content": html_tab},
+                }
+            )
+
+        # Filtra ruído de pull-quote duplicado ou página sem corpo de texto
+        texto_plano = re.sub(r"<[^>]+>", "", conteudo).strip()
+        if not texto_plano:
+            continue
+        if len(texto_plano) < 35 and len(nome_doc) > 45 and nome_doc[:20].lower() in nome_doc[20:].lower():
+            continue
+
+        paginas_regras.append(
+            {
+                "name": nome_doc or titulo_journal,
+                "type": "text",
+                "title": {"show": True, "level": 1},
+                "text": {"format": 1, "content": conteudo},
+            }
+        )
+
+    doc_regras: dict[str, Any] = {
+        "name": titulo_journal,
+        "type": "JournalEntry",
+        "system": {},
+        "effects": [],
+        "flags": {
+            "t20-automatized": {
+                "resumo_mecanico": "",
+                "efeitos_sugeridos": [],
+                "tabelas": [],
+                "icone_sugerido": "",
+                "pack_sugerido": pack_padrao,
+                **({"pasta_mundo": pasta_mundo} if pasta_mundo else {}),
+            }
+        },
+        "folder": None,
+        "pages": paginas_regras,
+    }
+
+    saida: list[dict[str, Any]] = [doc_regras]
+    if paginas_tabelas:
+        doc_tabelas: dict[str, Any] = {
+            "name": f"{titulo_journal} — Tabelas",
+            "type": "JournalEntry",
+            "system": {},
+            "effects": [],
+            "flags": {
+                "t20-automatized": {
+                    "resumo_mecanico": f"Tabelas extraídas de {titulo_journal} ({len(paginas_tabelas)} tabela(s)).",
+                    "efeitos_sugeridos": [],
+                    "tabelas": tabelas_todas,
+                    "icone_sugerido": "",
+                    "pack_sugerido": pack_padrao,
+                    **({"pasta_mundo": pasta_mundo} if pasta_mundo else {}),
+                }
+            },
+            "folder": None,
+            "pages": paginas_tabelas,
+        }
+        saida.append(doc_tabelas)
+
+    return saida
 
 
 def salvar_saidas(
@@ -244,6 +475,7 @@ def processar_lote(
     pasta_mundo: str = "",
     out_foundry_override: Path | None = None,
     out_fila_override: Path | None = None,
+    pasta_tokens: Path | None = None,
 ) -> tuple[Path, Path | None]:
     registros_todos = carregar_jsonl(arquivo_entrada)
     if not registros_todos:
@@ -285,6 +517,9 @@ def processar_lote(
 
     usar_ollama = tipo_padrao.strip().lower() != "journalentry"
     cliente = OllamaClient(base_url=base_url, model=model) if usar_ollama else None
+    tokens_existentes = indexar_tokens_existentes(
+        pasta_tokens or (Path(os.environ["T20_TOKENS_DIR"]) if os.environ.get("T20_TOKENS_DIR") else None)
+    )
     itens_foundry: list[dict[str, Any]] = []
     fila_imagens: list[dict[str, Any]] = []
 
@@ -341,8 +576,21 @@ def processar_lote(
                 pasta_mundo=pasta_mundo,
             )
 
+            injetar_habilidades_tipo_criatura(doc_foundry, str(reg.get("texto_limpo", "")))
+
+            tipo_doc_lower = str(doc_foundry.get("type", "")).lower()
+            eh_avatar_deus = "avatar_de_" in slug_item or "avatar" in slugify(str(categoria))
+            token_existente = tokens_existentes.get(slug_item) if tipo_doc_lower == "npc" else None
+
+            if token_existente:
+                doc_foundry["img"] = token_existente
+                if isinstance(doc_foundry.get("prototypeToken"), dict):
+                    doc_foundry["prototypeToken"].setdefault("texture", {})["src"] = token_existente
+            elif eh_avatar_deus and tipo_doc_lower == "npc":
+                doc_foundry.setdefault("flags", {}).setdefault("t20-extras", {})["origemImagem"] = "extrair_pdf_deuses"
+
             itens_foundry.append(doc_foundry)
-            if str(doc_foundry.get("type", "")).lower() != "journalentry":
+            if tipo_doc_lower != "journalentry" and not token_existente and not (eh_avatar_deus and tipo_doc_lower == "npc"):
                 descricao_visual = str(
                     resposta_ia.get("descricao_visual", slug_item.replace("_", " "))
                 ).strip()
@@ -358,6 +606,22 @@ def processar_lote(
     finally:
         if cliente is not None:
             cliente.descarregar_vram()
+
+    if not fatiado and tipo_padrao.strip().lower() == "journalentry" and len(itens_foundry) >= 1:
+        titulo_journal = (
+            pasta_mundo.split("/")[-1].strip()
+            if pasta_mundo and "/" in pasta_mundo
+            else (
+                str(registros[0].get("categoria", "")).strip()
+                or stem_limpo.replace("_", " ").title()
+            )
+        )
+        itens_foundry = consolidar_journals_multipagina(
+            itens_foundry=itens_foundry,
+            titulo_journal=titulo_journal,
+            pack_padrao=pack_padrao,
+            pasta_mundo=pasta_mundo,
+        )
 
     salvar_saidas(out_foundry, out_fila_img, itens_foundry, fila_imagens)
     if fatiado:
@@ -394,6 +658,7 @@ def main() -> None:
     parser.add_argument("--pasta-mundo", type=str, default="", help="Pasta de categoria no Mundo do Foundry (gravada em flags)")
     parser.add_argument("--chaves", type=str, default=None, help="Chaves separadas por vírgula a aplicar no documento")
     parser.add_argument("--pasta-icones", type=str, default=DEFAULT_ICONS_PATH, help="Caminho base dos ícones no módulo")
+    parser.add_argument("--pasta-tokens", type=Path, default=None, help="Diretório local de img/Tokens existentes para pular geração de imagens já presentes")
     parser.add_argument("--pasta-templates", type=Path, default=TEMPLATES_PACKS_DIR, help="Diretório dos templates")
     parser.add_argument("--pasta-regras", type=Path, default=REGRAS_DIR, help="Diretório das regras .md")
     parser.add_argument("--inicio", type=int, default=0, help="Índice inicial (0-based)")
@@ -433,6 +698,7 @@ def main() -> None:
                 pasta_mundo=str(alvo.get("pasta_mundo", "")),
                 out_foundry_override=out_foundry_path,
                 out_fila_override=out_fila_path,
+                pasta_tokens=args.pasta_tokens,
             )
             print(f"Foundry JSON: {out_foundry}")
             print(f"Fila de Imagens: {out_fila if out_fila else 'Nenhuma (JournalEntry)'}")
@@ -459,6 +725,7 @@ def main() -> None:
         inicio=args.inicio,
         limite=args.limite,
         pasta_mundo=args.pasta_mundo,
+        pasta_tokens=args.pasta_tokens,
     )
     if args.tipo_padrao.strip().lower() != "journalentry":
         print("\nConcluído! VRAM liberada (keep_alive=0).")

@@ -24,9 +24,42 @@ function _normalizarPadrao(texto) {
 }
 
 /**
- * Injeta o ícone oficial do Parasita na barra superior da janela ApplicationV2 (.window-header).
+ * Preserva o estado aberto/fechado de todos os `<details class="parasita-accordion">`
+ * entre re-renders do ApplicationV2 (evita que caixas fechadas pelo usuário se reabram ao clicar em botões).
+ */
+export function preservarEstadoAcordeoes(app) {
+  const el = app?.element;
+  if (!el || typeof el.querySelectorAll !== "function") return;
+  if (!(app._parasitaAcordeoesEstado instanceof Map)) {
+    app._parasitaAcordeoesEstado = new Map();
+  }
+  const mapa = app._parasitaAcordeoesEstado;
+  const lista = el.querySelectorAll("details.parasita-accordion");
+
+  lista.forEach((det, idx) => {
+    const tituloEl = det.querySelector("summary .parasita-accordion-title") || det.querySelector("summary");
+    const chaveBase = det.dataset?.accordionKey || _normalizarPadrao(tituloEl?.textContent || `acc_${idx}`);
+    const chave = chaveBase || `acc_${idx}`;
+
+    if (mapa.has(chave)) {
+      det.open = Boolean(mapa.get(chave));
+    }
+
+    if (det.dataset?.parasitaToggleBound !== "1") {
+      if (det.dataset) det.dataset.parasitaToggleBound = "1";
+      det.addEventListener?.("toggle", () => {
+        mapa.set(chave, Boolean(det.open));
+      });
+    }
+  });
+}
+
+/**
+ * Injeta o ícone oficial do Parasita na barra superior da janela ApplicationV2 (.window-header)
+ * e preserva o estado dos acordeões (<details>) entre re-renders.
  */
 export function aplicarIconeParasitaNaJanela(app) {
+  preservarEstadoAcordeoes(app);
   const el = app?.element;
   if (!el) return;
   const header = el.querySelector(".window-header");
@@ -95,7 +128,7 @@ export function vincularAutocompleteSelects(root, normalizarFn = _normalizarPadr
 
       const correspondencias = [];
       for (const opt of alvo.options) {
-        if (!opt.value || opt.hidden || opt.disabled) continue;
+        if (!opt.value || opt.disabled) continue;
         const txt = String(opt.textContent || "").trim();
         if (normalizarFn(txt).includes(termo)) {
           correspondencias.push({ value: opt.value, text: txt });

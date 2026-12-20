@@ -4,6 +4,12 @@
 
 import { MODULE_ID } from "./catalog-loader.mjs";
 import {
+  criarBauTesouroNaCena,
+  dividirMoedasEntreGrupo,
+  obterAtoresDaTokenBar,
+  renderizarCardTesouroCombateHtml,
+} from "./integrations.mjs";
+import {
   aplicarIconeParasitaNaJanela,
   vincularAutocompleteSelects,
 } from "./ui-helpers.mjs";
@@ -64,6 +70,7 @@ export class ParasitaTreasureApp extends BaseAppV2 {
       entregarItemAtor: ParasitaTreasureApp._onEntregarItemAtor,
       enviarChat: ParasitaTreasureApp._onEnviarChat,
       enviarSussurro: ParasitaTreasureApp._onEnviarSussurro,
+      dividirMoedasGrupo: ParasitaTreasureApp._onDividirMoedasGrupo,
       entregarAtor: ParasitaTreasureApp._onEntregarAtor,
       rolarTabelaNativa: ParasitaTreasureApp._onRolarTabelaNativa,
     },
@@ -87,12 +94,12 @@ export class ParasitaTreasureApp extends BaseAppV2 {
     this.estado = {
       nd: cfg.nd,
       tipoTesouro: cfg.tipoTesouro,
-      textoOriginal: cfg.textoOriginal,
+      textoOriginal: options.tituloOrigem || cfg.textoOriginal,
       quantidade: 1,
       usarPoolCompleto: true,
       atorDestinoId: actorOrigem?.id || "",
       tabelaNativaId: "",
-      ultimoResultado: null,
+      ultimoResultado: options.resultadoInicial || null,
     };
   }
 
@@ -418,9 +425,39 @@ export class ParasitaTreasureApp extends BaseAppV2 {
     const idx = Number(target.dataset.idx);
     const it = this.estado.ultimoResultado?.itens?.[idx];
     if (!it) return;
+    if (!this.estado.atorDestinoId) {
+      await this.minimize?.();
+      const resultadoUnico = {
+        nd: this.estado.nd,
+        tipoTesouro: "item",
+        moedas: { tc: 0, tp: 0, to: 0 },
+        riquezas: [],
+        itens: [it],
+      };
+      const bau = await criarBauTesouroNaCena(resultadoUnico, {
+        nomeBau: `Baú — ${it.nomeExibicao || it.nomeBase || "Item"}`,
+        catalogo: this._catalogo,
+        escolherPosicaoNoMapa: true,
+      });
+      await this.maximize?.();
+      if (bau) {
+        const estadoCard = {
+          status: "rolado",
+          ameacas: [{ nome: this.actorOrigem?.name || "Tesouro", nd: this.estado.nd }],
+          resultado: resultadoUnico,
+          divisao: null,
+          bau,
+        };
+        await ChatMessage.create({
+          content: renderizarCardTesouroCombateHtml(estadoCard),
+          flags: { [MODULE_ID]: { tesouroCombate: estadoCard } },
+        });
+      }
+      return;
+    }
     const destino = game.actors.get(this.estado.atorDestinoId);
     if (!destino) {
-      ui.notifications.warn("Selecione primeiro o Personagem/Ator de destino abaixo.");
+      ui.notifications.warn("Personagem de destino não encontrado.");
       return;
     }
     const obj = await montarObjetoItemConfigurado(it, this._catalogo);
@@ -456,13 +493,44 @@ export class ParasitaTreasureApp extends BaseAppV2 {
     await this._enviarParaChat(true);
   }
 
+  static async _onDividirMoedasGrupo() {
+    if (!this.estado.ultimoResultado?.moedas) return;
+    await dividirMoedasEntreGrupo(obterAtoresDaTokenBar(), this.estado.ultimoResultado.moedas);
+  }
+
   static async _onEntregarAtor() {
     if (!this.estado.ultimoResultado) return;
     this._lerFormulario();
     await this._garantirDados();
+    if (!this.estado.atorDestinoId) {
+      await this.minimize?.();
+      const nomeBau = this.actorOrigem?.name
+        ? `Baú de Tesouro — ${this.actorOrigem.name}`
+        : `Baú de Tesouro (ND ${this.estado.nd})`;
+      const bau = await criarBauTesouroNaCena(this.estado.ultimoResultado, {
+        nomeBau,
+        catalogo: this._catalogo,
+        escolherPosicaoNoMapa: true,
+      });
+      await this.maximize?.();
+      if (bau) {
+        const estadoCard = {
+          status: "rolado",
+          ameacas: this.estado.ultimoResultado.ameacas || [{ nome: this.actorOrigem?.name || "Tesouro", nd: this.estado.nd }],
+          resultado: this.estado.ultimoResultado,
+          divisao: null,
+          bau,
+        };
+        await ChatMessage.create({
+          content: renderizarCardTesouroCombateHtml(estadoCard),
+          flags: { [MODULE_ID]: { tesouroCombate: estadoCard } },
+        });
+      }
+      return;
+    }
     const destino = game.actors.get(this.estado.atorDestinoId);
     if (!destino) {
-      ui.notifications.warn("Selecione um Personagem / Ator / Baú de destino.");
+      ui.notifications.warn("Personagem de destino não encontrado.");
       return;
     }
     const resumo = await aplicarTesouroEmAtor(destino, this.estado.ultimoResultado, this._catalogo);

@@ -40,6 +40,14 @@ import {
   resolverPoderesAutomaticosRaca,
 } from "./catalog-loader.mjs";
 import {
+  carregarCatalogoNomes,
+  detectarRacaParaNomes,
+  listarOpcoesRacasNomes,
+  rolarNomePersonagem,
+  rolarPerfilCompleto,
+  rolarTabelaExtra,
+} from "./name-generator.mjs";
+import {
   avaliarPrerequisitoPoder,
   construirContextoCriacao,
   construirContextoSubida,
@@ -117,6 +125,11 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
       zerarAtributos: ParasitaWizardApp._onZerarAtributos,
       rolarDonsDuende: ParasitaWizardApp._onRolarDonsDuende,
       limparFicha: ParasitaWizardApp._onLimparFicha,
+      rolarNomeWizard: ParasitaWizardApp._onRolarNomeWizard,
+      aplicarNomeWizard: ParasitaWizardApp._onAplicarNomeWizard,
+      rolarTabelaExtraWizard: ParasitaWizardApp._onRolarTabelaExtraWizard,
+      rolarPerfilCompletoWizard: ParasitaWizardApp._onRolarPerfilCompletoWizard,
+      inserirTracosBiografiaWizard: ParasitaWizardApp._onInserirTracosBiografiaWizard,
       aplicarCriacao: ParasitaWizardApp._onAplicarCriacao,
       aplicarSubida: ParasitaWizardApp._onAplicarSubida,
     },
@@ -186,6 +199,21 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
       poderesDivindade: [],
       // Equipamento Inicial (Passo 6)
       incluirEquipamentoInicial: true,
+      // Nome & Tabelas de Personagem (Tab. 1-24 a 1-29 + Escudo do Mestre)
+      nomePersonagem: actor.name || "",
+      tabelaNomeRaca: detectarRacaParaNomes(
+        actor.items?.find?.((i) => i.type === "raca")?.name || ""
+      ),
+      fonteNome: "mesclado",
+      generoNome: "qualquer",
+      ultimoNomeRoladoInfo: "",
+      tracosRolados: {
+        aparencia: "",
+        trejeito: "",
+        objetivo: "",
+        montaria: "",
+        guilda: "",
+      },
       armaSimplesInicialUuid: "",
       armaMarcialInicialUuid: "",
       armaduraInicialNome: "Armadura de couro",
@@ -207,10 +235,12 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
 
   /** @override */
   async _prepareContext(_options) {
-    const [catalogos, indices] = await Promise.all([
+    const [catalogos, indices, catalogoNomes] = await Promise.all([
       carregarCatalogos(),
       carregarIndicesCompendios(),
+      carregarCatalogoNomes().catch(() => null),
     ]);
+    this._catalogoNomes = catalogoNomes;
     const regras = lerRegrasOpcionais();
 
     // Métodos de Atributos disponíveis (sempre inclui Pontos 10, Rolagem Padrão 4d6kh3 e Épica Simplificada 1d6-2,
@@ -1117,6 +1147,10 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
       previewSubida,
       racaNomeResumo: racas.find((r) => r.uuid === this.estado.racaUuid)?.name || "(Manter atual)",
       classeNomeResumo: classesCompendio.find((c) => c.uuid === this.estado.classeUuid)?.name || "(Nenhuma)",
+      opcoesRacasNomes: listarOpcoesRacasNomes(catalogoNomes).map((o) => ({
+        ...o,
+        selected: o.id === this.estado.tabelaNomeRaca,
+      })),
     };
   }
 
@@ -1175,6 +1209,12 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
     root.querySelectorAll("select.parasita-filter-escola, select.parasita-filter-circulo, select.parasita-filter-categoria").forEach((selEl) => {
       selEl.addEventListener("change", () => {
         if (selEl.dataset.filterTarget) aplicarFiltrosLista(selEl.dataset.filterTarget);
+      });
+    });
+
+    root.querySelectorAll('input[name="nomePersonagem"]').forEach((el) => {
+      el.addEventListener("input", () => {
+        this.estado.nomePersonagem = el.value;
       });
     });
 
@@ -1619,10 +1659,98 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
     }
   }
 
+  static async _onRolarNomeWizard() {
+    const cat = this._catalogoNomes || (await carregarCatalogoNomes());
+    this._catalogoNomes = cat;
+    const res = rolarNomePersonagem(cat, {
+      racaId: this.estado.tabelaNomeRaca,
+      fonte: this.estado.fonteNome,
+      genero: this.estado.generoNome,
+    });
+    this.estado.nomePersonagem = res.nome;
+    this.estado.ultimoNomeRoladoInfo = res.detalhes;
+    this.render();
+  }
+
+  static async _onAplicarNomeWizard() {
+    const input = this.element?.querySelector('input[name="nomePersonagem"]');
+    if (input) this.estado.nomePersonagem = input.value;
+    const novoNome = String(this.estado.nomePersonagem || "").trim();
+    if (!novoNome) {
+      ui.notifications.warn("Digite ou role um nome antes de aplicar.");
+      return;
+    }
+    await this.actor.update({
+      name: novoNome,
+      "prototypeToken.name": novoNome,
+    });
+    ui.notifications.info(`Nome atualizado para "${novoNome}"!`);
+    this.render();
+  }
+
+  static async _onRolarTabelaExtraWizard(_event, target) {
+    const tabId = target.dataset.tabela;
+    if (!tabId) return;
+    const cat = this._catalogoNomes || (await carregarCatalogoNomes());
+    this._catalogoNomes = cat;
+    const res = rolarTabelaExtra(cat, tabId);
+    const mapaCampo = {
+      aparencia: "aparencia",
+      trejeitos: "trejeito",
+      objetivos: "objetivo",
+      montarias_mascotes: "montaria",
+      guildas_bandos: "guilda",
+    };
+    const campo = mapaCampo[tabId];
+    if (campo) {
+      this.estado.tracosRolados[campo] = `${res.valor} (1d100=${res.rolagem})`;
+    }
+    this.render();
+  }
+
+  static async _onRolarPerfilCompletoWizard() {
+    const cat = this._catalogoNomes || (await carregarCatalogoNomes());
+    this._catalogoNomes = cat;
+    const p = rolarPerfilCompleto(cat, {
+      racaId: this.estado.tabelaNomeRaca,
+      fonte: this.estado.fonteNome,
+      genero: this.estado.generoNome,
+    });
+    this.estado.nomePersonagem = p.nome.nome;
+    this.estado.ultimoNomeRoladoInfo = p.nome.detalhes;
+    this.estado.tracosRolados.aparencia = `${p.aparencia.valor} (1d100=${p.aparencia.rolagem})`;
+    this.estado.tracosRolados.trejeito = `${p.trejeito.valor} (1d100=${p.trejeito.rolagem})`;
+    this.estado.tracosRolados.objetivo = `${p.objetivo.valor} (1d100=${p.objetivo.rolagem})`;
+    this.render();
+  }
+
+  static async _onInserirTracosBiografiaWizard() {
+    const t = this.estado.tracosRolados || {};
+    const linhas = [];
+    if (t.aparencia) linhas.push(`<p><strong>Aparência:</strong> ${t.aparencia}</p>`);
+    if (t.trejeito) linhas.push(`<p><strong>Trejeito:</strong> ${t.trejeito}</p>`);
+    if (t.objetivo) linhas.push(`<p><strong>Objetivo:</strong> ${t.objetivo}</p>`);
+    if (t.montaria) linhas.push(`<p><strong>Montaria/Mascote:</strong> ${t.montaria}</p>`);
+    if (t.guilda) linhas.push(`<p><strong>Guilda/Bando:</strong> ${t.guilda}</p>`);
+    if (!linhas.length) {
+      ui.notifications.warn("Role ao menos uma tabela extra antes de inserir na biografia.");
+      return;
+    }
+    const atual = String(this.actor.system?.detalhes?.biography?.value || "");
+    await this.actor.update({
+      "system.detalhes.biography.value": `${atual}${linhas.join("")}`,
+    });
+    ui.notifications.info("Traços rolados inseridos na biografia da ficha!");
+  }
+
   static async _onAplicarCriacao() {
     if (this._processando) return;
     this._processando = true;
     try {
+      const novoNome = String(this.estado.nomePersonagem || "").trim();
+      if (novoNome && novoNome !== this.actor.name) {
+        await this.actor.update({ name: novoNome, "prototypeToken.name": novoNome });
+      }
       await aplicarCriacaoNivel1(this.actor, this.estado);
       this.close();
     } catch (err) {

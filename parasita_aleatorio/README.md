@@ -1,52 +1,112 @@
 # ParasitaAleatório (`parasita_aleatorio/`)
 
-Assistente de Criação de Personagem (Nível 1) e Subida de Nível / Multiclasse acoplado às fichas oficiais do sistema **Tormenta 20 (v1.6.7)** no **Foundry VTT v14**, unificando os compêndios oficiais (`tormenta20.*`) com o módulo **`t20-extras`** sem modificar o sistema nem alterar compêndios.
+Suite completa de automação e produtividade para **Tormenta 20 (v1.6.7)** no **Foundry VTT v14**, acoplada às fichas do sistema sem modificar o `tormenta20` nem alterar compêndios. Unifica os compêndios oficiais (`tormenta20.*`), o módulo **`t20-extras`**, outros compêndios configurados e os documentos do Mundo.
 
-## Recursos
-- **Game Settings (`t20-extras.parasitaAtivo` + Fontes de Compêndios/Mundo + Menu de Regras Opcionais):**
-  - Ativar/desativar o assistente sem tocar nos compêndios.
-  - **Fontes de Compêndios (`fontesCompendiosModo` / `fontesCompendiosLista`):** escolha entre `Padrão` (`tormenta20` + `t20-extras`), **Todos os compêndios ativos do Mundo** ou **apenas compêndios especificados por ID**.
-  - **Itens do Mundo (`incluirItensMundo`):** permite que todo o ParasitaAleatório reconheça também itens, raças, classes, poderes, magias e equipamentos criados diretamente na aba *Itens do Mundo*.
-  - **Menu de Regras Opcionais da Campanha** (*Heróis de Arton*, p. 280–328), com presets de Estilo de Jogo (*Tática*, *Épica*, *Velha Guarda*) e sincronização automática com as 4 settings nativas do `tormenta20` (`openRaces`, `lightFinesseWeapons`, `progressiveDefense`, `lancinatingVersion`).
-- **Dois modos na Criação (Nível 1):** o jogador escolhe entre **Passo a Passo Guiado** (6 etapas com *Anterior / Próximo*: *1. Atributos*, *2. Raça*, *3. Origem*, *4. Classe & Perícias*, *5. Divindade*, *6. Equipamento & Resumo*) ou **Modo Livre** (todas as seções na mesma tela), com pesquisa instantânea em todas as listas.
-- **Definindo seus Atributos:** suporta compra por **Pontos** (Tabela 1-1: 10 pts padrão, ou 5/15 pts), **Rolagem Padrão (`4d6kh3`)**, **Rolagem Épica Simplificada (`1d6-2`)** e as opções de *Heróis de Arton* (*Clássica 3d6*, *Épica 3d6kh2+6*, *Valkaria 8+7d6*, *Khalmyr* e *Nimb 7d20kh6*), com envio automático da rolagem no Chat e reversão segura via **Limpar (Clear)**.
-- **Regras Opcionais integradas ao Assistente:** quando ativas no Menu da Campanha, exibe automaticamente **Raças Abertas**, **Devoções Abertas**, **Complicações** (+1 Poder Geral extra), **Idades Variadas** (7 faixas etárias + *Morte por Velhice*), **Objetivos Heroicos** e **Papéis no Grupo**.
-- **Raças Especiais e Magias Raciais:** suporte declarativo a sub-escolhas de **Golem** (Chassi, Fonte de Energia, Tamanho, *Propósito de Criação* no lugar de Origem e *Maravilha Mecânica* para *Chassi Mashin*), **Kallyanach** (*Bênção de Kallyadranoch*), **Kobolds** (*Talentos do Bando*), **Vampiro** (*Bênçãos Vampíricas* + *Perda da Humanidade*), **Duende** (5 passos + rolagem opcional `2d6` para Dons) e magias raciais (**Qareen**, **Sereia/Tritão**, **Sílfide**, **Dahllan**).
-- **Cruzamento de Classes e Distinções:** suporte a **Duplo Feérico** (habilidade obrigatória de 1º nível de outra classe), **Alma Livre** (libera poderes da classe escolhida na Subida de Nível) e **Distinções** listadas pelo nome limpo (adicionando a Marca `🔖` automaticamente).
-- **Subida de Nível & Multiclasse (Regras T20):** evolui 1 ou mais níveis da classe atual ou adiciona multiclasse com `system.inicial = false` (PV de nível subsequente, PM somado, sem perícias/proficiências extras), filtrando rigorosamente os poderes elegíveis e separando itens mágicos/artefatos dos equipamentos mundanos iniciais.
-- **Idempotente + Clear (Limpar) + Log no Chat:** nunca duplica poderes (e soma `+1` na quantidade de itens físicos repetidos), registra histórico em `flags.t20-extras.parasitaHistorico` para o botão **Limpar (Clear)** reverter com segurança apenas o que o Parasita aplicou, e envia resumo ao chat para o Mestre.
-- **Inspetor Universal do Mestre (todas as fichas):** acoplado automaticamente no cabeçalho de **Active Effects**, **Itens/Poderes/Magias/Armas/Equipamentos/Consumíveis**, **Ameaças (NPCs)** e **Diários (`JournalEntry`)**, oferecendo:
-  - **Construtor de Active Effects:** catálogo pesquisável das chaves oficiais do `tormenta20` + sugestões automáticas extraídas da descrição e de `flags.t20-automatized.efeitos_sugeridos`.
-  - **Itens Superiores & Encantos (Mestre e Jogadores donos de Armas/Equipamentos):** seleção de até 4 Melhorias / Materiais Especiais e até 3 Encantos, com cálculo de preço adicional, CD de Ofício e **importação automática dos Active Effects reais** já existentes em `tormenta20.*` e `t20-extras.melhorias-encantos-extras` (com fallback para o catálogo local).
-  - **Hyperlinks (`@UUID`):** busca instantânea em todos os compêndios (`tormenta20.*` + `t20-extras.*`) para copiar ou inserir `@UUID[...]{Nome}` direto na descrição.
-  - **Verificador & Corretor de Imagem (`img`) + Validador:** testa se a imagem atual carrega (`HEAD`), busca candidatas com extensão trocada (`.webp`/`.png`/`.jpg`/`.jpeg`) ou nome pré-padronização na pasta `modules/t20-extras/img/Icones` e valida campos de Itens, Active Effects e Ameaças (ND, PV, Defesa, Token e ataques).
-- **Sincronização Dinâmica Ficha ↔ Token (`t20-extras.sincronizarTokens`):** sincroniza automaticamente Nome, Sentidos (*Visão no Escuro*, *Visão na Penumbra*, *Percepção às Cegas*), Tamanho (`0.5` a `4` quadrados) e Movimento Terrestre padrão (`movementAction = "walk"` no Foundry v14) para Personagens e Ameaças/NPCs.
-- **Assistente de Mapas / Cenas T20 (`SceneConfig` — exclusivo do Mestre):** lê as dimensões reais da imagem de fundo, calcula grid quadrado proporcional em `1,5m`/quadrado (por colunas ou presets `70/100/140/200 px`) e aplica presets de iluminação/visão (*Dia*, *Entardecer*, *Noite*, *Masmorra*, *Taverna*).
-- **Rolagem & Configurador Interativo de Tesouros (`treasure-roller.mjs` / `treasure-app.mjs` — exclusivo do Mestre):**
-  - Acoplado ao cabeçalho de fichas de Ameaça (`npc`) e Baú (`simple`) e acessível via API (`ParasitaAleatorio.tesouro()`), detectando automaticamente `system.attributes.nd` e `system.detalhes.tesouro` (*Nenhum*, *Metade*, *Padrão*, *Dobro*).
-  - Implementa todas as tabelas oficiais do Cap. 8 (`Tabela 8-1` a `8-15`, ND `1/4` a `20`, modificadores `+%` e `2D`, Riquezas, Diversos, Equipamentos, Melhorias + Materiais Especiais `1d6`, Poções, Encantos, Itens Específicos e Acessórios Menores/Médios/Maiores) + **Regra Oficial de Fabricação de Poções** (T20 p. 333: `T$ 30 × PM²`, `CD 20 + PM`).
-  - Mescla em tempo real com os compêndios configurados e itens do Mundo; cada item rolado (ou adicionado manualmente) pode ter **Item Base**, **Melhorias (0–4)** e **Encantos (0–3)** escolhidos ou re-rolados individualmente, gerando o item pronto com preço atualizado e **Active Effects Foundry v14 acoplados**.
-  - Entrega individual ou em lote para o **Chat** (público/sussurro GM) ou direto na ficha de **Jogadores Ativos (Online)**, **Outros Personagens (Offline)** ou **NPCs/Baús**, além de compatibilidade direta com `tormenta20.tabelas-de-tesouro`.
-- **Validação de Pré-requisitos & Heranças Automáticas de Feiticeiro:** valida atributos, nível total e nível de classe, perícias (`e`/`ou`/Ofícios), proficiências, círculo de magia e poderes requeridos tanto na Criação quanto na Subida de Nível (com opção de exibir poderes bloqueados mostrando exatamente o que falta). Na escolha de Feiticeiro, lista apenas as 4 linhagens base (*Dracônica*, *Feérica*, *Rubra*, *Abençoada*) e concede automaticamente a **Básica** (no Nv 1), **Aprimorada** (com *Herança Aprimorada*) e **Superior** (com *Herança Superior*).
-- **Interface Limpa com Acordeões Colapsáveis:** seções organizadas em `<details>/<summary>` nativos com badges de contagem, tokens CSS consistentes, acessibilidade por teclado e respeito a `prefers-reduced-motion`.
-- **Catálogo JSON completo (`data/`):**
-  - `divindades.json`: 20 divindades maiores (*Básico* + *Deuses de Arton*) + seções separadas para Deuses Menores e Deuses Antigos/Mortos.
-  - `origens.json`: 135 origens (*Básico*, *Heróis de Arton*, *Atlas de Arton* e *DB-233 Ubani*).
-  - `classes_progressao.json`: 31 classes com 20/20 níveis (*Básico*, *Heróis de Arton* + variantes, *Frade* e *Místico*).
-  - `classes_especiais.json`: regras de magias de classes conjuradoras e escolhas obrigatórias de classe (*Caminho do Arcanista* + 4 Linhagens base do Feiticeiro com herança automática, *Caminho do Cavaleiro*, *Bênção da Justiça*).
-  - `racas_especiais.json`: catálogo extensível de raças com sub-escolhas, escolhas raciais genéricas (*Humano*, *Meio-Elfo*, *Lefou*, *Osteon*, *Kliren*, *Meio-Orc*), poderes desbloqueados na subida e magias raciais concedidas.
-  - `prerequisitos_poderes.json`: **971 poderes** extraídos dos PDFs oficiais (*Básico*, *Heróis de Arton* e *Deuses de Arton*) com **506 pré-requisitos estruturados**.
-  - `chaves_efeitos_t20.json`: 122 chaves oficiais de Active Effects do `tormenta20`, 72 Melhorias/Materiais Especiais e 92 Encantos.
-  - `tesouros.json`: Tabelas `8-1` a `8-15` completas + regra de fabricação de poções + catálogo consolidado de melhorias/encantos/acessórios.
+---
 
-## Como instalar, fazer deploy e rodar testes
+## Principais Módulos e Recursos
 
-1. **Deploy automático (Windows PowerShell):** execute o script abaixo (usa `$env:LOCALAPPDATA` por padrão ou aceite `-Destino "<caminho>"`):
+### 1. Assistente de Personagem (`wizard-app.mjs` / `wizard.hbs`)
+- **Dois formatos na Criação (Nível 1):** **Passo a Passo Guiado** (6 etapas com *Anterior / Próximo*: *1. Atributos*, *2. Raça*, *3. Origem*, *4. Classe & Perícias*, *5. Divindade*, *6. Equipamento & Resumo*) ou **Modo Livre** (todas as seções na mesma tela), com pesquisa dinâmica e autocomplete em todas as listas.
+- **Nome & Tabelas de Personagens (Tab. 1-24 a 1-29 + Escudo do Mestre):** digite o nome manualmente ou role nas tabelas mescladas (*Heróis de Arton* `1d100` + *Escudo do Mestre* `1d20`/`1d10`/`1d8`, incluindo a regra oficial de 2 rolagens `1d10 + 1d10` para **Epítetos Lefou**), além de rolar **Aparência (1-25)**, **Trejeitos (1-26)**, **Objetivos (1-27)**, **Montarias/Mascotes (1-28)** e **Guildas/Bandos (1-29)** e salvar na biografia.
+- **Definindo seus Atributos:** Compra por **Pontos** (Tabela 1-1: 10 pts padrão ou 5/15 pts), **Rolagem Padrão (`4d6kh3`)**, **Rolagem Épica Simplificada (`1d6-2`)** e opções de *Heróis de Arton* (*Clássica 3d6*, *Épica 3d6kh2+6*, *Valkaria 8+7d6*, *Khalmyr* e *Nimb 7d20kh6*), com aviso de soma mínima `< 6`, alocação livre sem duplicar atributos e envio no Chat.
+- **Regras Opcionais da Campanha (`regras-opcionais.mjs`):** menu exclusivo do Mestre com presets de Estilo de Jogo (*Tática*, *Épica*, *Velha Guarda*), sincronização automática com as 4 settings nativas do `tormenta20` (`openRaces`, `lightFinesseWeapons`, `progressiveDefense`, `lancinatingVersion`) e trava automática de visibilidade (`itemPermitidoPorRegrasOpcionais`): itens, poderes e painéis de regras extras só aparecem quando sua regra opcional está ativa (cobrindo **Raças Abertas**, **Devoções Abertas**, **Complicações**, **Idades Variadas**, **Objetivos Heroicos**, **Papéis no Grupo**, **Culinária Avançada**, **Domínios**, **Exploração de Masmorras**, **Itens Inteligentes**, **Maldições** e **Recursos Naturais**).
+- **Raças Especiais & Magias Raciais:** suporte declarativo a **Golem** (base vs. expandido com Chassi, Fonte de Energia, Tamanho, *Propósito de Criação* e *Maravilha Mecânica* no *Chassi Mashin*), **Kallyanach**, **Kobolds**, **Vampiro**, **Duende** (5 passos + `2d6` Dons), escolhas genéricas (*Humano Versátil*, *Meio-Elfo Ambição Herdada*, *Lefou*, *Osteon*, *Kliren*, *Meio-Orc*) e magias raciais (*Qareen*, *Sereia/Tritão*, *Sílfide*, *Dahllan*).
+- **Validação de Pré-requisitos & Heranças Automáticas:** valida atributos, nível total e de classe, perícias (`e`/`ou`/Ofícios), proficiências, círculo de magia e poderes requeridos na Criação e na Subida de Nível. Para Feiticeiro, exibe apenas as 4 linhagens base (*Dracônica*, *Feérica*, *Rubra*, *Abençoada*) e concede automaticamente *Básica*, *Aprimorada* e *Superior*.
+- **Subida de Nível, Multiclasse & Distinções:** evolui 1 ou mais níveis respeitando o limite exato de poderes/magias do intervalo, multiclasse com `system.inicial = false`, **Duplo Feérico**, **Alma Livre** e **Distinções** (adicionando a Marca `🔖` automaticamente).
+- **Idempotência + Clear (Limpar) / Reset Completo:** soma `+1` em itens físicos repetidos, registra histórico em `flags.t20-extras.parasitaHistorico` para reversão cirúrgica ou reset completo (Nível 0).
+
+### 2. Inspetor Universal (`inspector-app.mjs` / `inspector.hbs`)
+Acoplado no cabeçalho de **Active Effects**, **Itens/Poderes/Magias/Armas/Equipamentos/Consumíveis**, **Ameaças (NPCs)** e **Diários (`JournalEntry`)** (jogadores donos de armas/equipamentos têm acesso direto à aba *Superiores & Encantos*):
+- **Aba Active Effects:**
+  - **Efeitos Existentes no Documento:** lista todos os efeitos já presentes no Item/Ator com botões **Editar** (carrega tudo no editor abaixo para atualizar sem duplicar), **Duplicar** e **Excluir**.
+  - **Construtor v14 (`type: "base"`):** 4 tipos oficiais (*Efeito Passivo*, *Efeito Temporário*, *Efeito de Uso (`onuse`)* e *Efeito de Uso Temporário*), custo em PM (aceitando **valores negativos**, ex.: `-1 PM`), modo **`Custom`** (selecionado automaticamente para `passos`), chave **`roll`**, todas as **RDs** pesquisáveis por `RD`, deslocamentos em português, sugestões de valores por chave e atalho **Ignorar PDA** (incluindo deslocamento).
+  - **Itens Específicos & Grupos (para Efeitos de Uso):** busca deduplicada de A a Z cobrindo todas as **29 perícias oficiais**, magias, poderes, armas, equipamentos e consumíveis + campo de **pesquisa de grupos** com atalhos prontos para **Testes de Resistência**, **Perícias por Atributo** (inclusive *Carisma exceto Intimidação*), **Perícias com PDA**, **Magias de 1º Círculo com Truque**, **Todas de 1º Círculo** e grupos de armas/escudos/esotéricos.
+  - **Script ao Usar / Ativar este Efeito:** acopla qualquer **Preset** (ex.: *Aplicar Passos em todos os dados rolados*), **Macro de script do Mundo** ou código JS customizado em `flags.t20-extras.effectScript`.
+- **Aba Superiores & Encantos:** até 4 Melhorias/Materiais Especiais e até 3 Encantos filtrados pelo tipo do item, com cálculo de preço/CD e importação dos Active Effects reais de `tormenta20.*` e `t20-extras.melhorias-encantos-extras`.
+- **Aba Texto (`@UUID`):**
+  - Exibe o texto editável do documento (com seletor de página para `JournalEntry`) para posicionar o cursor ou **selecionar um trecho** onde o hyperlink será inserido (substituindo o trecho selecionado como rótulo do link).
+  - Botão **Buscar Seleção** + busca sob demanda (sem despejar toda a base ao abrir) em **Itens, Poderes, Magias, Ameaças, Diários (`JournalEntry`) e Páginas (`JournalEntryPage`, inclusive conteúdo textual)** + filtro **Magias: 1º Círculo com Truque**.
+  - Botão **Abrir** em cada resultado para inspecionar a ficha/página antes de **Copiar** ou **Inserir**.
+- **Aba Imagem & Validação:** verifica carregamento (`HEAD`), busca recursivamente imagens correspondentes (`.webp`/`.png`/`.jpg`/`.svg`) com decodificação segura de URL e similaridade de nome em `modules/t20-extras/img/`, valida campos de Itens/Efeitos/Ameaças e oferece sincronização instantânea de Token.
+- **Aba Script (GM, em Itens — `item-script.mjs`):** edita, testa e salva scripts JS (`flags.t20-extras.itemScript`, retrocompatível com `flags.item-script-para-tormenta-20.script`) executados após `item.roll()` via `libWrapper` (ou fallback seguro), incluindo presets prontos como **Aplicar Passos (+1 / -1) em todos os dados rolados**.
+- **Aba Nomes & Tabelas (GM, em Atores/NPCs):** digita ou rola nomes nas tabelas mescladas (*Heróis* 1-24/1-28/1-29 + *Escudo do Mestre*), rola perfil completo (Aparência/Trejeito/Objetivo), aplica na ficha + Token e salva traços na biografia.
+
+### 3. Rolador & Configurador de Tesouros (`treasure-roller.mjs` / `treasure-app.mjs`)
+- Acoplado às fichas de Ameaça (`npc`) e Baú (`simple`), além de `ParasitaAleatorio.tesouro()` e `ParasitaAleatorio.rolarTesouroCombate()`.
+- Tabelas `8-1` a `8-15` completas (`ND 1/4` a `20`), modificadores `+%` e `2D`, regra oficial de fabricação de poções (`T$ 30 × PM²`, `CD 20 + PM`), pool completo com compêndios + Mundo, configuração interativa de **Item Base**, **Melhorias (0–4)** e **Encantos (0–3)** com Active Effects v14 acoplados.
+- Entrega individual ou em lote para o **Chat**, ficha de **Jogadores Ativos / Offline / Baús**, colocação interativa de **Baú de Tesouro no Mapa** (com troca automática de ícone fechado ↔ aberto e saque via `ParasitaBauApp`) e botão **Dividir Moedas** (igual ou proporcional, integrado ao *Monk's TokenBar*).
+
+### 4. Utilitários de Mesa, Dock Flutuante, Hooks Nativos v14 & Transformação
+- **Utilitários de Mesa (`t20-utilities.mjs` / `t20-utilities.hbs`):**
+  - **Condições T20 (33 oficiais)**, **Descanso** (com detecção de itens de descanso e opção individual/grupo), **Sangrando & Confuso**, **Iniciativa Única** (por tipo ou todos os inimigos, compactando o Carrossel), **Minhas Convocações** (para jogadores com aliados/invocações) e **Hostilidades** (controle rápido de disposição `+1 / 0 / -1 / -2` na cena).
+  - **Transformação com Perfis & Personalização (`token-transform.mjs`):** troca dinâmica de token com preservação do original, perfis salvos por personagem (criação/edição liberada mesmo sem token selecionado), presets T20 (*Forma Selvagem*, *Forma de Dragão*, *Metamorfose*, além de 6 perfis de animais prontos: **Vaca**, **Macaco**, **Cachorro**, **Lhama**, **Coelho** e **Ovelha**), escala, opacidade, tint, espelhamento, visão/luz e bônus mecânicos via Active Effect.
+- **Dock Flutuante (`parasita-dock.mjs`) & Hooks Nativos (`foundry-hooks.mjs`):** barra retrátil separada em grupos *Player* (contextualizado) e *GM*, faixas independentes de tokens ativos (*NPCs/Aliados* e *Ameaças em Combate* sincronizados com o *Monk's TokenBar*), agrupamento de ícones de condições (`token-effects-cluster.mjs`), botões contextuais na **Token HUD**, alertas de turno em combate (`combatTurn`/`combatRound`), disposição padrão em `preCreateActor` e data do **Calendário de Arton** na tela de pausa (`renderGamePause`).
+
+### 5. Campanha, Erratas Oficiais T20, Manutenção QA & Distinções
+- **Erratas Oficiais T20 (`errata-manager.mjs` / `data/erratas_t20.json`):** catálogo com **193 erratas** (v1.1 Nov/2026). Exibe alerta **`! Errata T20`** na barra superior de itens do sistema base com errata pendente e integra a **Fila QA** de `t20-extras` em *Manutenção QA*.
+- **Ferramentas de Campanha & Manutenção QA (`campaign-tools.mjs`, `effect-repair.mjs`, `distinction-tracker.mjs`):** gerenciador central de Regras Opcionais, Contador de Poderes de Distinção, auto-correção/reimportação de efeitos em compêndios (com backup de rollback) e construtor de **Golpe Pessoal** (`golpe-pessoal.mjs`), **Encontros & Perigos (`hazard`)** (`encounter-roller.mjs`) e **Nova Ficha** (`new-actor-app.mjs`).
+
+### 6. Calendário de Arton, Montaria Leve, Token Sync & Assistente de Cenas (FXMaster)
+- **Calendário de Arton (`arton-calendar.mjs` / `calendario_arton.json`):** 12 meses de 30 dias + 3 **Dias de Nimb** intercalares (sem avançar o dia da semana), 10 feriados oficiais, 7 dias da semana artoniana, 4 estações, 8 fases da Lua e sincronização opcional de `environment.darknessLevel` (`ParasitaAleatorio.calendario()`).
+- **Montar / Seguir Token Leve (`token-mount.mjs`):** vincula passageiro à montaria/veículo em `flags.t20-extras.montadoEm` centralizando o menor em cima do maior (`ParasitaAleatorio.montar()`).
+- **Sincronização Dinâmica Ficha ↔ Token (`token-sync.mjs`):** sincroniza Nome, Imagem, Sentidos (*Escuro*, *Penumbra*, *Percepção às Cegas*), Tamanho e `movementAction = "walk"` (Foundry v14).
+- **Assistente de Mapas / Cenas (`scene-assistant.mjs`):** calcula grid quadrado proporcional em `1,5m`/quadrado, aplica presets de iluminação e integra o **Gambit's FXMaster** com presets temáticos T20 (*Chuva Forte*, *Neve/Uivantes*, *Névoa Espessa*, *Incêndio/Brasas*, *Área de Tormenta*, *Sob as Ondas*) e painel categorizado em 3 colunas (*Clima / Ambiente / Animais* + *Filtros*).
+
+### 7. Integrações Opcionais (`integrations.mjs` / `quick-insert-journals.mjs`)
+Todas degradam de forma segura caso algum módulo esteja desativado:
+- **Monk's TokenBar (`monks-tokenbar`):** divisão justa de moedas (`1 TO = 10 T$ = 100 TC`) entre o grupo (`ParasitaAleatorio.dividirMoedas(...)`), deduplicação com o Dock e atalho `ParasitaAleatorio.pedirTeste("perc", 15)`.
+- **Carousel Combat Tracker (`combat-tracker-dock`):** captura snapshot das ameaças ao encerrar combate (`deleteCombat`), exibe botão direto de tesouro/baú no card e compacta grupos na Iniciativa Única.
+- **Monk's Active Tiles (`monks-active-tiles`):** registra ação customizada **`ParasitaAleatório: Rolar Tesouro T20`** (`parasita-rolar-tesouro`) em `setupTileActions`.
+- **Quick Insert (`quick-insert`):** injeta busca em páginas e subtítulos de **Journals** (`quick-insert-journals.mjs`).
+
+### 8. UI Responsiva & Preservação de Acordeões (`parasita.css` / `ui-helpers.mjs`)
+- Todas as **10 janelas `ApplicationV2`** usam `@container parasita`, contenção `max-height: 90vh`, `min-height: 0`, contraste WCAG (temas Escuro e Claro), ícone `parasita_icon_sm.webp` exclusivo na `.window-header` e `preservarEstadoAcordeoes(app)` para manter cada `<details>` exatamente aberto ou fechado entre re-renders.
+
+---
+
+## Catálogos JSON (`data/` — 14 arquivos)
+| Arquivo | Conteúdo |
+| :--- | :--- |
+| `divindades.json` | 20 divindades maiores (*Básico* + *Deuses de Arton*) + seções separadas para Deuses Menores e Deuses Antigos/Mortos. |
+| `origens.json` | 135 origens (*Básico*, *Heróis de Arton*, *Atlas de Arton* e *DB-233 Ubani*). |
+| `classes_progressao.json` | 31 classes com progressão completa 20/20 níveis (*Básico*, *Heróis* + variantes, *Frade*, *Místico*). |
+| `classes_especiais.json` | Regras de magias de conjuradores e escolhas obrigatórias de classe (incluindo as 4 Linhagens base do Feiticeiro). |
+| `racas_especiais.json` | Sub-escolhas de raças especiais (*Golem*, *Kallyanach*, *Kobolds*, *Vampiro*, *Duende*, *Humano*, *Meio-Elfo*, etc.) e magias raciais. |
+| `prerequisitos_poderes.json` | 971 poderes oficiais com 506 pré-requisitos estruturados. |
+| `chaves_efeitos_t20.json` | Chaves oficiais de Active Effects (incluindo `roll`, `passos`, todas as RDs e deslocamentos), 72 Melhorias/Materiais e 92 Encantos. |
+| `tesouros.json` | Tabelas `8-1` a `8-15` (ND `1/4` a `20`), fabricação de poções e catálogo consolidado de tesouros. |
+| `calendario_arton.json` | 12 meses artonianos, 7 dias da semana, 3 Dias de Nimb, 10 feriados e 8 fases lunares. |
+| `nomes.json` | Tabelas `1-24` a `1-29` de *Heróis de Arton* mescladas com *Escudo do Mestre* (12 raças + Epítetos Lefou + 5 tabelas extras `1d100`). |
+| `encontros_ameacas.json` | Catálogo unificado de Ameaças, NPCs, Aliados e Familiares com filtros dinâmicos por ND, tipo, região e bioma. |
+| `perigos.json` | Perigos Complexos (`hazard`) e Perigos Diversos oficiais de Tormenta 20. |
+| `tipos_criaturas_t20.json` | Parâmetros oficiais de criação de ameaças (3 papéis × 24 NDs) e traços automáticos por tipo/subtipo (Lefeu, Construto, Morto-Vivo, etc.). |
+| `erratas_t20.json` | 193 erratas oficiais de Tormenta 20 (v1.1 Nov/2026) para detecção de pendências na base e fila QA. |
+
+---
+
+## API Global (`ParasitaAleatorio` e `game.modules.get("t20-extras").api`)
+- `ParasitaAleatorio.abrir(actor)` — abre o Wizard de Criação / Subida de Nível.
+- `ParasitaAleatorio.inspetor(doc, opcoes)` — abre o Inspetor Universal em qualquer documento.
+- `ParasitaAleatorio.cena(scene)` — abre o Assistente de Mapas / Cenas.
+- `ParasitaAleatorio.tesouro(actor)` — abre o Rolador & Configurador de Tesouros.
+- `ParasitaAleatorio.rolarTesouroCombate(combat)` — abre o Rolador preenchido com o tesouro consolidado do combate atual ou recém-encerrado.
+- `ParasitaAleatorio.calendario()` — abre o Calendário de Arton.
+- `ParasitaAleatorio.montar()` — monta/desmonta os tokens selecionados.
+- `ParasitaAleatorio.dividirMoedas(atores, moedas)` — divide `TO`/`T$`/`TC` igualmente entre o grupo.
+- `ParasitaAleatorio.pedirTeste(sigla, cd, atores)` — solicita teste de perícia via *Monk's TokenBar*.
+- `ParasitaAleatorio.sincronizarToken(actor)` — sincroniza Ficha ↔ Token imediatamente.
+- `ParasitaAleatorio.integracoes()` — retorna o status dos módulos integrados ativos.
+
+---
+
+## Deploy & Testes
+1. **Deploy automático (Windows PowerShell):**
    ```powershell
    .\parasita_aleatorio\deploy_foundry.ps1
    ```
-   *(Copia `scripts/`, `templates/`, `styles/`, `data/` e `assets/parasita_icon.webp` para `Data/modules/t20-extras/parasita_aleatorio/`, excluindo `build_catalog/` e `tests/`.)*
-2. No `module.json` do `t20-extras`, adicione apenas `esmodules` e `styles` (sem mexer em `packs`):
+   *(Usa `$env:LOCALAPPDATA` por padrão ou `-Destino "<caminho>"`, copiando apenas os arquivos de runtime para `Data/modules/t20-extras/parasita_aleatorio/`.)*
+2. No `module.json` do `t20-extras`, mantenha apenas `esmodules` e `styles`:
    ```json
    "esmodules": [
      "parasita_aleatorio/scripts/main.mjs"
@@ -55,9 +115,8 @@ Assistente de Criação de Personagem (Nível 1) e Subida de Nível / Multiclass
      "parasita_aleatorio/styles/parasita.css"
    ]
    ```
-3. *(Opcional)* Crie uma Macro Script em `packs/macros-extras` com o conteúdo de `parasita_aleatorio/macro_launcher.js`.
-4. Recarregue o mundo no Foundry VTT v14 (`F5`).
-5. **Rodar a suíte de testes unitários (Node.js):**
+3. Recarregue o mundo no Foundry VTT v14 (`F5`).
+4. **Suíte automatizada de testes (Node.js — 66 testes):**
    ```powershell
    npm test
    ```

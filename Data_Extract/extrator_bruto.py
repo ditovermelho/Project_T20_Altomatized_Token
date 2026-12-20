@@ -114,10 +114,14 @@ def main() -> None:
     if args.secao:
         dados_man, sec = _carregar_secao_manifesto(args.secao, args.manifesto)
         ext_cfg = sec.get("extracao", {})
-        if args.pdf is None and dados_man.get("pdf_padrao"):
-            args.pdf = PROJECT_ROOT / dados_man["pdf_padrao"]
-        if args.livro is None and dados_man.get("livro_padrao"):
-            args.livro = str(dados_man["livro_padrao"])
+        if args.pdf is None:
+            pdf_sec = ext_cfg.get("pdf") or dados_man.get("pdf_padrao")
+            if pdf_sec:
+                args.pdf = PROJECT_ROOT / str(pdf_sec)
+        if args.livro is None:
+            livro_sec = ext_cfg.get("livro") or dados_man.get("livro_padrao")
+            if livro_sec:
+                args.livro = str(livro_sec)
         if args.inicio is None and ext_cfg.get("inicio") is not None:
             args.inicio = int(ext_cfg["inicio"])
         if args.fim is None and ext_cfg.get("fim") is not None:

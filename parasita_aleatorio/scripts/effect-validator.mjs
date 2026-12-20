@@ -247,7 +247,9 @@ export function validarActiveEffect(effect, chavesValidasSet = new Set(), tipoPa
   const problemas = [];
   const nome = effect?.name || "(Sem nome)";
 
-  if (effect?.disabled) {
+  const ehOnuse = Boolean(effect?.system?.onuse ?? effect?.flags?.tormenta20?.onuse);
+
+  if (effect?.disabled && !ehOnuse) {
     problemas.push({
       nivel: "aviso",
       origem: nome,
@@ -261,7 +263,10 @@ export function validarActiveEffect(effect, chavesValidasSet = new Set(), tipoPa
     : Array.isArray(effect?.changes)
       ? effect.changes
       : [];
-  if (!changes.length) {
+  const temCustoOnuse = ehOnuse && Boolean(
+    String(effect?.system?.abilityUse?.custo ?? effect?.flags?.tormenta20?.custo ?? "").trim()
+  );
+  if (!changes.length && !temCustoOnuse) {
     problemas.push({
       nivel: "aviso",
       origem: nome,
@@ -269,6 +274,13 @@ export function validarActiveEffect(effect, chavesValidasSet = new Set(), tipoPa
     });
   }
 
+  const chavesConjuntoTexto = new Set([
+    "system.tracos.ic.value",
+    "system.tracos.idiomas.value",
+    "system.tracos.profArmas.value",
+    "system.tracos.profArmaduras.value",
+    "system.tracos.sentidos.value",
+  ]);
   const chavesVistas = new Set();
   for (const ch of changes) {
     const key = String(ch?.key || "").trim();
@@ -287,14 +299,18 @@ export function validarActiveEffect(effect, chavesValidasSet = new Set(), tipoPa
         mensagem: `Chave '${key}' não está no catálogo padrão do tormenta20 (verifique possível erro de grafia).`,
       });
     }
-    if (chavesVistas.has(key)) {
+    if (chavesVistas.has(key) && !chavesConjuntoTexto.has(key)) {
       problemas.push({ nivel: "aviso", origem: nome, mensagem: `Chave duplicada no mesmo efeito: '${key}'.` });
     }
     chavesVistas.add(key);
 
     if (!val) {
       problemas.push({ nivel: "erro", origem: nome, mensagem: `Valor vazio para a chave '${key}'.` });
-    } else if (mode === 2 && !/^([+-]?\d+(?:[.,]\d+)?|@.+)$/.test(val)) {
+    } else if (
+      mode === 2 &&
+      !chavesConjuntoTexto.has(key) &&
+      !/^([+-]?\d+(?:d\d+)?(?:[.,]\d+)?|[+-]?\d+d\d+(?:[+-]\d+)?|@.+)$/i.test(val)
+    ) {
       problemas.push({
         nivel: "aviso",
         origem: nome,
@@ -303,7 +319,7 @@ export function validarActiveEffect(effect, chavesValidasSet = new Set(), tipoPa
     }
   }
 
-  if (tipoPai === "equipamento" && effect?.transfer === false) {
+  if (tipoPai === "equipamento" && effect?.transfer === false && !ehOnuse) {
     problemas.push({
       nivel: "aviso",
       origem: nome,

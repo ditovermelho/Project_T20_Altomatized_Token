@@ -1,0 +1,534 @@
+<div class="parasita-container">
+  <header class="parasita-header">
+    <div class="parasita-row-between">
+      <div>
+        <strong>Utilitários de Mesa T20</strong>
+        <div class="parasita-muted">Tokens selecionados: <strong>{{qtdSelecionados}}</strong> · Combate: {{#if temCombate}}<strong>Ativo</strong>{{else}}Nenhum{{/if}}</div>
+      </div>
+    </div>
+
+    <nav class="parasita-tabs">
+      {{#if ehGM}}
+        <button type="button" data-action="trocarAba" data-aba="condicoes" class="{{#if (eq estado.abaAtiva 'condicoes')}}active{{/if}}">
+          <i class="fa-solid fa-bolt"></i> Condições
+        </button>
+      {{/if}}
+      <button type="button" data-action="trocarAba" data-aba="descanso" class="{{#if (eq estado.abaAtiva 'descanso')}}active{{/if}}">
+        <i class="fa-solid fa-campground"></i> Descanso
+      </button>
+      {{#if mostrarAbaTurnos}}
+        <button type="button" data-action="trocarAba" data-aba="turnos" class="{{#if (eq estado.abaAtiva 'turnos')}}active{{/if}}">
+          <i class="fa-solid fa-droplet"></i> Sangrando &amp; Confuso
+        </button>
+      {{/if}}
+      {{#if mostrarAbaTransformacao}}
+        <button type="button" data-action="trocarAba" data-aba="transformacao" class="{{#if (eq estado.abaAtiva 'transformacao')}}active{{/if}}">
+          <i class="fa-solid fa-paw"></i> Transformação
+        </button>
+      {{/if}}
+      {{#if mostrarAbaConvocacoes}}
+        <button type="button" data-action="trocarAba" data-aba="convocacoes" class="{{#if (eq estado.abaAtiva 'convocacoes')}}active{{/if}}">
+          <i class="fa-solid fa-hat-wizard"></i> Minhas Convocações
+        </button>
+      {{/if}}
+      {{#if ehGM}}
+        <button type="button" data-action="trocarAba" data-aba="hostilidades" class="{{#if (eq estado.abaAtiva 'hostilidades')}}active{{/if}}">
+          <i class="fa-solid fa-scale-unbalanced"></i> Hostilidades
+        </button>
+        <button type="button" data-action="trocarAba" data-aba="iniciativa" class="{{#if (eq estado.abaAtiva 'iniciativa')}}active{{/if}}">
+          <i class="fa-solid fa-swords"></i> Iniciativa
+        </button>
+      {{/if}}
+    </nav>
+  </header>
+
+  <div class="parasita-scroll">
+    {{#if (eq estado.abaAtiva 'condicoes')}}
+      <details class="parasita-accordion" open>
+        <summary>
+          <span class="parasita-accordion-title">Condições de Tormenta20 (Enviar no Chat ou Aplicar no Token)</span>
+          <span class="parasita-accordion-count">{{condicoes.length}}</span>
+        </summary>
+        <div class="parasita-accordion-body">
+          <input type="search" name="buscaCondicao" value="{{estado.buscaCondicao}}" placeholder="Pesquisar condição ou efeito (ex.: Abalado, Medo, Defesa, PM)..." style="width:100%; margin-bottom:0.45rem;" />
+          {{#each condicoes}}
+            <div class="parasita-aloc-row" data-condicao-item="1">
+              <span class="parasita-flex-1" style="min-width:0;">
+                <strong>{{nome}}</strong> <small class="parasita-muted">[{{tipoLabel}}]</small>
+                <div class="parasita-muted" style="font-size:0.78rem;">{{resumo}}</div>
+              </span>
+              <button type="button" data-action="enviarCondicao" data-nome="{{nome}}" title="Enviar regra completa no Chat">
+                <i class="fa-solid fa-comment"></i> Chat
+              </button>
+              <button type="button" data-action="alternarCondicaoToken" data-id="{{id}}" class="primary" title="Aplicar/remover condição nos tokens selecionados">
+                <i class="fa-solid fa-wand-sparkles"></i> Token
+              </button>
+            </div>
+          {{/each}}
+        </div>
+      </details>
+    {{/if}}
+
+    {{#if (eq estado.abaAtiva 'descanso')}}
+      <details class="parasita-accordion" open>
+        <summary>
+          <span class="parasita-accordion-title">Descanso do Grupo (PV &amp; PM por Nível)</span>
+        </summary>
+        <div class="parasita-accordion-body">
+          <p class="parasita-muted">Selecione os tokens no mapa que vão descansar. Exceções raciais (Osteon/Golem) são sinalizadas no resumo.</p>
+          <div class="parasita-grid-3">
+            <div class="form-group">
+              <label>Qualidade do Descanso</label>
+              <select name="qualidadeDescanso">
+                <option value="0.5" {{#if (eq estado.qualidadeDescanso '0.5')}}selected{{/if}}>Ruim (0,5/nível)</option>
+                <option value="1" {{#if (eq estado.qualidadeDescanso '1')}}selected{{/if}}>Normal (1/nível)</option>
+                <option value="2" {{#if (eq estado.qualidadeDescanso '2')}}selected{{/if}}>Confortável (2/nível)</option>
+                <option value="3" {{#if (eq estado.qualidadeDescanso '3')}}selected{{/if}}>Luxuoso (3/nível)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>PV Extra / Nível</label>
+              <input type="number" name="modPV" value="{{estado.modPV}}" />
+            </div>
+            <div class="form-group">
+              <label>PM Extra / Nível</label>
+              <input type="number" name="modPM" value="{{estado.modPM}}" />
+            </div>
+          </div>
+          <div class="parasita-grid-2" style="margin-top:0.4rem;">
+            <label class="parasita-check">
+              <input type="checkbox" name="curaCP" {{#if estado.curaCP}}checked{{/if}} />
+              <span>Cuidados Prolongados (+1 PV/nível)</span>
+            </label>
+            <label class="parasita-check">
+              <input type="checkbox" name="curaAC" {{#if estado.curaAC}}checked{{/if}} />
+              <span>Acompanhamento Médico (+1 PV/nível)</span>
+            </label>
+          </div>
+          <label class="parasita-check" style="margin-top:0.35rem;">
+            <input type="checkbox" name="descansoGrupo" {{#if estado.descansoGrupo}}checked{{/if}} />
+            <span><strong>Aplicar descanso ao grupo todo</strong> (desmarcado = apenas seu personagem {{#if atorUsuarioNome}}<em>{{atorUsuarioNome}}</em>{{/if}})</span>
+          </label>
+          <label class="parasita-check" style="margin-top:0.35rem;">
+            <input type="checkbox" name="aplicarItensDescanso" {{#if estado.aplicarItensDescanso}}checked{{/if}} />
+            <span><strong>Considerar itens/habilidades de descanso</strong> (Berço das Fadas, Saco de dormir, Barraca, etc.)</span>
+          </label>
+          {{#if itensDescansoResumo.length}}
+            <div class="parasita-subpanel" style="margin-top:0.45rem;">
+              <strong>Itens de descanso detectados nos tokens selecionados:</strong>
+              {{#each itensDescansoResumo}}
+                <div class="parasita-muted" style="font-size:0.82rem;">• <strong>{{ator}}:</strong> {{itens}}</div>
+              {{/each}}
+            </div>
+          {{/if}}
+        </div>
+      </details>
+    {{/if}}
+
+    {{#if (eq estado.abaAtiva 'convocacoes')}}
+      <details class="parasita-accordion" open>
+        <summary>
+          <span class="parasita-accordion-title">Minhas Convocações, Parceiros &amp; Familiares</span>
+          <span class="parasita-accordion-count">{{convocacoesItens.length}}</span>
+        </summary>
+        <div class="parasita-accordion-body">
+          {{#if convocacoesItens.length}}
+            <ul>
+              {{#each convocacoesItens}}
+                <li><strong>{{name}}</strong> <small class="parasita-muted">({{type}})</small></li>
+              {{/each}}
+            </ul>
+          {{else}}
+            <p class="parasita-muted">Nenhuma habilidade/magia de convocação encontrada na ficha atual.</p>
+          {{/if}}
+          {{#if tokensConvocacoesCena.length}}
+            <p><strong>Tokens de Convocação / Capangas na Cena:</strong></p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+              {{#each tokensConvocacoesCena}}
+                <button type="button" data-action="focarConvocacaoToken" data-token-id="{{id}}">
+                  <img src="{{img}}" alt="" width="20" height="20" style="vertical-align:middle; border-radius:3px; border:0; margin-right:4px;" />
+                  {{name}}
+                </button>
+              {{/each}}
+            </div>
+          {{/if}}
+        </div>
+      </details>
+    {{/if}}
+
+    {{#if (eq estado.abaAtiva 'hostilidades')}}
+      <details class="parasita-accordion" open>
+        <summary>
+          <span class="parasita-accordion-title">Controle de Hostilidades dos Tokens na Cena</span>
+          <span class="parasita-accordion-count">{{tokensCenaHostilidade.length}}</span>
+        </summary>
+        <div class="parasita-accordion-body">
+          <p class="parasita-muted">Defina rapidamente quem é Amigável (+1), Neutro (0), Hostil (-1) ou Secreto (-2) na cena atual (atualiza o Dock e Combate na hora).</p>
+          {{#each tokensCenaHostilidade}}
+            <div class="parasita-aloc-row" style="margin-bottom:0.35rem;">
+              <img src="{{img}}" alt="" width="24" height="24" style="border-radius:4px; border:0; object-fit:cover;" />
+              <span class="parasita-flex-1"><strong>{{name}}</strong> <small class="parasita-muted">({{type}} · atual: {{disposition}})</small></span>
+              <div class="parasita-btn-group">
+                <button type="button" data-action="alterarHostilidadeToken" data-token-id="{{id}}" data-disp="1" class="parasita-disp-btn {{#if (eq disposition 1)}}is-friendly{{/if}}" aria-pressed="{{#if (eq disposition 1)}}true{{else}}false{{/if}}" title="Amigável">Amigável</button>
+                <button type="button" data-action="alterarHostilidadeToken" data-token-id="{{id}}" data-disp="0" class="parasita-disp-btn {{#if (eq disposition 0)}}is-neutral{{/if}}" aria-pressed="{{#if (eq disposition 0)}}true{{else}}false{{/if}}" title="Neutro">Neutro</button>
+                <button type="button" data-action="alterarHostilidadeToken" data-token-id="{{id}}" data-disp="-1" class="parasita-disp-btn {{#if (eq disposition -1)}}is-hostile{{/if}}" aria-pressed="{{#if (eq disposition -1)}}true{{else}}false{{/if}}" title="Hostil">Hostil</button>
+                <button type="button" data-action="alterarHostilidadeToken" data-token-id="{{id}}" data-disp="-2" class="parasita-disp-btn {{#if (eq disposition -2)}}is-secret{{/if}}" aria-pressed="{{#if (eq disposition -2)}}true{{else}}false{{/if}}" title="Secreto">Secreto</button>
+              </div>
+            </div>
+          {{/each}}
+        </div>
+      </details>
+    {{/if}}
+
+    {{#if (eq estado.abaAtiva 'turnos')}}
+      <details class="parasita-accordion" open>
+        <summary>
+          <span class="parasita-accordion-title">Sangrando (Teste de Morte) &amp; Confuso</span>
+        </summary>
+        <div class="parasita-accordion-body">
+          <div class="parasita-card" style="margin-bottom:0.5rem;">
+            <h3 style="margin-top:0;">Sangrando — Teste de Morte (CD 15)</h3>
+            <p class="parasita-muted">Rola <code>1d20 + @con</code> para o token selecionado. Se falhar (&lt; 15), rola <code>1d6</code> de perda de PV.</p>
+            <label class="parasita-check" style="margin-bottom:0.45rem;">
+              <input type="checkbox" name="aplicarPerdaPVSangrando" {{#if estado.aplicarPerdaPVSangrando}}checked{{/if}} />
+              <span>Descontar perda de PV automaticamente na ficha ao falhar</span>
+            </label>
+            <button type="button" data-action="rolarSangrando" class="primary">
+              <i class="fa-solid fa-droplet"></i> Rolar Teste de Morte (Sangrando)
+            </button>
+          </div>
+
+          <div class="parasita-card">
+            <h3 style="margin-top:0;">Confuso (1d6 + 1d8 Direção)</h3>
+            <p class="parasita-muted">Rola <code>1d6</code> para o turno do token selecionado (e <code>1d8</code> de direção se tirar 1, com todas as 8 direções corrigidas).</p>
+            <button type="button" data-action="rolarConfuso" class="primary">
+              <i class="fa-solid fa-hurricane"></i> Rolar Ação de Confuso
+            </button>
+          </div>
+        </div>
+      </details>
+    {{/if}}
+
+    {{#if (eq estado.abaAtiva 'transformacao')}}
+      <details class="parasita-accordion" open>
+        <summary>
+          <span class="parasita-accordion-title">Forma Selvagem / Transformação de Token</span>
+        </summary>
+        <div class="parasita-accordion-body">
+          <div class="parasita-grid-2" style="margin-bottom:0.45rem;">
+            <div class="form-group">
+              <label>Personagem / Ficha para Perfis</label>
+              <select name="formaAtorAlvoId">
+                {{#each atoresAlvoForma}}
+                  <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+                {{/each}}
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Status do Token no Mapa</label>
+              <p class="parasita-muted" style="margin:0;">
+                {{#if temTokenPrincipal}}
+                  Token selecionado: <strong>{{tokenPrincipalNome}}</strong>
+                {{else}}
+                  Nenhum token selecionado (você pode criar/salvar perfis livremente na ficha escolhida).
+                {{/if}}
+              </p>
+            </div>
+          </div>
+
+            {{#if transformacaoAtiva}}
+              <div class="parasita-subpanel" style="margin-bottom:0.5rem; border-color:rgba(232,111,58,0.6);">
+                <div class="parasita-row-between">
+                  <span><i class="fa-solid fa-paw"></i> <strong>Transformado em:</strong> {{transformacaoAtiva.nomeForma}}</span>
+                  <button type="button" data-action="reverterTransformacao" class="primary">
+                    <i class="fa-solid fa-rotate-left"></i> Reverter à Forma Original
+                  </button>
+                </div>
+              </div>
+            {{/if}}
+
+            {{#if formasSalvas.length}}
+              <div class="parasita-subpanel" style="margin-bottom:0.5rem;">
+                <strong>Perfis Salvos na Ficha (1 clique):</strong>
+                {{#each formasSalvas}}
+                  <div class="parasita-aloc-row" style="margin-top:0.3rem;">
+                    <span class="parasita-flex-1">
+                      <strong>{{nomeForma}}</strong>
+                      <small class="parasita-muted">[{{categoria}} · {{tamanho}} · esc. {{scale}}]</small>
+                    </span>
+                    <button type="button" data-action="aplicarFormaSalva" data-forma-id="{{id}}" class="primary">
+                      <i class="fa-solid fa-paw"></i> Assumir
+                    </button>
+                    <button type="button" data-action="editarFormaSalva" data-forma-id="{{id}}" aria-label="Editar perfil {{nomeForma}}" title="Carregar perfil para personalizar">
+                      <i class="fa-solid fa-pen"></i>
+                    </button>
+                    <button type="button" data-action="removerFormaSalva" data-forma-id="{{id}}" aria-label="Remover perfil {{nomeForma}}" title="Remover perfil salvo">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </div>
+                {{/each}}
+              </div>
+            {{/if}}
+
+            <div class="parasita-grid-2">
+              <div class="form-group">
+                <label>Perfil Pronto (T20 / Magia)</label>
+                <select name="formaPreset">
+                  {{#each presetsFormaSelvagem}}
+                    <option value="{{id}}" {{#if selected}}selected{{/if}}>{{nome}} — {{categoria}}</option>
+                  {{/each}}
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Tamanho do Token Transformado</label>
+                <select name="formaTamanho">
+                  {{#each tamanhosTransformacao}}
+                    <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                  {{/each}}
+                </select>
+              </div>
+            </div>
+
+            <div class="parasita-grid-2" style="margin-top:0.4rem;">
+              <div class="form-group">
+                <label>Nome do Perfil / Forma</label>
+                <input type="text" name="formaNome" value="{{estado.formaNome}}" placeholder="Ex.: Lobo (Forma Ágil)" />
+              </div>
+              <div class="form-group">
+                <label>Copiar Token de um Ator/Ameaça do Mundo (opcional)</label>
+                <select name="formaAtorOrigemId">
+                  <option value="">-- Selecionar ator do mundo --</option>
+                  {{#each atoresMundoTransformacao}}
+                    <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+                  {{/each}}
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top:0.4rem;">
+              <label>Imagem do Token Transformado</label>
+              <div class="parasita-row-gap">
+                <input type="text" name="formaImg" value="{{estado.formaImg}}" class="parasita-flex-1" placeholder="Caminho da imagem (.webp / .png) ou mantenha a atual..." />
+                <button type="button" data-action="escolherImagemForma" title="Abrir explorador de arquivos do Foundry">
+                  <i class="fa-solid fa-folder-open"></i> Explorar
+                </button>
+              </div>
+            </div>
+
+            <details class="parasita-accordion parasita-accordion-nested" style="margin-top:0.45rem;">
+              <summary>
+                <span class="parasita-accordion-title"><i class="fa-solid fa-sliders"></i> Personalização Visual, Sentidos &amp; Bônus Mecânicos</span>
+              </summary>
+              <div class="parasita-accordion-body">
+                <div class="parasita-grid-3">
+                  <div class="form-group">
+                    <label>Escala do Token</label>
+                    <input type="number" name="formaScale" value="{{estado.formaScale}}" min="0.25" max="4" step="0.1" />
+                  </div>
+                  <div class="form-group">
+                    <label>Opacidade (0.2–1.0)</label>
+                    <input type="number" name="formaAlpha" value="{{estado.formaAlpha}}" min="0.15" max="1" step="0.05" />
+                  </div>
+                  <div class="form-group">
+                    <label>Tonalidade (Tint)</label>
+                    <input type="color" name="formaTint" value="{{estado.formaTint}}" />
+                  </div>
+                </div>
+
+                <div class="parasita-grid-2" style="margin-top:0.35rem;">
+                  <label class="parasita-check">
+                    <input type="checkbox" name="formaUsarTint" {{#if estado.formaUsarTint}}checked{{/if}} />
+                    <span>Aplicar tonalidade de cor no token</span>
+                  </label>
+                  <label class="parasita-check">
+                    <input type="checkbox" name="formaEspelharX" {{#if estado.formaEspelharX}}checked{{/if}} />
+                    <span>Espelhar token horizontalmente</span>
+                  </label>
+                </div>
+
+                <div class="parasita-grid-2" style="margin-top:0.35rem;">
+                  <div class="form-group">
+                    <label>Visão no Escuro Temporária (m)</label>
+                    <input type="number" name="formaVisaoEscuro" value="{{estado.formaVisaoEscuro}}" min="0" max="60" step="3" />
+                  </div>
+                  <div class="form-group">
+                    <label>Luz Emitida / Aura (m)</label>
+                    <input type="number" name="formaLuzRaio" value="{{estado.formaLuzRaio}}" min="0" max="36" step="3" />
+                  </div>
+                </div>
+
+                <label class="parasita-check" style="margin-top:0.4rem;">
+                  <input type="checkbox" name="formaAplicarBonus" {{#if estado.formaAplicarBonus}}checked{{/if}} />
+                  <span><strong>Aplicar bônus mecânicos temporários na ficha</strong> (removidos automaticamente ao Reverter)</span>
+                </label>
+
+                <div class="parasita-grid-3" style="margin-top:0.35rem;">
+                  <div class="form-group">
+                    <label>Força (+/-)</label>
+                    <input type="number" name="formaBonusFor" value="{{estado.formaBonusFor}}" />
+                  </div>
+                  <div class="form-group">
+                    <label>Destreza (+/-)</label>
+                    <input type="number" name="formaBonusDes" value="{{estado.formaBonusDes}}" />
+                  </div>
+                  <div class="form-group">
+                    <label>Constituição (+/-)</label>
+                    <input type="number" name="formaBonusCon" value="{{estado.formaBonusCon}}" />
+                  </div>
+                  <div class="form-group">
+                    <label>Defesa (+/-)</label>
+                    <input type="number" name="formaBonusDefesa" value="{{estado.formaBonusDefesa}}" />
+                  </div>
+                  <div class="form-group">
+                    <label>Deslocamento (m)</label>
+                    <input type="number" name="formaBonusDesloc" value="{{estado.formaBonusDesloc}}" step="1.5" />
+                  </div>
+                  <div class="form-group">
+                    <label>RD (+/-)</label>
+                    <input type="number" name="formaBonusRD" value="{{estado.formaBonusRD}}" min="0" />
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <label class="parasita-check" style="margin-top:0.35rem;">
+              <input type="checkbox" name="formaAlterarNome" {{#if estado.formaAlterarNome}}checked{{/if}} />
+              <span>Exibir o nome da forma no rótulo do token enquanto durar</span>
+            </label>
+
+            <div class="parasita-btn-group" style="margin-top:0.5rem;">
+              <button type="button" data-action="aplicarTransformacao" class="primary">
+                <i class="fa-solid fa-paw"></i> Transformar Token
+              </button>
+              <button type="button" data-action="salvarFormaFavorita">
+                <i class="fa-solid fa-bookmark"></i> {{#if estado.formaEditandoId}}Atualizar Perfil{{else}}Salvar Perfil na Ficha{{/if}}
+              </button>
+              <button type="button" data-action="novoPerfilForma" title="Limpa o formulário para criar um novo perfil personalizado">
+                <i class="fa-solid fa-plus"></i> Novo Perfil
+              </button>
+              {{#if transformacaoAtiva}}
+                <button type="button" data-action="reverterTransformacao">
+                  <i class="fa-solid fa-rotate-left"></i> Reverter
+                </button>
+              {{/if}}
+            </div>
+        </div>
+      </details>
+    {{/if}}
+
+    {{#if (eq estado.abaAtiva 'iniciativa')}}
+      <details class="parasita-accordion" open>
+        <summary>
+          <span class="parasita-accordion-title">Iniciar Combate (+ Carrossel) &amp; Iniciativa Única</span>
+        </summary>
+        <div class="parasita-accordion-body">
+          <div class="parasita-row-between" style="margin-bottom:0.35rem;">
+            <span class="parasita-muted">Marque quem entra em combate. Jogadores nunca entram na iniciativa única de inimigos.</span>
+            <button type="button" data-action="atualizarListaCena" title="Recarregar tokens da cena">
+              <i class="fa-solid fa-rotate"></i> Atualizar Cena
+            </button>
+          </div>
+
+          <div class="parasita-grid-2" style="margin-bottom:0.5rem;">
+            <div class="parasita-subpanel">
+              <div class="parasita-row-between" style="margin-bottom:0.3rem;">
+                <strong>Jogadores na Cena ({{tokensJogadoresCena.length}})</strong>
+                <span class="parasita-row-gap">
+                  <button type="button" data-action="marcarGrupoCombate" data-grupo="jogadores" data-modo="todos">Todos</button>
+                  <button type="button" data-action="marcarGrupoCombate" data-grupo="jogadores" data-modo="nenhum">Nenhum</button>
+                </span>
+              </div>
+              {{#if tokensJogadoresCena.length}}
+                {{#each tokensJogadoresCena}}
+                  <label class="parasita-check">
+                    <input type="checkbox" data-combate-token-id="{{id}}" {{#if checked}}checked{{/if}} />
+                    <span><strong>{{name}}</strong> <small class="parasita-muted">(Ini {{bonusIniFmt}})</small></span>
+                  </label>
+                {{/each}}
+              {{else}}
+                <div class="parasita-muted">Nenhum personagem de jogador na cena.</div>
+              {{/if}}
+            </div>
+
+            <div class="parasita-subpanel">
+              <div class="parasita-row-between" style="margin-bottom:0.3rem;">
+                <strong>Não-Jogadores na Cena ({{tokensNaoJogadoresCena.length}})</strong>
+                <span class="parasita-row-gap">
+                  <button type="button" data-action="marcarGrupoCombate" data-grupo="naoJogadores" data-modo="ameacas" title="Marcar apenas Ameaças e Perigos Complexos">Só Ameaças</button>
+                  <button type="button" data-action="marcarGrupoCombate" data-grupo="naoJogadores" data-modo="todos">Todos</button>
+                  <button type="button" data-action="marcarGrupoCombate" data-grupo="naoJogadores" data-modo="nenhum">Nenhum</button>
+                </span>
+              </div>
+              {{#if tokensNaoJogadoresCena.length}}
+                {{#each tokensNaoJogadoresCena}}
+                  <label class="parasita-check">
+                    <input type="checkbox" data-combate-token-id="{{id}}" {{#if checked}}checked{{/if}} />
+                    <span><strong>{{name}}</strong> <small class="parasita-muted">[{{tipoLabel}} · Ini {{bonusIniFmt}}]</small></span>
+                  </label>
+                {{/each}}
+              {{else}}
+                <div class="parasita-muted">Nenhuma ameaça ou NPC na cena.</div>
+              {{/if}}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Iniciativa dos Inimigos</label>
+            <select name="modoIniciativaInimigos">
+              <option value="todos_inimigos" {{#if (eq estado.modoIniciativaInimigos 'todos_inimigos')}}selected{{/if}}>Grupo Único — 1 iniciativa para todos os inimigos</option>
+              <option value="por_tipo" {{#if (eq estado.modoIniciativaInimigos 'por_tipo')}}selected{{/if}}>Por Tipo — 1 iniciativa por tipo de ameaça (Regra Base T20)</option>
+              <option value="individual" {{#if (eq estado.modoIniciativaInimigos 'individual')}}selected{{/if}}>Individual — cada inimigo rola separado</option>
+            </select>
+          </div>
+
+          <div class="parasita-grid-2" style="margin-top:0.35rem;">
+            <label class="parasita-check">
+              <input type="checkbox" name="compactarCarrossel" {{#if estado.compactarCarrossel}}checked{{/if}} />
+              <span><strong>Compactar no Carrossel</strong> (1 carta por grupo de inimigos)</span>
+            </label>
+            <label class="parasita-check">
+              <input type="checkbox" name="rolarJogadoresCombate" {{#if estado.rolarJogadoresCombate}}checked{{/if}} />
+              <span>Já rolar iniciativa dos jogadores também</span>
+            </label>
+          </div>
+
+          <div class="parasita-btn-group" style="margin-top:0.5rem;">
+            <button type="button" data-action="iniciarCombate" class="primary">
+              <i class="fa-solid fa-play"></i> Iniciar Combate (+ Carrossel)
+            </button>
+            <button type="button" data-action="iniciativaUnicaTodos" title="Compacta e rola 1 iniciativa para todos os inimigos do combate ativo">
+              <i class="fa-solid fa-skull"></i> Agrupar Todos (Atual)
+            </button>
+            <button type="button" data-action="iniciativaUnicaPorTipo" title="Compacta e rola 1 iniciativa por tipo de ameaça no combate ativo">
+              <i class="fa-solid fa-users-gear"></i> Agrupar por Tipo (Atual)
+            </button>
+          </div>
+        </div>
+      </details>
+
+      <details class="parasita-accordion" open>
+        <summary>
+          <span class="parasita-accordion-title">Múltipla Iniciativa (Chefões / Ações Extras)</span>
+        </summary>
+        <div class="parasita-accordion-body">
+          <p class="parasita-muted">Adiciona uma entrada extra no Combat Tracker para o(s) token(s) selecionado(s).</p>
+          <div class="parasita-row-gap">
+            <input type="number" name="deltaMultiplaIni" value="{{estado.deltaMultiplaIni}}" placeholder="Opcional: deslocamento de iniciativa (ex.: -10)" class="parasita-flex-1" />
+            <button type="button" data-action="adicionarMultiplaIni" class="primary">
+              <i class="fa-solid fa-plus"></i> Adicionar Iniciativa Extra
+            </button>
+          </div>
+        </div>
+      </details>
+    {{/if}}
+  </div>
+
+  {{#if (eq estado.abaAtiva 'descanso')}}
+    <footer class="parasita-footer">
+      <span class="parasita-muted">Aplica em todos os tokens selecionados no mapa.</span>
+      <button type="button" data-action="executarDescanso" class="primary">
+        <i class="fa-solid fa-campground"></i> Aplicar Descanso
+      </button>
+    </footer>
+  {{/if}}
+</div>

@@ -1,0 +1,22 @@
+{
+  "name": "Perigo Complexo",
+  "type": "hazard",
+  "img": "icons/svg/hazard.svg",
+  "system": {
+    "attributes": {
+      "nd": "1"
+    },
+    "detalhes": {
+      "goal": "",
+      "effects": "",
+      "actions": ""
+    }
+  },
+  "prototypeToken": {
+    "actorLink": false,
+    "disposition": -1
+  },
+  "items": [],
+  "effects": [],
+  "flags": {}
+}

@@ -71,7 +71,7 @@
     <details class="parasita-accordion">
       <summary>
         <span class="parasita-accordion-title">Combate Avançado (p. 296–304)</span>
-        <span class="parasita-accordion-count">10 opções</span>
+        <span class="parasita-accordion-count">19 opções</span>
       </summary>
       <div class="parasita-accordion-body">
         <p class="parasita-muted">As opções marcadas com "(Tormenta20)" sincronizam diretamente com as configurações nativas do sistema.</p>
@@ -89,8 +89,32 @@
             <span><strong>Lancinante Revisado</strong> <small class="parasita-muted">(Tormenta20)</small></span>
           </label>
           <label class="parasita-check">
+            <input type="checkbox" name="acoesRapidas" {{#if regras.acoesRapidas}}checked{{/if}} />
+            Ações Rápidas (1 mov. = 2 rápidas)
+          </label>
+          <label class="parasita-check">
+            <input type="checkbox" name="ataquesOportunidade" {{#if regras.ataquesOportunidade}}checked{{/if}} />
+            Ataques de Oportunidade
+          </label>
+          <label class="parasita-check">
+            <input type="checkbox" name="ataquesMirados" {{#if regras.ataquesMirados}}checked{{/if}} />
+            Ataques Mirados
+          </label>
+          <label class="parasita-check">
+            <input type="checkbox" name="coberturaLeveEfeitos" {{#if regras.coberturaLeveEfeitos}}checked{{/if}} />
+            Cobertura Leve e Efeitos (+2 Reflexos)
+          </label>
+          <label class="parasita-check">
+            <input type="checkbox" name="desafiandoMorte" {{#if regras.desafiandoMorte}}checked{{/if}} />
+            Desafiando a Morte (agir c/ PV negativos)
+          </label>
+          <label class="parasita-check">
             <input type="checkbox" name="efeitosCriticos" {{#if regras.efeitosCriticos}}checked{{/if}} />
             Efeitos Críticos
+          </label>
+          <label class="parasita-check">
+            <input type="checkbox" name="escalandoCriaturas" {{#if regras.escalandoCriaturas}}checked{{/if}} />
+            Escalando Criaturas
           </label>
           <label class="parasita-check">
             <input type="checkbox" name="falhasCriticas" {{#if regras.falhasCriticas}}checked{{/if}} />
@@ -113,8 +137,20 @@
             Mais Armas Ágeis (azagaia, bordão, lança)
           </label>
           <label class="parasita-check">
+            <input type="checkbox" name="movimentoIntercalado" {{#if regras.movimentoIntercalado}}checked{{/if}} />
+            Movimento Intercalado
+          </label>
+          <label class="parasita-check">
+            <input type="checkbox" name="posicionamento" {{#if regras.posicionamento}}checked{{/if}} />
+            Posicionamento (flanco / erguer escudo)
+          </label>
+          <label class="parasita-check">
             <input type="checkbox" name="rdCombinada" {{#if regras.rdCombinada}}checked{{/if}} />
             RD Combinada (armadura + escudo)
+          </label>
+          <label class="parasita-check">
+            <input type="checkbox" name="saqueRapidoLimitado" {{#if regras.saqueRapidoLimitado}}checked{{/if}} />
+            Saque Rápido Limitado (1×/rodada)
           </label>
         </div>
       </div>

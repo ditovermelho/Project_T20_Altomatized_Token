@@ -126,15 +126,22 @@ def validar_documento(
         if not isinstance(pages, list) or not pages or not isinstance(pages[0], dict):
             erros.append(f"{ref} JournalEntry sem 'pages[0]' válido.")
         else:
-            conteudo = str(pages[0].get("text", {}).get("content", "")).strip()
-            if not conteudo:
-                erros.append(f"{ref} JournalEntry com 'pages[0].text.content' vazio.")
-            else:
-                for err_html in verificar_html(conteudo):
-                    avisos.append(f"{ref} HTML: {err_html}")
-                tabs_flag = flags_mod.get("tabelas", [])
-                if isinstance(tabs_flag, list) and tabs_flag and "<table" not in conteudo.lower():
-                    erros.append(f"{ref} Possui {len(tabs_flag)} tabela(s) nas flags, mas nenhum <table> no HTML.")
+            conteudos_paginas: list[str] = []
+            for p_idx, pg in enumerate(pages):
+                if not isinstance(pg, dict):
+                    erros.append(f"{ref} JournalEntry com 'pages[{p_idx}]' inválido.")
+                    continue
+                conteudo_pg = str(pg.get("text", {}).get("content", "")).strip()
+                if not conteudo_pg:
+                    erros.append(f"{ref} JournalEntry com 'pages[{p_idx}].text.content' vazio ('{pg.get('name', '')}').")
+                else:
+                    conteudos_paginas.append(conteudo_pg)
+                    for err_html in verificar_html(conteudo_pg):
+                        avisos.append(f"{ref} HTML (pág {p_idx + 1}): {err_html}")
+            conteudo_total = "\n".join(conteudos_paginas)
+            tabs_flag = flags_mod.get("tabelas", [])
+            if isinstance(tabs_flag, list) and tabs_flag and "<table" not in conteudo_total.lower():
+                erros.append(f"{ref} Possui {len(tabs_flag)} tabela(s) nas flags, mas nenhum <table> no HTML.")
 
         if flags_mod.get("efeitos_sugeridos"):
             avisos.append(f"{ref} JournalEntry deveria ter 'efeitos_sugeridos' vazio.")
@@ -153,7 +160,16 @@ def validar_documento(
                     avisos.append(f"{ref} Ícone não encontrado em disco: {pasta_icones_local / nome_arq_img}")
 
         system = doc.get("system") if isinstance(doc.get("system"), dict) else {}
-        if tipo_low in TIPOS_ATOR:
+        if tipo_low in {"base", "activeeffect"}:
+            desc_val = str(doc.get("description", "")).strip()
+            desc_chat = ""
+        elif tipo_low == "hazard":
+            desc_val = str(
+                system.get("detalhes", {}).get("effects", "")
+                or system.get("detalhes", {}).get("biography", {}).get("value", "")
+            ).strip()
+            desc_chat = ""
+        elif tipo_low in TIPOS_ATOR:
             desc_val = str(system.get("detalhes", {}).get("biography", {}).get("value", "")).strip()
             desc_chat = ""
         else:
