@@ -21,6 +21,24 @@ import {
   sincronizarEfeitosDistincaoDoAtor,
 } from "./distinction-tracker.mjs";
 import { lerRegrasOpcionais } from "./regras-opcionais.mjs";
+import {
+  CATALOGO_DOENCAS_VENENOS,
+  MANOBRAS_COMBATE_T20,
+  MODIFICADORES_TATICOS_T20,
+  OBRIGACOES_DIVINDADES_T20,
+  TEMPLATES_CRIATURA_T20,
+  VEICULOS_T20,
+  calcularFabricacaoT20,
+  calcularPatchTemplateAmeaca,
+  calcularViagemT20,
+  criarEstadoTesteEstendido,
+  montarConfigChefeFinal,
+  obterObrigacaoDivindade,
+  registrarTesteEstendido,
+  resolverTesteDoencaVeneno,
+  rolarEfeitoCritico,
+  rolarFalhaCritica,
+} from "./core-rules-engine.mjs";
 
 const _BaseApp =
   globalThis.foundry?.applications?.api?.HandlebarsApplicationMixin &&
@@ -32,6 +50,27 @@ const _BaseApp =
 
 let _cacheTipos = null;
 let _cacheCampanha = null;
+
+export const REGRAS_T20_ESCUDO = [
+  { categoria: "Atributos & Testes", regra: "Testes & CDs (T20 p. 220)", resumo: "1d20 + bônus da perícia ≥ CD. 20 natural = sucesso automático (crítico em ataque); 1 natural = falha automática. Margem de +5/-5 altera resultados." },
+  { categoria: "Atributos & Testes", regra: "Teste Estendido (T20 p. 222)", resumo: "Exige 3 (simples), 5 (complexo) ou 7 (muito complexo) sucessos antes de 3 falhas. Testes de ajuda dão +1 (+1 a cada 5 acima de 10)." },
+  { categoria: "Combate & Ações", regra: "Economia de Ações (T20 p. 233)", resumo: "Por turno: 1 Ação Padrão + 1 Ação de Movimento + Ações Livres + 1 Reação por gatilho. Ação Completa consome Padrão + Movimento." },
+  { categoria: "Combate & Ações", regra: "Iniciativa Única (T20 p. 231)", resumo: "Ameaças idênticas (ou todos os inimigos) compartilham 1 rolagem de Iniciativa usando o maior bônus do grupo." },
+  { categoria: "Combate & Ações", regra: "Flanquear, Cobertura & Camuflagem (T20 p. 239)", resumo: "Flanquear: +2 ataque corpo a corpo. Cobertura Leve: +5 Defesa; Total: não pode ser alvo. Camuflagem Leve: 20% falha; Total: 50% falha." },
+  { categoria: "Combate & Ações", regra: "Manobras de Combate (T20 p. 234)", resumo: "Teste oposto de Luta (Agarrar, Derrubar, Desarmar, Empurrar, Quebrar). Atropelar (ação completa) usa teste oposto de Atletismo ou Luta." },
+  { categoria: "Combate & Ações", regra: "Investida & Fintar (T20 p. 234)", resumo: "Investida (completa): move até 2× desloc., +2 ataque, –2 Defesa até próximo turno. Fintar (padrão): Enganação vs Reflexos/Intuição deixa alvo desprevenido." },
+  { categoria: "Dano, Morte & Descanso", regra: "Sangrando & Morte (T20 p. 236)", resumo: "0 PV ou menos = inconsciente e sangrando (Constituição CD 15 no início do turno; falha perde 1d6 PV). Morre ao atingir –metade dos PV máx (mín –10)." },
+  { categoria: "Dano, Morte & Descanso", regra: "Descanso (T20 p. 106)", resumo: "Ruim: 1/2 nível PV/PM (mín 1). Normal: 1× nível. Confortável: 2× nível. Luxuoso: 3× nível. Itens (Saco de Dormir, Berço das Fadas) elevam a categoria." },
+  { categoria: "Magia & PM", regra: "Limite de PM & Aprimoramentos (T20 p. 171)", resumo: "Gasto máximo por magia/habilidade = nível na classe (mín 1). Execução de magia com aprimoramentos nunca excede o limite de PM." },
+  { categoria: "Magia & PM", regra: "Concentração & Condições (T20 p. 170)", resumo: "Lançar magia sofrendo dano ou em condição ruim exige Vontade (CD 15 + PM ou dano). Armadura impõe teste de Misticismo (CD 20 + PM) para magias arcanas." },
+  { categoria: "Equipamento & Magia", regra: "Carga & Sobrecarga (T20 p. 141)", resumo: "Espaços = 10 + 2×Força (mín 10). Acima do limite até o dobro = Sobrecarregado (–5 PDA, –3m deslocamento). Acima do dobro não consegue carregar." },
+  { categoria: "Equipamento & Magia", regra: "Superiores, Encantos & Maldições (T20 p. 164 / HA p. 271)", resumo: "Até 4 Melhorias (+T$ 300/3k/9k/18k) e 3 Encantos (+T$ 18k/36k/72k). Maldições (até 3) só saem do usuário com Purificação +3 PM e do item com Desejo/Intervenção." },
+  { categoria: "Exploração & Perigos", regra: "Perigos Ambientais (T20 p. 318)", resumo: "Queda (1d6/1,5m, máx 20d6), Fogo (1d6/rodada), Afogamento (prende ar Con rodadas), Fome/Sede (Fortitude CD 15+1/dia), Clima extremo." },
+  { categoria: "Exploração & Perigos", regra: "Perigos Complexos (Ameaças p. 396)", resumo: "Usam ficha tipo 'hazard' com Iniciativa própria, ações por rodada e testes de perícia acumulativos para desarmar/escapar." },
+  { categoria: "Bases & Domínios", regra: "Bases & Residentes (Heróis p. 246)", resumo: "Portes: Acampamento (1), Casebre (3), Estalagem (6), Mansão (10), Castelo (15 cômodos). Máx 1 Mobília/Cômodo. Efeitos transferidos aos Residentes." },
+  { categoria: "Bases & Domínios", regra: "Domínios (Heróis p. 314 — Regra Opcional)", resumo: "Máx 3×Nível Construções (1 LO = T$ 1.000). Popularidade modifica Ações de Domínio (+5 a –5). Fortificações somam bônus em Guerra." },
+  { categoria: "Mestre & Tesouros", regra: "Encontros, ND & Tesouros (T20 p. 280 / p. 328)", resumo: "ND = nível do grupo (Desafio padrão). 2 criaturas iguais = ND +2; 4 = ND +4. Tesouros seguem Tabelas 8-1 a 8-15 (Nenhum, Metade, Padrão, Dobro)." },
+];
 
 export async function carregarCatalogoTiposCriaturas() {
   if (_cacheTipos) return _cacheTipos;
@@ -316,6 +355,14 @@ export class ParasitaCampanhaApp extends _BaseApp {
       devolverQAAosCompendios: ParasitaCampanhaApp.onDevolverQAAosCompendios,
       sincronizarDistincoesAtor: ParasitaCampanhaApp.onSincronizarDistincoesAtor,
       verificarErratasT20: ParasitaCampanhaApp.onVerificarErratasT20,
+      estendidoRegistrar: ParasitaCampanhaApp.onEstendidoRegistrar,
+      estendidoAjuda: ParasitaCampanhaApp.onEstendidoAjuda,
+      estendidoResetar: ParasitaCampanhaApp.onEstendidoResetar,
+      testarDoencaVeneno: ParasitaCampanhaApp.onTestarDoencaVeneno,
+      aplicarTemplateAmeaca: ParasitaCampanhaApp.onAplicarTemplateAmeaca,
+      ativarChefeFinal: ParasitaCampanhaApp.onAtivarChefeFinal,
+      rolarCriticoOp: ParasitaCampanhaApp.onRolarCriticoOp,
+      rolarFalhaOp: ParasitaCampanhaApp.onRolarFalhaOp,
     },
   };
 
@@ -342,6 +389,25 @@ export class ParasitaCampanhaApp extends _BaseApp {
       // Masmorra & Domínios
       turnosMasmorra: 0,
       tochasRestantes: 6,
+      // Regras Core T20 (Lacunas 1–8, 10–11)
+      estendido: criarEstadoTesteEstendido("complexo", 15),
+      estendidoRolagem: 15,
+      fabPreco: 100,
+      fabCategoria: "comum",
+      fabMelhorias: 0,
+      fabAcelerar: false,
+      doencaSel: "peconha_comum",
+      doencaRolagem: 15,
+      ultimoResultadoDoenca: "",
+      viagemDesloc: 9,
+      viagemRitmo: "normal",
+      viagemTerreno: "estrada",
+      viagemDias: 1,
+      viagemViajantes: 4,
+      templateSel: "ameacador",
+      chefeAcoesExtras: 2,
+      ultimoCriticoTexto: "",
+      divindadeOrSel: "khalmyr",
       ultimoEncontroErrante: "",
       ultimoEventoDominio: "",
       // Crafting
@@ -420,6 +486,35 @@ export class ParasitaCampanhaApp extends _BaseApp {
       abaCrafting: this.estado.aba === "crafting",
       abaEscudo: this.estado.aba === "escudo",
       abaReferencia: this.estado.aba === "referencia",
+      abaCore: this.estado.aba === "core",
+      regraCriticosAtiva: Boolean(regrasOp.efeitosCriticos || regrasOp.falhasCriticas),
+      fabCalc: calcularFabricacaoT20({
+        precoItem: this.estado.fabPreco,
+        categoria: this.estado.fabCategoria,
+        qtdMelhorias: this.estado.fabMelhorias,
+        acelerar: this.estado.fabAcelerar,
+      }),
+      viagemCalc: calcularViagemT20({
+        deslocamentoM: this.estado.viagemDesloc,
+        ritmo: this.estado.viagemRitmo,
+        terreno: this.estado.viagemTerreno,
+        dias: this.estado.viagemDias,
+        viajantes: this.estado.viagemViajantes,
+      }),
+      doencasLista: CATALOGO_DOENCAS_VENENOS.map((d) => ({ ...d, selected: d.id === this.estado.doencaSel })),
+      manobrasLista: MANOBRAS_COMBATE_T20,
+      taticosLista: MODIFICADORES_TATICOS_T20,
+      veiculosLista: VEICULOS_T20,
+      templatesLista: TEMPLATES_CRIATURA_T20.map((t) => ({ ...t, selected: t.id === this.estado.templateSel })),
+      divindadesOrLista: Object.entries(OBRIGACOES_DIVINDADES_T20).map(([k, txt]) => ({
+        id: k,
+        nome: k.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
+        obrigacao: txt,
+        selected: k === this.estado.divindadeOrSel,
+      })),
+      obrigacaoAtorAlvo: atorAlvo?.system?.detalhes?.divindade
+        ? obterObrigacaoDivindade(atorAlvo.system.detalhes.divindade)
+        : null,
       ndsDisponiveis,
       tiposLista,
       subtiposLista,
@@ -452,6 +547,12 @@ export class ParasitaCampanhaApp extends _BaseApp {
         calculado: extracao,
       },
       escudo: catCamp.escudo_mestre || {},
+      regrasEscudo: REGRAS_T20_ESCUDO.filter((r) => {
+        const f = String(this.estado.filtroRegrasEscudo || "").trim().toLowerCase();
+        if (!f) return true;
+        return `${r.categoria} ${r.regra} ${r.resumo}`.toLowerCase().includes(f);
+      }),
+      totalRegrasEscudo: REGRAS_T20_ESCUDO.length,
       deusesFiltrados,
       distincoesFiltradas,
       totalDeuses: (catCamp.deuses_menores || []).length,
@@ -488,6 +589,36 @@ export class ParasitaCampanhaApp extends _BaseApp {
     bind('[name="recursoSelecionado"]', "recursoSelecionado");
     bind('[name="categoriaMaldicao"]', "categoriaMaldicao", (v) => v, false);
     bind('[name="removerQaAposDevolver"]', "removerQaAposDevolver", (v) => Boolean(v), false);
+    bind('[name="estendidoRolagem"]', "estendidoRolagem", (v) => Number(v || 0), false);
+    bind('[name="fabPreco"]', "fabPreco", (v) => Number(v || 0));
+    bind('[name="fabCategoria"]', "fabCategoria");
+    bind('[name="fabMelhorias"]', "fabMelhorias", (v) => Number(v || 0));
+    bind('[name="fabAcelerar"]', "fabAcelerar", (v) => Boolean(v));
+    bind('[name="doencaSel"]', "doencaSel", (v) => v, false);
+    bind('[name="doencaRolagem"]', "doencaRolagem", (v) => Number(v || 0), false);
+    bind('[name="viagemDesloc"]', "viagemDesloc", (v) => Number(v || 9));
+    bind('[name="viagemRitmo"]', "viagemRitmo");
+    bind('[name="viagemTerreno"]', "viagemTerreno");
+    bind('[name="viagemDias"]', "viagemDias", (v) => Number(v || 1));
+    bind('[name="viagemViajantes"]', "viagemViajantes", (v) => Number(v || 4));
+    bind('[name="templateSel"]', "templateSel", (v) => v, false);
+    bind('[name="chefeAcoesExtras"]', "chefeAcoesExtras", (v) => Number(v || 2), false);
+    bind('[name="divindadeOrSel"]', "divindadeOrSel");
+
+    const estComp = this.element?.querySelector('[name="estendidoComplexidade"]');
+    const estCd = this.element?.querySelector('[name="estendidoCd"]');
+    if (estComp) {
+      estComp.addEventListener("change", () => {
+        this.estado.estendido = criarEstadoTesteEstendido(estComp.value, this.estado.estendido.cd);
+        this.render();
+      });
+    }
+    if (estCd) {
+      estCd.addEventListener("change", () => {
+        this.estado.estendido = { ...this.estado.estendido, cd: Number(estCd.value || 15) };
+        this.render();
+      });
+    }
 
     this.element?.querySelectorAll('input[name="ingredienteCulinaria"]').forEach((chk) => {
       chk.addEventListener("change", () => {
@@ -498,6 +629,14 @@ export class ParasitaCampanhaApp extends _BaseApp {
         this.render();
       });
     });
+
+    const filtroEscudoEl = this.element?.querySelector('[name="filtroRegrasEscudo"]');
+    if (filtroEscudoEl) {
+      filtroEscudoEl.addEventListener("input", () => {
+        this.estado.filtroRegrasEscudo = filtroEscudoEl.value;
+        this.render();
+      });
+    }
 
     const filtroEl = this.element?.querySelector('[name="filtroRef"]');
     if (filtroEl) {
@@ -694,6 +833,82 @@ export class ParasitaCampanhaApp extends _BaseApp {
     ui.notifications?.info(
       `Distinções de "${ator.name}" sincronizadas: ${qtdDist} distinção(ões) detectada(s), ${res.efeitosAtualizados} efeito(s) escalonado(s).`
     );
+    this.render();
+  }
+
+  static async onEstendidoRegistrar() {
+    this.estado.estendido = registrarTesteEstendido(this.estado.estendido, this.estado.estendidoRolagem);
+    const e = this.estado.estendido;
+    await ChatMessage.create({
+      content: `<div class="parasita-chat-card"><strong>Teste Estendido (CD ${e.cd})</strong><br>Sucessos: <strong>${e.sucessos}/${e.metaSucessos}</strong> · Falhas: <strong>${e.falhas}/${e.maxFalhas}</strong> · Status: <strong>${e.status.toUpperCase()}</strong></div>`,
+    });
+    this.render();
+  }
+
+  static onEstendidoAjuda() {
+    this.estado.estendido = { ...this.estado.estendido, bonusAjuda: Number(this.estado.estendido.bonusAjuda || 0) + 1 };
+    this.render();
+  }
+
+  static onEstendidoResetar() {
+    this.estado.estendido = criarEstadoTesteEstendido(this.estado.estendido.complexidade, this.estado.estendido.cd);
+    this.render();
+  }
+
+  static async onTestarDoencaVeneno() {
+    const res = resolverTesteDoencaVeneno(this.estado.doencaSel, this.estado.doencaRolagem);
+    this.estado.ultimoResultadoDoenca = res.resumo;
+    await ChatMessage.create({
+      content: `<div class="parasita-chat-card"><strong>${escapeHtml(res.tipo)}: ${escapeHtml(res.nome)}</strong><br>${escapeHtml(res.resumo)}</div>`,
+    });
+    this.render();
+  }
+
+  static async onAplicarTemplateAmeaca() {
+    const tok = canvas?.tokens?.controlled?.[0];
+    const actor = tok?.actor;
+    if (!actor || actor.type !== "npc") {
+      ui.notifications?.warn("Selecione o token de uma Ameaça (NPC) na cena para aplicar o Template.");
+      return;
+    }
+    const { tpl, patch } = calcularPatchTemplateAmeaca(actor, this.estado.templateSel);
+    await actor.update(patch);
+    ui.notifications?.info(`Template "${tpl.nome}" aplicado em "${actor.name}"!`);
+    await ChatMessage.create({
+      content: `<div class="parasita-chat-card"><strong>Template Aplicado: ${escapeHtml(tpl.nome)}</strong><br>${escapeHtml(tpl.resumo)}</div>`,
+    });
+  }
+
+  static async onAtivarChefeFinal() {
+    const tok = canvas?.tokens?.controlled?.[0];
+    const actor = tok?.actor;
+    if (!actor || actor.type !== "npc") {
+      ui.notifications?.warn("Selecione o token de uma Ameaça (NPC) na cena para ativar o modo Chefe Final.");
+      return;
+    }
+    const cfg = montarConfigChefeFinal(actor, this.estado.chefeAcoesExtras);
+    await actor.setFlag(MODULE_ID, "chefeFinal", cfg);
+    ui.notifications?.info(`Modo Chefe Final ativado em "${actor.name}" (${cfg.acoesExtrasPorRodada} ações extras/rodada, Fase 2 em ${cfg.gatilhoFase2Pv} PV).`);
+    await ChatMessage.create({
+      content: `<div class="parasita-chat-card"><strong>Chefe Final: ${escapeHtml(actor.name)}</strong><br>Ações extras/rodada: <strong>${cfg.acoesExtrasPorRodada}</strong> · Gatilho Fase 2: <strong>${cfg.gatilhoFase2Pv} PV</strong>.<br>${escapeHtml(cfg.efeitoFase2)}</div>`,
+    });
+  }
+
+  static async onRolarCriticoOp() {
+    const r = rolarEfeitoCritico();
+    this.estado.ultimoCriticoTexto = `Efeito Crítico (#${r.rolagem}): ${r.efeito}`;
+    await ChatMessage.create({
+      content: `<div class="parasita-chat-card"><strong>Efeito Crítico (Combate Avançado)</strong><br>${escapeHtml(r.efeito)}</div>`,
+    });
+    this.render();
+  }
+
+  static async onRolarFalhaOp() {
+    const r = rolarFalhaCritica();
+    this.estado.ultimoCriticoTexto = `Falha Crítica (#${r.rolagem}): ${r.efeito}`;
+    await ChatMessage.create({
+      content: `<div class="parasita-chat-card"><strong>Falha Crítica (Combate Avançado)</strong><br>${escapeHtml(r.efeito)}</div>`,
+    });
     this.render();
   }
 }

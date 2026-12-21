@@ -18,6 +18,7 @@ import {
 } from "./name-generator.mjs";
 import { aplicarIconeParasitaNaJanela } from "./ui-helpers.mjs";
 
+export const SHEET_CLASS_CHARACTER_DEFAULT = "tormenta20.ActorSheetT20Character";
 export const SHEET_CLASS_CHARACTER_TABBED = "tormenta20.ActorSheetT20CharacterTabbed";
 
 export const TIPOS_ATOR_T20 = Object.freeze([
@@ -81,7 +82,7 @@ export function montarDadosNovoAtor({
   if (isPlayer) {
     payload.flags = {
       core: {
-        sheetClass: SHEET_CLASS_CHARACTER_TABBED,
+        sheetClass: SHEET_CLASS_CHARACTER_DEFAULT,
       },
     };
   }

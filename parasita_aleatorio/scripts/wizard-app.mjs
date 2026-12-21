@@ -65,7 +65,10 @@ import {
   lerRegrasOpcionais,
 } from "./regras-opcionais.mjs";
 
-const { ApplicationV2, DialogV2, HandlebarsApplicationMixin } = foundry.applications.api;
+const _api = globalThis.foundry?.applications?.api || {};
+const ApplicationV2 = _api.ApplicationV2 || class {};
+const DialogV2 = _api.DialogV2 || null;
+const HandlebarsApplicationMixin = _api.HandlebarsApplicationMixin || ((Base) => Base);
 
 const ATRIBUTOS_2D6_DUENDE = ["Força", "Destreza", "Constituição", "Inteligência", "Sabedoria", "Carisma"];
 
@@ -97,6 +100,24 @@ function _detectarArmasOrigem(itensTexto) {
   if (low.includes("arma marcial") || low.includes("simples ou marcial")) profs.push("marcial");
   if (low.includes("arma exotica") || low.includes("marcial ou exotica")) profs.push("exotica");
   return profs;
+}
+
+export const FLAG_ATRIBUTOS_ROLADOS = "atributosRolados";
+
+/**
+ * Calcula a soma dos 6 valores rolados e retorna o selo de validação oficial T20 (soma mínima 6).
+ */
+export function formatarResumoValidacaoAtributos(valores, metodo) {
+  const nums = Array.isArray(valores) ? valores.map((v) => Number(v) || 0) : [];
+  const soma = nums.reduce((acc, v) => acc + v, 0);
+  const exigeMin6 = Boolean(metodo?.regraSomaMinima6);
+  const valida = !exigeMin6 || soma >= 6;
+  const selo = exigeMin6
+    ? valida
+      ? `✅ Válida (soma ${soma} ≥ 6)`
+      : `⚠️ Inválida (soma ${soma} &lt; 6 — pode rolar novamente ou rerrolar o menor valor)`
+    : `Soma: ${soma}`;
+  return { soma, exigeMin6, valida, selo };
 }
 
 export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2) {
@@ -148,17 +169,24 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
     const classesAtuais = actor.items.filter((i) => i.type === "classe");
     const regrasAtivas = lerRegrasOpcionais();
 
+    const roladosSalvos = typeof actor?.getFlag === "function" ? actor.getFlag(MODULE_ID, FLAG_ATRIBUTOS_ROLADOS) : null;
+    const temRoladosSalvos = Array.isArray(roladosSalvos?.valores) && roladosSalvos.valores.length === 6;
+
     this.estado = {
       abaAtiva: classesAtuais.length > 0 ? "subir" : "criacao",
       modoGuiado: true,
       passoAtual: 1,
       // Passo 1: Definindo seus Atributos
-      aplicarAtributos: false,
-      metodoAtributos: regrasAtivas.geracaoAtributos || "pontos_10",
-      atributos: { for: 0, des: 0, con: 0, int: 0, sab: 0, car: 0 },
-      valoresRolados: [],
-      alocacaoRolados: ["", "", "", "", "", ""],
-      ultimosRoladosTexto: "",
+      aplicarAtributos: temRoladosSalvos,
+      metodoAtributos: (temRoladosSalvos && roladosSalvos.metodoId) || regrasAtivas.geracaoAtributos || "pontos_10",
+      atributos: temRoladosSalvos && roladosSalvos.atributos
+        ? { for: 0, des: 0, con: 0, int: 0, sab: 0, car: 0, ...roladosSalvos.atributos }
+        : { for: 0, des: 0, con: 0, int: 0, sab: 0, car: 0 },
+      valoresRolados: temRoladosSalvos ? [...roladosSalvos.valores] : [],
+      alocacaoRolados: temRoladosSalvos && Array.isArray(roladosSalvos.alocacao) && roladosSalvos.alocacao.length === 6
+        ? [...roladosSalvos.alocacao]
+        : ["", "", "", "", "", ""],
+      ultimosRoladosTexto: (temRoladosSalvos && roladosSalvos.texto) || "",
       // Regras opcionais de personagem
       faixaEtariaId: "jovem",
       complicacaoUuid: "",
@@ -246,7 +274,11 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
     // Métodos de Atributos disponíveis (sempre inclui Pontos 10, Rolagem Padrão 4d6kh3 e Épica Simplificada 1d6-2,
     // mais a regra opcional configurada na campanha ou todos se liberado pelo Mestre)
     const metodosDisponiveis = METODOS_ATRIBUTOS.filter(
-      (m) => !m.opcional || regras.liberarTodosMetodosAtributos || m.id === regras.geracaoAtributos
+      (m) =>
+        !m.opcional ||
+        regras.liberarTodosMetodosAtributos ||
+        m.id === regras.geracaoAtributos ||
+        Boolean(regras.metodosAtributosAtivos?.[m.id])
     );
     if (!metodosDisponiveis.some((m) => m.id === this.estado.metodoAtributos)) {
       this.estado.metodoAtributos = metodosDisponiveis[0]?.id || "pontos_10";
@@ -1487,11 +1519,16 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
     this.render();
   }
 
-  static _onZerarAtributos() {
+  static async _onZerarAtributos() {
     this.estado.atributos = { for: 0, des: 0, con: 0, int: 0, sab: 0, car: 0 };
     this.estado.valoresRolados = [];
     this.estado.alocacaoRolados = ["", "", "", "", "", ""];
     this.estado.ultimosRoladosTexto = "";
+    try {
+      await this.actor?.unsetFlag?.(MODULE_ID, FLAG_ATRIBUTOS_ROLADOS);
+    } catch {
+      // Ignora erro de permissão
+    }
     this.render();
   }
 
@@ -1521,9 +1558,25 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
     const atrAloc = this.estado.alocacaoRolados[minIdx];
     if (atrAloc) this.estado.atributos[atrAloc] = novoVal;
 
+    const valInfo = formatarResumoValidacaoAtributos(this.estado.valoresRolados, metodo);
+    this.estado.ultimosRoladosTexto = `Resultado (${metodo.label}): [${this.estado.valoresRolados.join(", ")}] · Soma: ${valInfo.soma} (${valInfo.valida ? "Válida" : "Inválida < 6"}) — salvo na ficha.`;
+    try {
+      await this.actor?.setFlag?.(MODULE_ID, FLAG_ATRIBUTOS_ROLADOS, {
+        metodoId: metodo.id,
+        valores: [...this.estado.valoresRolados],
+        alocacao: [...this.estado.alocacaoRolados],
+        atributos: { ...this.estado.atributos },
+        texto: this.estado.ultimosRoladosTexto,
+        soma: valInfo.soma,
+        valida: valInfo.valida,
+      });
+    } catch {
+      // Ignora erro de permissão
+    }
+
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-      content: `<div class="parasita-chat-card"><strong>ParasitaAleatório — Re-rolagem do menor valor (${metodo.label}):</strong> ${antigo} → <strong>${novoVal}</strong> (novo conjunto: [${this.estado.valoresRolados.join(", ")}])</div>`,
+      content: `<div class="parasita-chat-card"><strong>ParasitaAleatório — Re-rolagem do menor valor (${metodo.label}):</strong><br>${antigo} → <strong>${novoVal}</strong> · Novo conjunto: <strong>[${this.estado.valoresRolados.join(", ")}]</strong><br><span>${valInfo.selo}</span></div>`,
     });
     this.render();
   }
@@ -1537,7 +1590,7 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
 
     if (metodo.tipo === "fixo") {
       valores = [...metodo.valores];
-      detalheChat = `Valores fixos (${metodo.label}): <strong>${valores.join(", ")}</strong>`;
+      detalheChat = `Valores fixos (${metodo.label}): <strong>[${valores.join(", ")}]</strong>`;
     } else if (metodo.id === "rolagem_padrao") {
       const partes = [];
       for (let i = 0; i < 6; i++) {
@@ -1546,7 +1599,7 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
         valores.push(mod);
         partes.push(`${r.total}→${mod}`);
       }
-      detalheChat = `Rolagem Padrão (<code>4d6kh3 → Tabela 1-1</code>): <strong>[${partes.join(", ")}]</strong>`;
+      detalheChat = `Rolagem Padrão (<code style="display:inline;">4d6kh3 → Tab. 1-1</code>): <strong>[${partes.join(", ")}]</strong>`;
     } else if (metodo.id === "rolagem_epica_simplificada") {
       const partes = [];
       for (let i = 0; i < 6; i++) {
@@ -1554,7 +1607,7 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
         valores.push(r.total);
         partes.push(r.total);
       }
-      detalheChat = `Rolagem Épica Simplificada (<code>1d6-2</code>): <strong>[${partes.join(", ")}]</strong>`;
+      detalheChat = `Rolagem Épica Simplificada (<code style="display:inline;">1d6-2</code>): <strong>[${partes.join(", ")}]</strong>`;
     } else if (metodo.id === "classica" || metodo.id === "epica") {
       const brutos = [];
       for (let i = 0; i < 6; i++) {
@@ -1562,12 +1615,12 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
         brutos.push(r.total);
         valores.push(converterRolagemParaAtributo(r.total, false));
       }
-      detalheChat = `${metodo.label} (<code>${metodo.formula}</code> → [${brutos.join(", ")}]): <strong>[${valores.join(", ")}]</strong>`;
+      detalheChat = `${metodo.label} (<code style="display:inline;">${metodo.formula}</code> → [${brutos.join(", ")}]): <strong>[${valores.join(", ")}]</strong>`;
     } else if (metodo.id === "nimb") {
       const r = await new Roll("7d20kh6").evaluate();
       const dados = (r.dice?.[0]?.results || []).filter((d) => d.active).map((d) => d.result);
       valores = dados.slice(0, 6).map((v) => converterRolagemParaAtributo(v, true));
-      detalheChat = `Método Nimb (<code>7d20kh6</code> → [${dados.join(", ")}]): <strong>[${valores.join(", ")}]</strong>`;
+      detalheChat = `Método Nimb (<code style="display:inline;">7d20kh6</code> → [${dados.join(", ")}]): <strong>[${valores.join(", ")}]</strong>`;
     } else if (metodo.id === "valkaria") {
       const r = await new Roll("7d6").evaluate();
       const dados = (r.dice?.[0]?.results || []).map((d) => d.result);
@@ -1588,10 +1641,24 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
       this.estado.alocacaoRolados = ["", "", "", "", "", ""];
       this.estado.atributos = { for: 0, des: 0, con: 0, int: 0, sab: 0, car: 0 };
       this.estado.aplicarAtributos = true;
-      this.estado.ultimosRoladosTexto = `Resultado (${metodo.label}): [${valores.join(", ")}] — escolha abaixo em qual atributo aplicar cada valor.`;
+      const valInfo = formatarResumoValidacaoAtributos(valores, metodo);
+      this.estado.ultimosRoladosTexto = `Resultado (${metodo.label}): [${valores.join(", ")}] · Soma: ${valInfo.soma} (${valInfo.valida ? "Válida" : "Inválida < 6"}) — salvo na ficha para distribuir quando quiser.`;
+      try {
+        await this.actor?.setFlag?.(MODULE_ID, FLAG_ATRIBUTOS_ROLADOS, {
+          metodoId: metodo.id,
+          valores: [...valores],
+          alocacao: [...this.estado.alocacaoRolados],
+          atributos: { ...this.estado.atributos },
+          texto: this.estado.ultimosRoladosTexto,
+          soma: valInfo.soma,
+          valida: valInfo.valida,
+        });
+      } catch {
+        // Ignora erro de permissão
+      }
       await ChatMessage.create({
         speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-        content: `<div class="parasita-chat-card"><strong>ParasitaAleatório — Atributos (${this.actor.name}):</strong> ${detalheChat}</div>`,
+        content: `<div class="parasita-chat-card"><strong>ParasitaAleatório — Atributos (${this.actor.name}):</strong><br>${detalheChat}<br><span>${valInfo.selo}</span></div>`,
       });
       this.render();
     }

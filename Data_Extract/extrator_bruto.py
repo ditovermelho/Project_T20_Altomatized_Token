@@ -14,6 +14,7 @@ if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
 from slicing import extrair_paginas
+from table_parser import auditar_qualidade_extracao
 from text_cleaning import sanitizar_categoria_arquivo
 
 
@@ -109,6 +110,12 @@ def main() -> None:
         action="store_true",
         help="Desativa a extração estruturada de tabelas (por padrão, tabelas são extraídas sem poluir o texto corrido)",
     )
+    parser.add_argument(
+        "--engine",
+        choices=["pymupdf", "docling"],
+        default="pymupdf",
+        help="Motor de extração: 'pymupdf' (padrão rápido ~0,08s/pág) ou 'docling' (IBM TableFormer offline de alta precisão)",
+    )
     args = parser.parse_args()
 
     if args.secao:
@@ -152,15 +159,30 @@ def main() -> None:
     manter_tabelas = not args.ignorar_tabelas
     out_path = resolver_arquivo_saida_bruto(args.out, args.categoria, args.inicio, args.fim)
 
-    paginas, destaques, tabelas_geral = extrair_paginas(
-        pdf_path=str(args.pdf),
-        pag_inicio=args.inicio,
-        pag_fim=args.fim,
-        offset=args.offset,
-        manter_tabelas=manter_tabelas,
-        categoria=args.categoria,
-        livro=args.livro,
-    )
+    if args.engine == "docling":
+        from docling_extractor import extrair_paginas_docling
+
+        paginas, destaques, tabelas_geral = extrair_paginas_docling(
+            pdf_path=str(args.pdf),
+            pag_inicio=args.inicio,
+            pag_fim=args.fim,
+            offset=args.offset,
+            manter_tabelas=manter_tabelas,
+            categoria=args.categoria,
+            livro=args.livro,
+        )
+    else:
+        paginas, destaques, tabelas_geral = extrair_paginas(
+            pdf_path=str(args.pdf),
+            pag_inicio=args.inicio,
+            pag_fim=args.fim,
+            offset=args.offset,
+            manter_tabelas=manter_tabelas,
+            categoria=args.categoria,
+            livro=args.livro,
+        )
+
+    alertas_qa = auditar_qualidade_extracao(paginas, destaques, tabelas_geral)
 
     registros_brutos = montar_registros_brutos(
         paginas=paginas,
@@ -177,9 +199,18 @@ def main() -> None:
 
     ini_pdf = args.inicio + args.offset
     fim_pdf = args.fim + args.offset
+    print(f"Motor utilizado: {args.engine}")
     print(f"Páginas processadas: {len(paginas)} (leitor {args.inicio} a {args.fim} | pdf {ini_pdf} a {fim_pdf})")
     print(f"Quadros de destaque isolados: {len(destaques)}")
     print(f"Tabelas estruturadas extraídas: {len(tabelas_geral)}")
+    if alertas_qa:
+        print(f"Alertas QA pós-extração ({len(alertas_qa)}):")
+        for al in alertas_qa:
+            print(f"  [QA ALERTA] {al}")
+        if args.engine == "pymupdf":
+            print("  [DICA] Para páginas com tabelas complexas ou colunas quebradas, re-execute com --engine docling.")
+    else:
+        print("Alertas QA pós-extração: 0 (nenhuma anomalia detectada)")
     print(f"Arquivo bruto gerado: {out_path}")
     if args.secao:
         _atualizar_status_manifesto(args.manifesto, args.secao, "extracao", "concluido")

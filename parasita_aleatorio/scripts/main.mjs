@@ -30,6 +30,8 @@ import {
   registrarWrapperItemScript,
 } from "./item-script.mjs";
 import { ParasitaInspectorApp } from "./inspector-app.mjs";
+import { abrirAssistenteBaseDominio, sincronizarEfeitosBaseParaResidentes } from "./base-dominio-app.mjs";
+import { inicializarSocketParasita, registrarHandlerSocket } from "./parasita-socket.mjs";
 import { ParasitaNewActorApp } from "./new-actor-app.mjs";
 import { ParasitaEncounterApp } from "./encounter-roller.mjs";
 import { ParasitaGolpePessoalApp } from "./golpe-pessoal.mjs";
@@ -442,7 +444,39 @@ Hooks.once("init", () => {
     _dockTimer = setTimeout(() => atualizarDock(), 120);
   };
 
-  Hooks.once("ready", () => atualizarDock());
+  // Evolução v14: Atalhos de Teclado nativos (Configurar Controles do Foundry)
+  if (game.keybindings?.register) {
+    const _regKey = (id, name, key, onDown) => {
+      try {
+        game.keybindings.register(MODULE_ID, id, {
+          name,
+          editable: [{ key, modifiers: ["Alt"] }],
+          onDown: () => {
+            if (!estaAtivo()) return false;
+            onDown();
+            return true;
+          },
+          precedence: CONST?.KEYBINDING_PRECEDENCE?.NORMAL ?? 0,
+        });
+      } catch {
+        // Ignora se já registrado
+      }
+    };
+    _regKey("abrirWizard", "PARASITA.Keybindings.AbrirWizard", "KeyP", () => abrirParasita());
+    _regKey("abrirUtilitarios", "PARASITA.Keybindings.AbrirUtilitarios", "KeyU", () => abrirUtilitariosT20());
+    _regKey("abrirCalendario", "PARASITA.Keybindings.AbrirCalendario", "KeyK", () => abrirCalendarioArton());
+    _regKey("montarDesmontar", "PARASITA.Keybindings.MontarDesmontar", "KeyM", () => alternarMontariaSelecionados());
+    _regKey("abrirCampanha", "PARASITA.Keybindings.AbrirCampanha", "KeyG", () => abrirFerramentasCampanha());
+  }
+
+  Hooks.once("ready", () => {
+    atualizarDock();
+    registrarHandlerSocket("sincronizarBaseResidentes", async ({ baseId }) => {
+      const base = game.actors?.get(baseId);
+      if (base) await sincronizarEfeitosBaseParaResidentes(base);
+    });
+    inicializarSocketParasita();
+  });
   Hooks.on("canvasReady", _agendarAtualizacaoDock);
   Hooks.on("createToken", _agendarAtualizacaoDock);
   Hooks.on("updateToken", _agendarAtualizacaoDock);
@@ -595,6 +629,9 @@ Hooks.on("getHeaderControlsActorSheetV2", (sheet, controls) => {
   if (actor.type === "character") {
     if (!actor.isOwner && !game.user.isGM) return;
     _adicionarControleV2(controls, "parasita-wizard", "ParasitaAleatório", () => abrirParasita(actor));
+  } else if (actor.type === "bases") {
+    if (!actor.isOwner && !game.user.isGM) return;
+    _adicionarControleV2(controls, "parasita-base-dominio", "Parasita (Base & Domínio)", () => abrirAssistenteBaseDominio(actor), "fa-solid fa-chess-rook");
   } else if (game.user.isGM) {
     _adicionarControleV2(controls, "parasita-validar-ator", "Parasita (Validar)", () => abrirInspetorParasita(actor), "fa-solid fa-shield-halved");
     if (["npc", "simple"].includes(actor.type)) {
@@ -611,6 +648,9 @@ Hooks.on("getActorSheetHeaderButtons", (sheet, buttons) => {
   if (actor.type === "character") {
     if (!actor.isOwner && !game.user.isGM) return;
     _adicionarBotaoV1(buttons, "parasita-btn-wizard", "ParasitaAleatório", () => abrirParasita(actor));
+  } else if (actor.type === "bases") {
+    if (!actor.isOwner && !game.user.isGM) return;
+    _adicionarBotaoV1(buttons, "parasita-btn-base-dominio", "Base & Domínio", () => abrirAssistenteBaseDominio(actor), "fas fa-chess-rook");
   } else if (game.user.isGM) {
     _adicionarBotaoV1(buttons, "parasita-btn-validar-ator", "Parasita (Validar)", () => abrirInspetorParasita(actor), "fas fa-shield-halved");
     if (["npc", "simple"].includes(actor.type)) {

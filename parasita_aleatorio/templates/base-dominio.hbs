@@ -1,0 +1,131 @@
+<div class="parasita-container">
+  <div class="parasita-scroll">
+    <details class="parasita-accordion" open>
+      <summary>
+        <span class="parasita-accordion-title"><i class="fa-solid fa-house-chimney"></i> Regras Oficiais de Base — {{nomeBase}}</span>
+        <span class="parasita-badge">{{aval.porte.nome}}</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        <div class="parasita-grid-2">
+          <label>Porte da Base
+            <select name="porteId">
+              {{#each portes}}
+                <option value="{{id}}" {{#if selected}}selected{{/if}}>{{nome}} (máx. {{comodosMax}} cômodos · Manut. T$ {{manutencao}})</option>
+              {{/each}}
+            </select>
+          </label>
+          <div style="display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center;">
+            <span class="parasita-badge">Cômodos: <strong>{{aval.comodosBaseCount}} / {{aval.porte.comodosMax}}</strong></span>
+            <span class="parasita-badge">Mobílias: <strong>{{aval.mobiliasCount}} / {{aval.totalComodos}}</strong></span>
+            <span class="parasita-badge">Residentes: <strong>{{aval.residentesCount}}</strong></span>
+            <span class="parasita-badge">Segurança Base: <strong>+{{aval.porte.segurancaBase}}</strong></span>
+          </div>
+        </div>
+
+        {{#if aval.avisosBase.length}}
+        <div class="parasita-alert" style="margin-top:0.5rem;">
+          {{#each aval.avisosBase}}<p style="margin:0.15rem 0;">⚠️ {{this}}</p>{{/each}}
+        </div>
+        {{/if}}
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.6rem;">
+          <button type="button" class="parasita-btn parasita-btn-primary" data-action="sincronizarResidentes">
+            <i class="fa-solid fa-users"></i> Sincronizar Efeitos aos Residentes ({{aval.residentesCount}})
+          </button>
+          <button type="button" class="parasita-btn" data-action="salvarConfigBaseDominio">
+            <i class="fa-solid fa-save"></i> Salvar Porte / Domínio
+          </button>
+        </div>
+      </div>
+    </details>
+
+    {{#if dominioAtivo}}
+    <details class="parasita-accordion" open>
+      <summary>
+        <span class="parasita-accordion-title"><i class="fa-solid fa-crown"></i> Regras Opcionais de Domínio (Heróis de Arton, p. 314)</span>
+        <span class="parasita-badge">Nível {{aval.dominio.nivel}}</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        <div class="parasita-grid-2">
+          <label>Nível do Domínio (máx. {{aval.dominio.terreno.nivelMax}})
+            <input type="number" name="nivelDominio" min="1" max="10" value="{{estado.nivelDominio}}" />
+          </label>
+          <label>Terreno
+            <select name="terrenoId">
+              {{#each terrenos}}
+                <option value="{{id}}" {{#if selected}}selected{{/if}}>{{nome}} (Nív. Máx {{nivelMax}} · PM {{potencialMagico}})</option>
+              {{/each}}
+            </select>
+          </label>
+          <label>Popularidade
+            <select name="popularidadeId">
+              {{#each popularidades}}
+                <option value="{{id}}" {{#if selected}}selected{{/if}}>{{nome}} ({{#if (gt modAcoes 0)}}+{{/if}}{{modAcoes}} ações)</option>
+              {{/each}}
+            </select>
+          </label>
+          <label>Tesouro do Domínio (LO)
+            <input type="number" name="tesouroLO" min="0" value="{{estado.tesouroLO}}" />
+          </label>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.5rem;">
+          <span class="parasita-badge">Construções: <strong>{{aval.dominio.construcoesCount}} / {{aval.dominio.limiteConstrucoes}}</strong> (3×Nível)</span>
+          <span class="parasita-badge">Fortificação: <strong>+{{aval.dominio.fortificacao}}</strong></span>
+          <span class="parasita-badge">Potencial Mágico: <strong>{{aval.dominio.terreno.potencialMagico}}</strong></span>
+        </div>
+
+        {{#if aval.dominio.avisosDominio.length}}
+        <div class="parasita-alert" style="margin-top:0.5rem;">
+          {{#each aval.dominio.avisosDominio}}<p style="margin:0.15rem 0;">⚠️ {{this}}</p>{{/each}}
+        </div>
+        {{/if}}
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:flex-end; margin-top:0.65rem;">
+          <label style="flex:1; min-width:220px;">Adicionar Construção de Domínio (como Cômodo)
+            <select name="construcaoSel">
+              {{#each construcoes}}
+                <option value="{{nome}}" {{#if selected}}selected{{/if}}>{{nome}} [{{pericia}} · {{custoLO}} LO] — {{beneficio}}</option>
+              {{/each}}
+            </select>
+          </label>
+          <button type="button" class="parasita-btn parasita-btn-primary" data-action="adicionarConstrucaoDominio">
+            <i class="fa-solid fa-plus"></i> Adicionar Construção
+          </button>
+        </div>
+
+        <hr />
+        <div class="parasita-grid-2" style="margin-top:0.5rem;">
+          <label>Unidades Militares Ativas (manut. 1 LO/un.)
+            <input type="number" name="unidadesCount" min="0" value="{{estado.unidadesCount}}" />
+          </label>
+          <label>Poder do Exército Inimigo (Guerra em Massa)
+            <input type="number" name="poderInimigoGuerra" min="1" value="{{estado.poderInimigoGuerra}}" />
+          </label>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem;">
+          <button type="button" class="parasita-btn parasita-btn-primary" data-action="executarTurnoDominio">
+            <i class="fa-solid fa-coins"></i> Executar Turno de Domínio (Impostos LO)
+          </button>
+          <button type="button" class="parasita-btn" data-action="resolverGuerraMassa">
+            <i class="fa-solid fa-chess-knight"></i> Rolar Guerra em Massa
+          </button>
+        </div>
+        {{#if estado.ultimoTurnoTexto}}
+          <p class="parasita-hint" style="margin-top:0.35rem;"><strong>Último Turno:</strong> {{estado.ultimoTurnoTexto}}</p>
+        {{/if}}
+        {{#if estado.ultimaGuerraTexto}}
+          <p class="parasita-hint" style="margin-top:0.25rem;"><strong>Última Batalha:</strong> {{estado.ultimaGuerraTexto}}</p>
+        {{/if}}
+      </div>
+    </details>
+    {{else}}
+    <details class="parasita-accordion">
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-crown"></i> Domínios (Regra Opcional Desativada)</span></summary>
+      <div class="parasita-accordion-body">
+        <p class="parasita-hint">Ative <strong>Domínios</strong> em <em>Configurações do Jogo &gt; Regras Opcionais T20</em> para gerenciar Nível, Terreno, Popularidade, LO, Fortificações e Construções de Domínio nesta ficha de Base.</p>
+      </div>
+    </details>
+    {{/if}}
+  </div>
+</div>

@@ -412,6 +412,26 @@
               </div>
             </div>
           </details>
+
+          {{#if ehGM}}
+          <details class="parasita-accordion">
+            <summary>
+              <span class="parasita-accordion-title"><i class="fa-solid fa-skull"></i> Maldições (Itens Amaldiçoados — máx. 3)</span>
+              <span class="parasita-badge">{{estado.maldicoesSel.length}}/3</span>
+            </summary>
+            <div class="parasita-accordion-body">
+              <input type="search" class="parasita-search" data-filter-target="#parasita-maldicoes-lista" placeholder="Pesquisar maldição..." />
+              <div id="parasita-maldicoes-lista" class="parasita-poderes-scroll">
+                {{#each maldicoesLista}}
+                  <label class="parasita-check" data-filter-item="1" title="{{descricao}}">
+                    <input type="checkbox" name="maldicoesSel" value="{{id}}" {{#if checked}}checked{{/if}} {{#if disabled}}disabled{{/if}} />
+                    <span>{{nome}}</span>
+                  </label>
+                {{/each}}
+              </div>
+            </div>
+          </details>
+          {{/if}}
         </div>
       </section>
     {{/if}}

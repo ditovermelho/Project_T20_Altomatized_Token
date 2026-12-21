@@ -15,6 +15,9 @@
     <button type="button" class="parasita-btn {{#if abaReferencia}}parasita-btn-primary{{/if}}" data-action="trocarAba" data-aba="referencia">
       <i class="fa-solid fa-scroll"></i> Deuses, Distinções &amp; Traços
     </button>
+    <button type="button" class="parasita-btn {{#if abaCore}}parasita-btn-primary{{/if}}" data-action="trocarAba" data-aba="core">
+      <i class="fa-solid fa-compass"></i> Regras Core T20
+    </button>
   </div>
 
   <div class="parasita-scroll">
@@ -266,6 +269,30 @@
 
     {{#if abaEscudo}}
     <details class="parasita-accordion" open>
+      <summary>
+        <span class="parasita-accordion-title"><i class="fa-solid fa-book-open"></i> Lista de Regras de Tormenta 20 ({{regrasEscudo.length}} / {{totalRegrasEscudo}})</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        <div style="margin-bottom:0.45rem;">
+          <input type="search" name="filtroRegrasEscudo" value="{{estado.filtroRegrasEscudo}}" placeholder="Filtrar regra (ex.: combate, descanso, flanquear, carga, base, magia)..." />
+        </div>
+        <table class="parasita-table">
+          <thead><tr><th>Categoria</th><th>Regra</th><th>Resumo Rápido</th><th></th></tr></thead>
+          <tbody>
+            {{#each regrasEscudo}}
+              <tr>
+                <td><small class="parasita-muted">{{categoria}}</small></td>
+                <td><strong>{{regra}}</strong></td>
+                <td>{{resumo}}</td>
+                <td><button type="button" class="parasita-btn" data-action="enviarEscudoChat" data-titulo="{{regra}}" data-texto="{{resumo}}" title="Enviar regra no chat"><i class="fa-solid fa-comment"></i></button></td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="parasita-accordion">
       <summary><span class="parasita-accordion-title"><i class="fa-solid fa-dice-d20"></i> CDs de Perícias</span></summary>
       <div class="parasita-accordion-body">
         <table class="parasita-table">
@@ -413,6 +440,180 @@
           <tbody>
             {{#each distincoesFiltradas}}
               <tr><td><strong>{{nome}}</strong></td><td>{{fonte}}</td><td>{{admissao}}</td></tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    </details>
+    {{/if}}
+
+    {{#if abaCore}}
+    <details class="parasita-accordion" open>
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-tasks"></i> Testes Estendidos (T20 p. 222)</span><span class="parasita-badge">{{estado.estendido.sucessos}}/{{estado.estendido.metaSucessos}} · Falhas {{estado.estendido.falhas}}/3</span></summary>
+      <div class="parasita-accordion-body">
+        <div class="parasita-grid-2">
+          <label>Complexidade
+            <select name="estendidoComplexidade">
+              <option value="simples" {{#if (eq estado.estendido.complexidade "simples")}}selected{{/if}}>Simples (3 sucessos)</option>
+              <option value="complexo" {{#if (eq estado.estendido.complexidade "complexo")}}selected{{/if}}>Complexo (5 sucessos)</option>
+              <option value="muito_complexo" {{#if (eq estado.estendido.complexidade "muito_complexo")}}selected{{/if}}>Muito Complexo (7 sucessos)</option>
+            </select>
+          </label>
+          <label>CD do Teste
+            <input type="number" name="estendidoCd" value="{{estado.estendido.cd}}" />
+          </label>
+          <label>Resultado da Rolagem (+{{estado.estendido.bonusAjuda}} ajuda)
+            <input type="number" name="estendidoRolagem" value="{{estado.estendidoRolagem}}" />
+          </label>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.5rem;">
+          <button type="button" class="parasita-btn parasita-btn-primary" data-action="estendidoRegistrar">Registrar Teste</button>
+          <button type="button" class="parasita-btn" data-action="estendidoAjuda">+1 Ajuda</button>
+          <button type="button" class="parasita-btn" data-action="estendidoResetar">Resetar</button>
+        </div>
+      </div>
+    </details>
+
+    <details class="parasita-accordion">
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-hammer"></i> Fabricação / Ofício &amp; Alquimia (T20 p. 121)</span></summary>
+      <div class="parasita-accordion-body">
+        <div class="parasita-grid-2">
+          <label>Preço do Item (T$) <input type="number" name="fabPreco" value="{{estado.fabPreco}}" /></label>
+          <label>Categoria
+            <select name="fabCategoria">
+              <option value="comum" {{#if (eq estado.fabCategoria "comum")}}selected{{/if}}>Comum (CD 15)</option>
+              <option value="superior" {{#if (eq estado.fabCategoria "superior")}}selected{{/if}}>Superior (CD 20)</option>
+              <option value="alquimico" {{#if (eq estado.fabCategoria "alquimico")}}selected{{/if}}>Alquímico (CD 20)</option>
+              <option value="complexo" {{#if (eq estado.fabCategoria "complexo")}}selected{{/if}}>Complexo (CD 25)</option>
+              <option value="magico" {{#if (eq estado.fabCategoria "magico")}}selected{{/if}}>Mágico (CD 30)</option>
+            </select>
+          </label>
+          <label>Melhorias (+5 CD cada) <input type="number" name="fabMelhorias" min="0" max="4" value="{{estado.fabMelhorias}}" /></label>
+          <label class="parasita-check"><input type="checkbox" name="fabAcelerar" {{#if estado.fabAcelerar}}checked{{/if}} /> Acelerar (+5 CD, metade do tempo)</label>
+        </div>
+        <p class="parasita-hint"><strong>Matéria-prima (1/3):</strong> T$ {{fabCalc.custoMaterias}} · <strong>CD {{fabCalc.cd}}</strong> · <strong>Tempo:</strong> {{fabCalc.tempoTexto}}</p>
+      </div>
+    </details>
+
+    <details class="parasita-accordion">
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-biohazard"></i> Doenças, Venenos &amp; Dano de Atributo (T20 p. 318)</span></summary>
+      <div class="parasita-accordion-body">
+        <div class="parasita-grid-2">
+          <label>Doença / Veneno
+            <select name="doencaSel">
+              {{#each doencasLista}}<option value="{{id}}" {{#if selected}}selected{{/if}}>[{{tipo}}] {{nome}} (CD {{cd}})</option>{{/each}}
+            </select>
+          </label>
+          <label>Resultado de Fortitude <input type="number" name="doencaRolagem" value="{{estado.doencaRolagem}}" /></label>
+        </div>
+        <button type="button" class="parasita-btn parasita-btn-primary" style="margin-top:0.45rem;" data-action="testarDoencaVeneno">Resolver Teste &amp; Enviar Chat</button>
+        {{#if estado.ultimoResultadoDoenca}}<p class="parasita-hint">{{estado.ultimoResultadoDoenca}}</p>{{/if}}
+      </div>
+    </details>
+
+    <details class="parasita-accordion">
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-route"></i> Viagem, Terreno Difícil &amp; Ritmo de Marcha (T20 p. 266)</span></summary>
+      <div class="parasita-accordion-body">
+        <div class="parasita-grid-2">
+          <label>Deslocamento (m) <input type="number" name="viagemDesloc" value="{{estado.viagemDesloc}}" /></label>
+          <label>Ritmo
+            <select name="viagemRitmo">
+              <option value="cauteloso" {{#if (eq estado.viagemRitmo "cauteloso")}}selected{{/if}}>Cauteloso (×0,75 · Furtivo)</option>
+              <option value="normal" {{#if (eq estado.viagemRitmo "normal")}}selected{{/if}}>Normal (×1)</option>
+              <option value="forcado" {{#if (eq estado.viagemRitmo "forcado")}}selected{{/if}}>Forçado (×1,25 · Fortitude)</option>
+            </select>
+          </label>
+          <label>Terreno
+            <select name="viagemTerreno">
+              <option value="estrada" {{#if (eq estado.viagemTerreno "estrada")}}selected{{/if}}>Estrada (×1)</option>
+              <option value="planicie" {{#if (eq estado.viagemTerreno "planicie")}}selected{{/if}}>Planície (×0,75 · CD 15)</option>
+              <option value="floresta" {{#if (eq estado.viagemTerreno "floresta")}}selected{{/if}}>Floresta / Colinas (×0,5 · CD 20)</option>
+              <option value="montanha" {{#if (eq estado.viagemTerreno "montanha")}}selected{{/if}}>Montanha (×0,33 · CD 20)</option>
+              <option value="pantano" {{#if (eq estado.viagemTerreno "pantano")}}selected{{/if}}>Pântano (×0,33 · CD 25)</option>
+            </select>
+          </label>
+          <label>Dias / Viajantes
+            <div style="display:flex; gap:0.35rem;">
+              <input type="number" name="viagemDias" min="1" value="{{estado.viagemDias}}" title="Dias" />
+              <input type="number" name="viagemViajantes" min="1" value="{{estado.viagemViajantes}}" title="Viajantes" />
+            </div>
+          </label>
+        </div>
+        <p class="parasita-hint"><strong>{{viagemCalc.kmPorDia}} km/dia</strong> ({{viagemCalc.kmTotal}} km total) · <strong>Rações:</strong> {{viagemCalc.racoesNecessarias}} · <strong>Sobrevivência CD:</strong> {{viagemCalc.cdPerder}}</p>
+        {{#if viagemCalc.avisoForcado}}<p class="parasita-hint">⚠️ {{viagemCalc.avisoForcado}}</p>{{/if}}
+      </div>
+    </details>
+
+    <details class="parasita-accordion">
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-fist-raised"></i> Manobras de Combate, Táticas &amp; Veículos (T20 pp. 234–268)</span></summary>
+      <div class="parasita-accordion-body">
+        <table class="parasita-table">
+          <thead><tr><th>Manobra / Tática</th><th>Regra</th><th></th></tr></thead>
+          <tbody>
+            {{#each manobrasLista}}
+              <tr><td><strong>{{nome}}</strong></td><td>{{regra}}</td><td><button type="button" class="parasita-btn" data-action="enviarEscudoChat" data-titulo="Manobra: {{nome}}" data-texto="{{regra}}"><i class="fa-solid fa-comment"></i></button></td></tr>
+            {{/each}}
+            {{#each taticosLista}}
+              <tr><td><strong>{{nome}}</strong></td><td>{{efeito}}</td><td><button type="button" class="parasita-btn" data-action="enviarEscudoChat" data-titulo="Tática: {{nome}}" data-texto="{{efeito}}"><i class="fa-solid fa-comment"></i></button></td></tr>
+            {{/each}}
+          </tbody>
+        </table>
+        <p class="parasita-hint" style="margin-top:0.5rem;"><strong>Veículos Oficiais (PV / RD / Perícia):</strong></p>
+        <table class="parasita-table">
+          <tbody>
+            {{#each veiculosLista}}
+              <tr><td><strong>{{nome}}</strong></td><td>PV {{pv}} · RD {{rd}} · {{deslocamento}} · {{pericia}} ({{ocupantes}})</td></tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="parasita-accordion">
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-skull-crossbones"></i> Templates de Criatura &amp; Chefes Finais (Ameaças / Bestiário)</span></summary>
+      <div class="parasita-accordion-body">
+        <div class="parasita-grid-2">
+          <label>Template (aplica no NPC selecionado)
+            <select name="templateSel">
+              {{#each templatesLista}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{nome}}</option>{{/each}}
+            </select>
+          </label>
+          <label>Chefe Final — Ações Extras/Rodada
+            <input type="number" name="chefeAcoesExtras" min="1" max="4" value="{{estado.chefeAcoesExtras}}" />
+          </label>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem;">
+          <button type="button" class="parasita-btn parasita-btn-primary" data-action="aplicarTemplateAmeaca">Aplicar Template na Ameaça</button>
+          <button type="button" class="parasita-btn" data-action="ativarChefeFinal">Ativar Modo Chefe Final (Bestiário p. 179)</button>
+        </div>
+      </div>
+    </details>
+
+    <details class="parasita-accordion">
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-burst"></i> Efeitos Críticos &amp; Falhas Críticas (Combate Avançado)</span></summary>
+      <div class="parasita-accordion-body">
+        {{#if regraCriticosAtiva}}
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+          <button type="button" class="parasita-btn parasita-btn-primary" data-action="rolarCriticoOp">Rolar Efeito Crítico</button>
+          <button type="button" class="parasita-btn" data-action="rolarFalhaOp">Rolar Falha Crítica</button>
+        </div>
+        {{#if estado.ultimoCriticoTexto}}<p class="parasita-hint" style="margin-top:0.4rem;"><strong>{{estado.ultimoCriticoTexto}}</strong></p>{{/if}}
+        {{else}}
+          <p class="parasita-hint"><em>Ative <strong>Efeitos Críticos</strong> ou <strong>Falhas Críticas</strong> em Regras Opcionais T20 para liberar os roladores.</em></p>
+        {{/if}}
+      </div>
+    </details>
+
+    <details class="parasita-accordion">
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-hands-praying"></i> Obrigações &amp; Restrições (20 Deuses Maiores)</span></summary>
+      <div class="parasita-accordion-body">
+        {{#if obrigacaoAtorAlvo}}
+          <p class="parasita-hint"><strong>Devoto selecionado ({{obrigacaoAtorAlvo.divindade}}):</strong> {{obrigacaoAtorAlvo.obrigacao}}</p>
+        {{/if}}
+        <table class="parasita-table">
+          <tbody>
+            {{#each divindadesOrLista}}
+              <tr><td><strong>{{nome}}</strong></td><td>{{obrigacao}}</td><td><button type="button" class="parasita-btn" data-action="enviarEscudoChat" data-titulo="O&amp;R — {{nome}}" data-texto="{{obrigacao}}"><i class="fa-solid fa-comment"></i></button></td></tr>
             {{/each}}
           </tbody>
         </table>

@@ -1,0 +1,757 @@
+{
+  "portes_base": [
+    {
+      "id": "acampamento",
+      "nome": "Acampamento",
+      "comodosMax": 1,
+      "custo": 500,
+      "manutencao": 0,
+      "segurancaBase": 0
+    },
+    {
+      "id": "casebre",
+      "nome": "Casebre",
+      "comodosMax": 3,
+      "custo": 1500,
+      "manutencao": 100,
+      "segurancaBase": 1
+    },
+    {
+      "id": "estalagem",
+      "nome": "Estalagem",
+      "comodosMax": 6,
+      "custo": 5000,
+      "manutencao": 300,
+      "segurancaBase": 2
+    },
+    {
+      "id": "mansao",
+      "nome": "Mansão",
+      "comodosMax": 10,
+      "custo": 15000,
+      "manutencao": 1000,
+      "segurancaBase": 3
+    },
+    {
+      "id": "castelo",
+      "nome": "Castelo",
+      "comodosMax": 15,
+      "custo": 50000,
+      "manutencao": 3000,
+      "segurancaBase": 5
+    }
+  ],
+  "terrenos_dominio": [
+    {
+      "id": "planicie",
+      "nome": "Planície",
+      "nivelMax": 6,
+      "potencialMagico": 4
+    },
+    {
+      "id": "colinas",
+      "nome": "Colinas",
+      "nivelMax": 5,
+      "potencialMagico": 5
+    },
+    {
+      "id": "deserto",
+      "nome": "Deserto",
+      "nivelMax": 4,
+      "potencialMagico": 6
+    },
+    {
+      "id": "floresta",
+      "nome": "Floresta",
+      "nivelMax": 4,
+      "potencialMagico": 6
+    },
+    {
+      "id": "montanha",
+      "nome": "Montanha",
+      "nivelMax": 3,
+      "potencialMagico": 7
+    },
+    {
+      "id": "pantano",
+      "nome": "Pântano",
+      "nivelMax": 3,
+      "potencialMagico": 7
+    },
+    {
+      "id": "subterraneo",
+      "nome": "Subterrâneo",
+      "nivelMax": 2,
+      "potencialMagico": 8
+    }
+  ],
+  "popularidade_dominio": [
+    {
+      "id": "adorado",
+      "nome": "Adorado",
+      "modAcoes": 5
+    },
+    {
+      "id": "popular",
+      "nome": "Popular",
+      "modAcoes": 2
+    },
+    {
+      "id": "tolerado",
+      "nome": "Tolerado",
+      "modAcoes": 0
+    },
+    {
+      "id": "impopular",
+      "nome": "Impopular",
+      "modAcoes": -2
+    },
+    {
+      "id": "odiado",
+      "nome": "Odiado",
+      "modAcoes": -5
+    }
+  ],
+  "construcoes": [
+    {
+      "nome": "Adega",
+      "pericia": "Nobreza",
+      "custoLO": 4,
+      "beneficio": "+3 pontos de mana",
+      "residentes": true,
+      "temEfeitoPassivo": true
+    },
+    {
+      "nome": "Aqueduto",
+      "pericia": "Nobreza",
+      "custoLO": 15,
+      "beneficio": "Rola duas vezes para encontros aleatórios e usa o melhor resultado",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Banhos Públicos",
+      "pericia": "Nobreza",
+      "custoLO": 7,
+      "beneficio": "+5 em testes de governar",
+      "residentes": false,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Biblioteca",
+      "pericia": "Nobreza",
+      "custoLO": 10,
+      "beneficio": "Torna-se treinado em uma perícia",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Universidade",
+      "pericia": "Nobreza",
+      "custoLO": 25,
+      "beneficio": "Recebe um poder geral",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Botica",
+      "pericia": "Nobreza",
+      "custoLO": 3,
+      "beneficio": "+1 em Fortitude",
+      "residentes": true,
+      "temEfeitoPassivo": true
+    },
+    {
+      "nome": "Cabana de Caça",
+      "pericia": "Nobreza",
+      "custoLO": 2,
+      "beneficio": "Dano de Marca da Presa aumenta em um passo",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Cadafalso",
+      "pericia": "Nobreza",
+      "custoLO": 1,
+      "beneficio": "+2 em Intimidação",
+      "residentes": true,
+      "temEfeitoPassivo": true
+    },
+    {
+      "nome": "Campo de Treinamento",
+      "pericia": "Nobreza",
+      "custoLO": 2,
+      "beneficio": "Recruta milícia",
+      "residentes": false,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Corte de Lei",
+      "pericia": "Nobreza",
+      "custoLO": 5,
+      "beneficio": "Rola dois dados em testes de resistência contra efeitos mentais",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Curtume",
+      "pericia": "Nobreza",
+      "custoLO": 4,
+      "beneficio": "+2 na Defesa de capangas",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Estátua",
+      "pericia": "Nobreza",
+      "custoLO": 2,
+      "beneficio": "Aumenta gasto máximo de PM em +1",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Estrada",
+      "pericia": "Nobreza",
+      "custoLO": 10,
+      "beneficio": "+2 em Iniciativa",
+      "residentes": true,
+      "temEfeitoPassivo": true
+    },
+    {
+      "nome": "Estalagem",
+      "pericia": "Nobreza",
+      "custoLO": 8,
+      "beneficio": "Uma ação padrão adicional uma vez por aventura",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Fazenda",
+      "pericia": "Nobreza",
+      "custoLO": 2,
+      "beneficio": "+1d6-2 LO por turno",
+      "residentes": false,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Celeiro",
+      "pericia": "Nobreza",
+      "custoLO": 3,
+      "beneficio": "Elimina penalidade no ganho da fazenda",
+      "residentes": false,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Moinho",
+      "pericia": "Nobreza",
+      "custoLO": 5,
+      "beneficio": "Muda dado de ganho da fazenda para d8",
+      "residentes": false,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Feira",
+      "pericia": "Nobreza",
+      "custoLO": 5,
+      "beneficio": "+1d4 LO por turno",
+      "residentes": false,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Mercado",
+      "pericia": "Nobreza",
+      "custoLO": 10,
+      "beneficio": "Muda ganho da feira para 1d8 LO",
+      "residentes": false,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Forja",
+      "pericia": "Nobreza",
+      "custoLO": 6,
+      "beneficio": "+1 nas rolagens de dano de capangas",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Forte",
+      "pericia": "Nobreza",
+      "custoLO": 10,
+      "beneficio": "Fortificação +2",
+      "residentes": false,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Armorial",
+      "pericia": "Nobreza",
+      "custoLO": 3,
+      "beneficio": "Diminui custo de Orgulho em –1 PM",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Castelo",
+      "pericia": "Nobreza",
+      "custoLO": 25,
+      "beneficio": "Muda fortificação do forte para +5",
+      "residentes": false,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Ordem de Cavalaria",
+      "pericia": "Nobreza",
+      "custoLO": 20,
+      "beneficio": "Diminui custo de Baluarte em –1 PM",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Sala do Trono",
+      "pericia": "Nobreza",
+      "custoLO": 5,
+      "beneficio": "+2 em Diplomacia",
+      "residentes": true,
+      "temEfeitoPassivo": true
+    },
+    {
+      "nome": "Madeireira",
+      "pericia": "Nobreza",
+      "custoLO": 15,
+      "beneficio": "+1d8 LO, –10% em eventos (apenas florestas)",
+      "residentes": false,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Masmorra",
+      "pericia": "Nobreza",
+      "custoLO": 20,
+      "beneficio": "+2 na CD de habilidades de classe (exceto magias)",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Mina",
+      "pericia": "Nobreza",
+      "custoLO": 20,
+      "beneficio": "+1d12 LO, –20% em eventos (apenas montanhas e subterrâneos)",
+      "residentes": false,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Obra de Arte",
+      "pericia": "Nobreza",
+      "custoLO": 3,
+      "beneficio": "+1 em Vontade",
+      "residentes": true,
+      "temEfeitoPassivo": true
+    },
+    {
+      "nome": "Oficina",
+      "pericia": "Nobreza",
+      "custoLO": 2,
+      "beneficio": "+2 em Ofício",
+      "residentes": true,
+      "temEfeitoPassivo": true
+    },
+    {
+      "nome": "Sede de Guilda",
+      "pericia": "Nobreza",
+      "custoLO": 15,
+      "beneficio": "Adiciona uma melhoria a um item, uma vez por aventura",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Palácio",
+      "pericia": "Nobreza",
+      "custoLO": 100,
+      "beneficio": "Aumenta limite de parceiros em +1",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Paliçada",
+      "pericia": "Nobreza",
+      "custoLO": 4,
+      "beneficio": "Fortificação +2",
+      "residentes": false,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Muralha",
+      "pericia": "Nobreza",
+      "custoLO": 10,
+      "beneficio": "Muda fortificação da paliçada para +5",
+      "residentes": false,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Poço de Piche",
+      "pericia": "Nobreza",
+      "custoLO": 6,
+      "beneficio": "Bônus em alquímicos (apenas pântanos)",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Porto",
+      "pericia": "Nobreza",
+      "custoLO": 10,
+      "beneficio": "Ganha 1d6 LO por turno",
+      "residentes": false,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Docas",
+      "pericia": "Nobreza",
+      "custoLO": 4,
+      "beneficio": "Bônus de Audácia aumenta em +1 e pode ser usado em ataques",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Povoado Afastado",
+      "pericia": "Nobreza",
+      "custoLO": 4,
+      "beneficio": "Permite uma construção de outro terreno",
+      "residentes": false,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Quarto Luxuoso",
+      "pericia": "Nobreza",
+      "custoLO": 2,
+      "beneficio": "+5 pontos de vida",
+      "residentes": true,
+      "temEfeitoPassivo": true
+    },
+    {
+      "nome": "Torre de Vigia",
+      "pericia": "Nobreza",
+      "custoLO": 2,
+      "beneficio": "+2 em Percepção",
+      "residentes": true,
+      "temEfeitoPassivo": true
+    },
+    {
+      "nome": "Canil",
+      "pericia": "Guerra",
+      "custoLO": 4,
+      "beneficio": "Recruta cães de guerra",
+      "residentes": false,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Estrebaria",
+      "pericia": "Guerra",
+      "custoLO": 10,
+      "beneficio": "Recebe montaria",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Pista de Justa",
+      "pericia": "Guerra",
+      "custoLO": 10,
+      "beneficio": "Recruta cavaleiros",
+      "residentes": false,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Pátio de Treinamento",
+      "pericia": "Guerra",
+      "custoLO": 6,
+      "beneficio": "+1 em testes de ataque (ou uma proficiência)",
+      "residentes": true,
+      "temEfeitoPassivo": true
+    },
+    {
+      "nome": "Liças",
+      "pericia": "Guerra",
+      "custoLO": 2,
+      "beneficio": "Aumenta bônus de Fúria em +1",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Salão de Guerreiros",
+      "pericia": "Guerra",
+      "custoLO": 4,
+      "beneficio": "Diminui custo de Ataque Especial em –1 PM",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Pista de Arquearia",
+      "pericia": "Guerra",
+      "custoLO": 2,
+      "beneficio": "Recruta arqueiros",
+      "residentes": false,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Posto de Pedágio",
+      "pericia": "Guerra",
+      "custoLO": 2,
+      "beneficio": "Aumenta ganho de impostos altos (pré-req: Estradas)",
+      "residentes": false,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Sala de Mapas",
+      "pericia": "Guerra",
+      "custoLO": 8,
+      "beneficio": "Recebe uma ação de movimento adicional no 1º turno de cada combate",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Torre de Guarnição",
+      "pericia": "Guerra",
+      "custoLO": 5,
+      "beneficio": "Recruta guardas",
+      "residentes": false,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Bazar",
+      "pericia": "Enganação",
+      "custoLO": 5,
+      "beneficio": "+10% ao negociar itens comuns",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Caravançará",
+      "pericia": "Enganação",
+      "custoLO": 10,
+      "beneficio": "Cria caravanas (pré-req: Bazar, Estrada)",
+      "residentes": false,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Empório",
+      "pericia": "Enganação",
+      "custoLO": 10,
+      "beneficio": "+10% ao negociar um item especial, uma vez por aventura",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Esconderijo",
+      "pericia": "Enganação",
+      "custoLO": 8,
+      "beneficio": "Recruta bandidos",
+      "residentes": false,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Taverna",
+      "pericia": "Enganação",
+      "custoLO": 10,
+      "beneficio": "Interrogar como ação livre uma vez por aventura",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Antro de Jogatina",
+      "pericia": "Enganação",
+      "custoLO": 10,
+      "beneficio": "+2 em Enganação",
+      "residentes": true,
+      "temEfeitoPassivo": true
+    },
+    {
+      "nome": "Arena Clandestina",
+      "pericia": "Enganação",
+      "custoLO": 15,
+      "beneficio": "Recebe Ataque Furtivo +1d6 (cumulativo)",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Casa de Prazeres",
+      "pericia": "Enganação",
+      "custoLO": 10,
+      "beneficio": "Recebe um Favor uma vez por aventura",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Palco",
+      "pericia": "Enganação",
+      "custoLO": 4,
+      "beneficio": "+2 em Atuação",
+      "residentes": true,
+      "temEfeitoPassivo": true
+    },
+    {
+      "nome": "Trupe de Malabaristas",
+      "pericia": "Enganação",
+      "custoLO": 4,
+      "beneficio": "+1 em Reflexos",
+      "residentes": true,
+      "temEfeitoPassivo": true
+    },
+    {
+      "nome": "Abadia",
+      "pericia": "Religião",
+      "custoLO": 12,
+      "beneficio": "Aprende uma magia divina",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Capela",
+      "pericia": "Religião",
+      "custoLO": 5,
+      "beneficio": "+2 em Religião",
+      "residentes": true,
+      "temEfeitoPassivo": true
+    },
+    {
+      "nome": "Relicário",
+      "pericia": "Religião",
+      "custoLO": 8,
+      "beneficio": "+5 num teste de resistência uma vez por aventura",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Mosteiro",
+      "pericia": "Religião",
+      "custoLO": 15,
+      "beneficio": "+3 pontos de mana (apenas para conjuradores divinos)",
+      "residentes": true,
+      "temEfeitoPassivo": true
+    },
+    {
+      "nome": "Santuário",
+      "pericia": "Religião",
+      "custoLO": 4,
+      "beneficio": "Fornece um poder de druida",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Bosque Sagrado",
+      "pericia": "Religião",
+      "custoLO": 5,
+      "beneficio": "Um companheiro animal não conta no limite de parceiros",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Círculo de Pedras",
+      "pericia": "Religião",
+      "custoLO": 10,
+      "beneficio": "Aumenta bônus de atributo de Forma Selvagem em +2",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Templo",
+      "pericia": "Religião",
+      "custoLO": 15,
+      "beneficio": "Fornece um poder de clérigo",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Altar",
+      "pericia": "Religião",
+      "custoLO": 3,
+      "beneficio": "Canalizar Energia aumenta para d8",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Catedral",
+      "pericia": "Religião",
+      "custoLO": 20,
+      "beneficio": "Dobra os efeitos de uma Missa",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Estante de Pergaminhos",
+      "pericia": "Misticismo",
+      "custoLO": 12,
+      "beneficio": "Aprende uma magia arcana",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Poço de Adivinhação",
+      "pericia": "Misticismo",
+      "custoLO": 10,
+      "beneficio": "Rola 2d20 num teste e usa o melhor uma vez por aventura",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Salão dos Mistérios",
+      "pericia": "Misticismo",
+      "custoLO": 15,
+      "beneficio": "+2 em Misticismo",
+      "residentes": true,
+      "temEfeitoPassivo": true
+    },
+    {
+      "nome": "Pedra de Maldições",
+      "pericia": "Misticismo",
+      "custoLO": 6,
+      "beneficio": "Alvo sofre –5 em sua próxima resistência uma vez por aventura",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Sala de Meditação",
+      "pericia": "Misticismo",
+      "custoLO": 5,
+      "beneficio": "+3 pontos de mana (apenas para conjuradores arcanos)",
+      "residentes": true,
+      "temEfeitoPassivo": true
+    },
+    {
+      "nome": "Torre de Estudos",
+      "pericia": "Misticismo",
+      "custoLO": 10,
+      "beneficio": "Fornece um poder de arcanista",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Arena Arcana",
+      "pericia": "Misticismo",
+      "custoLO": 6,
+      "beneficio": "+1 ponto de dano por dado de Raio Arcano",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Câmara Mística",
+      "pericia": "Misticismo",
+      "custoLO": 15,
+      "beneficio": "Pode usar um poder de aprimoramento sem pagar PM uma vez por aventura",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    },
+    {
+      "nome": "Círculo de Poder",
+      "pericia": "Misticismo",
+      "custoLO": 10,
+      "beneficio": "+1 na CD de magias arcanas",
+      "residentes": true,
+      "temEfeitoPassivo": true
+    },
+    {
+      "nome": "Linhas Místicas",
+      "pericia": "Misticismo",
+      "custoLO": 25,
+      "beneficio": "Recuperação de PM aumenta em +1/nível",
+      "residentes": true,
+      "temEfeitoPassivo": false
+    }
+  ]
+}

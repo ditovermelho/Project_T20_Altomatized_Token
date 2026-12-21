@@ -10,6 +10,7 @@
  */
 
 import { aplicarIconeParasitaNaJanela, preservarEstadoAcordeoes } from "./ui-helpers.mjs";
+import { PRESETS_SCENE_REGIONS_T20, criarSceneRegionT20NaCena } from "./scene-regions.mjs";
 import { obterAtoresDaTokenBar, obterIntegracoesAtivas } from "./integrations.mjs";
 
 export const PRESETS_FXMASTER_T20 = [
@@ -345,6 +346,7 @@ export class ParasitaSceneAssistantApp extends BaseAppV2 {
       alternarFxFiltro: ParasitaSceneAssistantApp._onAlternarFxFiltro,
       aplicarPresetFxT20: ParasitaSceneAssistantApp._onAplicarPresetFxT20,
       pararFxCena: ParasitaSceneAssistantApp._onPararFxCena,
+      criarSceneRegionT20: ParasitaSceneAssistantApp._onCriarSceneRegionT20,
     },
   };
 
@@ -397,6 +399,7 @@ export class ParasitaSceneAssistantApp extends BaseAppV2 {
       fxMasterAtivo: fxInfo.ativo,
       fxGruposParticulas: fxInfo.gruposParticulas,
       fxFiltros: fxInfo.filtros,
+      presetsSceneRegions: PRESETS_SCENE_REGIONS_T20,
       fxTotalAtivos: fxInfo.totalAtivos,
       presetsFxT20: fxInfo.presetsComStatus,
       integracoes,
@@ -600,5 +603,10 @@ export class ParasitaSceneAssistantApp extends BaseAppV2 {
     });
     ui.notifications?.info?.(`Todos os efeitos FXMaster e presets foram removidos de "${this.scene.name}".`);
     this.render();
+  }
+
+  static async _onCriarSceneRegionT20(_event, target) {
+    const presetId = target?.dataset?.preset || "area_tormenta";
+    await criarSceneRegionT20NaCena(presetId, this.scene);
   }
 }

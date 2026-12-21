@@ -27,6 +27,15 @@
           <input type="checkbox" name="liberarTodosMetodosAtributos" {{#if regras.liberarTodosMetodosAtributos}}checked{{/if}} />
           Permitir que jogadores escolham livremente qualquer método de geração de atributos no Assistente T20+
         </label>
+        <p class="parasita-hint" style="margin:0.45rem 0 0.25rem;"><strong>Métodos opcionais liberados individualmente:</strong></p>
+        <div class="parasita-grid-2">
+          {{#each metodosOpcionaisChecks}}
+            <label class="parasita-check">
+              <input type="checkbox" name="metodoOpcional_{{id}}" {{#if checked}}checked{{/if}} />
+              <span>{{label}}</span>
+            </label>
+          {{/each}}
+        </div>
       </div>
     </details>
 

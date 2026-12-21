@@ -207,6 +207,21 @@
         </ul>
       </div>
     </details>
+    <details class="parasita-accordion" data-acc-id="scene-regions-t20">
+      <summary>
+        <span class="parasita-accordion-title">5. Regiões Táticas T20 (Foundry v14 Scene Regions)</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        <p class="parasita-muted" style="margin-top:0;">Cria uma <strong>Scene Region</strong> nativa do Foundry v14 na cena atual com alerta automático ao entrar:</p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+          {{#each presetsSceneRegions}}
+            <button type="button" data-action="criarSceneRegionT20" data-preset="{{id}}" class="parasita-btn" title="{{descricao}}">
+              <i class="fa-solid fa-draw-polygon"></i> {{nome}}
+            </button>
+          {{/each}}
+        </div>
+      </div>
+    </details>
   </div>
 
   <footer class="parasita-footer">

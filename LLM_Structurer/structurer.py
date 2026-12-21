@@ -218,6 +218,9 @@ def consolidar_journals_multipagina(
         if not tabs_unico:
             return itens_foundry
 
+    if pack_padrao == "regras-efeitos-extras" and pasta_mundo and not pasta_mundo.lower().startswith("regras"):
+        pasta_mundo = f"Regras / {pasta_mundo}"
+
     paginas_regras: list[dict[str, Any]] = []
     paginas_tabelas: list[dict[str, Any]] = []
     tabelas_todas: list[Any] = []
@@ -231,25 +234,52 @@ def consolidar_journals_multipagina(
         tabs_doc = flags_t20.get("tabelas") if isinstance(flags_t20.get("tabelas"), list) else []
 
         eh_tabela_avulsa = bool(re.match(r"^Tabela\s+\d", nome_doc, re.IGNORECASE))
-        if eh_tabela_avulsa:
-            if conteudo:
-                assinatura = re.sub(r"\s+", " ", conteudo)
-                if assinatura not in html_tabelas_vistos:
+        tem_html_tabela = "<table" in conteudo.lower()
+        if eh_tabela_avulsa and (tem_html_tabela or tabs_doc):
+            if tabs_doc and len(tabs_doc) > 1:
+                # Múltiplas tabelas agrupadas sob um único bloco: separa uma página por tabela
+                for idx_t, tab in enumerate(tabs_doc, start=1):
+                    if not isinstance(tab, dict):
+                        continue
+                    html_tab = str(tab.get("html", "")).strip()
+                    if not html_tab:
+                        continue
+                    assinatura = re.sub(r"\s+", " ", html_tab)
+                    if assinatura in html_tabelas_vistos:
+                        continue
                     html_tabelas_vistos.add(assinatura)
+                    tabelas_todas.append(tab)
+                    cab_preview = ", ".join(str(c).strip() for c in (tab.get("cabecalhos") or [])[:3] if str(c).strip())
+                    titulo_t = f"{nome_doc} — Tabela {idx_t}" if idx_t < len(tabs_doc) else nome_doc
+                    if cab_preview and len(titulo_t) < 60:
+                        titulo_t = f"{titulo_t} [{cab_preview[:40]}]"
                     paginas_tabelas.append(
                         {
-                            "name": nome_doc,
+                            "name": titulo_t,
                             "type": "text",
                             "title": {"show": True, "level": 1},
-                            "text": {"format": 1, "content": conteudo},
+                            "text": {"format": 1, "content": html_tab},
                         }
                     )
-            for tab in tabs_doc:
-                if isinstance(tab, dict):
-                    h_t = re.sub(r"\s+", " ", str(tab.get("html", "")).strip())
-                    if h_t:
-                        html_tabelas_vistos.add(h_t)
-                    tabelas_todas.append(tab)
+            else:
+                if tem_html_tabela:
+                    assinatura = re.sub(r"\s+", " ", conteudo)
+                    if assinatura not in html_tabelas_vistos:
+                        html_tabelas_vistos.add(assinatura)
+                        paginas_tabelas.append(
+                            {
+                                "name": nome_doc,
+                                "type": "text",
+                                "title": {"show": True, "level": 1},
+                                "text": {"format": 1, "content": conteudo},
+                            }
+                        )
+                for tab in tabs_doc:
+                    if isinstance(tab, dict):
+                        h_t = re.sub(r"\s+", " ", str(tab.get("html", "")).strip())
+                        if h_t:
+                            html_tabelas_vistos.add(h_t)
+                        tabelas_todas.append(tab)
             continue
 
         # Coleta todas as tabelas estruturadas anexadas a esta página para o Journal de Tabelas
@@ -264,12 +294,16 @@ def consolidar_journals_multipagina(
                 continue
             html_tabelas_vistos.add(assinatura)
             tabelas_todas.append(tab)
+            titulo_explicito = str(tab.get("titulo", "") or "").strip()
             pag_num = tab.get("pagina")
             cab_preview = ", ".join(str(c).strip() for c in (tab.get("cabecalhos") or [])[:3] if str(c).strip())
             sufixo_pag = f" (p. {pag_num})" if pag_num else ""
-            titulo_tab = f"{nome_doc} — Tabela {idx_t}{sufixo_pag}" if nome_doc else f"Tabela {len(paginas_tabelas) + 1}{sufixo_pag}"
-            if cab_preview and len(titulo_tab) < 60:
-                titulo_tab = f"{titulo_tab} [{cab_preview[:40]}]"
+            if titulo_explicito:
+                titulo_tab = titulo_explicito
+            else:
+                titulo_tab = f"{nome_doc} — Tabela {idx_t}{sufixo_pag}" if nome_doc else f"Tabela {len(paginas_tabelas) + 1}{sufixo_pag}"
+                if cab_preview and len(titulo_tab) < 60:
+                    titulo_tab = f"{titulo_tab} [{cab_preview[:40]}]"
             paginas_tabelas.append(
                 {
                     "name": titulo_tab,

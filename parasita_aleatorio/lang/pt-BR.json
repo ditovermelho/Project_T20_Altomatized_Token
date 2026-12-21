@@ -1,0 +1,19 @@
+{
+  "PARASITA": {
+    "Titulo": "ParasitaAleatório",
+    "Keybindings": {
+      "AbrirWizard": "Abrir Assistente T20+ (Ficha do Personagem)",
+      "AbrirUtilitarios": "Abrir Utilitários de Mesa T20",
+      "AbrirCalendario": "Abrir Calendário de Arton",
+      "MontarDesmontar": "Montar / Desmontar Token Selecionado",
+      "AbrirCampanha": "Abrir Ferramentas de Campanha & Escudo GM"
+    },
+    "BaseDominio": {
+      "Titulo": "Base & Domínio T20",
+      "Sincronizar": "Sincronizar Efeitos aos Residentes"
+    },
+    "SceneRegions": {
+      "Titulo": "Regiões Táticas T20 (Foundry v14 Scene Regions)"
+    }
+  }
+}

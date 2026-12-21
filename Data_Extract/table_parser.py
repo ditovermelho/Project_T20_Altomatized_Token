@@ -383,6 +383,189 @@ def _extrair_celula_com_sobrescritos(page: fitz.Page, cell_bbox, texto_fallback:
     return unicodedata.normalize("NFC", texto_fallback)
 
 
+REGEX_TITULO_TABELA_ACIMA = re.compile(
+    r"(Tabela\s+\d+(?:-\d+)?\s*:[^\n]+|Exemplo\s+de\s+Tabela[^\n]*)",
+    re.IGNORECASE,
+)
+
+
+def _capturar_titulo_tabela(page: fitz.Page, tab_bbox: fitz.Rect) -> tuple[str, fitz.Rect | None]:
+    """Busca o título oficial (ex.: 'Tabela 3-13: ...') logo acima do bbox da tabela."""
+    clip = fitz.Rect(
+        max(0.0, tab_bbox.x0 - 8.0),
+        max(52.0, tab_bbox.y0 - 52.0),
+        min(page.rect.width, tab_bbox.x1 + 8.0),
+        tab_bbox.y0 + 3.0,
+    )
+    if clip.height <= 4:
+        return "", None
+    dados = page.get_text("dict", clip=clip)
+    candidatos: list[tuple[float, str, fitz.Rect]] = []
+    for blk in dados.get("blocks", []):
+        if blk.get("type") != 0:
+            continue
+        for ln in blk.get("lines", []):
+            txt = converter_sobrescritos_linha(ln.get("spans", []))
+            if not txt:
+                continue
+            m = REGEX_TITULO_TABELA_ACIMA.search(txt)
+            if m:
+                lb = fitz.Rect(ln.get("bbox", clip))
+                candidatos.append((lb.y1, m.group(1).strip(), lb))
+    if not candidatos:
+        return "", None
+    # Escolhe o título mais próximo do topo da tabela
+    candidatos.sort(key=lambda it: it[0], reverse=True)
+    return candidatos[0][1], candidatos[0][2]
+
+
+def _capturar_ultima_linha_zebrada(
+    page: fitz.Page,
+    tab_bbox: fitz.Rect,
+    col_bounds: list[tuple[float, float]] | None,
+    num_cols: int,
+) -> tuple[list[str] | None, fitz.Rect | None]:
+    """
+    Em PDFs de T20 com zebra-striping (linhas cinza/branco alternadas), `find_tables()`
+    frequentemente corta a última linha quando ela tem fundo branco. Esta função
+    verifica a faixa logo abaixo da tabela (ou até a barra decorativa inferior) e
+    projeta as palavras reais nos limites X das colunas.
+    """
+    if not col_bounds or len(col_bounds) < 2:
+        return None, None
+
+    # Procura barra decorativa de fechamento alinhada em X logo abaixo (até 85pt)
+    limite_y1 = min(page.rect.height - 62.0, tab_bbox.y1 + 28.0)
+    try:
+        for d in page.get_drawings():
+            r = d.get("rect")
+            fill = d.get("fill")
+            if not r or not fill or r.height > 14 or r.width < 60:
+                continue
+            if abs(r.x0 - tab_bbox.x0) < 25 and 4.0 <= (r.y0 - tab_bbox.y1) <= 85.0:
+                limite_y1 = max(limite_y1, r.y0)
+    except Exception:
+        pass
+
+    faixa = fitz.Rect(tab_bbox.x0 - 3.0, tab_bbox.y1 + 0.5, tab_bbox.x1 + 3.0, limite_y1)
+    if faixa.height < 6:
+        return None, None
+
+    palavras = page.get_text("words", clip=faixa)
+    if not palavras:
+        return None, None
+
+    # Agrupa palavras por linha visual (Y próximo) e filtra títulos de próxima tabela ou notas longas
+    palavras_ord = sorted(palavras, key=lambda w: (round(w[1] / 4.0), w[0]))
+    texto_faixa = " ".join(str(w[4]) for w in palavras_ord).strip()
+    if not texto_faixa or REGEX_TITULO_TABELA_ACIMA.match(texto_faixa):
+        return None, None
+    # Evita capturar notas de rodapé / parágrafos explicativos logo abaixo da tabela
+    if re.match(r"^(?:Se\s+um\b|Nota\b|\*|Fonte\b|Obs\.?\b)", texto_faixa, re.I):
+        return None, None
+    # Evita capturar parágrafos de prosa longa que começam abaixo da tabela
+    if len(texto_faixa) > 220 and not re.match(r"^(?:\d+[-–]\s*\d+|Anci[ãa]o|Comunica[çc][ãa]o)", texto_faixa, re.I):
+        return None, None
+
+    # Projeta nas colunas da tabela
+    colunas: list[list[tuple[float, float, str]]] = [[] for _ in col_bounds]
+    for wx0, wy0, wx1, _wy1, txt, *_ in palavras_ord:
+        txt_l = str(txt or "").strip()
+        if not txt_l:
+            continue
+        alvo = 0
+        melhor_dist = float("inf")
+        for c_i, (cx0, cx1) in enumerate(col_bounds):
+            if cx0 - 4.0 <= wx0 <= cx1 - 1.0:
+                alvo = c_i
+                melhor_dist = -1.0
+                break
+            dist = min(abs(wx0 - cx0), abs((wx0 + wx1) / 2.0 - (cx0 + cx1) / 2.0))
+            if dist < melhor_dist:
+                melhor_dist = dist
+                alvo = c_i
+        colunas[alvo].append((float(wy0), float(wx0), txt_l))
+
+    resultado: list[str] = []
+    for col in colunas:
+        col.sort(key=lambda it: (round(it[0] / 3.0), it[1]))
+        resultado.append(unicodedata.normalize("NFC", re.sub(r"\s+", " ", " ".join(it[2] for it in col)).strip()))
+
+    # Só aceita se preencheu pelo menos 2 colunas reais da tabela
+    if sum(1 for c in resultado if c) >= 2:
+        if len(resultado) < num_cols:
+            resultado.extend([""] * (num_cols - len(resultado)))
+        y_max = max(float(w[3]) for w in palavras_ord)
+        return resultado[:num_cols], fitz.Rect(tab_bbox.x0, tab_bbox.y1, tab_bbox.x1, y_max + 2.0)
+    return None, None
+
+
+def auditar_qualidade_extracao(
+    paginas: list[dict],
+    destaques: list[dict],
+    tabelas_geral: list[dict],
+) -> list[str]:
+    """
+    Checklist automático de QA pós-extração (Opção C):
+    - Tabela de rolagem (d%, 1d100, 1d20) que não termina no teto esperado (100 / 20)
+    - Referência a 'Tabela X-Y:' solta na prosa sem tabela vinculada
+    - Parágrafo encerrado sem pontuação final antes de quebra/título (possível corte de coluna)
+    """
+    alertas: list[str] = []
+    titulos_tabelas = {str(t.get("titulo", "")).strip().lower() for t in tabelas_geral if t.get("titulo")}
+
+    for t in tabelas_geral:
+        pag = t.get("pagina", "?")
+        cab = [str(c or "").strip().lower() for c in (t.get("cabecalhos") or [])]
+        linhas = t.get("linhas") or []
+        if not cab or not linhas:
+            continue
+        col0_h = cab[0]
+        ultima = linhas[-1]
+        primeiro_val = ""
+        if isinstance(ultima, dict):
+            chave0 = (t.get("cabecalhos") or [""])[0] or "coluna_1"
+            primeiro_val = str(ultima.get(chave0, "") or "").strip()
+        elif isinstance(ultima, list) and ultima:
+            primeiro_val = str(ultima[0] or "").strip()
+
+        if col0_h in ("d%", "1d100", "d100") and "100" not in primeiro_val:
+            alertas.append(
+                f"[p.{pag}] Tabela '{t.get('titulo') or t.get('tabela_indice')}' usa {col0_h}, "
+                f"mas última linha termina em '{primeiro_val}' (esperado '100' — possível linha cortada)."
+            )
+        elif col0_h in ("1d20", "d20") and "20" not in primeiro_val:
+            alertas.append(
+                f"[p.{pag}] Tabela '{t.get('titulo') or t.get('tabela_indice')}' usa {col0_h}, "
+                f"mas última linha termina em '{primeiro_val}' (esperado '20')."
+            )
+
+    for p in paginas:
+        pag = p.get("pagina", "?")
+        txt = str(p.get("texto", "") or "")
+        for m in re.finditer(r"^(Tabela\s+\d+-\d+\s*:[^\n]+)$", txt, re.MULTILINE | re.IGNORECASE):
+            tit = m.group(1).strip()
+            if tit.lower() not in titulos_tabelas:
+                alertas.append(f"[p.{pag}] Título '{tit}' encontrado solto na prosa sem tabela vinculada.")
+
+        blocos = [b.strip() for b in re.split(r"\n\n+", txt) if b.strip()]
+        for i in range(len(blocos) - 1):
+            atual = blocos[i]
+            prox = blocos[i + 1]
+            if (
+                len(atual) > 90
+                and atual[-1] not in ".!?:…\"”)"
+                and len(prox) <= 60
+                and prox[0].isupper()
+            ):
+                alertas.append(
+                    f"[p.{pag}] Possível corte de frase antes do bloco '{prox[:40]}': "
+                    f"trecho anterior termina em '...{atual[-35:]}'."
+                )
+
+    return alertas
+
+
 def extrair_tabelas_pagina(page: fitz.Page, pag_ref: int) -> list[dict]:
     tabelas_extraidas: list[dict] = []
     try:
@@ -465,6 +648,18 @@ def extrair_tabelas_pagina(page: fitz.Page, pag_ref: int) -> list[dict]:
                 linha_ajustada = linha_ajustada[: len(cabecalhos)]
             corpo_linhas.append(linha_ajustada)
 
+        # Tenta capturar última linha branca de zebra-striping que find_tables() eventualmente cortou
+        tab_bbox_rect = fitz.Rect(tab.bbox)
+        ultima_extra, rect_extra = _capturar_ultima_linha_zebrada(page, tab_bbox_rect, col_bounds, len(cabecalhos))
+        if ultima_extra:
+            corpo_linhas.append(ultima_extra)
+            if rect_extra is not None:
+                tab_bbox_rect = tab_bbox_rect | rect_extra
+
+        titulo_tab, rect_titulo = _capturar_titulo_tabela(page, fitz.Rect(tab.bbox))
+        if rect_titulo is not None:
+            tab_bbox_rect = tab_bbox_rect | rect_titulo
+
         linhas_dict: list[dict[str, str]] = []
         for row in corpo_linhas:
             item_row: dict[str, str] = {}
@@ -483,10 +678,12 @@ def extrair_tabelas_pagina(page: fitz.Page, pag_ref: int) -> list[dict]:
             {
                 "pagina": pag_ref,
                 "tabela_indice": idx,
+                "titulo": titulo_tab,
                 "tem_cabecalho": tem_cabecalho,
                 "cabecalhos": cabecalhos,
                 "linhas": linhas_dict,
                 "html": renderizar_tabela_html(cabecalhos, corpo_linhas, tem_cabecalho=tem_cabecalho),
+                "_bbox": [round(tab_bbox_rect.x0, 1), round(tab_bbox_rect.y0, 1), round(tab_bbox_rect.x1, 1), round(tab_bbox_rect.y1, 1)],
             }
         )
 

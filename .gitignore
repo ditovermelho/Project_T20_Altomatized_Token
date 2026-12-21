@@ -3,9 +3,9 @@ venv*
 **/__pycache__/
 __pycache__/
 *.py[cod]
-Data_Extract/__pycache__/*.py[cod]
-LLM_Structurer/__pycache__/*.py[cod]
-
+Data_Extract/*__pycache__
+LLM_Structurer/*__pycache__
+templates_e_regras\*__pycache__
 # Node
 node_modules*
 

@@ -92,6 +92,15 @@ export const REGRAS_OPCIONAIS_PADRAO = {
   // Geração de Atributos (p. 280)
   geracaoAtributos: "pontos_10",
   liberarTodosMetodosAtributos: false,
+  metodosAtributosAtivos: {
+    pontos_5: false,
+    pontos_15: false,
+    classica: false,
+    epica: false,
+    valkaria: false,
+    khalmyr: false,
+    nimb: false,
+  },
   // Personagens (p. 281-295)
   racasAbertas: false, // Sincronizado com tormenta20.openRaces
   devocoesAbertas: false,
@@ -410,11 +419,16 @@ export class RegrasOpcionaisMenuApp extends BaseAppV2 {
   }
 
   async _prepareContext(_options) {
+    const ativos = this.regras.metodosAtributosAtivos || {};
     return {
       regras: this.regras,
       metodosAtributos: METODOS_ATRIBUTOS.map((m) => ({
         ...m,
         selected: m.id === this.regras.geracaoAtributos,
+      })),
+      metodosOpcionaisChecks: METODOS_ATRIBUTOS.filter((m) => m.opcional).map((m) => ({
+        ...m,
+        checked: Boolean(ativos[m.id] || this.regras.liberarTodosMetodosAtributos),
       })),
     };
   }
@@ -429,6 +443,14 @@ export class RegrasOpcionaisMenuApp extends BaseAppV2 {
       el.addEventListener("change", (ev) => {
         const t = ev.currentTarget;
         if (!t.name) return;
+        if (t.name.startsWith("metodoOpcional_")) {
+          const mid = t.name.replace("metodoOpcional_", "");
+          this.regras.metodosAtributosAtivos = {
+            ...(this.regras.metodosAtributosAtivos || {}),
+            [mid]: Boolean(t.checked),
+          };
+          return;
+        }
         this.regras[t.name] = t.type === "checkbox" ? t.checked : t.value;
       });
     });

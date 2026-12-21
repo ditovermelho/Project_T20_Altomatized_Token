@@ -26,11 +26,12 @@ O fluxo foi dividido em duas etapas independentes para evitar reabrir o PDF a ca
 
 | Arquivo / Pasta | Papel | Status |
 | :--- | :--- | :--- |
-| `extrator_bruto.py` | CLI da **Etapa 1**: extrai páginas, destaques e tabelas do PDF para `database/bruto/`. | Ativo |
+| `extrator_bruto.py` | CLI da **Etapa 1**: extrai páginas, destaques e tabelas do PDF para `database/bruto/` (`--engine pymupdf\|docling`) com auditoria QA automática pós-extração. | Ativo |
+| `docling_extractor.py` | Motor opcional de alta precisão baseado em **IBM Docling + TableFormer** (`--engine docling`, 100% offline em CPU), recortando apenas o intervalo solicitado. | Ativo |
 | `segmentador.py` | CLI da **Etapa 2**: segmenta o `.jsonl` bruto em `itens`, `titulos` ou `blocos` (+ regras). | Ativo |
 | `slicing.py` | Núcleo de leitura em `PyMuPDF` (sub-blocos por estilo, colunas, destaques, preservação de sobrescritos via `converter_sobrescritos_linha()`) e utilitários de marcadores/mesclagem. | Ativo |
 | `text_cleaning.py` | Normalização Unicode **`NFC`** (preservando sobrescritos `¹ ² ³ º ª °`), preservação de hifenização PT-BR (prefixos/compostos/pronomes), limpeza de ruído, regexes de entrada e sanitização de slugs. | Ativo |
-| `table_parser.py` | Extração e higienização de tabelas (`cabecalhos`, `linhas` e HTML escapado) com normalização `NFC`, suporte a sobrescritos e leitura segura de cabeçalhos duplicados/vazios (`_ler_linha_dict_ordenada`). | Ativo |
+| `table_parser.py` | Extração e higienização de tabelas (`cabecalhos`, `linhas`, `titulo`, `html`) com captura da última linha branca de zebra-striping (`_capturar_ultima_linha_zebrada`), vínculo automático do título `Tabela X-Y:` e auditoria QA (`auditar_qualidade_extracao`). | Ativo |
 | `data/` | PDFs locais de origem (fora do versionamento público do Git). | Ativo (local) |
 
 ---
@@ -48,6 +49,7 @@ O fluxo foi dividido em duas etapas independentes para evitar reabrir o PDF a ca
 | `--categoria` | `str` | `""` | Categoria gravada nos registros e usada em `bruto_<categoria>.jsonl` |
 | `--livro` | `str` | `"Herois de Arton"` | Rótulo de origem usado em `source_sugerido` |
 | `--ignorar-tabelas` | `flag` | `False` | Desativa a extração estruturada de tabelas (por padrão, tabelas são extraídas) |
+| `--engine` | `pymupdf` \| `docling` | `"pymupdf"` | Motor de extração: `pymupdf` (padrão rápido) ou `docling` (IBM TableFormer offline de alta precisão para tabelas densas) |
 | `--pdf` | `Path` | `data_extract/data/T20-Herois-de-Arton-v1-1.pdf` | Caminho alternativo para o PDF de origem |
 | `--out` | `Path` | `database/bruto/bruto_<categoria>.jsonl` | Caminho explícito de saída do bruto |
 

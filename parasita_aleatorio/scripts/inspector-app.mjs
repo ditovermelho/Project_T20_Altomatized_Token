@@ -803,9 +803,10 @@ export class ParasitaInspectorApp extends BaseAppV2 {
       changesFila: ehEffect
         ? foundry.utils.deepClone(doc.system?.changes || doc.changes || [])
         : [],
-      // Aba 2: Superiores & Encantos
+      // Aba 2: Superiores & Encantos (+ Maldições — Itens Amaldiçoados)
       melhoriasSel: [],
       encantosSel: [],
+      maldicoesSel: [],
       // Aba 3: Links
       filtroTipoLink: "",
       termoBuscaLink: "",
@@ -880,6 +881,24 @@ export class ParasitaInspectorApp extends BaseAppV2 {
     const problemas = validarDocumentoT20(this.doc, chavesValidasSet);
     const qtdErros = problemas.filter((p) => p.nivel === "erro").length;
     const qtdAvisos = problemas.filter((p) => p.nivel === "aviso").length;
+
+    let maldicoesCat = { armas: [], vestiveis: [] };
+    try {
+      const respM = await fetch(`modules/${MODULE_ID}/parasita_aleatorio/data/maldicoes_t20.json`);
+      if (respM.ok) maldicoesCat = await respM.json();
+    } catch {
+      // Fallback silencioso
+    }
+    const listaMaldicoesBase =
+      this.doc.type === "arma"
+        ? maldicoesCat.armas || []
+        : this.doc.type === "equipamento"
+          ? maldicoesCat.vestiveis || []
+          : [...(maldicoesCat.armas || []), ...(maldicoesCat.vestiveis || [])];
+    const maldicoesLista = listaMaldicoesBase.map((m) => {
+      const checked = this.estado.maldicoesSel.includes(m.id);
+      return { ...m, checked, disabled: !checked && this.estado.maldicoesSel.length >= 3 };
+    });
 
     const custosSup = calcularCustoSuperioresEncantos(
       this.estado.melhoriasSel.length,
@@ -1044,6 +1063,7 @@ export class ParasitaInspectorApp extends BaseAppV2 {
         const checked = this.estado.encantosSel.includes(e.id);
         return { ...e, checked, disabled: !checked && this.estado.encantosSel.length >= 3 };
       }),
+      maldicoesLista,
       custosSup,
       ehJournal: this.doc.documentName === "JournalEntry",
       paginasJournal,
@@ -1128,6 +1148,11 @@ export class ParasitaInspectorApp extends BaseAppV2 {
             this.render();
           } else if (name === "encantosSel") {
             this.estado.encantosSel = Array.from(root.querySelectorAll('input[name="encantosSel"]:checked')).map(
+              (i) => i.value
+            );
+            this.render();
+          } else if (name === "maldicoesSel") {
+            this.estado.maldicoesSel = Array.from(root.querySelectorAll('input[name="maldicoesSel"]:checked')).map(
               (i) => i.value
             );
             this.render();
@@ -1743,8 +1768,17 @@ export class ParasitaInspectorApp extends BaseAppV2 {
     const encantos = (catalogo.regras_encantos?.encantos || []).filter((e) =>
       this.estado.encantosSel.includes(e.id)
     );
-    if (!melhorias.length && !encantos.length) {
-      ui.notifications.warn("Selecione pelo menos 1 Melhoria ou Encanto.");
+    let maldicoesCat = { armas: [], vestiveis: [] };
+    try {
+      const respM = await fetch(`modules/${MODULE_ID}/parasita_aleatorio/data/maldicoes_t20.json`);
+      if (respM.ok) maldicoesCat = await respM.json();
+    } catch {
+      // Ignora
+    }
+    const todasMaldicoes = [...(maldicoesCat.armas || []), ...(maldicoesCat.vestiveis || [])];
+    const maldicoes = todasMaldicoes.filter((m) => this.estado.maldicoesSel.includes(m.id));
+    if (!melhorias.length && !encantos.length && !maldicoes.length) {
+      ui.notifications.warn("Selecione pelo menos 1 Melhoria, Encanto ou Maldição.");
       return;
     }
 
@@ -1759,11 +1793,19 @@ export class ParasitaInspectorApp extends BaseAppV2 {
     if (encantos.length) {
       linhasHtml.push(`<p><strong>Encantos (${encantos.length}):</strong> ${encantos.map((e) => `${e.nome} (${e.efeito})`).join("; ")}</p>`);
     }
+    if (maldicoes.length) {
+      linhasHtml.push(`<p><strong>Maldições (${maldicoes.length}):</strong> ${maldicoes.map((m) => `${m.nome} — ${m.descricao}`).join(" | ")}</p>`);
+    }
     const descAtual = String(this.doc.system?.description?.value || "");
-    await this.doc.update({
+    const espacosExtraMald = maldicoes.reduce((acc, m) => acc + Number(m.espacosExtra || 0), 0);
+    const updateDoc = {
       "system.preco": novoPreco,
       "system.description.value": `${descAtual}\n${linhasHtml.join("\n")}`,
-    });
+    };
+    if (espacosExtraMald > 0) {
+      updateDoc["system.espacos"] = Number(this.doc.system?.espacos || 0) + espacosExtraMald;
+    }
+    await this.doc.update(updateDoc);
 
     // Busca os Active Effects reais nos compêndios (tormenta20.* + t20-extras.melhorias-encantos-extras)
     const efeitosParaCriar = [];
@@ -1788,6 +1830,30 @@ export class ParasitaInspectorApp extends BaseAppV2 {
       } catch {
         // Ignora pack indisponível
       }
+    }
+
+    // Cria ActiveEffects v14 para Maldições selecionadas (até 3)
+    for (const mald of maldicoes) {
+      efeitosParaCriar.push({
+        name: `Maldição: ${mald.nome}`,
+        type: "base",
+        img: "modules/t20-extras/img/Icones/Encanto.webp",
+        system: {
+          changes: Array.isArray(mald.changes) ? mald.changes : [],
+          onuse: Boolean(mald.onuse),
+          abilityUse: {
+            description: mald.onuse ? String(mald.descricao || "").slice(0, 180) : "",
+            automatic: false,
+            aumenta: false,
+            custo: null,
+            names: [],
+            types: ["self"],
+          },
+        },
+        description: `<p><strong>Maldição:</strong> ${mald.descricao}</p>`,
+        transfer: !mald.onuse,
+        flags: { [MODULE_ID]: { maldicao: true, categoriaMaldicao: mald.categoria } },
+      });
     }
 
     for (const modItem of [...melhorias, ...encantos]) {

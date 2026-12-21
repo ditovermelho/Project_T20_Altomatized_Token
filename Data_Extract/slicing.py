@@ -187,12 +187,18 @@ def extrair_paginas(
 
         rects_tabelas: list[fitz.Rect] = []
         if manter_tabelas:
-            tabelas_geral.extend(extrair_tabelas_pagina(page, pag_ref))
-            try:
-                for tab in page.find_tables().tables:
-                    rects_tabelas.append(fitz.Rect(tab.bbox))
-            except Exception:
-                pass
+            tabs_pag = extrair_tabelas_pagina(page, pag_ref)
+            for t in tabs_pag:
+                bb = t.pop("_bbox", None)
+                if bb and len(bb) == 4:
+                    rects_tabelas.append(fitz.Rect(bb))
+            tabelas_geral.extend(tabs_pag)
+            if not rects_tabelas:
+                try:
+                    for tab in page.find_tables().tables:
+                        rects_tabelas.append(fitz.Rect(tab.bbox))
+                except Exception:
+                    pass
 
         grupos_destaque: dict[int, list[tuple[float, float, str]]] = {}
         blocos_principais: list[tuple[int, float, float, str]] = []

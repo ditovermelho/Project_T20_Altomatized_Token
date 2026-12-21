@@ -919,6 +919,70 @@ export async function importarECorrigirEfeitosPacks({
  * nos itens da pasta `QA — Efeitos Corrigidos`, substituindo efeitos quebrados/vazios por efeitos
  * Foundry v14 completos (incluindo `@distincoes.<slug>`, `@attributes.movement.walk`, `@con`, etc.).
  */
+const MAPA_PERICIAS_BASE = {
+  acrobacia: "acro", adestramento: "ades", atletismo: "atle", atuacao: "atua",
+  cavalgar: "cava", conhecimento: "conh", cura: "cura", diplomacia: "dipl",
+  enganacao: "enga", fortitude: "fort", furtividade: "furt", guerra: "guer",
+  iniciativa: "inic", intimidacao: "inti", intuicao: "intu", investigacao: "inve",
+  jogatina: "joga", ladinagem: "ladi", luta: "luta", misticismo: "mist",
+  nobreza: "nobr", oficio: "ofic", percepcao: "perc", pilotagem: "pilo",
+  pontaria: "pont", reflexos: "refl", religiao: "reli", sobrevivencia: "sobr",
+  vontade: "vont",
+};
+
+/**
+ * Deduz um ActiveEffect Foundry v14 para itens `comodo` ou `mobilia` de Bases/Domínios
+ * que possuem `system.residentes = true` mas ainda estão sem efeitos configurados.
+ */
+export function deduzirEfeitoBaseComodoMobilia(item) {
+  if (!item || !["comodo", "mobilia"].includes(item.type)) return null;
+  if (!item.system?.residentes) return null;
+  const desc = String(item.system?.description?.value || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  if (!desc) return null;
+
+  const normDesc = desc.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const changes = [];
+  const addCh = (key, val) => changes.push({ key, value: String(val), type: "add", phase: "initial", priority: 20 });
+
+  const mDef = desc.match(/\+(\d+)\s+na\s+Defesa/i);
+  if (mDef) addCh("system.attributes.defesa.bonus", mDef[1]);
+
+  const mPv = desc.match(/\+(\d+)\s+(?:PV|pontos?\s+de\s+vida)/i);
+  if (mPv) addCh("system.attributes.pv.bonus", mPv[1]);
+
+  const mPm = desc.match(/\+(\d+)\s+(?:PM|pontos?\s+de\s+mana)/i);
+  if (mPm) addCh("system.attributes.pm.bonus", mPm[1]);
+
+  for (const [nomePer, sigla] of Object.entries(MAPA_PERICIAS_BASE)) {
+    const rx = new RegExp(`\\+(\\d+)\\s+(?:em\\s+(?:testes\\s+de\\s+)?)?${nomePer}\\b`, "i");
+    const mp = normDesc.match(rx);
+    if (mp) addCh(`system.pericias.${sigla}.bonus`, mp[1]);
+  }
+
+  return [
+    {
+      name: `Base — ${item.name}`,
+      type: "base",
+      img: item.img || "icons/environment/settlement/city-hall.webp",
+      system: {
+        changes,
+        onuse: changes.length === 0,
+        abilityUse: {
+          description: changes.length === 0 ? desc.slice(0, 180) : "",
+          automatic: false,
+          aumenta: false,
+          custo: null,
+          names: [],
+          types: ["self"],
+        },
+      },
+      description: `<p>${desc}</p>`,
+      transfer: false,
+      flags: { [MODULE_ID]: { efeitoBaseAuto: true } },
+    },
+  ];
+}
+
 export async function autoConfigurarPastaQA({
   pastaDestino = "QA — Efeitos Corrigidos",
 } = {}) {
@@ -938,7 +1002,7 @@ export async function autoConfigurarPastaQA({
   const manuais = [];
 
   for (const item of itensPasta) {
-    const receita = obterReceitaAutoConfig(item.name);
+    const receita = obterReceitaAutoConfig(item.name) || deduzirEfeitoBaseComodoMobilia(item);
     const cfgEscolha = obterConfigEscolhaAoAdicionar(item.name);
     const aplicouErrata = await aplicarErratasNoDocumento(item).catch(() => false);
 

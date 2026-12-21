@@ -7,7 +7,7 @@ param(
 )
 
 $Origem = Split-Path -Parent $MyInvocation.MyCommand.Path
-$Pastas = @("scripts", "templates", "styles", "data", "assets")
+$Pastas = @("scripts", "templates", "styles", "data", "assets", "lang")
 
 New-Item -ItemType Directory -Force -Path $Destino | Out-Null
 
