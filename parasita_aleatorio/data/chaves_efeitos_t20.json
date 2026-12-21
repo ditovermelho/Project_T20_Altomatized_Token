@@ -45,15 +45,27 @@
       "modoPadrao": 2
     },
     {
-      "key": "system.attributes.pv.bonus",
-      "label": "Pontos de Vida (Bônus Máximo)",
+      "key": "system.attributes.pv.bonus.total",
+      "label": "Pontos de Vida (Bônus Máximo Total)",
       "grupo": "Combate",
       "modoPadrao": 2
     },
     {
-      "key": "system.attributes.pm.bonus",
-      "label": "Pontos de Mana (Bônus Máximo)",
+      "key": "system.attributes.pm.bonus.total",
+      "label": "Pontos de Mana (Bônus Máximo Total)",
       "grupo": "Combate",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.attributes.carga.bonus",
+      "label": "Limite de Carga / Espaços (Bônus)",
+      "grupo": "Combate",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.seguranca.bonus",
+      "label": "Base: Segurança (Bônus)",
+      "grupo": "Base",
       "modoPadrao": 2
     },
     {
@@ -515,18 +527,6 @@
     {
       "key": "system.attributes.defesa.pda",
       "label": "Penalidade de Armadura (PDA)",
-      "grupo": "Combate",
-      "modoPadrao": 2
-    },
-    {
-      "key": "system.attributes.carga.bonus",
-      "label": "Capacidade de Carga (Bônus de Espaços)",
-      "grupo": "Combate",
-      "modoPadrao": 2
-    },
-    {
-      "key": "system.attributes.pm.bonus.total",
-      "label": "Pontos de Mana (Bônus Total)",
       "grupo": "Combate",
       "modoPadrao": 2
     },

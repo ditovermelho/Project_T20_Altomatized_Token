@@ -16,6 +16,11 @@ import { aplicarErratasNoDocumento } from "./errata-manager.mjs";
 
 const CORRECOES_CHAVE_TYPO = {
   car: "system.atributos.car.racial",
+  "system.attributes.pv.bonus": "system.attributes.pv.bonus.total",
+  "system.attributes.pm.bonus": "system.attributes.pm.bonus.total",
+  "system. attributes.movement.walk": "system.attributes.movement.walk.base",
+  "percepção": "system.pericias.perc.bonus",
+  percepcao: "system.pericias.perc.bonus",
 };
 
 const VALORES_CONHECIDOS_POR_ITEM = {
@@ -316,6 +321,22 @@ export const AUTO_CONFIG_EFEITOS_T20 = {
       { key: "system.attributes.defesa.bonus", value: "4", type: "add" },
       { key: "system.attributes.movement.fly", value: "18", type: "upgrade" },
     ]),
+  ],
+  "calor natural": () => [
+    _efOnUse("Calor Natural (+2 Ofício Ferreiro)", {
+      description: "Você recebe +2 em testes de Ofício (ferreiro).",
+      types: ["skill"],
+      names: ["Ofício (Ferreiro)"],
+      automatic: false,
+      changes: [{ key: "roll", value: "2", type: "add" }],
+    }),
+    _efOnUse("Calor Natural — Dano de Fogo (+1d6)", {
+      description: "Gasta 2 PM para causar +1d6 pontos de dano de fogo com seus ataques até o fim da cena.",
+      custo: 2,
+      types: ["attack"],
+      automatic: false,
+      changes: [{ key: "dano", value: "1d6", type: "add" }],
+    }),
   ],
 
   // Padrão 7 — Traços de Raça / Tipo
@@ -812,6 +833,8 @@ export function sanearChangesEfeito(effect, nomeItem = "") {
   };
 }
 
+let _qaEmExecucao = false;
+
 /**
  * Passo 1: Varre todos os packs de Itens do módulo `t20-extras`, importa itens com erros reais
  * de ActiveEffect para `pastaDestino` no Mundo (gravando `flags.t20-extras.qaOrigem`) e saneia seus efeitos.
@@ -824,7 +847,12 @@ export async function importarECorrigirEfeitosPacks({
     ui.notifications?.warn("Apenas o Mestre pode auditar e corrigir compêndios.");
     return { totalEncontrados: 0, corrigidos: [] };
   }
-
+  if (_qaEmExecucao) {
+    ui.notifications?.warn("Manutenção QA já está em execução — aguarde concluir.");
+    return { totalEncontrados: 0, corrigidos: [] };
+  }
+  _qaEmExecucao = true;
+  try {
   const resp = await fetch(`modules/${MODULE_ID}/parasita_aleatorio/data/chaves_efeitos_t20.json`);
   const chavesJson = resp.ok ? await resp.json() : { chaves: [] };
   const chavesValidas = new Set((chavesJson.chaves || []).map((c) => c.key));
@@ -841,21 +869,56 @@ export async function importarECorrigirEfeitosPacks({
   }
 
   const corrigidos = [];
+  const chavesCriadas = new Set();
   for (const pack of packsAlvo) {
     const docs = await pack.getDocuments();
     for (const doc of docs) {
       const efs = Array.from(doc.effects?.values ? doc.effects.values() : doc.effects || []);
-      if (!efs.length) continue;
+      const ehBaseSemEfeito =
+        ["comodo", "mobilia"].includes(doc.type) &&
+        Boolean(doc.system?.residentes) &&
+        efs.length === 0;
+      const ehBaseMelhoravel =
+        ["comodo", "mobilia"].includes(doc.type) &&
+        efs.every((ef) => {
+          const ch = ef?.system?.changes?.length ? ef.system.changes : ef?.changes || [];
+          return ch.length === 0;
+        }) &&
+        (() => {
+          const ded = deduzirEfeitoBaseComodoMobilia(doc);
+          return Array.isArray(ded) && ded.some((ef) => (ef?.system?.changes?.length || 0) > 0);
+        })();
+      const temChaveCorrigivel = efs.some((ef) => {
+        const ch = ef?.system?.changes?.length ? ef.system.changes : ef?.changes || [];
+        return ch.some((c) => {
+          const k = String(c?.key || "").trim().toLowerCase();
+          return (
+            Boolean(CORRECOES_CHAVE_TYPO[k]) ||
+            k === "system.pericias.ofic.bonus" ||
+            k === "ofício (ferreiro)" ||
+            k === "oficio (ferreiro)"
+          );
+        });
+      });
+      if (!efs.length && !ehBaseSemEfeito) continue;
 
-      const temErro = efs.some((ef) =>
-        validarActiveEffect(ef, chavesValidas, doc.type).some((p) => p.nivel === "erro")
-      );
+      const temErro =
+        ehBaseSemEfeito ||
+        ehBaseMelhoravel ||
+        temChaveCorrigivel ||
+        efs.some((ef) =>
+          validarActiveEffect(ef, chavesValidas, doc.type).some((p) => p.nivel === "erro")
+        );
       if (!temErro) continue;
 
       if (apenasAuditar) {
         corrigidos.push({ pack: pack.collection, name: doc.name, id: doc.id, status: "erro_detectado" });
         continue;
       }
+
+      const chaveUnica = `${pack.collection}::${doc.id}`;
+      if (chavesCriadas.has(chaveUnica)) continue;
+      chavesCriadas.add(chaveUnica);
 
       const qaOrigem = {
         pack: pack.collection,
@@ -865,7 +928,9 @@ export async function importarECorrigirEfeitosPacks({
       };
 
       let itemMundo = game.items.find(
-        (i) => i.name === doc.name && i.folder?.id === pasta?.id
+        (i) =>
+          i.folder?.id === pasta?.id &&
+          (i.flags?.[MODULE_ID]?.qaOrigem?.docId === doc.id || i.name === doc.name)
       );
       if (!itemMundo) {
         const obj = doc.toObject();
@@ -912,6 +977,53 @@ export async function importarECorrigirEfeitosPacks({
   }
 
   return { totalEncontrados: corrigidos.length, corrigidos };
+  } finally {
+    _qaEmExecucao = false;
+  }
+}
+
+/**
+ * Remove itens duplicados dentro da pasta `QA — Efeitos Corrigidos` (mantendo a melhor cópia por nome+tipo).
+ */
+export async function limparDuplicatasPastaQA({
+  pastaDestino = "QA — Efeitos Corrigidos",
+} = {}) {
+  if (!game.user?.isGM) {
+    ui.notifications?.warn("Apenas o Mestre pode limpar duplicatas da pasta QA.");
+    return { removidos: 0 };
+  }
+  const pasta = game.folders.find((f) => f.type === "Item" && f.name === pastaDestino);
+  if (!pasta) {
+    ui.notifications?.info(`Pasta "${pastaDestino}" não encontrada.`);
+    return { removidos: 0 };
+  }
+  const itens = game.items.filter((i) => i.folder?.id === pasta.id);
+  const grupos = new Map();
+  for (const it of itens) {
+    const chave = `${it.type}::${String(it.name || "").trim().toLowerCase()}`;
+    if (!grupos.has(chave)) grupos.set(chave, []);
+    grupos.get(chave).push(it);
+  }
+  const idsRemover = [];
+  for (const lista of grupos.values()) {
+    if (lista.length <= 1) continue;
+    // Mantém o que tiver mais efeitos ou qaOrigem válido
+    lista.sort((a, b) => {
+      const scoreA = (a.effects?.size || 0) * 10 + (a.flags?.[MODULE_ID]?.qaOrigem?.docId ? 5 : 0);
+      const scoreB = (b.effects?.size || 0) * 10 + (b.flags?.[MODULE_ID]?.qaOrigem?.docId ? 5 : 0);
+      return scoreB - scoreA;
+    });
+    for (let i = 1; i < lista.length; i++) {
+      idsRemover.push(lista[i].id);
+    }
+  }
+  if (idsRemover.length) {
+    await Item.deleteDocuments(idsRemover);
+    ui.notifications?.info(`${idsRemover.length} item(ns) duplicado(s) removido(s) de "${pastaDestino}".`);
+  } else {
+    ui.notifications?.info(`Nenhuma duplicata encontrada em "${pastaDestino}".`);
+  }
+  return { removidos: idsRemover.length };
 }
 
 /**
@@ -925,17 +1037,233 @@ const MAPA_PERICIAS_BASE = {
   enganacao: "enga", fortitude: "fort", furtividade: "furt", guerra: "guer",
   iniciativa: "inic", intimidacao: "inti", intuicao: "intu", investigacao: "inve",
   jogatina: "joga", ladinagem: "ladi", luta: "luta", misticismo: "mist",
-  nobreza: "nobr", oficio: "ofic", percepcao: "perc", pilotagem: "pilo",
+  nobreza: "nobr", percepcao: "perc", pilotagem: "pilo",
   pontaria: "pont", reflexos: "refl", religiao: "reli", sobrevivencia: "sobr",
   vontade: "vont",
 };
 
+const RECEITAS_EXATAS_BASE_MOBILIA = {
+  despensa: (item) => [
+    {
+      name: `Base — ${item.name} (+2 Espaços de Carga)`,
+      type: "base",
+      img: item.img || "icons/environment/settlement/city-hall.webp",
+      transfer: false,
+      system: {
+        onuse: false,
+        abilityUse: { description: "", automatic: false, aumenta: false, custo: null, names: [], types: [] },
+        changes: [{ key: "system.attributes.carga.bonus", value: "2", type: "add", phase: "initial", priority: 20 }],
+      },
+      flags: { [MODULE_ID]: { efeitoBaseAuto: true } },
+    },
+  ],
+  "bau reforcado": (item) => [
+    {
+      name: `Base — ${item.name} (+1 Espaço Adicional na Despensa)`,
+      type: "base",
+      img: item.img || "icons/containers/chest/chest-reinforced-steel-oak.webp",
+      transfer: false,
+      system: {
+        onuse: false,
+        abilityUse: { description: "", automatic: false, aumenta: false, custo: null, names: [], types: [] },
+        changes: [{ key: "system.attributes.carga.bonus", value: "1", type: "add", phase: "initial", priority: 20 }],
+      },
+      flags: { [MODULE_ID]: { efeitoBaseAuto: true } },
+    },
+  ],
+  "colchao de penas exoticas": (item) => [
+    {
+      name: `Base — ${item.name} (+3 PV Extras)`,
+      type: "base",
+      img: item.img || "icons/environment/settlement/city-hall.webp",
+      transfer: false,
+      system: {
+        onuse: false,
+        abilityUse: { description: "", automatic: false, aumenta: false, custo: null, names: [], types: [] },
+        changes: [{ key: "system.attributes.pv.bonus.total", value: "3", type: "add", phase: "initial", priority: 20 }],
+      },
+      flags: { [MODULE_ID]: { efeitoBaseAuto: true } },
+    },
+  ],
+  lareira: (item) => [
+    {
+      name: `Base — ${item.name} (RD Fogo 2)`,
+      type: "base",
+      img: item.img || "icons/magic/fire/flame-burning-hearth-stone.webp",
+      transfer: false,
+      system: {
+        onuse: false,
+        abilityUse: { description: "", automatic: false, aumenta: false, custo: null, names: [], types: [] },
+        changes: [{ key: "system.tracos.resistencias.fogo.bonus", value: "2", type: "add", phase: "initial", priority: 20 }],
+      },
+      flags: { [MODULE_ID]: { efeitoBaseAuto: true } },
+    },
+    {
+      ..._efOnUse(`Base — ${item.name} (+1 CD em Efeitos de Fogo)`, {
+        description: "Fornece +1 na CD de efeitos de fogo.",
+        types: ["spell", "ability"],
+        changes: [{ key: "cd", value: "1", type: "add" }],
+      }),
+      transfer: false,
+    },
+  ],
+  retratos: (item) => [
+    {
+      ..._efOnUse(`Base — ${item.name} (+5 Ajudar Residentes)`, {
+        description: "Os residentes recebem +5 em testes de perícia para ajudar outros residentes.",
+        types: ["skill"],
+        changes: [{ key: "roll", value: "5", type: "add" }],
+      }),
+      transfer: false,
+    },
+  ],
+  "patio de treinamento": (item) => [
+    {
+      ..._efOnUse(`Base — ${item.name} (+1 Ataque c/ Arma Escolhida)`, {
+        description: "Os residentes recebem +1 nos testes de ataque com uma arma a sua escolha.",
+        types: ["attack"],
+        changes: [{ key: "ataque", value: "1", type: "add" }],
+      }),
+      transfer: false,
+    },
+  ],
+  forjaria: (item) => [
+    {
+      ..._efOnUse(`Base — ${item.name} (+1 Dano c/ Arma Escolhida)`, {
+        description: "Os residentes recebem +1 nas rolagens de dano com uma arma empunhada a sua escolha.",
+        types: ["attack"],
+        changes: [{ key: "dano", value: "1", type: "add" }],
+      }),
+      transfer: false,
+    },
+  ],
+  estufa: (item) => [
+    {
+      ..._efOnUse(`Base — ${item.name} (+1 CD Preparados e Poções)`, {
+        description: "Fornece +1 na CD de todos os seus preparados e poções.",
+        types: ["ability", "consumable"],
+        changes: [{ key: "cd", value: "1", type: "add" }],
+      }),
+      transfer: false,
+    },
+  ],
+  "oficina de trabalho": (item) => [
+    {
+      ..._efOnUse(`Base — ${item.name} (+1 Ofício Escolhido)`, {
+        description: "Cada residente recebe +1 em um Ofício a sua escolha.",
+        types: ["skill"],
+        changes: [{ key: "roll", value: "1", type: "add" }],
+      }),
+      transfer: false,
+    },
+  ],
+  "oficina (dominio)": (item) => [
+    {
+      ..._efOnUse(`Domínio — ${item.name} (+2 Ofício)`, {
+        description: "Fornece +2 em testes de Ofício (qualquer).",
+        types: ["skill"],
+        changes: [{ key: "roll", value: "2", type: "add" }],
+      }),
+      transfer: false,
+    },
+  ],
+  // Segurança aplicada diretamente na ficha de Base (`system.seguranca.bonus`, transfer: true)
+  guarita: (item) => [
+    {
+      name: `Base — ${item.name} (+4 Segurança)`,
+      type: "base",
+      img: item.img || "icons/environment/settlement/watchtower-lit.webp",
+      transfer: true,
+      system: {
+        onuse: false,
+        abilityUse: { description: "", automatic: false, aumenta: false, custo: null, names: [], types: [] },
+        changes: [{ key: "system.seguranca.bonus", value: "4", type: "add", phase: "initial", priority: 20 }],
+      },
+      flags: { [MODULE_ID]: { efeitoBaseAuto: true, aplicaNaBase: true } },
+    },
+  ],
+  "casa da guarda": (item) => [
+    {
+      name: `Base — ${item.name} (+4 Segurança)`,
+      type: "base",
+      img: item.img || "icons/environment/settlement/watchtower-lit.webp",
+      transfer: true,
+      system: {
+        onuse: false,
+        abilityUse: { description: "", automatic: false, aumenta: false, custo: null, names: [], types: [] },
+        changes: [{ key: "system.seguranca.bonus", value: "4", type: "add", phase: "initial", priority: 20 }],
+      },
+      flags: { [MODULE_ID]: { efeitoBaseAuto: true, aplicaNaBase: true } },
+    },
+  ],
+  "quarto do capitao": (item) => [
+    {
+      name: `Base — ${item.name} (+2 Segurança)`,
+      type: "base",
+      img: item.img || "icons/environment/settlement/watchtower-lit.webp",
+      transfer: true,
+      system: {
+        onuse: false,
+        abilityUse: { description: "", automatic: false, aumenta: false, custo: null, names: [], types: [] },
+        changes: [{ key: "system.seguranca.bonus", value: "2", type: "add", phase: "initial", priority: 20 }],
+      },
+      flags: { [MODULE_ID]: { efeitoBaseAuto: true, aplicaNaBase: true } },
+    },
+  ],
+  "domo protetor": (item) => [
+    {
+      name: `Base — ${item.name} (+2 Segurança)`,
+      type: "base",
+      img: item.img || "icons/magic/defensive/barrier-shield-dome-deflect-blue.webp",
+      transfer: true,
+      system: {
+        onuse: false,
+        abilityUse: { description: "", automatic: false, aumenta: false, custo: null, names: [], types: [] },
+        changes: [{ key: "system.seguranca.bonus", value: "2", type: "add", phase: "initial", priority: 20 }],
+      },
+      flags: { [MODULE_ID]: { efeitoBaseAuto: true, aplicaNaBase: true } },
+    },
+  ],
+  "sistema de seguranca": (item) => [
+    {
+      name: `Base — ${item.name} (+4 Segurança)`,
+      type: "base",
+      img: item.img || "icons/environment/traps/trap-jaw-steel.webp",
+      transfer: true,
+      system: {
+        onuse: false,
+        abilityUse: { description: "", automatic: false, aumenta: false, custo: null, names: [], types: [] },
+        changes: [{ key: "system.seguranca.bonus", value: "4", type: "add", phase: "initial", priority: 20 }],
+      },
+      flags: { [MODULE_ID]: { efeitoBaseAuto: true, aplicaNaBase: true } },
+    },
+  ],
+  "gargula animada": (item) => [
+    {
+      name: `Base — ${item.name} (+2 Segurança)`,
+      type: "base",
+      img: item.img || "icons/creatures/magical/construct-stone-earth-gray.webp",
+      transfer: true,
+      system: {
+        onuse: false,
+        abilityUse: { description: "", automatic: false, aumenta: false, custo: null, names: [], types: [] },
+        changes: [{ key: "system.seguranca.bonus", value: "2", type: "add", phase: "initial", priority: 20 }],
+      },
+      flags: { [MODULE_ID]: { efeitoBaseAuto: true, aplicaNaBase: true } },
+    },
+  ],
+};
+
 /**
  * Deduz um ActiveEffect Foundry v14 para itens `comodo` ou `mobilia` de Bases/Domínios
- * que possuem `system.residentes = true` mas ainda estão sem efeitos configurados.
+ * que possuem `system.residentes = true` (ou são cômodos de segurança da própria Base).
  */
 export function deduzirEfeitoBaseComodoMobilia(item) {
   if (!item || !["comodo", "mobilia"].includes(item.type)) return null;
+  const chaveNome = _normNome(item.name);
+  if (typeof RECEITAS_EXATAS_BASE_MOBILIA[chaveNome] === "function") {
+    return RECEITAS_EXATAS_BASE_MOBILIA[chaveNome](item);
+  }
   if (!item.system?.residentes) return null;
   const desc = String(item.system?.description?.value || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   if (!desc) return null;
@@ -948,10 +1276,10 @@ export function deduzirEfeitoBaseComodoMobilia(item) {
   if (mDef) addCh("system.attributes.defesa.bonus", mDef[1]);
 
   const mPv = desc.match(/\+(\d+)\s+(?:PV|pontos?\s+de\s+vida)/i);
-  if (mPv) addCh("system.attributes.pv.bonus", mPv[1]);
+  if (mPv) addCh("system.attributes.pv.bonus.total", mPv[1]);
 
   const mPm = desc.match(/\+(\d+)\s+(?:PM|pontos?\s+de\s+mana)/i);
-  if (mPm) addCh("system.attributes.pm.bonus", mPm[1]);
+  if (mPm) addCh("system.attributes.pm.bonus.total", mPm[1]);
 
   for (const [nomePer, sigla] of Object.entries(MAPA_PERICIAS_BASE)) {
     const rx = new RegExp(`\\+(\\d+)\\s+(?:em\\s+(?:testes\\s+de\\s+)?)?${nomePer}\\b`, "i");
@@ -961,7 +1289,7 @@ export function deduzirEfeitoBaseComodoMobilia(item) {
 
   return [
     {
-      name: `Base — ${item.name}`,
+      name: `${/\(dom[ií]nio\)/i.test(item.name) ? "Domínio" : "Base"} — ${item.name}`,
       type: "base",
       img: item.img || "icons/environment/settlement/city-hall.webp",
       system: {
@@ -990,6 +1318,12 @@ export async function autoConfigurarPastaQA({
     ui.notifications?.warn("Apenas o Mestre pode auto-configurar itens de QA.");
     return { configurados: [], manuais: [] };
   }
+  if (_qaEmExecucao) {
+    ui.notifications?.warn("Manutenção QA já está em execução — aguarde concluir.");
+    return { configurados: [], manuais: [] };
+  }
+  _qaEmExecucao = true;
+  try {
 
   const pasta = game.folders.find((f) => f.type === "Item" && f.name === pastaDestino);
   if (!pasta) {
@@ -1018,6 +1352,10 @@ export async function autoConfigurarPastaQA({
       }
 
       if (receita) {
+        const aplicaNaBase = receita.some((ef) => ef?.flags?.[MODULE_ID]?.aplicaNaBase);
+        if (aplicaNaBase && item.system?.residentes !== false) {
+          await item.update({ "system.residentes": false });
+        }
         const novos = receita.map((ef) => ({
           ...ef,
           img: item.img || "icons/svg/aura.svg",
@@ -1041,6 +1379,9 @@ export async function autoConfigurarPastaQA({
   ui.notifications?.info(`Auto-configuração concluída: ${configurados.length} configurados, ${manuais.length} para revisão manual.`);
 
   return { configurados, manuais };
+  } finally {
+    _qaEmExecucao = false;
+  }
 }
 
 /**

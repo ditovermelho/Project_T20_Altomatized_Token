@@ -9,7 +9,7 @@ Suite completa de automação e produtividade para **Tormenta 20 (v1.6.7)** no *
 ### 1. Assistente de Personagem (`wizard-app.mjs` / `wizard.hbs`)
 - **Dois formatos na Criação (Nível 1):** **Passo a Passo Guiado** (6 etapas com *Anterior / Próximo*: *1. Atributos*, *2. Raça*, *3. Origem*, *4. Classe & Perícias*, *5. Divindade*, *6. Equipamento & Resumo*) ou **Modo Livre** (todas as seções na mesma tela), com pesquisa dinâmica e autocomplete em todas as listas.
 - **Nome & Tabelas de Personagens (Tab. 1-24 a 1-29 + Escudo do Mestre):** digite o nome manualmente ou role nas tabelas mescladas (*Heróis de Arton* `1d100` + *Escudo do Mestre* `1d20`/`1d10`/`1d8`, incluindo a regra oficial de 2 rolagens `1d10 + 1d10` para **Epítetos Lefou**), além de rolar **Aparência (1-25)**, **Trejeitos (1-26)**, **Objetivos (1-27)**, **Montarias/Mascotes (1-28)** e **Guildas/Bandos (1-29)** e salvar na biografia.
-- **Definindo seus Atributos:** Compra por **Pontos** (Tabela 1-1: 10 pts padrão ou 5/15 pts), **Rolagem Padrão (`4d6kh3`)**, **Rolagem Épica Simplificada (`1d6-2`)** e opções de *Heróis de Arton* (*Clássica 3d6*, *Épica 3d6kh2+6*, *Valkaria 8+7d6*, *Khalmyr* e *Nimb 7d20kh6*), com aviso de soma mínima `< 6`, alocação livre sem duplicar atributos e envio no Chat.
+- **Definindo seus Atributos:** Compra por **Pontos** (Tabela 1-1: 10 pts padrão ou 5/15 pts), **Rolagem Padrão (`4d6kh3`)**, **Rolagem Épica Simplificada (`1d6-2`)** e opções de *Heróis de Arton* (*Clássica 3d6*, *Épica 3d6kh2+6*, *Valkaria 8+7d6*, *Khalmyr* e *Nimb 7d20kh6* — ativáveis por **checkbox individual** em Regras Opcionais), com **validação automática de soma mínima (`≥ 6`) no Chat**, **persistência dos valores rolados na ficha** (`flags.t20-extras.atributosRolados`) para distribuir depois e alocação livre sem duplicar atributos.
 - **Regras Opcionais da Campanha (`regras-opcionais.mjs`):** menu exclusivo do Mestre com presets de Estilo de Jogo (*Tática*, *Épica*, *Velha Guarda*), sincronização automática com as 4 settings nativas do `tormenta20` (`openRaces`, `lightFinesseWeapons`, `progressiveDefense`, `lancinatingVersion`) e trava automática de visibilidade (`itemPermitidoPorRegrasOpcionais`): itens, poderes e painéis de regras extras só aparecem quando sua regra opcional está ativa (cobrindo **Raças Abertas**, **Devoções Abertas**, **Complicações**, **Idades Variadas**, **Objetivos Heroicos**, **Papéis no Grupo**, **Culinária Avançada**, **Domínios**, **Exploração de Masmorras**, **Itens Inteligentes**, **Maldições** e **Recursos Naturais**).
 - **Raças Especiais & Magias Raciais:** suporte declarativo a **Golem** (base vs. expandido com Chassi, Fonte de Energia, Tamanho, *Propósito de Criação* e *Maravilha Mecânica* no *Chassi Mashin*), **Kallyanach**, **Kobolds**, **Vampiro**, **Duende** (5 passos + `2d6` Dons), escolhas genéricas (*Humano Versátil*, *Meio-Elfo Ambição Herdada*, *Lefou*, *Osteon*, *Kliren*, *Meio-Orc*) e magias raciais (*Qareen*, *Sereia/Tritão*, *Sílfide*, *Dahllan*).
 - **Validação de Pré-requisitos & Heranças Automáticas:** valida atributos, nível total e de classe, perícias (`e`/`ou`/Ofícios), proficiências, círculo de magia e poderes requeridos na Criação e na Subida de Nível. Para Feiticeiro, exibe apenas as 4 linhagens base (*Dracônica*, *Feérica*, *Rubra*, *Abençoada*) e concede automaticamente *Básica*, *Aprimorada* e *Superior*.
@@ -23,7 +23,7 @@ Acoplado no cabeçalho de **Active Effects**, **Itens/Poderes/Magias/Armas/Equip
   - **Construtor v14 (`type: "base"`):** 4 tipos oficiais (*Efeito Passivo*, *Efeito Temporário*, *Efeito de Uso (`onuse`)* e *Efeito de Uso Temporário*), custo em PM (aceitando **valores negativos**, ex.: `-1 PM`), modo **`Custom`** (selecionado automaticamente para `passos`), chave **`roll`**, todas as **RDs** pesquisáveis por `RD`, deslocamentos em português, sugestões de valores por chave e atalho **Ignorar PDA** (incluindo deslocamento).
   - **Itens Específicos & Grupos (para Efeitos de Uso):** busca deduplicada de A a Z cobrindo todas as **29 perícias oficiais**, magias, poderes, armas, equipamentos e consumíveis + campo de **pesquisa de grupos** com atalhos prontos para **Testes de Resistência**, **Perícias por Atributo** (inclusive *Carisma exceto Intimidação*), **Perícias com PDA**, **Magias de 1º Círculo com Truque**, **Todas de 1º Círculo** e grupos de armas/escudos/esotéricos.
   - **Script ao Usar / Ativar este Efeito:** acopla qualquer **Preset** (ex.: *Aplicar Passos em todos os dados rolados*), **Macro de script do Mundo** ou código JS customizado em `flags.t20-extras.effectScript`.
-- **Aba Superiores & Encantos:** até 4 Melhorias/Materiais Especiais e até 3 Encantos filtrados pelo tipo do item, com cálculo de preço/CD e importação dos Active Effects reais de `tormenta20.*` e `t20-extras.melhorias-encantos-extras`.
+- **Aba Superiores & Encantos:** até 4 Melhorias/Materiais Especiais, até 3 Encantos filtrados pelo tipo do item e **até 3 Maldições (Itens Amaldiçoados — 15 de Armas + 17 Vestíveis, sempre liberadas para o GM)**, com cálculo de preço/CD e importação/criação dos Active Effects reais de `tormenta20.*`, `t20-extras.melhorias-encantos-extras` e `maldicoes_t20.json`.
 - **Aba Texto (`@UUID`):**
   - Exibe o texto editável do documento (com seletor de página para `JournalEntry`) para posicionar o cursor ou **selecionar um trecho** onde o hyperlink será inserido (substituindo o trecho selecionado como rótulo do link).
   - Botão **Buscar Seleção** + busca sob demanda (sem despejar toda a base ao abrir) em **Itens, Poderes, Magias, Ameaças, Diários (`JournalEntry`) e Páginas (`JournalEntryPage`, inclusive conteúdo textual)** + filtro **Magias: 1º Círculo com Truque**.
@@ -45,13 +45,17 @@ Acoplado no cabeçalho de **Active Effects**, **Itens/Poderes/Magias/Armas/Equip
 
 ### 5. Campanha, Erratas Oficiais T20, Manutenção QA & Distinções
 - **Erratas Oficiais T20 (`errata-manager.mjs` / `data/erratas_t20.json`):** catálogo com **193 erratas** (v1.1 Nov/2026). Exibe alerta **`! Errata T20`** na barra superior de itens do sistema base com errata pendente e integra a **Fila QA** de `t20-extras` em *Manutenção QA*.
-- **Ferramentas de Campanha & Manutenção QA (`campaign-tools.mjs`, `effect-repair.mjs`, `distinction-tracker.mjs`):** gerenciador central de Regras Opcionais, Contador de Poderes de Distinção, auto-correção/reimportação de efeitos em compêndios (com backup de rollback) e construtor de **Golpe Pessoal** (`golpe-pessoal.mjs`), **Encontros & Perigos (`hazard`)** (`encounter-roller.mjs`) e **Nova Ficha** (`new-actor-app.mjs`).
+- **Ferramentas de Campanha, Regras Core & Manutenção QA (`campaign-tools.mjs`, `core-rules-engine.mjs`, `effect-repair.mjs`, `distinction-tracker.mjs`):**
+  - Gerenciador de Regras Opcionais, Contador de Poderes de Distinção, **Lista pesquisável de Regras de T20** no Escudo GM, auto-correção/reimportação de efeitos em compêndios (incluindo auto-configuração de **Cômodos & Mobílias de Bases** com `residentes: true` e `effects: []`), construtor de **Golpe Pessoal** (`golpe-pessoal.mjs`), **Encontros & Perigos (`hazard`)** (`encounter-roller.mjs`) e **Nova Ficha** (`new-actor-app.mjs`, criando `character` com `ActorSheetT20Character` padrão).
+  - **Aba Regras Core T20 (`core-rules-engine.mjs`):** Testes Estendidos, Fabricação/Ofício & Alquimia, Doenças & Venenos, Viagem/Terreno/Ritmo de Marcha, Manobras de Combate & Modificadores Táticos, Veículos, Templates de Criatura, Chefes Finais (*Bestiário*, p. 179), Tabelas de Críticos & Falhas Críticas (*Combate Avançado*) e Obrigações & Restrições (O&R) das 20 Divindades Maiores.
+- **Assistente de Base & Domínio (`base-dominio-app.mjs` / `base-dominio.hbs`):** acoplado diretamente à ficha de **Base** (`actor.type === "bases"`), validando Porte, limite de Cômodos/Mobílias, Segurança e sincronizando `ActiveEffects` aos Residentes (`grantedFromBase`). Quando a regra opcional **Domínios** está ativa, libera Nível, Terreno, Popularidade, Tesouro (LO), Fortificações, adição em 1 clique das **80 Construções de Domínio**, **Turno Completo de Domínio** e **Guerra em Massa**.
 
 ### 6. Calendário de Arton, Montaria Leve, Token Sync & Assistente de Cenas (FXMaster)
 - **Calendário de Arton (`arton-calendar.mjs` / `calendario_arton.json`):** 12 meses de 30 dias + 3 **Dias de Nimb** intercalares (sem avançar o dia da semana), 10 feriados oficiais, 7 dias da semana artoniana, 4 estações, 8 fases da Lua e sincronização opcional de `environment.darknessLevel` (`ParasitaAleatorio.calendario()`).
 - **Montar / Seguir Token Leve (`token-mount.mjs`):** vincula passageiro à montaria/veículo em `flags.t20-extras.montadoEm` centralizando o menor em cima do maior (`ParasitaAleatorio.montar()`).
 - **Sincronização Dinâmica Ficha ↔ Token (`token-sync.mjs`):** sincroniza Nome, Imagem, Sentidos (*Escuro*, *Penumbra*, *Percepção às Cegas*), Tamanho e `movementAction = "walk"` (Foundry v14).
-- **Assistente de Mapas / Cenas (`scene-assistant.mjs`):** calcula grid quadrado proporcional em `1,5m`/quadrado, aplica presets de iluminação e integra o **Gambit's FXMaster** com presets temáticos T20 (*Chuva Forte*, *Neve/Uivantes*, *Névoa Espessa*, *Incêndio/Brasas*, *Área de Tormenta*, *Sob as Ondas*) e painel categorizado em 3 colunas (*Clima / Ambiente / Animais* + *Filtros*).
+- **Assistente de Mapas / Cenas (`scene-assistant.mjs` / `scene-regions.mjs`):** calcula grid quadrado proporcional em `1,5m`/quadrado, aplica presets de iluminação, integra o **Gambit's FXMaster** (presets temáticos T20 + painel categorizado em 3 colunas) e cria **Scene Regions nativas do Foundry v14** (*Área de Tormenta*, *Terreno Difícil*, *Perigo: Incêndio/Chamas*, *Escuridão Mágica*).
+- **Evoluções Foundry VTT v14:** **Keybindings nativos** (`Alt+P` Wizard, `Alt+U` Utilitários, `Alt+K` Calendário, `Alt+M` Montar, `Alt+G` Campanha/Escudo), **Socket multiplayer** (`parasita-socket.mjs`, canal `module.t20-extras`) e **internacionalização** (`lang/pt-BR.json`).
 
 ### 7. Integrações Opcionais (`integrations.mjs` / `quick-insert-journals.mjs`)
 Todas degradam de forma segura caso algum módulo esteja desativado:
@@ -61,11 +65,11 @@ Todas degradam de forma segura caso algum módulo esteja desativado:
 - **Quick Insert (`quick-insert`):** injeta busca em páginas e subtítulos de **Journals** (`quick-insert-journals.mjs`).
 
 ### 8. UI Responsiva & Preservação de Acordeões (`parasita.css` / `ui-helpers.mjs`)
-- Todas as **10 janelas `ApplicationV2`** usam `@container parasita`, contenção `max-height: 90vh`, `min-height: 0`, contraste WCAG (temas Escuro e Claro), ícone `parasita_icon_sm.webp` exclusivo na `.window-header` e `preservarEstadoAcordeoes(app)` para manter cada `<details>` exatamente aberto ou fechado entre re-renders.
+- Todas as **11 janelas `ApplicationV2`** usam `@container parasita`, contenção `max-height: 90vh`, `min-height: 0`, contraste WCAG (temas Escuro e Claro), ícone `parasita_icon_sm.webp` exclusivo na `.window-header` e `preservarEstadoAcordeoes(app)` para manter cada `<details>` exatamente aberto ou fechado entre re-renders.
 
 ---
 
-## Catálogos JSON (`data/` — 14 arquivos)
+## Catálogos JSON (`data/` — 16 arquivos)
 | Arquivo | Conteúdo |
 | :--- | :--- |
 | `divindades.json` | 20 divindades maiores (*Básico* + *Deuses de Arton*) + seções separadas para Deuses Menores e Deuses Antigos/Mortos. |
@@ -82,6 +86,8 @@ Todas degradam de forma segura caso algum módulo esteja desativado:
 | `perigos.json` | Perigos Complexos (`hazard`) e Perigos Diversos oficiais de Tormenta 20. |
 | `tipos_criaturas_t20.json` | Parâmetros oficiais de criação de ameaças (3 papéis × 24 NDs) e traços automáticos por tipo/subtipo (Lefeu, Construto, Morto-Vivo, etc.). |
 | `erratas_t20.json` | 193 erratas oficiais de Tormenta 20 (v1.1 Nov/2026) para detecção de pendências na base e fila QA. |
+| `maldicoes_t20.json` | 32 Maldições oficiais de Itens Amaldiçoados (15 de Armas + 17 de Armaduras, Escudos e Acessórios). |
+| `bases_dominios.json` | Portes de Base, Terrenos/Popularidade de Domínio e 80 Construções de Domínio oficiais (*Heróis de Arton*). |
 
 ---
 
@@ -116,7 +122,7 @@ Todas degradam de forma segura caso algum módulo esteja desativado:
    ]
    ```
 3. Recarregue o mundo no Foundry VTT v14 (`F5`).
-4. **Suíte automatizada de testes (Node.js — 66 testes):**
+4. **Suíte automatizada de testes (Node.js — 67 testes):**
    ```powershell
    npm test
    ```

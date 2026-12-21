@@ -13,6 +13,7 @@ import { aplicarIconeParasitaNaJanela } from "./ui-helpers.mjs";
 import {
   autoConfigurarPastaQA,
   importarECorrigirEfeitosPacks,
+  limparDuplicatasPastaQA,
   reaplicarPastaQANosCompendios,
 } from "./effect-repair.mjs";
 import { importarErratasExtrasParaFilaQA } from "./errata-manager.mjs";
@@ -351,6 +352,7 @@ export class ParasitaCampanhaApp extends _BaseApp {
       rolarTracos: ParasitaCampanhaApp.onRolarTracos,
       enviarTracosChat: ParasitaCampanhaApp.onEnviarTracosChat,
       corrigirEfeitosPacks: ParasitaCampanhaApp.onCorrigirEfeitosPacks,
+      limparDuplicatasQA: ParasitaCampanhaApp.onLimparDuplicatasQA,
       autoConfigurarPastaQA: ParasitaCampanhaApp.onAutoConfigurarPastaQA,
       devolverQAAosCompendios: ParasitaCampanhaApp.onDevolverQAAosCompendios,
       sincronizarDistincoesAtor: ParasitaCampanhaApp.onSincronizarDistincoesAtor,
@@ -802,6 +804,10 @@ export class ParasitaCampanhaApp extends _BaseApp {
 
   static async onCorrigirEfeitosPacks() {
     await importarECorrigirEfeitosPacks({ pastaDestino: "QA — Efeitos Corrigidos" });
+  }
+
+  static async onLimparDuplicatasQA() {
+    await limparDuplicatasPastaQA({ pastaDestino: "QA — Efeitos Corrigidos" });
   }
 
   static async onAutoConfigurarPastaQA() {
