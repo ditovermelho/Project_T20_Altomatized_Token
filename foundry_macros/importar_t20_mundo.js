@@ -81,6 +81,79 @@
     return parentId;
   }
 
+  const ALIAS_TIPO_IMPORT = {
+    consumivel: { alimento: "food", alimentacao: "food", alquimico: "alchemy", pocao: "potion", pergaminho: "scroll", municao: "ammo", outro: "" },
+    equipamento: { vestuario: "traje", roupa: "traje", aventura: "acessorio", outro: "acessorio" },
+  };
+
+  function autoConfigurarDocumentoNoImport(doc, docType) {
+    if (docType !== "Item" || !doc || typeof doc !== "object") return { efeitosGerados: 0, schemaCorrigido: false };
+    let schemaCorrigido = false;
+    const tLow = String(doc.type || "").toLowerCase();
+    const sys = doc.system || {};
+
+    // 1. Saneia system.tipo e equipamento.equipado para evitar erro de validação tormenta20 v1.6.7
+    if (ALIAS_TIPO_IMPORT[tLow] && sys.tipo && ALIAS_TIPO_IMPORT[tLow][String(sys.tipo).toLowerCase()] !== undefined) {
+      sys.tipo = ALIAS_TIPO_IMPORT[tLow][String(sys.tipo).toLowerCase()];
+      schemaCorrigido = true;
+    }
+    if (tLow === "equipamento" && typeof sys.equipado !== "boolean" && sys.equipado !== undefined) {
+      sys.equipado = Boolean(sys.equipado);
+      schemaCorrigido = true;
+    }
+
+    // 2. Corrige chaves legadas em efeitos já existentes
+    for (const ef of doc.effects || []) {
+      const chs = ef?.system?.changes || ef?.changes || [];
+      for (const ch of chs) {
+        if (ch.key === "system.attributes.pv.bonus") { ch.key = "system.attributes.pv.bonus.total"; schemaCorrigido = true; }
+        if (ch.key === "system.attributes.pm.bonus") { ch.key = "system.attributes.pm.bonus.total"; schemaCorrigido = true; }
+      }
+    }
+
+    // 3. Auto-configura ActiveEffect v14 quando o item não tem efeitos mas possui efeitos_sugeridos ou texto mecânico
+    if (["poder", "equipamento", "arma", "consumivel", "comodo", "mobilia"].includes(tLow) && (!Array.isArray(doc.effects) || doc.effects.length === 0)) {
+      const apiParasita = game.modules.get("t20-extras")?.api;
+      const descHtml = sys?.description?.value || "";
+      const flagsAuto = doc.flags?.["t20-automatized"] || null;
+      let sugestoes = [];
+      if (typeof apiParasita?.sugerirChangesDeTexto === "function") {
+        sugestoes = apiParasita.sugerirChangesDeTexto(descHtml, flagsAuto) || [];
+      } else if (Array.isArray(flagsAuto?.efeitos_sugeridos)) {
+        sugestoes = flagsAuto.efeitos_sugeridos
+          .filter((e) => e?.chave && e?.valor)
+          .map((e) => ({ key: e.chave, value: String(e.valor), mode: e.modo === "override" ? 5 : 2 }));
+      }
+      const changesValidos = sugestoes
+        .filter((s) => String(s.key || "").startsWith("system.") && String(s.value ?? "").trim())
+        .map((s) => ({
+          key: s.key === "system.attributes.pv.bonus" ? "system.attributes.pv.bonus.total" : s.key === "system.attributes.pm.bonus" ? "system.attributes.pm.bonus.total" : s.key,
+          value: String(s.value).trim(),
+          type: Number(s.mode) === 5 ? "override" : "add",
+          phase: "initial",
+          priority: 20,
+        }));
+      if (changesValidos.length > 0) {
+        doc.effects = [{
+          name: `Efeito: ${doc.name}`,
+          type: "base",
+          img: doc.img || "icons/svg/aura.svg",
+          transfer: !["consumivel", "comodo", "mobilia"].includes(tLow),
+          disabled: false,
+          duration: {},
+          flags: { tormenta20: { onuse: false, durationScene: false } },
+          system: {
+            onuse: false,
+            abilityUse: { description: "", automatic: false, aumenta: false, custo: null, names: [], types: [] },
+            changes: changesValidos,
+          },
+        }];
+        return { efeitosGerados: 1, schemaCorrigido };
+      }
+    }
+    return { efeitosGerados: 0, schemaCorrigido };
+  }
+
   function prepararDocumentoParaCriacao(docBruto, docType, folderId) {
     const copia = foundry.utils.deepClone(docBruto);
     delete copia._id;
@@ -94,13 +167,23 @@
     return copia;
   }
 
-  async function importarArquivos(arquivos, ignorarExistentes, pastaRaizOpcional) {
+  async function importarArquivos(
+    arquivos,
+    ignorarExistentes,
+    pastaRaizOpcional,
+    autoConfigurarEfeitos = true,
+    checarPosImport = true
+  ) {
     const cachePastas = new Map();
     const resumo = {
       criados: 0,
       ignorados: 0,
       erros: 0,
       comEfeitosSugeridos: 0,
+      efeitosAutoConfigurados: 0,
+      schemasCorrigidos: 0,
+      itensComEfeitos: 0,
+      avisosChecagem: [],
       pastasUsadas: new Set(),
     };
 
@@ -156,6 +239,11 @@
         }
 
         const docPronto = prepararDocumentoParaCriacao(docBruto, docType, folderId);
+        if (autoConfigurarEfeitos) {
+          const ac = autoConfigurarDocumentoNoImport(docPronto, docType);
+          resumo.efeitosAutoConfigurados += ac.efeitosGerados;
+          if (ac.schemaCorrigido) resumo.schemasCorrigidos += 1;
+        }
         const chaveLote = `${docType}::${folderId ?? "root"}`;
         if (!lotes.has(chaveLote)) {
           lotes.set(chaveLote, { cls, docs: [] });
@@ -168,6 +256,14 @@
         try {
           const criados = await cls.createDocuments(docs);
           resumo.criados += criados.length;
+          if (checarPosImport && cls.documentName === "Item") {
+            for (const it of criados) {
+              if (!String(it.img || "").startsWith("modules/t20-extras/")) {
+                resumo.avisosChecagem.push(`${it.name}: img fora do módulo (${it.img})`);
+              }
+              if ((it.effects?.size || 0) > 0) resumo.itensComEfeitos += 1;
+            }
+          }
         } catch (err) {
           resumo.erros += docs.length;
           console.error(`[T20 Importador] Falha ao criar lote de ${cls.documentName}:`, err);
@@ -176,9 +272,17 @@
     }
 
     const msg =
-      `Importação T20 concluída no Mundo (sem compêndios): ` +
-      `${resumo.criados} criado(s), ${resumo.ignorados} ignorado(s), ${resumo.erros} erro(s). ` +
-      `Itens com efeitos_sugeridos para revisão: ${resumo.comEfeitosSugeridos}.`;
+      `Importação T20 concluída no Mundo: ${resumo.criados} criado(s), ${resumo.ignorados} ignorado(s), ${resumo.erros} erro(s). ` +
+      `Auto-configurados: ${resumo.efeitosAutoConfigurados} efeito(s), ${resumo.schemasCorrigidos} schema(s).`;
+
+    if (checarPosImport) {
+      const listaAvisos = resumo.avisosChecagem.length
+        ? `<p><strong>Avisos (${resumo.avisosChecagem.length}):</strong> ${resumo.avisosChecagem.slice(0, 8).join("; ")}${resumo.avisosChecagem.length > 8 ? "..." : ""}</p>`
+        : `<p><strong>Checagem QA:</strong> 0 problemas detectados!</p>`;
+      await ChatMessage.create({
+        content: `<div class="parasita-chat-card"><h4>Importação &amp; Checagem T20 Concluída</h4><p><strong>Criados:</strong> ${resumo.criados} · <strong>Ignorados:</strong> ${resumo.ignorados} · <strong>Erros:</strong> ${resumo.erros}</p><p><strong>Efeitos Auto-Configurados:</strong> ${resumo.efeitosAutoConfigurados} · <strong>Total c/ Efeitos:</strong> ${resumo.itensComEfeitos}</p>${listaAvisos}</div>`,
+      });
+    }
 
     console.log("[T20 Importador] Resumo:", {
       ...resumo,
@@ -212,6 +316,18 @@
           Ignorar documentos que já existam com o mesmo nome na mesma pasta
         </label>
       </div>
+      <div class="form-group">
+        <label style="display:flex; align-items:center; gap:6px;">
+          <input id="t20-auto-config" name="autoConfig" type="checkbox" checked />
+          Auto-configurar ActiveEffects v14 ausentes e sanear schema T20 ao importar
+        </label>
+      </div>
+      <div class="form-group">
+        <label style="display:flex; align-items:center; gap:6px;">
+          <input id="t20-post-check" name="postCheck" type="checkbox" checked />
+          Checar documentos importados e enviar relatório QA no Chat
+        </label>
+      </div>
     </form>
   `;
 
@@ -221,6 +337,8 @@
     const inputFiles = rootEl?.querySelector("#t20-files");
     const inputRoot = rootEl?.querySelector("#t20-root-folder");
     const inputSkip = rootEl?.querySelector("#t20-skip-existing");
+    const inputAuto = rootEl?.querySelector("#t20-auto-config");
+    const inputCheck = rootEl?.querySelector("#t20-post-check");
 
     const arquivos = Array.from(inputFiles?.files || []);
     if (!arquivos.length) {
@@ -230,7 +348,9 @@
 
     const pastaRaiz = String(inputRoot?.value || "").trim();
     const ignorarExistentes = Boolean(inputSkip?.checked);
-    await importarArquivos(arquivos, ignorarExistentes, pastaRaiz);
+    const autoConfigurarEfeitos = Boolean(inputAuto?.checked);
+    const checarPosImport = Boolean(inputCheck?.checked);
+    await importarArquivos(arquivos, ignorarExistentes, pastaRaiz, autoConfigurarEfeitos, checarPosImport);
   }
 
   if (DialogV2) {

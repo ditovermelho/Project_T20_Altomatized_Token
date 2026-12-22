@@ -62,6 +62,34 @@ def _extrair_bytes_imagem(doc: fitz.Document, xref: int, smask: int) -> tuple[by
     return bytes(info["image"]), ext, int(info.get("width", 0)), int(info.get("height", 0))
 
 
+def _aplicar_orientacao_ctm(
+    img_bytes: bytes, ext: str, transform: tuple[float, ...] | None
+) -> tuple[bytes, str]:
+    """
+    Aplica espelhamento horizontal (a < 0) ou vertical (d < 0) definido pela matriz
+    CTM da imagem no PDF, evitando que ilustrações e páginas duplas saiam invertidas.
+    """
+    if not transform or len(transform) < 4:
+        return img_bytes, ext
+    flip_x = float(transform[0]) < 0
+    flip_y = float(transform[3]) < 0
+    if not flip_x and not flip_y:
+        return img_bytes, ext
+
+    with Image.open(io.BytesIO(img_bytes)) as im:
+        out = im.copy()
+        if flip_x:
+            out = out.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        if flip_y:
+            out = out.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+        buf = io.BytesIO()
+        if ext == "png" or out.mode in ("RGBA", "LA"):
+            out.save(buf, format="PNG")
+            return buf.getvalue(), "png"
+        out.convert("RGB").save(buf, format="JPEG", quality=94)
+        return buf.getvalue(), "jpg"
+
+
 def _eh_imagem_em_branco(img_bytes: bytes) -> bool:
     """Retorna True se a imagem for 100% transparente, sólida uniforme ou >= 99% branca."""
     try:
@@ -187,6 +215,12 @@ def extrair_imagens_pdf(
         pag_leitor = pag_pdf - offset
         pag_size = (float(page.rect.width), float(page.rect.height))
         imagens_pag = page.get_images(full=True)
+        transforms_pag: dict[int, tuple[float, ...]] = {}
+        for info_t in page.get_image_info(xrefs=True):
+            tx = int(info_t.get("xref") or 0)
+            tr = info_t.get("transform")
+            if tx and tr and tx not in transforms_pag:
+                transforms_pag[tx] = tuple(tr)
 
         for img_info in imagens_pag:
             xref = int(img_info[0])
@@ -203,6 +237,7 @@ def extrair_imagens_pdf(
 
             try:
                 img_bytes, ext, largura, altura = _extrair_bytes_imagem(doc, xref, smask)
+                img_bytes, ext = _aplicar_orientacao_ctm(img_bytes, ext, transforms_pag.get(xref))
             except Exception:
                 continue
 

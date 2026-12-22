@@ -54,9 +54,10 @@
 
     <div class="parasita-scroll">
       {{#if mostrarPasso1}}
-        <details class="parasita-accordion" open>
+        <details class="parasita-accordion">
           <summary>
             <span class="parasita-accordion-title">Nome &amp; Tabelas de Personagem (Tab. 1-24 a 1-29 + Escudo)</span>
+            <span class="parasita-accordion-count">{{#if estado.nomePersonagem}}{{estado.nomePersonagem}}{{else}}{{actor.name}}{{/if}}</span>
           </summary>
           <div class="parasita-accordion-body">
             <div class="parasita-row-gap">
@@ -195,6 +196,7 @@
           <div class="parasita-atr-grid">
             {{#each atributosLista}}
               <div class="parasita-atr-cell">
+                <span class="parasita-atr-medallion" title="{{label}}">{{valor}}</span>
                 <strong>{{sigla}}</strong>
                 <small class="parasita-muted">{{label}}</small>
                 <div class="parasita-atr-controls">

@@ -66,11 +66,11 @@
         {{/if}}
       </div>
 
-      <div class="parasita-treasure-coins">
-        <strong>Moedas:</strong>
-        <span>{{resultado.moedas.to}} TO</span> ·
-        <span>{{resultado.moedas.tp}} T$</span> ·
-        <span>{{resultado.moedas.tc}} TC</span>
+      <div class="parasita-coin-row">
+        <strong style="font-family:var(--p-font-heading); letter-spacing:0.03em;">Moedas:</strong>
+        <span class="parasita-coin-pill is-to"><i class="fa-solid fa-coins"></i> {{resultado.moedas.to}} TO</span>
+        <span class="parasita-coin-pill is-ts"><i class="fa-solid fa-coins"></i> {{resultado.moedas.tp}} T$</span>
+        <span class="parasita-coin-pill is-tc"><i class="fa-solid fa-coins"></i> {{resultado.moedas.tc}} TC</span>
       </div>
 
       {{#if resultado.riquezas.length}}

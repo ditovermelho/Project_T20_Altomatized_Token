@@ -1,9 +1,13 @@
 <div class="parasita-container">
   <header class="parasita-header">
     <div class="parasita-row-between">
-      <div>
-        <strong>Utilitários de Mesa T20</strong>
-        <div class="parasita-muted">Tokens selecionados: <strong>{{qtdSelecionados}}</strong> · Combate: {{#if temCombate}}<strong>Ativo</strong>{{else}}Nenhum{{/if}}</div>
+      <strong style="font-family:var(--p-font-display); font-size:1.08em; letter-spacing:0.03em;">Utilitários de Mesa T20</strong>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+        <span class="parasita-seal is-gold"><i class="fa-solid fa-users"></i> Tokens: {{qtdSelecionados}}</span>
+        <span class="parasita-seal {{#if temCombate}}is-combat{{/if}}">
+          <span class="parasita-status-dot {{#if temCombate}}is-combat{{/if}}"></span>
+          Combate: {{#if temCombate}}Ativo{{else}}Nenhum{{/if}}
+        </span>
       </div>
     </div>
 
@@ -50,11 +54,11 @@
           <span class="parasita-accordion-count">{{condicoes.length}}</span>
         </summary>
         <div class="parasita-accordion-body">
-          <input type="search" name="buscaCondicao" value="{{estado.buscaCondicao}}" placeholder="Pesquisar condição ou efeito (ex.: Abalado, Medo, Defesa, PM)..." style="width:100%; margin-bottom:0.45rem;" />
+          <input type="search" class="parasita-search-hero" name="buscaCondicao" value="{{estado.buscaCondicao}}" placeholder="Pesquisar condição ou efeito (ex.: Abalado, Medo, Defesa, PM)..." style="width:100%; margin-bottom:0.45rem;" />
           {{#each condicoes}}
             <div class="parasita-aloc-row" data-condicao-item="1">
               <span class="parasita-flex-1" style="min-width:0;">
-                <strong>{{nome}}</strong> <small class="parasita-muted">[{{tipoLabel}}]</small>
+                <strong>{{nome}}</strong> <span class="parasita-seal" style="font-size:0.74em;">{{tipoLabel}}</span>
                 <div class="parasita-muted" style="font-size:0.78rem;">{{resumo}}</div>
               </span>
               <button type="button" data-action="enviarCondicao" data-nome="{{nome}}" title="Enviar regra completa no Chat">

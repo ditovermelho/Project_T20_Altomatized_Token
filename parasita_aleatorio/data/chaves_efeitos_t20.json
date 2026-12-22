@@ -51,8 +51,20 @@
       "modoPadrao": 2
     },
     {
+      "key": "system.attributes.pv.bonus.nivel",
+      "label": "Pontos de Vida (Bônus por Nível)",
+      "grupo": "Combate",
+      "modoPadrao": 2
+    },
+    {
       "key": "system.attributes.pm.bonus.total",
       "label": "Pontos de Mana (Bônus Máximo Total)",
+      "grupo": "Combate",
+      "modoPadrao": 2
+    },
+    {
+      "key": "system.attributes.pm.bonus.nivel",
+      "label": "Pontos de Mana (Bônus por Nível)",
       "grupo": "Combate",
       "modoPadrao": 2
     },

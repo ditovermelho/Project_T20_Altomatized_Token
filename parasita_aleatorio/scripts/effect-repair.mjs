@@ -697,8 +697,63 @@ export function montarEfeitosDeEscolha(nomeItem, cfg, selecoes = []) {
 }
 
 /**
+ * Catálogo de Poderes de Distinção que concedem subpoderes selecionáveis (Deuses de Arton).
+ * Quando adicionados à ficha de um personagem, o Parasita abre um DialogV2 para escolher
+ * e adicionar automaticamente os subpoderes elegíveis do compêndio/Mundo.
+ */
+export const SUBPODERES_DISTINCAO_T20 = {
+  "cabriolas de bobo": {
+    distincao: "Bufão de Hyninn",
+    prefixo: "Cabriola:",
+    qtdInicial: 2,
+    regra: "Você aprende 2 Cabriolas de Bobo iniciais (+1 adicional a cada outro poder de Bufão de Hyninn).",
+  },
+  "forma monstruosa": {
+    distincao: "Colecionador Monstruoso",
+    prefixo: "Transformação Monstruosa:",
+    qtdInicial: 1,
+    regra: "Escolha as habilidades de Transformação Monstruosa desbloqueadas pelos seus poderes da distinção.",
+  },
+  "circulo externo": {
+    distincao: "Exegeta do Akzath",
+    prefixo: "Akzath (Externo):",
+    qtdInicial: 1,
+    regra: "Escolha 1 conceito do Círculo Externo do Akzath (pode escolher novos conceitos ao pegar este poder novamente).",
+  },
+  "circulo interno": {
+    distincao: "Exegeta do Akzath",
+    prefixo: "Akzath (Interno):",
+    qtdInicial: 1,
+    regra: "Escolha 1 conceito do Círculo Interno do Akzath (requer o conceito correspondente do Círculo Externo).",
+  },
+  "pose de combate": {
+    distincao: "Herói Henshin",
+    prefixo: "Pose de Combate:",
+    qtdInicial: 2,
+    regra: "Você aprende 2 Poses de Combate iniciais (+1 adicional por outro poder de Herói Henshin).",
+  },
+  "inovacao tecnologica": {
+    distincao: "Mestre de Armearia",
+    prefixo: "Inovação:",
+    qtdInicial: 1,
+    regra: "Escolha 1 Inovação Tecnológica para aplicar em suas armas ou armaduras.",
+  },
+  "barganha planar": {
+    distincao: "Taumaturgista",
+    prefixo: "Barganha Planar:",
+    qtdInicial: 1,
+    regra: "Escolha o tipo de Barganha Planar (Abissal, Celestial, Elemental ou Feérico) vinculado ao seu Amigo de Outro Mundo.",
+  },
+};
+
+export function obterConfigSubpoderesDistincao(nomePoder) {
+  return SUBPODERES_DISTINCAO_T20[_normNome(nomePoder)] || null;
+}
+
+/**
  * Registra o hook `createItem` que detecta automaticamente itens com `flags.t20-extras.escolhaAoAdicionar`
- * ao serem adicionados a um Ator e abre um diálogo para o jogador escolher Atributo/Elemento/Caminho/Deslocamento.
+ * ou poderes de Distinção que concedem subpoderes selecionáveis (`SUBPODERES_DISTINCAO_T20`)
+ * ao serem adicionados a um Ator e abre um diálogo para o jogador escolher.
  */
 let _hookEscolhaRegistrado = false;
 export function registrarHooksEscolhasItens() {
@@ -708,6 +763,81 @@ export function registrarHooksEscolhasItens() {
   globalThis.Hooks.on("createItem", async (item, _options, userId) => {
     if (!item?.parent || item.parent.documentName !== "Actor") return;
     if (globalThis.game?.user?.id && userId && userId !== globalThis.game.user.id) return;
+
+    // 1. Poderes de Distinção que concedem subpoderes (Cabriolas, Akzath, Poses, Inovações, etc.)
+    const cfgSub = obterConfigSubpoderesDistincao(item.name);
+    if (cfgSub && !item.flags?.[MODULE_ID]?.subpoderesEscolhidos) {
+      const DialogV2 = globalThis.foundry?.applications?.api?.DialogV2;
+      if (DialogV2?.prompt) {
+        const actor = item.parent;
+        const jaPossui = new Set((actor.items || []).map((i) => _normNome(i.name)));
+        const candidatos = [];
+        const vistos = new Set();
+        const prefLow = cfgSub.prefixo.toLowerCase();
+
+        // Coleta do Mundo primeiro e depois do compêndio poderes-extras
+        for (const it of globalThis.game?.items || []) {
+          if (it.type === "poder" && String(it.name || "").toLowerCase().startsWith(prefLow)) {
+            const k = _normNome(it.name);
+            if (!vistos.has(k) && !jaPossui.has(k)) {
+              vistos.add(k);
+              candidatos.push(it.toObject());
+            }
+          }
+        }
+        const packPoderes = globalThis.game?.packs?.get?.(`${MODULE_ID}.poderes-extras`);
+        if (packPoderes) {
+          const docs = await packPoderes.getDocuments().catch(() => []);
+          for (const doc of docs) {
+            if (doc.type === "poder" && String(doc.name || "").toLowerCase().startsWith(prefLow)) {
+              const k = _normNome(doc.name);
+              if (!vistos.has(k) && !jaPossui.has(k)) {
+                vistos.add(k);
+                candidatos.push(doc.toObject());
+              }
+            }
+          }
+        }
+
+        if (candidatos.length) {
+          candidatos.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+          const checksHtml = candidatos
+            .map(
+              (c, idx) =>
+                `<label style="display:flex;align-items:center;gap:6px;margin:4px 0;"><input type="checkbox" name="sub_${idx}" value="${idx}" /> <span><strong>${escapeHtml(c.name)}</strong></span></label>`
+            )
+            .join("");
+
+          await DialogV2.prompt({
+            window: { title: `${cfgSub.distincao} — Escolher Subpoderes` },
+            content: `<p>${escapeHtml(cfgSub.regra)}</p><p><small>Recomendado nesta escolha: <strong>${cfgSub.qtdInicial}</strong> opção(ões).</small></p><div style="max-height:260px;overflow-y:auto;padding:4px 2px;">${checksHtml}</div>`,
+            rejectClose: false,
+            ok: {
+              label: "Adicionar Subpoderes à Ficha",
+              callback: async (_ev, button) => {
+                const form = button.form;
+                const selecionados = [];
+                for (let i = 0; i < candidatos.length; i++) {
+                  if (form?.querySelector?.(`[name="sub_${i}"]`)?.checked) {
+                    const obj = { ...candidatos[i] };
+                    delete obj._id;
+                    selecionados.push(obj);
+                  }
+                }
+                if (selecionados.length) {
+                  await actor.createEmbeddedDocuments("Item", selecionados);
+                  globalThis.ui?.notifications?.info?.(
+                    `${selecionados.length} subpoder(es) de ${cfgSub.distincao} adicionados à ficha de ${actor.name}!`
+                  );
+                }
+                await item.setFlag(MODULE_ID, "subpoderesEscolhidos", selecionados.map((s) => s.name));
+              },
+            },
+          });
+        }
+      }
+      return;
+    }
 
     const cfg = item.flags?.[MODULE_ID]?.escolhaAoAdicionar || obterConfigEscolhaAoAdicionar(item.name);
     if (!cfg) return;

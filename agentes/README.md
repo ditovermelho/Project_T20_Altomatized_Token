@@ -1,28 +1,39 @@
 # Agentes Especializados & Memórias (`agentes/`)
 
-Esta pasta concentra os **prompts de sistema** e as **memórias/catálogos indexados** dos agentes especializados do projeto **Project_T20_Altomatized_Token**. O objetivo é manter fidelidade total às regras de **Tormenta 20** e ao schema real do **Foundry VTT v14 (`tormenta20` v1.6.7+)** com consulta instantânea e mínimo consumo de contexto.
+Esta pasta concentra os **prompts de sistema** e as **memórias/catálogos indexados** dos agentes especializados do projeto **Project_T20_Altomatized_Token**. O objetivo é manter fidelidade total às regras de **Tormenta 20**, ao schema real do **Foundry VTT v14 (`tormenta20` v1.6.7+)** e à execução controlada do pipeline de extração → estruturação → QA.
 
 ---
 
-## Agentes Permanentes do Projeto
+## Lista de Agentes Ativos no Projeto
 
-| Agente | Prompt | Memória Primária | Escopo |
+### 1. Grupo de Execução do Pipeline (PDF → Foundry VTT)
+| Agente | Prompt | Função Principal |
+| :--- | :--- | :--- |
+| **`pdf-navigator`** | [`pdf-navigator.md`](pdf-navigator.md) | Navega nos PDFs em `Data_Extract/data/`, extrai sumário (TOC) e offset real de páginas, cruza com o que já existe em `t20-extras` e separa os **blocos de extração** com páginas exatas e itens a pular. |
+| **`pipeline-operator`** | [`pipeline-operator.md`](pipeline-operator.md) | Executa o projeto de ponta a ponta sempre que solicitado (*extração bruta → estruturação v14 → auto-configuração → geração de fila de imagens enxuta de 3 chaves → validação*) deixando os JSONs prontos para importação em `foundrymodule/`. |
+| **`pipeline-inspector`** | [`pipeline-inspector.md`](pipeline-inspector.md) | Inspeciona de forma independente a execução do `pipeline-operator` (fidelidade ao PDF, schema `tormenta20` v1.6.7, ActiveEffects v14, paths `modules/t20-extras/img/Icones/`, fila de 3 chaves e anti-duplicata) e reporta **Acertos, Erros e Pontos de Melhoria**. |
+
+### 2. Arquitetura, Engenharia, Design & QA
+| Agente | Prompt | Memória Primária | Função Principal |
 | :--- | :--- | :--- | :--- |
-| **`t20-rules-architect`** | [`t20-rules-architect.md`](t20-rules-architect.md) | [`memoria_t20_rules.md`](memoria_t20_rules.md) + [`memoria_t20_rules.json`](memoria_t20_rules.json) | Regras oficiais dos 9 livros PDF em `Data_Extract/data/`, catálogos determinísticos em `parasita_aleatorio/data/` (classes, raças, origens, divindades, pré-requisitos, tesouros) e fidelidade mecânica T20. |
-| **`t20-foundry-rules-architect`** | [`t20-foundry-rules-architect.md`](t20-foundry-rules-architect.md) | [`memoria_foundry_t20.md`](memoria_foundry_t20.md) + [`memoria_foundry_t20.json`](memoria_foundry_t20.json) | Schema real do Foundry VTT v14 e do sistema `tormenta20` v1.6.7 + `t20-extras` (Active Effects `type: "base"` / `system.changes[]`, 15 packs do sistema, 13 packs extras, 24 Game Settings nativas, RollTables de Tesouro, PrototypeToken, SceneConfig e otimização de `templates_e_regras/` para `qwen2.5:3b`). |
-| **`design-engineer-senior`** | [`design-engineer-senior.md`](design-engineer-senior.md) | `parasita_aleatorio/styles/parasita.css` + `templates/*.hbs` | Design Responsivo real em janelas redimensionáveis Foundry v14 (`@container`, `max-height: 90vh`, `min-height: 0`), componentes expansíveis (`<details class="parasita-accordion">`), acessibilidade e identidade visual. |
-| **`parasita-qa-tester`** | [`parasita-qa-tester.md`](parasita-qa-tester.md) | `parasita_aleatorio/tests/*.test.mjs` (`npm test`) | QA automatizado do ParasitaAleatório: testes unitários mecânicos T20, auditoria estática de UI/responsividade/acordeões (`ui-audit.test.mjs`), hooks ApplicationV2 (`action` único), assets e zero regressões antes do deploy. |
-| **`python-senior-engineer`** | Subagente especializado (Python) | `Data_Extract/`, `LLM_Structurer/`, `qa_assets/`, `requirements.txt` | Auditoria e evolução do pipeline Python (PyMuPDF, Pillow, normalização `NFC`, parser de tabelas, handlers v14, qualidade de código e validação QA). |
-
-> **Nota sobre agentes de implementação do ParasitaAleatório:** durante evoluções de código e UI do `parasita_aleatorio/`, os dois arquitetos acima atuam em conjunto com os papéis de **Engenheiro Sênior JS/TS** (código ESM modular e testes `node --test`) e **Design Engineer Sênior** (UI limpa com acordeões `<details>/<summary>` e tokens CSS em `parasita_aleatorio/styles/parasita.css`), além dos papéis operacionais descritos em [`WORKFLOW.md`](../WORKFLOW.md).
+| **`t20-rules-architect`** | [`t20-rules-architect.md`](t20-rules-architect.md) | [`memoria_t20_rules.md`](memoria_t20_rules.md) + [`memoria_t20_rules.json`](memoria_t20_rules.json) | Guardião das regras oficiais dos livros PDF de Tormenta20 e catálogos determinísticos em `parasita_aleatorio/data/` (classes, raças, origens, divindades, pré-requisitos, tesouros). |
+| **`t20-foundry-rules-architect`** | [`t20-foundry-rules-architect.md`](t20-foundry-rules-architect.md) | [`memoria_foundry_t20.md`](memoria_foundry_t20.md) + [`memoria_foundry_t20.json`](memoria_foundry_t20.json) | Especialista no schema real do Foundry VTT v14 e `tormenta20` v1.6.7 (`ActiveEffect` `type: "base"`, `system.changes[]`, packs, Game Settings, PrototypeToken, SceneConfig e `templates_e_regras/`). |
+| **`design-engineer-senior`** | [`design-engineer-senior.md`](design-engineer-senior.md) | `parasita_aleatorio/styles/parasita.css` + `templates/*.hbs` | Identidade visual **Grimório de Arton / Baralho T20**, responsividade real em janelas redimensionáveis (`@container`, `max-height: 90vh`), acordeões `<details>`, acessibilidade WCAG AA e ergonomia UX. |
+| **`parasita-qa-tester`** | [`parasita-qa-tester.md`](parasita-qa-tester.md) | `parasita_aleatorio/tests/*.test.mjs` (`npm test`) | QA automatizado do ParasitaAleatório: testes unitários mecânicos T20 (67/67), auditoria estática de UI/responsividade, hooks ApplicationV2, assets e zero regressões antes do deploy. |
+| **`js-senior-engineer`** | Subagente especializado (JS/TS) | `parasita_aleatorio/scripts/*.mjs` | Auditoria e implementação ESM modular no ParasitaAleatório (zero dependências externas, contratos limpos, segurança e performance no Foundry v14). |
+| **`python-senior-engineer`** | Subagente especializado (Python) | `Data_Extract/`, `LLM_Structurer/`, `qa_assets/` | Auditoria e evolução do pipeline Python (PyMuPDF, Docling, Pillow, normalização `NFC`, parser de tabelas, validador/auto-configurador Foundry v14). |
 
 ---
 
-## Protocolo de Consulta (Economia de Contexto)
+## Fluxo Padrão de Execução com o Grupo de Pipeline
 
-1. **Consultar primeiro a memória (`.md` + `.json`)** e os catálogos determinísticos já extraídos em `parasita_aleatorio/data/*.json`.
-2. **Abrir PDFs em `Data_Extract/data/` ou inspecionar a instalação local do Foundry apenas em última instância**, saltando diretamente para a `pagina_pdf` indexada em `memoria_t20_rules.json`.
-3. **Sempre que uma nova regra/seção for extraída de um PDF**, gerar também o bruto correspondente em `database/bruto/bruto_<secao>.jsonl` via `Data_Extract/extrator_bruto.py` para manter compatibilidade com os 4 passos do pipeline.
+```mermaid
+flowchart LR
+  A["pdf-navigator<br/>Mapeia TOC, offset e blocos"] --> B["pipeline-operator<br/>Extrai, estrutura, auto-corrige e gera filas"]
+  B --> C["pipeline-inspector<br/>Audita fidelidade, schema e reporta QA"]
+  C -->|Aprovado| D["Importação no Foundry VTT"]
+  C -->|Erros| B
+```
 
 ---
 
@@ -33,5 +44,3 @@ Sempre que adicionar novos PDFs em `Data_Extract/data/` ou atualizar catálogos 
 ```powershell
 python .\agentes\build_memorias.py
 ```
-
-O script é 100% determinístico, usa apenas caminhos relativos e atualiza automaticamente `memoria_t20_rules.json`, `memoria_t20_rules.md`, `memoria_foundry_t20.json` e `memoria_foundry_t20.md`.

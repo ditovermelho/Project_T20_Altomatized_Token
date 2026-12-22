@@ -116,6 +116,7 @@ export function coletarTokensAtivosDock({
     const pvPct = Math.max(0, Math.min(100, Math.round((pvVal / pvMax) * 100)));
     const pmVal = Number(actor.system?.attributes?.pm?.value ?? 0);
     const pmMax = Number(actor.system?.attributes?.pm?.max ?? 0);
+    const pmPct = pmMax > 0 ? Math.max(0, Math.min(100, Math.round((pmVal / pmMax) * 100))) : 0;
     const emCombate = Boolean(id && combatTokenIds.has(id));
     const derrotado = Boolean(pvVal <= 0 && actor.system?.attributes?.pv?.max > 0);
     const podeVerNumeros = Boolean(ehGM || actor.isOwner);
@@ -135,6 +136,7 @@ export function coletarTokensAtivosDock({
       pvPct,
       pmVal,
       pmMax,
+      pmPct,
       podeVerNumeros,
       tooltip: podeVerNumeros
         ? `${doc?.name || actor.name} — PV ${pvVal}/${pvMax}${pmMax ? ` · PM ${pmVal}/${pmMax}` : ""}`
@@ -398,6 +400,7 @@ function _renderTokensStripHtml(chaveGrupo, tokens, recolhido, ehAmeaca = false)
                 title="${escapeHtml(t.tooltip)}&#10;Clique: focar/selecionar · Duplo clique: ficha · Botão direito: alvo">
                 <img src="${escapeHtml(t.img)}" alt="${escapeHtml(t.name)}" draggable="false" />
                 ${t.podeVerNumeros ? `<span class="parasita-dock-token-bar"><span style="width:${t.pvPct}%; background:${corBarra};"></span></span>` : ""}
+                ${t.podeVerNumeros && t.pmMax > 0 ? `<span class="parasita-dock-pm-bar"><span class="parasita-dock-pm-fill" style="width:${t.pmPct}%;"></span></span>` : ""}
                 ${ehAmeaca && t.emCombate ? `<span class="parasita-dock-token-badge" title="Em combate"><i class="fa-solid fa-swords"></i></span>` : ""}
               </button>`;
           })

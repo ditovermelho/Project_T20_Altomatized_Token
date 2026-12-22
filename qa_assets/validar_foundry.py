@@ -2,6 +2,7 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
@@ -13,11 +14,223 @@ TEMPLATES_DIR = PROJECT_ROOT / "templates_e_regras"
 RESUMO_TEMPLATES_PATH = TEMPLATES_DIR / "resumo_templates.json"
 MODULE_JSON_PATH = TEMPLATES_DIR / "module.json"
 MANIFEST_PATH = PROJECT_ROOT / "pipeline_manifest.json"
+IMG_PREFIX_MODULO = "modules/t20-extras/img/Icones/"
 
 TIPOS_ATOR = {"npc", "simple", "character", "vehicle"}
 TIPOS_SEM_EFFECTS_HERDADOS = {"equipamento", "consumivel", "arma", "poder"}
 MODOS_EFEITO_VALIDOS = {"add", "override", "manual"}
 VOID_HTML_TAGS = {"br", "hr", "img", "input", "meta", "link", "col", "source", "wbr"}
+
+# Enums oficiais do sistema tormenta20 v1.6.7 (Foundry VTT v14)
+SCHEMA_CHOICES_T20: dict[str, set[str]] = {
+    "consumivel": {"", "ammo", "scroll", "alchemy", "potion", "material", "food"},
+    "equipamento": {"leve", "pesada", "escudo", "bonus", "natural", "acessorio", "traje", "ferramenta", "esoterico"},
+    "arma": {"", "simples", "marcial", "exotica", "fogo", "natural", "improvisada"},
+    "magia": {"arc", "div", "uni", "eng", "sim"},
+    "poder": {"ability", "classe", "concedido", "geral", "origem", "racial", "distincao", "complicacao"},
+}
+ESCOLAS_MAGIA_T20 = {"abj", "adv", "con", "enc", "evo", "ilu", "nec", "tra"}
+
+ALIAS_TIPO_T20: dict[str, dict[str, str]] = {
+    "consumivel": {
+        "alimento": "food",
+        "alimentacao": "food",
+        "comida": "food",
+        "alquimico": "alchemy",
+        "alquimia": "alchemy",
+        "preparado": "alchemy",
+        "catalisador": "alchemy",
+        "pocao": "potion",
+        "pergaminho": "scroll",
+        "municao": "ammo",
+        "outro": "",
+        "servico": "",
+    },
+    "equipamento": {
+        "vestuario": "traje",
+        "roupa": "traje",
+        "aventura": "acessorio",
+        "outro": "acessorio",
+        "armadura": "leve",
+    },
+}
+
+PACK_PADRAO_POR_TIPO = {
+    "equipamento": "equipamentos-extras",
+    "consumivel": "equipamentos-extras",
+    "arma": "equipamentos-extras",
+    "comodo": "equipamentos-extras",
+    "mobilia": "equipamentos-extras",
+    "tesouro": "equipamentos-extras",
+    "magia": "magias-extras",
+    "poder": "poderes-extras",
+    "classe": "classe-extras",
+    "race": "raca-extras",
+    "npc": "ameacas-extras",
+    "simple": "convocacoes-extras",
+    "journalentry": "regras-efeitos-extras",
+}
+
+# Ícones genéricos já existentes em modules/t20-extras/img/Icones/ (NÃO devem gerar fila de imagem nova)
+ICONES_GENERICOS_MODULO = {
+    "melhoria": "Melhoria.webp",
+    "encanto": "Encanto.webp",
+    "maldicao": "amaldicoado.webp",
+    "poder_geral": "poder%20geral.webp",
+    "poder_destino": "poder%20geral.webp",
+    "poder_combate": "poder%20de%20combate.webp",
+    "poder_magia": "poder%20magico.webp",
+    "poder_tormenta": "poder%20da%20tormenta.webp",
+    "poder_raca": "poder%20de%20ra%C3%A7a.webp",
+    "poder_grupo": "poder%20de%20grupo.webp",
+    "equipamento_generico": "equipamentos.webp",
+}
+ICONES_GENERICOS_SET = {v.lower() for v in ICONES_GENERICOS_MODULO.values()} | {
+    "melhoria.webp", "encanto.webp", "amaldicoado.webp", "equipamentos.webp",
+    "poder geral.webp", "poder de combate.webp", "poder magico.webp",
+    "poder da tormenta.webp", "poder de raça.webp", "poder de grupo.webp",
+}
+
+
+def detectar_icone_generico(doc: dict[str, Any]) -> str | None:
+    """Retorna o nome do ícone genérico já existente no módulo quando o item não precisa de ícone exclusivo."""
+    tipo_low = str(doc.get("type", "")).strip().lower()
+    nome_low = unicodedata.normalize("NFKD", str(doc.get("name", ""))).encode("ascii", "ignore").decode("ascii").lower()
+    pasta_low = unicodedata.normalize("NFKD", str(doc.get("pasta_mundo") or doc.get("flags", {}).get("t20-automatized", {}).get("pasta_mundo") or "")).encode("ascii", "ignore").decode("ascii").lower()
+    subtipo = unicodedata.normalize("NFKD", str(doc.get("system", {}).get("subtipo") or doc.get("system", {}).get("tipo") or "")).encode("ascii", "ignore").decode("ascii").lower()
+
+    if "melhoria" in nome_low or "melhoria" in pasta_low:
+        return ICONES_GENERICOS_MODULO["melhoria"]
+    if "encanto" in nome_low or "encanto" in pasta_low:
+        return ICONES_GENERICOS_MODULO["encanto"]
+    if "maldicao" in nome_low or "maldicoes" in nome_low or "maldicao" in pasta_low:
+        return ICONES_GENERICOS_MODULO["maldicao"]
+    if tipo_low == "poder":
+        if "combate" in subtipo or "poderes de combate" in pasta_low:
+            return ICONES_GENERICOS_MODULO["poder_combate"]
+        if "magia" in subtipo or "poderes de magia" in pasta_low:
+            return ICONES_GENERICOS_MODULO["poder_magia"]
+        if "tormenta" in subtipo or "poderes da tormenta" in pasta_low:
+            return ICONES_GENERICOS_MODULO["poder_tormenta"]
+        if "raca" in subtipo or "racial" in subtipo or "poderes de raca" in pasta_low:
+            return ICONES_GENERICOS_MODULO["poder_raca"]
+        if "grupo" in subtipo or "grupo" in pasta_low:
+            return ICONES_GENERICOS_MODULO["poder_grupo"]
+        if "destino" in subtipo or "geral" in subtipo or "destino" in pasta_low:
+            return ICONES_GENERICOS_MODULO["poder_geral"]
+    return None
+
+
+MAPA_PERICIAS_AUTO = {
+    "acrobacia": "acro", "adestramento": "ades", "atletismo": "atle", "atuacao": "atua",
+    "cavalgar": "cava", "conhecimento": "conh", "cura": "cura", "diplomacia": "dipl",
+    "enganacao": "enga", "fortitude": "fort", "furtividade": "furt", "guerra": "guer",
+    "iniciativa": "inic", "intimidacao": "inti", "intuicao": "intu", "investigacao": "inve",
+    "jogatina": "joga", "ladinagem": "ladi", "luta": "luta", "misticismo": "mist",
+    "nobreza": "nobr", "percepcao": "perc", "pilotagem": "pilo", "pontaria": "pont",
+    "reflexos": "refl", "religiao": "reli", "sobrevivencia": "sobr", "vontade": "vont",
+}
+MAPA_ATRIBUTOS_AUTO = {
+    "forca": "for", "destreza": "des", "constituicao": "con",
+    "inteligencia": "int", "sabedoria": "sab", "carisma": "car",
+}
+
+
+def auto_configurar_efeitos_documento(doc: dict[str, Any]) -> bool:
+    """
+    Auto-gera um ActiveEffect Foundry v14 (`type: "base"`, `system.changes[]`) para Itens
+    que ainda estão sem `effects`, a partir de `flags.t20-automatized.efeitos_sugeridos`
+    e de padrões determinísticos oficiais T20 na descrição HTML.
+    """
+    tipo_low = str(doc.get("type", "")).strip().lower()
+    if tipo_low not in {"poder", "equipamento", "arma", "consumivel", "comodo", "mobilia"}:
+        return False
+    if isinstance(doc.get("effects"), list) and len(doc["effects"]) > 0:
+        return False
+
+    system = doc.get("system") if isinstance(doc.get("system"), dict) else {}
+    desc_html = str(system.get("description", {}).get("value", ""))
+    desc = re.sub(r"<[^>]+>", " ", desc_html)
+    desc = re.sub(r"\s+", " ", desc).strip()
+    norm = unicodedata.normalize("NFD", desc).encode("ascii", "ignore").decode("ascii").lower()
+
+    changes: list[dict[str, Any]] = []
+    vistos: set[tuple[str, str]] = set()
+
+    def add_ch(key: str, val: str, ctype: str = "add") -> None:
+        v = str(val).replace("+", "").strip()
+        if not key or not v or (key, v) in vistos:
+            return
+        vistos.add((key, v))
+        changes.append({"key": key, "value": v, "type": ctype, "phase": "initial", "priority": 20})
+
+    # 1. Flags `efeitos_sugeridos` do pipeline
+    efs_sug = doc.get("flags", {}).get("t20-automatized", {}).get("efeitos_sugeridos") or []
+    for ef in efs_sug:
+        if not isinstance(ef, dict):
+            continue
+        k = str(ef.get("chave") or "").strip()
+        v = str(ef.get("valor") or "").strip()
+        if k == "system.attributes.pv.bonus":
+            k = "system.attributes.pv.bonus.total"
+        elif k == "system.attributes.pm.bonus":
+            k = "system.attributes.pm.bonus.total"
+        if k.startswith("system.") and v:
+            add_ch(k, v, "override" if ef.get("modo") == "override" else "add")
+
+    # 2. Padrões determinísticos oficiais T20 na descrição (apenas quando não houver efeitos_sugeridos)
+    if not changes and norm:
+        for m in re.finditer(r"([+-]\d+)\s+(?:na|em)\s+defesa\b", norm):
+            add_ch("system.attributes.defesa.bonus", m.group(1))
+        for m in re.finditer(r"\+(\d+)\s+(?:pv|pontos?\s+de\s+vida)\b(?!\s+tempor)", norm):
+            add_ch("system.attributes.pv.bonus.total", m.group(1))
+        for m in re.finditer(r"(?<!gastar\s)(?<!pagar\s)(?<!custa\s)(?<!custo\s)\+(\d+)\s+(?:pm|pontos?\s+de\s+mana)\b(?!\s+tempor)(?!\s*:)", norm):
+            # Evita falsos positivos de custo de aprimoramento/ativação ("pode gastar +2 PM", "por +1 PM")
+            ctx = norm[max(0, m.start() - 28):m.start()]
+            if any(w in ctx for w in ("gast", "pag", "custo", "custa", "por ", "adicional")):
+                continue
+            val_pm = int(m.group(1))
+            if val_pm > 0:
+                add_ch("system.attributes.pm.bonus.total", str(val_pm))
+        for m in re.finditer(r"\+(\d+)\s+na\s+cd\b", norm):
+            add_ch("system.attributes.cd", m.group(1))
+        for m in re.finditer(r"\+(\d+)m\s+(?:de\s+|no\s+)?deslocamento\b", norm):
+            add_ch("system.attributes.movement.walk", m.group(1))
+        for m in re.finditer(r"reducao\s+de\s+dano\s+(\d+)\b(?!/)", norm):
+            add_ch("system.tracos.resistencias.dano.bonus", m.group(1))
+        for nome_atr, sigla in MAPA_ATRIBUTOS_AUTO.items():
+            for m in re.finditer(rf"([+-]\d+)\s+(?:em|de)\s+{nome_atr}\b", norm):
+                add_ch(f"system.atributos.{sigla}.bonus", m.group(1))
+        for nome_per, sigla in MAPA_PERICIAS_AUTO.items():
+            for m in re.finditer(rf"([+-]\d+)\s+(?:em\s+(?:testes\s+de\s+)?)?{nome_per}\b", norm):
+                add_ch(f"system.pericias.{sigla}.bonus", m.group(1))
+
+    if not changes:
+        return False
+
+    doc["effects"] = [
+        {
+            "name": f"Efeito: {doc.get('name', 'Item')}",
+            "type": "base",
+            "img": doc.get("img") or "icons/svg/aura.svg",
+            "transfer": tipo_low not in {"consumivel", "comodo", "mobilia"},
+            "disabled": False,
+            "duration": {},
+            "flags": {"tormenta20": {"onuse": False, "durationScene": False}},
+            "system": {
+                "onuse": False,
+                "abilityUse": {"description": "", "automatic": False, "aumenta": False, "custo": None, "names": [], "types": []},
+                "changes": changes,
+            },
+        }
+    ]
+    return True
+
+
+def slugify_icone(texto: str) -> str:
+    norm = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode("ascii")
+    slug = re.sub(r"[^a-zA-Z0-9]+", "_", norm.lower()).strip("_")
+    return slug or "icone_sem_nome"
 
 
 class _HTMLBalanceChecker(HTMLParser):
@@ -150,6 +363,8 @@ def validar_documento(
         if not img:
             erros.append(f"{ref} Campo 'img' ausente ou vazio.")
         else:
+            if not img.startswith(IMG_PREFIX_MODULO) and not img.startswith("modules/t20-extras/"):
+                erros.append(f"{ref} Campo 'img' não aponta para o módulo t20-extras ('{img}').")
             if not img.lower().endswith(".webp"):
                 avisos.append(f"{ref} Campo 'img' não termina em .webp ('{img}').")
             nome_arq_img = Path(img).name
@@ -160,6 +375,21 @@ def validar_documento(
                     avisos.append(f"{ref} Ícone não encontrado em disco: {pasta_icones_local / nome_arq_img}")
 
         system = doc.get("system") if isinstance(doc.get("system"), dict) else {}
+
+        # Validação estrita dos enums oficiais do sistema tormenta20 v1.6.7
+        if tipo_low in SCHEMA_CHOICES_T20:
+            sub_tipo = system.get("tipo", "")
+            if sub_tipo is not None and str(sub_tipo) not in SCHEMA_CHOICES_T20[tipo_low]:
+                erros.append(
+                    f"{ref} system.tipo='{sub_tipo}' inválido para '{tipo_low}' "
+                    f"(válidos: {sorted(SCHEMA_CHOICES_T20[tipo_low])})."
+                )
+        if tipo_low == "equipamento" and "equipado" in system and not isinstance(system.get("equipado"), bool):
+            erros.append(f"{ref} equipamento.system.equipado deve ser booleano (true/false), recebeu {system.get('equipado')!r}.")
+        if tipo_low == "magia":
+            esc = str(system.get("escola", "")).strip()
+            if esc and esc not in ESCOLAS_MAGIA_T20:
+                erros.append(f"{ref} magia.system.escola='{esc}' inválida (válidas: {sorted(ESCOLAS_MAGIA_T20)}).")
         if tipo_low in {"base", "activeeffect"}:
             desc_val = str(doc.get("description", "")).strip()
             desc_chat = ""
@@ -187,8 +417,15 @@ def validar_documento(
             erros.append(f"{ref} 'system.description.chat' parece conter JSON bruto.")
 
         effects = doc.get("effects")
-        if tipo_low in TIPOS_SEM_EFFECTS_HERDADOS and isinstance(effects, list) and len(effects) > 0:
-            avisos.append(f"{ref} 'effects' não está vazio ({len(effects)} efeito(s)) — verificar herança de template.")
+        if isinstance(effects, list):
+            for ef in effects:
+                if not isinstance(ef, dict):
+                    continue
+                chs = ef.get("system", {}).get("changes") or ef.get("changes") or []
+                for ch in chs:
+                    k = str(ch.get("key") or "").strip()
+                    if k in {"system.attributes.pv.bonus", "system.attributes.pm.bonus", "system.pericias.ofic.bonus"}:
+                        erros.append(f"{ref} ActiveEffect '{ef.get('name')}' usa chave inválida '{k}' no tormenta20 v1.6.7.")
 
         efeitos_sug = flags_mod.get("efeitos_sugeridos", [])
         if not isinstance(efeitos_sug, list):
@@ -261,11 +498,137 @@ def _atualizar_status_manifesto(manifest_path: Path, secao_id: str, etapa: str, 
             return
 
 
+def auto_corrigir_arquivo(
+    caminho: Path,
+    gerar_fila: bool = False,
+    pasta_icones_local: Path | None = None,
+) -> dict[str, Any]:
+    """
+    Auto-configura e corrige um JSON Foundry v14:
+      - Normaliza `system.tipo` conforme os enums oficiais do tormenta20 v1.6.7
+      - Corrige `equipamento.system.equipado` para booleano
+      - Garante `img` em `modules/t20-extras/img/Icones/<slug>.webp`
+      - Preenche `flags.t20-automatized` (`pack_sugerido`, `pasta_mundo`, `efeitos_sugeridos`)
+      - Corrige chaves de ActiveEffect legadas (`pv.bonus` -> `pv.bonus.total`, etc.)
+      - Opcionalmente gera `image_queue/fila_imagens_<stem>.json` com prompts para ícones faltantes
+    """
+    dados = json.loads(caminho.read_text(encoding="utf-8"))
+    if not isinstance(dados, list):
+        return {"arquivo": str(caminho), "corrigidos": 0, "fila_gerada": None, "itens_fila": 0}
+
+    corrigidos = 0
+    fila_itens: list[dict[str, Any]] = []
+    stem = caminho.stem.replace("foundry_", "")
+
+    for doc in dados:
+        if not isinstance(doc, dict):
+            continue
+        tipo_low = str(doc.get("type", "")).strip().lower()
+        nome = str(doc.get("name", "")).strip()
+        if tipo_low == "journalentry":
+            continue
+
+        system = doc.setdefault("system", {})
+        # 1. Corrige system.tipo
+        if tipo_low in SCHEMA_CHOICES_T20:
+            atual = str(system.get("tipo", "") or "").strip()
+            if atual not in SCHEMA_CHOICES_T20[tipo_low]:
+                novo = ALIAS_TIPO_T20.get(tipo_low, {}).get(atual.lower(), "")
+                if novo not in SCHEMA_CHOICES_T20[tipo_low]:
+                    novo = sorted(SCHEMA_CHOICES_T20[tipo_low])[0]
+                system["tipo"] = novo
+                corrigidos += 1
+
+        # 2. Corrige equipamento.equipado -> bool
+        if tipo_low == "equipamento" and "equipado" in system and not isinstance(system["equipado"], bool):
+            system["equipado"] = bool(system["equipado"])
+            corrigidos += 1
+
+        # 3. Normaliza img para modules/t20-extras/img/Icones/ (reaproveita ícones genéricos do módulo)
+        icone_gen = detectar_icone_generico(doc)
+        if icone_gen:
+            alvo_img = f"{IMG_PREFIX_MODULO}{icone_gen}"
+            if doc.get("img") != alvo_img:
+                doc["img"] = alvo_img
+                corrigidos += 1
+            arq_icone = icone_gen
+        else:
+            slug = slugify_icone(nome)
+            arq_icone = f"{slug}.webp"
+            img_atual = str(doc.get("img", "")).strip()
+            if not img_atual.startswith(IMG_PREFIX_MODULO) or not img_atual.lower().endswith(".webp") or re.search(r"\s", Path(img_atual).name):
+                doc["img"] = f"{IMG_PREFIX_MODULO}{arq_icone}"
+                corrigidos += 1
+            else:
+                arq_icone = Path(img_atual).name
+
+        # 4. Garante flags.t20-automatized para macro de importação
+        flags = doc.setdefault("flags", {})
+        t20a = flags.setdefault("t20-automatized", {})
+        if not t20a.get("pack_sugerido"):
+            pasta_ref = str(doc.get("pasta_mundo") or t20a.get("pasta_mundo") or "").lower()
+            if "litúrgico" in pasta_ref or "liturgico" in pasta_ref or "mágico" in pasta_ref or "magico" in pasta_ref:
+                t20a["pack_sugerido"] = "itens-magicos-extras"
+            else:
+                t20a["pack_sugerido"] = PACK_PADRAO_POR_TIPO.get(tipo_low, "equipamentos-extras")
+            corrigidos += 1
+        if not t20a.get("pasta_mundo"):
+            t20a["pasta_mundo"] = str(doc.get("pasta_mundo") or f"Importados / {stem}")
+            corrigidos += 1
+        if "efeitos_sugeridos" not in t20a:
+            t20a["efeitos_sugeridos"] = []
+
+        # 5. Corrige chaves legadas em ActiveEffects e auto-configura efeitos ausentes
+        for ef in doc.get("effects", []) or []:
+            if not isinstance(ef, dict):
+                continue
+            for ch in ef.get("system", {}).get("changes", []) or []:
+                if ch.get("key") == "system.attributes.pv.bonus":
+                    ch["key"] = "system.attributes.pv.bonus.total"
+                    corrigidos += 1
+                elif ch.get("key") == "system.attributes.pm.bonus":
+                    ch["key"] = "system.attributes.pm.bonus.total"
+                    corrigidos += 1
+        if auto_configurar_efeitos_documento(doc):
+            corrigidos += 1
+
+        # 6. Monta entrada enxuta na fila de imagens (pula ícones genéricos já existentes no módulo)
+        eh_generico = arq_icone.lower() in ICONES_GENERICOS_SET
+        existe_em_disco = eh_generico or (pasta_icones_local is not None and (pasta_icones_local / arq_icone).exists())
+        if gerar_fila and not existe_em_disco:
+            desc_limpa = re.sub(r"<[^>]+>", " ", str(system.get("description", {}).get("value", "")))
+            desc_limpa = re.sub(r"^Divindade:\s*[^.]+\.\s*", "", desc_limpa).strip()
+            primeira_frase = desc_limpa.split(".")[0].strip() if desc_limpa else nome
+            desc_visual = f"{nome}: {primeira_frase[:100]}".strip()
+            fila_itens.append({
+                "nome": nome,
+                "descricao_visual": desc_visual,
+                "arquivo_saida": arq_icone,
+            })
+
+    caminho.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    fila_path = None
+    if gerar_fila and fila_itens:
+        IMAGE_QUEUE_DIR.mkdir(parents=True, exist_ok=True)
+        fila_path = IMAGE_QUEUE_DIR / f"fila_imagens_{stem}.json"
+        fila_path.write_text(json.dumps(fila_itens, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    return {
+        "arquivo": str(caminho),
+        "corrigidos": corrigidos,
+        "fila_gerada": str(fila_path) if fila_path else None,
+        "itens_fila": len(fila_itens),
+    }
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Valida arquivos JSON do Foundry VTT (foundrymodule/*.json).")
+    parser = argparse.ArgumentParser(description="Valida e auto-configura arquivos JSON do Foundry VTT (foundrymodule/*.json).")
     parser.add_argument("--arquivo", type=Path, default=None, help="Caminho de um arquivo foundry_*.json específico")
     parser.add_argument("--secao", type=str, default=None, help="ID de seção em pipeline_manifest.json")
     parser.add_argument("--todos", action="store_true", help="Valida todos os arquivos foundry_*.json em foundrymodule/")
+    parser.add_argument("--auto-corrigir", action="store_true", help="Auto-corrige schema tormenta20 v1.6.7, paths de img e flags antes de validar")
+    parser.add_argument("--gerar-fila", action="store_true", help="Gera image_queue/fila_imagens_<nome>.json para ícones ausentes (usar com --auto-corrigir)")
     parser.add_argument(
         "--pasta-icones-local",
         type=Path,
@@ -292,6 +655,10 @@ def main() -> None:
     total_avisos = 0
 
     for arq in alvos:
+        if args.auto_corrigir:
+            fix = auto_corrigir_arquivo(arq, gerar_fila=args.gerar_fila, pasta_icones_local=args.pasta_icones_local)
+            extra = f" | fila={Path(fix['fila_gerada']).name} ({fix['itens_fila']} ícones)" if fix["fila_gerada"] else ""
+            print(f"[AUTO-FIX] {arq.name} | ajustes={fix['corrigidos']}{extra}")
         res = validar_arquivo(arq, tipos_validos_lower, packs_validos, args.pasta_icones_local)
         total_docs += res["total"]
         total_erros += len(res["erros"])

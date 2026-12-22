@@ -4,25 +4,51 @@
  * ============================================================================ */
 
 .parasita-aleatorio {
-  --p-bg-surface: rgba(128, 128, 128, 0.08);
-  --p-bg-surface-hover: rgba(128, 128, 128, 0.14);
-  --p-bg-elevated: var(--color-cool-5, #1b1822);
-  --p-text-elevated: #f3ece7;
-  --p-bg-accent-subtle: rgba(158, 53, 29, 0.14);
-  --p-border: var(--color-border-light-tertiary, rgba(128, 128, 128, 0.35));
-  --p-border-accent: rgba(158, 53, 29, 0.5);
-  --p-accent: #9e351d;
-  --p-accent-hover: #b53f24;
+  /* Paleta Grimório de Arton / Baralho T20 (WCAG AA) */
+  --p-bg-canvas: #141016;
+  --p-bg-surface: rgba(29, 23, 32, 0.88);
+  --p-bg-surface-hover: rgba(42, 33, 46, 0.94);
+  --p-bg-elevated: #241419;
+  --p-bg-inset: rgba(243, 232, 220, 0.055);
+  --p-text-primary: #f3ebe2;
+  --p-text-secondary: #c5b8ac;
+  --p-text-muted: #a39589;
+  --p-text-elevated: #f3ebe2;
+  --p-bg-accent-subtle: rgba(168, 36, 40, 0.16);
+  --p-border: rgba(218, 188, 158, 0.18);
+  --p-border-accent: rgba(168, 36, 40, 0.62);
+  --p-gold: #d9a441;
+  --p-gold-soft: rgba(217, 164, 65, 0.22);
+  --p-accent: #a82428;
+  --p-accent-hover: #c42d32;
+  --p-accent-deep: #3b080c;
   --p-accent-contrast: #ffffff;
-  --p-danger-bg: rgba(180, 38, 38, 0.18);
-  --p-danger-border: rgba(210, 60, 60, 0.55);
-  --p-warn-bg: rgba(185, 115, 20, 0.16);
-  --p-warn-border: rgba(185, 115, 20, 0.48);
+  /* Domínios T20 */
+  --p-dom-combat: #d94343;
+  --p-dom-combat-bg: rgba(217, 67, 67, 0.16);
+  --p-dom-magic: #a77bff;
+  --p-dom-magic-bg: rgba(167, 123, 255, 0.16);
+  --p-dom-divine: #e5b34b;
+  --p-dom-divine-bg: rgba(229, 179, 75, 0.16);
+  --p-dom-nature: #42c982;
+  --p-dom-nature-bg: rgba(66, 201, 130, 0.16);
+  --p-dom-tormenta: #e03a5e;
+  --p-dom-tormenta-bg: rgba(224, 58, 94, 0.18);
+  /* Estados */
+  --p-danger-bg: rgba(180, 38, 38, 0.2);
+  --p-danger-border: rgba(220, 68, 68, 0.6);
+  --p-warn-bg: rgba(217, 164, 65, 0.16);
+  --p-warn-border: rgba(217, 164, 65, 0.5);
+  /* Tipografia nativa Foundry / Tormenta20 */
+  --p-font-display: "Tormenta20", "Modesto Condensed", Georgia, serif;
+  --p-font-heading: "Modesto Condensed", "Signika", sans-serif;
+  --p-font-body: "Signika", system-ui, -apple-system, sans-serif;
   --p-radius: 6px;
   --p-radius-sm: 4px;
   --p-gap: 10px;
   --p-gap-sm: 6px;
   --p-transition: 150ms cubic-bezier(0.2, 0, 0, 1);
+  font-family: var(--p-font-body);
   max-height: 90vh;
   max-width: 95vw;
   min-width: 360px;
@@ -63,11 +89,17 @@
 /* ── Header & Navegação ───────────────────────────────────────────────────── */
 
 .parasita-aleatorio .parasita-header {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  border-bottom: 1px solid var(--p-border);
-  padding-bottom: 8px;
+  padding: 10px 12px 10px;
+  border-radius: var(--p-radius);
+  border: 1px solid var(--p-border);
+  border-bottom: 1px solid var(--p-gold-soft);
+  background:
+    linear-gradient(135deg, rgba(36, 16, 22, 0.92) 0%, rgba(20, 16, 22, 0.88) 100%),
+    url("../assets/tormenta_header_bg.webp") center 22% / cover no-repeat;
   flex-shrink: 0;
 }
 
@@ -114,7 +146,8 @@
 }
 
 .parasita-aleatorio .parasita-muted {
-  opacity: 0.78;
+  color: var(--p-text-muted);
+  opacity: 1;
   font-size: 0.88em;
 }
 
@@ -129,17 +162,37 @@
 .parasita-aleatorio .parasita-tabs button,
 .parasita-aleatorio .parasita-mode-toggle button,
 .parasita-aleatorio .step-pill {
+  font-family: var(--p-font-heading);
+  letter-spacing: 0.03em;
+  font-size: 0.96em;
   border-radius: var(--p-radius-sm);
-  transition: background var(--p-transition), color var(--p-transition), border-color var(--p-transition);
+  border: 1px solid var(--p-border);
+  background: rgba(20, 16, 22, 0.65);
+  transition: background var(--p-transition), color var(--p-transition), border-color var(--p-transition), transform var(--p-transition);
+}
+
+.parasita-aleatorio .parasita-tabs button:hover:not(.active),
+.parasita-aleatorio .parasita-mode-toggle button:hover:not(.active),
+.parasita-aleatorio .step-pill:hover:not(.active) {
+  border-color: var(--p-gold-soft);
+  background: var(--p-bg-surface-hover);
 }
 
 .parasita-aleatorio .parasita-tabs button.active,
 .parasita-aleatorio .parasita-mode-toggle button.active,
 .parasita-aleatorio .step-pill.active,
-.parasita-aleatorio button.primary {
-  background: var(--p-accent);
+.parasita-aleatorio button.primary,
+.parasita-aleatorio button.parasita-btn-primary {
+  background: linear-gradient(180deg, var(--p-accent-hover) 0%, var(--p-accent) 100%);
   color: var(--p-accent-contrast);
-  border-color: transparent;
+  border-color: var(--p-gold-soft);
+  box-shadow: 0 1px 6px rgba(168, 36, 40, 0.35);
+}
+
+.parasita-aleatorio button.primary:hover:not(:disabled),
+.parasita-aleatorio button.parasita-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
 }
 
 .parasita-aleatorio .parasita-mode-bar {
@@ -160,7 +213,7 @@
 .parasita-aleatorio select:focus-visible,
 .parasita-aleatorio input:focus-visible,
 .parasita-aleatorio summary:focus-visible {
-  outline: 2px solid var(--p-accent);
+  outline: 2px solid var(--p-gold);
   outline-offset: 1px;
 }
 
@@ -177,6 +230,7 @@
 
 .parasita-aleatorio .parasita-card {
   border: 1px solid var(--p-border);
+  border-top: 2px solid rgba(168, 36, 40, 0.55);
   border-radius: var(--p-radius);
   padding: 12px 14px;
   background: var(--p-bg-surface);
@@ -184,14 +238,22 @@
   flex-direction: column;
   gap: var(--p-gap);
   flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
 }
 
 .parasita-aleatorio .parasita-card h3 {
   margin: 0;
-  font-size: 1.06em;
+  font-family: var(--p-font-display);
+  font-size: 1.12em;
+  letter-spacing: 0.03em;
   font-weight: 700;
-  border-bottom: 1px solid var(--p-border);
-  padding-bottom: 6px;
+  color: var(--p-text-primary);
+  padding-bottom: 8px;
+  border-bottom: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3 H94 L100 0.5 L106 3 H200' fill='none' stroke='%23d9a441' stroke-opacity='0.45' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: 100% 6px;
 }
 
 .parasita-aleatorio .parasita-note {
@@ -240,6 +302,8 @@
   padding: 8px 12px;
   cursor: pointer;
   user-select: none;
+  font-family: var(--p-font-heading);
+  letter-spacing: 0.02em;
   background: var(--p-bg-surface);
   border-radius: var(--p-radius);
   transition: background var(--p-transition);
@@ -1560,16 +1624,16 @@
   border-radius: 999px;
 }
 
-/* C1: Chat Cards do Parasita (fora de .parasita-aleatorio) */
+/* C1: Chat Cards do Parasita (fora de .parasita-aleatorio) — Estilo Baralho T20 */
 .parasita-chat-card {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 8px 10px;
+  padding: 9px 11px;
   border-radius: 6px;
-  border: 1px solid rgba(158, 53, 29, 0.45);
-  border-left: 3px solid #9e351d;
-  background: rgba(158, 53, 29, 0.08);
+  border: 1px solid rgba(217, 164, 65, 0.32);
+  border-left: 3px solid #a82428;
+  background: linear-gradient(160deg, rgba(59, 8, 12, 0.16) 0%, rgba(20, 16, 22, 0.08) 100%);
   font-size: 0.92em;
   line-height: 1.4;
 }
@@ -1577,9 +1641,15 @@
 .parasita-chat-card h3,
 .parasita-chat-card h4 {
   margin: 0;
-  padding-bottom: 4px;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.28);
-  font-size: 1em;
+  padding-bottom: 6px;
+  font-family: "Tormenta20", "Modesto Condensed", Georgia, serif;
+  letter-spacing: 0.03em;
+  border-bottom: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3 H94 L100 0.5 L106 3 H200' fill='none' stroke='%23d9a441' stroke-opacity='0.5' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: 100% 6px;
+  font-size: 1.04em;
 }
 
 .parasita-chat-card .parasita-turn-alert-row {
@@ -1590,11 +1660,204 @@
   gap: 6px;
 }
 
-/* A3: Foco visível, feedback tátil e reduced-motion (inclui Dock e Popover) */
+/* ============================================================================
+ * Componentes Grimório de Arton / Baralho T20 (P0 + P1 + P2)
+ * ============================================================================ */
+
+.parasita-aleatorio .parasita-banner-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 14px;
+  background: linear-gradient(90deg, var(--p-accent-deep) 0%, rgba(88, 14, 19, 0.92) 50%, var(--p-accent-deep) 100%);
+  color: var(--p-text-primary);
+  font-family: var(--p-font-display);
+  font-size: 1.02em;
+  letter-spacing: 0.04em;
+  border-radius: var(--p-radius-sm);
+  border-bottom: 1px solid rgba(217, 164, 65, 0.5);
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
+}
+
+.parasita-aleatorio .parasita-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--p-font-heading);
+  font-size: 0.82em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border: 1px solid var(--p-border);
+  background: var(--p-bg-inset);
+  color: var(--p-text-primary);
+  white-space: nowrap;
+}
+
+.parasita-aleatorio .parasita-seal.is-combat { background: var(--p-dom-combat-bg); border-color: rgba(217, 67, 67, 0.55); color: #ffb3b3; }
+.parasita-aleatorio .parasita-seal.is-magic { background: var(--p-dom-magic-bg); border-color: rgba(167, 123, 255, 0.55); color: #ddd0ff; }
+.parasita-aleatorio .parasita-seal.is-divine,
+.parasita-aleatorio .parasita-seal.is-gold { background: var(--p-dom-divine-bg); border-color: rgba(229, 179, 75, 0.55); color: #ffe5a3; }
+.parasita-aleatorio .parasita-seal.is-nature { background: var(--p-dom-nature-bg); border-color: rgba(66, 201, 130, 0.55); color: #b5f5d2; }
+.parasita-aleatorio .parasita-seal.is-tormenta { background: var(--p-dom-tormenta-bg); border-color: rgba(224, 58, 94, 0.6); color: #ffb8c8; }
+
+.parasita-aleatorio .parasita-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  background: var(--p-text-muted);
+}
+.parasita-aleatorio .parasita-status-dot.is-active {
+  background: var(--p-dom-nature);
+  box-shadow: 0 0 6px var(--p-dom-nature);
+}
+.parasita-aleatorio .parasita-status-dot.is-combat {
+  background: var(--p-dom-combat);
+  box-shadow: 0 0 6px var(--p-dom-combat);
+}
+
+.parasita-aleatorio .parasita-coin-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.parasita-aleatorio .parasita-coin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--p-font-display);
+  font-size: 0.94em;
+  font-weight: 700;
+  border: 1px solid var(--p-border);
+}
+.parasita-aleatorio .parasita-coin-pill.is-to { background: rgba(229, 179, 75, 0.2); border-color: rgba(229, 179, 75, 0.65); color: #ffe7a8; }
+.parasita-aleatorio .parasita-coin-pill.is-ts { background: rgba(203, 213, 225, 0.16); border-color: rgba(203, 213, 225, 0.5); color: #e8eef5; }
+.parasita-aleatorio .parasita-coin-pill.is-tc { background: rgba(205, 127, 50, 0.2); border-color: rgba(205, 127, 50, 0.6); color: #f5cba0; }
+
+.parasita-aleatorio .parasita-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: 6px;
+}
+
+.parasita-aleatorio .parasita-stat-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  border-radius: var(--p-radius-sm);
+  background: var(--p-bg-inset);
+  border: 1px solid var(--p-border);
+  border-top: 2px solid var(--p-accent);
+  text-align: center;
+}
+.parasita-aleatorio .parasita-stat-chip small {
+  font-family: var(--p-font-heading);
+  font-size: 0.78em;
+  letter-spacing: 0.04em;
+  color: var(--p-text-secondary);
+  text-transform: uppercase;
+}
+.parasita-aleatorio .parasita-stat-chip strong {
+  font-family: var(--p-font-display);
+  font-size: 1.08em;
+  color: var(--p-text-primary);
+}
+
+.parasita-aleatorio .parasita-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 14px;
+  border-radius: var(--p-radius);
+  border: 1px dashed var(--p-border);
+  background: var(--p-bg-inset);
+  color: var(--p-text-muted);
+  text-align: center;
+  font-size: 0.9em;
+}
+.parasita-aleatorio .parasita-empty-state i {
+  font-size: 1.35em;
+  color: var(--p-gold);
+  opacity: 0.75;
+}
+
+.parasita-aleatorio .parasita-atr-cell {
+  border-top: 2px solid var(--p-gold-soft);
+  background: linear-gradient(180deg, rgba(59, 8, 12, 0.25) 0%, var(--p-bg-surface) 100%);
+}
+.parasita-aleatorio .parasita-atr-cell .parasita-atr-medallion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 6px;
+  border-radius: 50%;
+  font-family: var(--p-font-display);
+  font-size: 1.08em;
+  font-weight: 700;
+  background: var(--p-accent-deep);
+  border: 2px solid var(--p-gold);
+  color: var(--p-text-primary);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.parasita-aleatorio .parasita-qa-section {
+  border-style: dashed;
+  border-color: rgba(217, 164, 65, 0.35);
+  background: rgba(20, 16, 22, 0.55);
+}
+
+.parasita-aleatorio .parasita-search-hero {
+  border: 1px solid var(--p-gold-soft);
+  background: var(--p-bg-elevated);
+  padding: 6px 10px;
+  border-radius: var(--p-radius);
+}
+
+/* Dock: textura Tormenta sutil + filete dourado + micro-barra de PM */
+.parasita-dock {
+  border: 1px solid rgba(217, 164, 65, 0.35) !important;
+  background:
+    linear-gradient(180deg, rgba(28, 16, 22, 0.94) 0%, rgba(16, 13, 18, 0.95) 100%),
+    url("../assets/tormenta_header_bg.webp") center 20% / cover no-repeat !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55) !important;
+}
+
+.parasita-dock-pm-bar {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 0;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.parasita-dock-pm-fill {
+  height: 100%;
+  background: #60a5fa;
+  transition: width 150ms ease;
+}
+
+/* A3: Foco visível, feedback tátil e reduced-motion (Global) */
 .parasita-aleatorio textarea:focus-visible,
 .parasita-dock button:focus-visible,
 .parasita-token-cluster-popover button:focus-visible {
-  outline: 2px solid #e86f3a;
+  outline: 2px solid #d9a441;
   outline-offset: 2px;
 }
 
@@ -1605,6 +1868,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .parasita-aleatorio *,
   .parasita-dock *,
   .parasita-token-cluster-popover * {
     transition-duration: 0.01ms !important;
