@@ -1,0 +1,514 @@
+{
+  "fonte": "Dragão Brasil #234 (Dezembro 2026, pp. 14–45)",
+  "mapa_img": "modules/t20-extras/parasita_aleatorio/assets/mapa_peregrinacoes_db234.webp",
+  "resumo_regras": {
+    "tipos": "Visita a um Sítio Sagrado (chegar ao local e realizar o Ritual de Comunhão via Teste Estendido) ou Jornada Espiritual (percorrer ininterruptamente um trajeto devocional).",
+    "recompensas": "Além de Favor, Informação ou Tesouro, o peregrino recebe a Dádiva Divina específica daquele sítio/jornada.",
+    "grupo_e_rivais": "Peregrinos podem viajar em grupo; devotos de deuses rivais enfrentam tensões e penalidades conforme a rivalidade divina.",
+    "usurpadores": "USURPADORES! Há mais gente de olho no poder dos deuses além dos devotos. São os chamados usurpadores. Eles possuem sua própria versão profana de peregrinação, que, ao invés de culminar em um ritual de comunhão, termina com um ritual de usurpação. Para resolver essas peregrinações profanas, utilize as mesmas regras dos peregrinos dos deuses do Panteão. Os sítios considerados sagrados pelos usurpadores são aqueles nos quais um deus foi morto, caiu ou perdeu grande poder. Esses parasitas peregrinam para esses lugares na esperança de conseguir tomar para si qualquer fagulha divina restante, muitas vezes disfarçados. É dever de qualquer devoto dos deuses do Panteão impedir que um usurpador consiga concluir seu arremedo de peregrinação. Ninguém sabe ainda se eles formam algum tipo de organização mais formal ou qual seria o grande objetivo deles neste caso. SÍTIOS SAGRADOS DOS USURPADORES Crate"
+  },
+  "deuses": [
+    "Aharadak",
+    "Allihanna",
+    "Arsenal",
+    "Azgher",
+    "Hyninn",
+    "Kallyadranoch",
+    "Khalmyr",
+    "Lena",
+    "Lin-Wu",
+    "Marah",
+    "Megalokk",
+    "Nimb",
+    "Oceano",
+    "Sszzaas",
+    "Tanna-Toh",
+    "Tenebra",
+    "Thwor",
+    "Thyatis",
+    "Valkaria",
+    "Wynna"
+  ],
+  "sitios": [
+    {
+      "numero": 1,
+      "deus": "Aharadak",
+      "nome": "Área de Tormenta",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você toma como troféu um pedaço esponjoso de matéria vermelha (item de vestuário que não ocupa espaços e vale T$ 0). Usado como um broche ou ornamento, ele sussurra obscenidades nos seus pensamentos: você recebe o poder concedido Rejeição Divina. Se já tiver o poder, seu bônus aumenta para +10. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro), então o troféu se desfaz.",
+      "descricao": "Para o Devorador, todas as áreas de Tormenta são sítios sagrados, mesmo que a grande maioria ainda não esteja sob seu domínio. O objetivo de uma peregrinação nestes lugares é realizar o ritual de comunhão a pelo menos um dia de caminhada da fronteira com o mundo natural. Vale ressaltar que os devotos de Aharadak não possuem nenhum tipo de salvo-conduto ou imunidade contra os lefeu ou os perigos ambientais das áreas de Tormenta. Apenas na área de Tapista, onde surgiu o Devorador, os lefeu ignoram os devotos de Aharadak. Porém, isto não se estende aos eventuais companheiros do peregrino! Dádiva: você toma como troféu um pedaço esponjoso de matéria vermelha (item de vestuário que não ocupa espaços e vale T$ 0). Usado como um broche ou ornamento, ele sussurra obscenidades nos seus pensamentos: você recebe o poder concedido Rejeição Divina. Se já tiver o poder, seu bônus aumenta para +10. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro), então o troféu se desfaz."
+    },
+    {
+      "numero": 2,
+      "deus": "Aharadak",
+      "nome": "A Cidade Vermelha de Baakan",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: um dos bárbaros corrompidos o acompanha como um parceiro fortão. Seu patamar determina o nível de poder do parceiro: iniciante (parceiro iniciante); veterano ou campeão (parceiro veterano); lenda (parceiro mestre).",
+      "descricao": "A antiga capital do reino de Baarkalar, nos Ermos Púrpuras, é o maior centro de corrupção fora de uma área de Tormenta. A primitiva cidade protegida por uma paliçada de madeira, tem suas ruas tomadas por cultistas ensandecidos que usam sangue para escrever impropérios em nome de Aharadak. Dentre suas construções destaca-se a catedral da Tormenta, um prédio de pedra de dois andares, decorado com cadáveres e muito frequentado por bárbaros corrompidos. O peregrino deverá realizar seu ritual de comunhão dentro da catedral ou na praça em frente. Dádiva: um dos bárbaros corrompidos o acompanha como um parceiro fortão. Seu patamar determina o nível de poder do parceiro: iniciante (parceiro iniciante); veterano ou campeão (parceiro veterano); lenda (parceiro mestre)."
+    },
+    {
+      "numero": 3,
+      "deus": "Aharadak",
+      "nome": "A Trilha Vermelha",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: veios rubros pulsantes surgem nos seus músculos e você recebe o poder Fúria, como um bárbaro do seu nível. Se você já tem o poder, pode gastar +1 PM para aumentar os bônus em +1. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro). OUTROS SÍTIOS SAGRADOS: Ahar'kadhan, a Cidade na Tormenta (Zakharov).",
+      "descricao": "Foi o caminho percorrido pelas tribos bárbaras dos Ermos Púrpuras em sua marcha dos simbiontes. Boa parte do trajeto passa por uma estrada precária que tem seu solo corrompido, com veias vermelhas e pulsantes surgindo no meio da terra como se a trilha inteira estivesse viva. Para que esta jornada espiritual seja considerada completa, os peregrinos do Devorador devem percorrer a trilha de Grael até perto de Norm, na fronteira com o Reinado. Dádiva: veios rubros pulsantes surgem nos seus músculos e você recebe o poder Fúria, como um bárbaro do seu nível. Se você já tem o poder, pode gastar +1 PM para aumentar os bônus em +1. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro). OUTROS SÍTIOS SAGRADOS: Ahar'kadhan, a Cidade na Tormenta (Zakharov)."
+    },
+    {
+      "numero": 4,
+      "deus": "Allihanna",
+      "nome": "A Clareira dos Mistérios",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: sua pele assume um leve tom púrpura e seu limite de PM para magias de Adivinhação e Transmutação aumenta em +2. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro).",
+      "descricao": "Este santuário natural, delimitado por dólmens enormes no extremo norte dos Ermos Púrpuras, é bastante frequentado apesar de sua localização remota. Além dos devotos de Allihanna que vão para a clareira realizar o ritual de comunhão, devotos de Megalokk também costumam surgir com o mesmo objetivo; além de guerreiros dos Ermos que frequentam o lugar para realizar ali o ritual das peles púrpuras. Os encontros com devotos do Deus dos Monstros e seus representantes são tão frequentes que é muito comum (e recomendado) que os peregrinos façam uma extensa e minuciosa observação da clareira em busca de bestas e monstros espreitadores. Dádiva: sua pele assume um leve tom púrpura e seu limite de PM para magias de Adivinhação e Transmutação aumenta em +2. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro)."
+    },
+    {
+      "numero": 5,
+      "deus": "Allihanna",
+      "nome": "Círculo das Oqamm",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você recebe uma Coroa de Flores e Espinhos (item de vestuário mágico que não ocupa espaços e vale T$ 0). A coroa fornece +2 PM por patamar e um poder concedido de Allihanna à sua escolha. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro), então a coroa apodrece e morre, honrando o ciclo da vida.",
+      "descricao": "A ilha inteira de Galrasia pode ser entendida como um enorme santuário de Allihanna, mas só há um sítio sagrado de verdade: o misterioso círculo interno das Oqamm, as dahllan druidas que ergueram a cidade de Lysianassa. Para conseguir chegar ao círculo secreto, o peregrino deverá completar uma busca para as Oqamm, que só então revelarão o caminho para o sítio e as palavras mágicas que devem ser proferidas para aplacar a ira de seus guardiões. As buscam costumam ser de dois tipos: destruir os inimigos das Oqamm ou recuperar uma região que foi destruída ou conspurcada. Dádiva: você recebe uma Coroa de Flores e Espinhos (item de vestuário mágico que não ocupa espaços e vale T$ 0). A coroa fornece +2 PM por patamar e um poder concedido de Allihanna à sua escolha. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro), então a coroa apodrece e morre, honrando o ciclo da vida."
+    },
+    {
+      "numero": 6,
+      "deus": "Allihanna",
+      "nome": "O Pátio de Allihanna",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: uma das criaturas locais o acompanha. Você recebe o poder Companheiro Animal, como um druida do seu nível. OUTROS SÍTIOS SAGRADOS: o Coração de Allihanna (Tollon), os Carvalhos Ancestrais (Svalas) e o Santuário da Mãe Jaguar (Sanguinárias). Parabéns, você fez um amigo!",
+      "descricao": "Esta grande clareira idílica, localizada na floresta de Allihanna em Tapista, é um dos lugares mais sagrados de Arton para os devotos da Deusa da Natureza. O Pátio e suas vizinhanças são um lugar abundante em vida natural, e os animais que vivem ali são mansos e amigáveis. Muitos peregrinos não conseguem resistir ao charme do lugar e acabam permanecendo por um bom tempo, mesmo depois de terem completado o ritual de comunhão. Dádiva: uma das criaturas locais o acompanha. Você recebe o poder Companheiro Animal, como um druida do seu nível. OUTROS SÍTIOS SAGRADOS: o Coração de Allihanna (Tollon), os Carvalhos Ancestrais (Svalas) e o Santuário da Mãe Jaguar (Sanguinárias). Parabéns, você fez um amigo!"
+    },
+    {
+      "numero": 7,
+      "deus": "Arsenal",
+      "nome": "As Liças da Conflagração do Aço",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: Você retorna coberto de cicatrizes e recebe +5 PV por patamar. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro).",
+      "descricao": "Nas profundezas da Conflagração do Aço, em um recanto místico que é quase uma reprodução do mundo de Werra, existe uma clareira onde campeões se enfrentam dia e noite em combate corporal. Lá, podem ser encontrados cavaleiros de Bielefeld, soldados puristas, mercenários aslothianos e também guerreiros com estilos exóticos de regiões mais longínquas. É neste lugar especial que os devotos do Deus da Guerra têm a chance de comungar com seu deus. Para isso, o peregrino deverá lutar por horas a fio até a exaustão e quase morte, quando espera-se que receba uma iluminação divina. Resolva este evento da mesma maneira que um ritual de comunhão, bastando substituir Religião por Guerra, Luta ou Pontaria. Dádiva: Você retorna coberto de cicatrizes e recebe +5 PV por patamar. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro)."
+    },
+    {
+      "numero": 8,
+      "deus": "Arsenal",
+      "nome": "A Tríade de Zakharov",
+      "tipo": "Jornada Espiritual",
+      "dadiva": "Dádiva: a arma usada para matar o lefeu recebe um encanto à sua escolha que não conta no limite de encantos do item.",
+      "descricao": "Essa jornada espiritual é realizada inteiramente dentro do Reino das Armas. Começa com uma cerimônia em um templo de Arsenal em Zakharin, depois o peregrino deve ir até Rhond, comprar a melhor arma que puder pagar, e seguir direto para Ahar’Kadhan onde deverá investir contra os lacaios da Tormenta e destruir pelo menos um lefeu. Há uma competição interna entre os devotos de Arsenal para ver quem consegue realizar a jornada espiritual o mais rápido possível. O recorde atual é de três dias. O peregrino não precisa igualar ou quebrar o recorde para completar a peregrinação, mas, caso não consiga, isso contará como uma violação das Obrigações & Restrições. Dádiva: a arma usada para matar o lefeu recebe um encanto à sua escolha que não conta no limite de encantos do item."
+    },
+    {
+      "numero": 9,
+      "deus": "Arsenal",
+      "nome": "Catedral da Pureza Divina",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você aprende um novo truque de batalha. Em regras, recebe um poder de combate à sua escolha e um bônus de +2 em Guerra. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro). OUTRAS JORNADAS: a Marcha de Arsenal (jornada espiritual das Montanhas Uivantes até Deheon).",
+      "descricao": "Gallienn, a terceira maior cidade da Supremacia, abriga a Catedral da Pureza, sede do Templo da Pureza Divina. Arsenal já era considerado um herói em Gallienn antes de tomar o posto de Keenn como Deus da Guerra, mas depois disso a adoração do povo local só fez crescer. Como a esmagadora maioria dos devotos de Arsenal não compactua com os puristas e sua ideologia, é praticamente garantido que algum confronto aconteça antes, durante ou depois da visitação ao templo. Dádiva: você aprende um novo truque de batalha. Em regras, recebe um poder de combate à sua escolha e um bônus de +2 em Guerra. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro). OUTRAS JORNADAS: a Marcha de Arsenal (jornada espiritual das Montanhas Uivantes até Deheon)."
+    },
+    {
+      "numero": 10,
+      "deus": "Azgher",
+      "nome": "O Grande Templo de Azgher",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você recebe um símbolo sagrado com o seguinte efeito adicional: suas magias que causam dano de fogo ou luz causam mais um dado de dano do mesmo tipo e a CD dessas magias aumenta em +2. Esse efeito conta como uma melhoria que não é considerada no limite de melhorias do item. Se você já tem um símbolo sagrado, pode optar por, em vez do normal, aplicar o efeito adicional nele.",
+      "descricao": "Em Halak-Tûr, no centro de um vale de areias particularmente douradas e cercado por diversos pequenos oásis, ergue-se o Grande Templo de Azgher. Uma vez por ano, os clérigos do Deus-Sol executam uma cerimônia mística em que todo o ouro oferecido é incorporado ao gigantesco sol localizado no cume do templo. Se o peregrino estiver presente nesta cerimônia, isso contará como um ritual de comunhão; caso contrário, ele deverá fazer seu próprio ritual normalmente. Dádiva: você recebe um símbolo sagrado com o seguinte efeito adicional: suas magias que causam dano de fogo ou luz causam mais um dado de dano do mesmo tipo e a CD dessas magias aumenta em +2. Esse efeito conta como uma melhoria que não é considerada no limite de melhorias do item. Se você já tem um símbolo sagrado, pode optar por, em vez do normal, aplicar o efeito adicional nele."
+    },
+    {
+      "numero": 11,
+      "deus": "Azgher",
+      "nome": "Vale do Crepúsculo",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você recebe o poder concedido O Sol que nos Aquece (Deuses de Arton, p. 46). Se já o tiver, o raio da aura solar aumenta para 12m. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro).",
+      "descricao": "Na região central de Halak-Tûr, há uma série de morros e formações rochosas que abrigam um pequeno vale verdejante de terras férteis, com pomares constantemente carregados de frutos doces e nutritivos. É o Vale do Crepúsculo, um lugar mágico habitado alternadamente por dois grupos de seres espirituais. De dia, devotos de Azgher saem de suas casas e vivem normalmente. De noite, os devotos de Tenebra fazem o mesmo. Dádiva: você recebe o poder concedido O Sol que nos Aquece (Deuses de Arton, p. 46). Se já o tiver, o raio da aura solar aumenta para 12m. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro)."
+    },
+    {
+      "numero": 12,
+      "deus": "Azgher",
+      "nome": "Bastião de Razzlanish",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: quando lança uma magia de cura, você também concede redução de frio 5 para cada 2 PM gastos (mínimo 5), por uma rodada. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro). OUTROS SÍTIOS SAGRADOS: a Cidade Suspensa de Prendick (Moreania) e os templos de Korka’nar (subterrâneo de Arton). SOB O OLHAR DO VIGILANTE Todas as peregrinações de Azgher possuem um requisito adicional: o ritual de comunhão só funcionará se for realizado de dia.",
+      "descricao": "Localizado nas geladas Montanhas Uivantes, em frente ao castelo de gelo, este santuário é, na verdade, a singular figura congelada de Razzlanish, um trog paladino de Azgher, de face selada em máscara dourada e cimitarra erguida aos céus. Aqueles que a tocam restauram todos os PV e PM, mas apenas uma vez por aventura. Dádiva: quando lança uma magia de cura, você também concede redução de frio 5 para cada 2 PM gastos (mínimo 5), por uma rodada. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro). OUTROS SÍTIOS SAGRADOS: a Cidade Suspensa de Prendick (Moreania) e os templos de Korka’nar (subterrâneo de Arton). SOB O OLHAR DO VIGILANTE Todas as peregrinações de Azgher possuem um requisito adicional: o ritual de comunhão só funcionará se for realizado de dia."
+    },
+    {
+      "numero": 13,
+      "deus": "Hyninn",
+      "nome": "Peregrinação Parasita",
+      "tipo": "Jornada Espiritual",
+      "dadiva": "Dádiva: uma raposa o acompanha como um parceiro magivocador ou perseguidor (escolha um). Seu patamar determina o nível de poder do parceiro: iniciante (parceiro iniciante); veterano ou campeão (parceiro veterano); lenda (parceiro mestre).",
+      "descricao": "Nesta jornada espiritual, o devoto de Hyninn precisa se juntar a um grupo de peregrinos (mínimo de três membros) e permanecer com eles em segredo, sabotando a viagem sempre que possível. A jornada espiritual será bem-sucedida se o devoto conseguir que os peregrinos desistam da missão ou se o grupo chegar ao sítio sagrado sem que ele seja descoberto. A jornada falhará se o devoto de Hyninn for descoberto ou se os pobres peregrinos morrerem, por qualquer razão que seja. Dádiva: uma raposa o acompanha como um parceiro magivocador ou perseguidor (escolha um). Seu patamar determina o nível de poder do parceiro: iniciante (parceiro iniciante); veterano ou campeão (parceiro veterano); lenda (parceiro mestre)."
+    },
+    {
+      "numero": 14,
+      "deus": "Hyninn",
+      "nome": "O Ritual da Enganação",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você recebe o poder concedido Armadilha Divina (Deuses de Arton, p. 42). Se já o tiver, recebe um poder adicional de Armadilha do caçador, à sua escolha. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro).",
+      "descricao": "Nesta peregrinação deturpada, o devoto de Hyninn escolhe um sítio sagrado de outro deus qualquer e realiza um simulacro de peregrinação fingindo ser um devoto daquele deus. Uma vez lá, deverá agir conforme o protocolo e realizar o ritual de comunhão, que, sendo bem-sucedido, concluirá a peregrinação dele. Mas a brincadeira não termina aí. O resultado dessa encenação é uma armadilha divina que será ativada no próximo devoto que fizer o ritual de comunhão naquele lugar. Esta armadilha pode ter um ND igual ou menor que o nível do personagem e deve ser escolhida entre aquelas disponíveis em Tormenta20, p. 317, ou Ameaças de Arton, p. 358. Dádiva: você recebe o poder concedido Armadilha Divina (Deuses de Arton, p. 42). Se já o tiver, recebe um poder adicional de Armadilha do caçador, à sua escolha. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro)."
+    },
+    {
+      "numero": 15,
+      "deus": "Hyninn",
+      "nome": "A Humilhação do Bufão",
+      "tipo": "Jornada Espiritual",
+      "dadiva": "Dádiva: você chama a atenção do avatar de Hyninn (Deuses de Arton, p. 167). Ele o desafia para um jogo de azar (teste estendido de Jogatina, com 3 sucessos exigidos, feito contra testes de Jogatina do avatar, em vez de uma CD). Se você perder sem trapacear, quebra as Obrigações e Restrições de Hyninn. Se você tentar trapacear e perder, recebe +2 em Enganação. Se ganhar, recebe o Baralho do Caos (Tormenta20, p. 347) como recompensa. Se escolher trapacear, antes do teste de Jogatina, precisa improvisar a trapaça e fazer um teste oposto da perícia adequada contra a Intuição do avatar; se passar, consegue trapacear e recebe +5 no próximo teste de Jogatina que fizer. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro), então o bônus em Enganação acaba ou o Baralho do Caos desaparece, para reaparecer em uma mesa de jogo qualquer de Arton (isso se ele não desaparecer antes devido ao seu uso). OUTROS SÍTIOS SAGRADOS E JORNADAS: o altar da Raposa Rosada (Catacumbas de Leverick) e o Mestre da Masmorra (jornada espiritual nas Catacumbas de Leverick).",
+      "descricao": "O objetivo desta jornada espiritual é humilhar publicamente uma figura de autoridade. Para que isso seja relevante e notório aos olhos do Deus da Trapaça, o devoto precisa escolher alguém muito importante ou famoso, como um bardo consagrado, um um nobre de destaque, ou até mesmo um herói aventureiro, e fazer com que a pessoa passe por um ato vexatório em público. A estratégia mais comum para isso é colocar o sujeito em uma cerimônia importante e fazer com que ele falhe na sua apresentação, ou que algum terrível segredo dele seja revelado a todos. O mestre pode resolver esta jornada com duas buscas: a primeira para preparar o evento público e a segunda para resolvê-lo. Dádiva: você chama a atenção do avatar de Hyninn (Deuses de Arton, p. 167). Ele o desafia para um jogo de azar (teste estendido de Jogatina, com 3 sucessos exigidos, feito contra testes de Jogatina do avatar, em vez de uma CD). Se você perder sem trapacear, quebra as Obrigações e Restrições de Hyninn. Se você tentar trapacear e perder, recebe +2 em Enganação. Se ganhar, recebe o Baralho do Caos (Tormenta20, p. 347) como recompensa. Se escolher trapacear, antes do teste de Jogatina, precisa improvisar a trapaça e fazer um teste oposto da perícia adequada contra a Intuição do avatar; se passar, consegue trapacear e recebe +5 no próximo teste de Jogatina que fizer. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro), então o bônus em Enganação acaba ou o Baralho do Caos desaparece, para reaparecer em uma mesa de jogo qualquer de Arton (isso se ele não desaparecer antes devido ao seu uso). OUTROS SÍTIOS SAGRADOS E JORNADAS: o altar da Raposa Rosada (Catacumbas de Leverick) e o Mestre da Masmorra (jornada espiritual nas Catacumbas de Leverick)."
+    },
+    {
+      "numero": 16,
+      "deus": "Kallyadranoch",
+      "nome": "O Dragão Adormecido",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: se você fizer o ritual de comunhão neste local, recebe +2 PM permanentes. A cada nova tentativa bem-sucedida nesta peregrinação, você recebe +2 PM cumulativos, até um total de 10 PM. Quando alcançar esse total, você pode ousar pedir por uma montaria dracônica ou uma transformação em kallyanach. Como consequência, você e quem estiver ao seu lado terão de enfrentar uma criatura da seção Dragões (Ameaças de Arton, p. 64) ou da Igreja de Kallyadranoch (Ameaças de Arton, p. 164) com ND igual ao seu nível ou maior (o mestre determina a ameaça). Se perderem, você terá que fazer a peregrinação novamente para tentar o combate de novo, mas sem receber mais PM. Se vencerem, você poderá escolher entre receber um corcel de Kally (Ameaças de Arton, p. 147) como parceiro ou mudar sua raça para kallyanach (Ameaças de Arton, p. 151), trocando todas as habilidades da sua raça atual pelas habilidades de kallyanach. Seu patamar determina o nível de poder do parceiro: iniciante (parceiro iniciante); veterano ou campeão (parceiro veterano); lenda (parceiro mestre).",
+      "descricao": "Esta montanha mítica nas Sanguinárias é um destino de peregrinação muito antigo, cuja trilha de acesso é sabidamente infestada por feras e monstros selvagens, além de ser um terreno de difícil locomoção que leva semanas para ser atravessado. Dádiva: se você fizer o ritual de comunhão neste local, recebe +2 PM permanentes. A cada nova tentativa bem-sucedida nesta peregrinação, você recebe +2 PM cumulativos, até um total de 10 PM. Quando alcançar esse total, você pode ousar pedir por uma montaria dracônica ou uma transformação em kallyanach. Como consequência, você e quem estiver ao seu lado terão de enfrentar uma criatura da seção Dragões (Ameaças de Arton, p. 64) ou da Igreja de Kallyadranoch (Ameaças de Arton, p. 164) com ND igual ao seu nível ou maior (o mestre determina a ameaça). Se perderem, você terá que fazer a peregrinação novamente para tentar o combate de novo, mas sem receber mais PM. Se vencerem, você poderá escolher entre receber um corcel de Kally (Ameaças de Arton, p. 147) como parceiro ou mudar sua raça para kallyanach (Ameaças de Arton, p. 151), trocando todas as habilidades da sua raça atual pelas habilidades de kallyanach. Seu patamar determina o nível de poder do parceiro: iniciante (parceiro iniciante); veterano ou campeão (parceiro veterano); lenda (parceiro mestre)."
+    },
+    {
+      "numero": 17,
+      "deus": "Kallyadranoch",
+      "nome": "A Presença de Benthos",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você recebe o poder concedido Investida Tempestade (Guia de Deuses Menores, p. 11), como se fosse um devoto de Benthos. Se já tiver esse poder, em vez disso, você recebe um poder concedido de Kallyadranoch à sua escolha, como se fosse um devoto do Deus dos Dragões. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro).",
+      "descricao": "Esta peregrinação é considerada a mais pacífica e tranquila entre as do Deus dos Dragões. Para concluí-la, basta realizar o ritual de comunhão próximo da estátua de Mansur Marrendor localizada em Alkeram, Khubar. Este lendário sacerdote foi o responsável por nada menos que invocar o Dragão-Rei Benthos pela primeira vez, e por isso sua estátua conserva um forte vínculo místico com Kallyadranoch. Dádiva: você recebe o poder concedido Investida Tempestade (Guia de Deuses Menores, p. 11), como se fosse um devoto de Benthos. Se já tiver esse poder, em vez disso, você recebe um poder concedido de Kallyadranoch à sua escolha, como se fosse um devoto do Deus dos Dragões. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro)."
+    },
+    {
+      "numero": 18,
+      "deus": "Kallyadranoch",
+      "nome": "A Presença de Beluhga",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você recebe o poder concedido Bênção do Frio (Guia de Deuses Menores, p. 10), como se fosse um devoto de Beluhga. Se já tiver esse poder, em vez disso, você recebe um poder concedido de Kallyadranoch à sua escolha, como se fosse um devoto do Deus dos Dragões. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro). OUTROS SÍTIOS SAGRADOS E JORNADAS: a Presença de Hydora (jornada espiritual) a Presença de Zaddblein (Sambúrdia) e a Queda das Dracoferas (Ubani).",
+      "descricao": "O objetivo desta peregrinação é realizar o ritual de comunhão na caverna ou na presença de Beluhga, a Dragoa-Rainha do Gelo e da Luz. Devido a acontecimentos recentes, os devotos de Kallyadranoch não são bem-vindos na caverna, e dificilmente a própria deusa concordará em receber um devoto. O peregrino pode tentar realizar o ritual em segredo, abrir caminho à força ou então convencer os devotos de Beluhga de que ele mesmo é especial, diferente dos outros devotos do Deus dos Dragões, e por isso merece uma chance. Dádiva: você recebe o poder concedido Bênção do Frio (Guia de Deuses Menores, p. 10), como se fosse um devoto de Beluhga. Se já tiver esse poder, em vez disso, você recebe um poder concedido de Kallyadranoch à sua escolha, como se fosse um devoto do Deus dos Dragões. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro). OUTROS SÍTIOS SAGRADOS E JORNADAS: a Presença de Hydora (jornada espiritual) a Presença de Zaddblein (Sambúrdia) e a Queda das Dracoferas (Ubani)."
+    },
+    {
+      "numero": 19,
+      "deus": "Khalmyr",
+      "nome": "Templo da Luz Soberana",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: um dos seus itens é aprimorado pelos devotos de Khalmyr locais, recebendo um encanto à sua escolha que não é considerado no limite de encantos do item.",
+      "descricao": "Em Doher, não longe do pilar da criação, está localizado o primeiro templo construído pelo povo anão, o Templo da Luz Soberana. Dedicado a Heredrimm, como Khalmyr é chamado por eles, este templo é considerado o mais importante desta fé e principal destino dos peregrinos do subterrâneo. Suas dimensões são modestas quando comparadas a outras construções da capital, mas isso é compensado por uma atmosfera de profunda devoção. Para os moradores do subterrâneo, esta peregrinação é a mais fácil de todas; contudo, para os moradores da superfície, é exatamente o oposto, dada a dificuldade de se conseguir chegar em Doherimm, uma vez que seus caminhos são proibidos para outros povos. É esperado que os peregrinos tragam oferendas no valor de seu nível x T$ 1.000. Dádiva: um dos seus itens é aprimorado pelos devotos de Khalmyr locais, recebendo um encanto à sua escolha que não é considerado no limite de encantos do item."
+    },
+    {
+      "numero": 20,
+      "deus": "Khalmyr",
+      "nome": "Templo da Justiça",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você se torna treinado em Nobreza. Se já for treinado na perícia, em vez disso, pode usar Sabedoria para seus testes. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro).",
+      "descricao": "Localizado em Roschfallen, Bielefeld, este é o maior templo de Arton. Além da função litúrgica, abriga um tribunal onde clérigos de Khalmyr resolvem todo tipo de disputas, litígios e assuntos, entre eles dar entrada no protocolo de conclusão de peregrinação para o próprio templo! Devido à atmosfera solene e formal do lugar, o devoto deverá utilizar Nobreza no lugar de Religião para realizar o ritual de comunhão. Dádiva: você se torna treinado em Nobreza. Se já for treinado na perícia, em vez disso, pode usar Sabedoria para seus testes. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro)."
+    },
+    {
+      "numero": 21,
+      "deus": "Khalmyr",
+      "nome": "Templo dos Magistrados",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você recebe redução de trevas com valor igual a 5 para cada sucesso na busca. Além disso, recebe resistência a efeitos de necromancia com valor igual a +2 para cada sucesso na busca. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro). OUTROS SÍTIOS SAGRADOS: Castelo da Luz (Bielefeld) e Floresta de Jeyfar (Bielefeld).",
+      "descricao": "Este novíssimo templo construído em Sambur, capital das Repúblicas Livres de Sambúrdia, também conhecido como Templo da Justiça Sambur, tem causado polêmica e celeuma entre devotos e peregrinos. O magnífico lugar foi construído com materiais luxuosos e é adornado por dezenas de relíquias sagradas que afastam mortos-vivos, o que faz com que seja bastante atrativo. Daí vem a polêmica: tudo foi patrocinado pelos comerciantes da república para aumentar o número de visitantes da capital. Alguns dizem que isto diminui o valor sacro; outros afirmam que não. De qualquer maneira, muitos peregrinos vêm de longe para se prostrar no seu chão de mármore imaculado e reluzente. Dádiva: você recebe redução de trevas com valor igual a 5 para cada sucesso na busca. Além disso, recebe resistência a efeitos de necromancia com valor igual a +2 para cada sucesso na busca. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro). OUTROS SÍTIOS SAGRADOS: Castelo da Luz (Bielefeld) e Floresta de Jeyfar (Bielefeld)."
+    },
+    {
+      "numero": 22,
+      "deus": "Lena",
+      "nome": "Templo da Alegria",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você pode parar para se lembrar da alegria vivida no templo. Em termos de regras, você faz uso da habilidade Inspiração como se fosse um bardo do mesmo nível que o seu, mas afeta apenas você. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro), então as memórias começam a se esvair.",
+      "descricao": "O sul de Deheon abriga a Pequena Colina, uma das maiores comunidades hynne fora de Sambúrdia. Lá, encontra-se o Templo da Alegria, um caso raro de templo com dois patronos: Lena e Marah. Ninguém parece se importar em dividir a fé; muito pelo contrário, todos parecem desejar as bênçãos das duas deusas. A peregrinação para este local tem um requisito adicional, que espelha o aspecto de dualidade do templo: o peregrino não pode realizar a jornada sozinho; deve ter pelo menos um companheiro de viagem. Dádiva: você pode parar para se lembrar da alegria vivida no templo. Em termos de regras, você faz uso da habilidade Inspiração como se fosse um bardo do mesmo nível que o seu, mas afeta apenas você. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro), então as memórias começam a se esvair."
+    },
+    {
+      "numero": 23,
+      "deus": "Lena",
+      "nome": "Templo da Terra dos Pequenos",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você recebe um Bolinho de Linhaça de Lena (item de alimentação mágico que ocupa 0,5 espaço e vale T$ 0), que não apodrece nem endurece. Você pode gastar uma ação de movimento para comer um pedaço do bolo. Se o fizer, recupera 2d6 PV e recebe +2 em Atletismo e Iniciativa. Role 1d6 sempre que você comer um pedaço. Com um resultado 1, o próximo será o último pedaço.",
+      "descricao": "Pelo extremo sul das Montanhas Uivantes, estende-se a grande floresta de pinheiros e colinas conhecida como Terra dos Pequenos, onde vive a maioria dos hynne das Montanhas Uivantes. Suas habitações características são construídas sob as raízes de enormes árvores, e uma dessas tocas abriga a entrada para um grande salão de festa, ou melhor, um templo da Deusa da Vida. No inverno, os hynne estocam suas sementes ali, e, na primavera, quando semeiam os campos, os brotos despertam em poucos minutos! Eles não vão se incomodar de abençoar outras sementes. É só não exagerar no pedido. Dádiva: você recebe um Bolinho de Linhaça de Lena (item de alimentação mágico que ocupa 0,5 espaço e vale T$ 0), que não apodrece nem endurece. Você pode gastar uma ação de movimento para comer um pedaço do bolo. Se o fizer, recupera 2d6 PV e recebe +2 em Atletismo e Iniciativa. Role 1d6 sempre que você comer um pedaço. Com um resultado 1, o próximo será o último pedaço."
+    },
+    {
+      "numero": 24,
+      "deus": "Lena",
+      "nome": "Memorial das Colinas dos Bons Hynne",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você encontra um Cachimbo Místico de Fumo Hynne intacto (item alquímico mágico que ocupa 0,5 espaço e vale T$ 0), prova de que a graça de Lena persiste apesar da escuridão. Uma vez por dia, você pode gastar uma ação de movimento para fumar o cachimbo e criar uma tênue nuvem de fumaça sagrada com 6 metros de raio que dura até o fim da cena. Efeitos que recuperam PV em alvos que estão dentro da nuvem restauram +2d8+2 PV. Role 1d6 sempre que você fumar. Com um resultado 1, o próximo uso será o último. OUTROS SÍTIOS SAGRADOS: templo de Vila Angelya (Sambúrdia), convento de Lena (Trebuck) e o templo de Lysianassa (Galrasia).",
+      "descricao": "Contrastando por completo com as outras peregrinações, que costumam terminar em alegres celebrações da vida, a peregrinação para as Colinas dos Bons Hynne provavelmente terminará em momentos de profunda tristeza e reflexão. O que foi um dia Hongari, a pátria da raça, hoje é uma grande extensão de terras desoladas em Aslothia. Os devotos devem peregrinar por ali, evitando mortos-vivos, autoridades aslothianas e outros perigos, até encontrar um memorial sagrado que só pode ser visto por devotos de Lena. O ritual de comunhão deve ser feito no memorial, e só funciona se for realizado ao pôr do sol. Dádiva: você encontra um Cachimbo Místico de Fumo Hynne intacto (item alquímico mágico que ocupa 0,5 espaço e vale T$ 0), prova de que a graça de Lena persiste apesar da escuridão. Uma vez por dia, você pode gastar uma ação de movimento para fumar o cachimbo e criar uma tênue nuvem de fumaça sagrada com 6 metros de raio que dura até o fim da cena. Efeitos que recuperam PV em alvos que estão dentro da nuvem restauram +2d8+2 PV. Role 1d6 sempre que você fumar. Com um resultado 1, o próximo uso será o último. OUTROS SÍTIOS SAGRADOS: templo de Vila Angelya (Sambúrdia), convento de Lena (Trebuck) e o templo de Lysianassa (Galrasia)."
+    },
+    {
+      "numero": 25,
+      "deus": "Lin-Wu",
+      "nome": "O Grande Templo de Nitamu-Ra",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "dádiva dura por um mês ou uma aventura (o que terminar primeiro).",
+      "descricao": "Se em Valkaria o bairro de Nitamu-ra é um pedaço de Tamu-ra em Arton, então o grande templo de Nitamu-ra é um pedaço de Sora em Valkaria. A impressionante edificação foi erguida pelos refugiados para poder louvar seu deus patrono e se sentir mais perto de casa. Atualmente, um grande fluxo de visitantes curiosos de todo o mundo tem tornado as visitas ao Grande Templo um tanto tumultuadas, chegando ao ponto de irritar os clérigos e devotos que mais frequentam o lugar. Espera-se que um peregrino de Lin-Wu seja o mais discreto possível e ajude a conter (e censurar) os visitantes mais ruidosos. Dádivas: você reforça suas boas maneiras, recebendo treinamento em Diplomacia e resistência a encantamento e ilusão +2. Se já for treinado nesta perícia, em vez disso, recebe +5 nela. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro)."
+    },
+    {
+      "numero": 26,
+      "deus": "Lin-Wu",
+      "nome": "Meiyo'Dera, Templo-Mestre de Lin-Wu",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "dádiva dura por um mês ou uma aventura (o que terminar primeiro).",
+      "descricao": "O templo de Shinkyo, na capital do Império de Jade, é o maior templo de Lin-Wu em todo o mundo e referência em todos os aspectos. Por ficar dentro do complexo imperial, é necessária uma permissão especial para a visitação. Clérigos, frades e paladinos de Lin-Wu não precisam desta autorização oficial, mas outros devotos devem doar T$ 10 e passar em um teste de Nobreza (CD 30) para recebê-la. Caso falhe no teste, o peregrino pode tentar no próximo mês. Dádivas: você adquire paz de espírito invejável. Você recebe +2 na Defesa e nos testes de resistência. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro)."
+    },
+    {
+      "numero": 27,
+      "deus": "Lin-Wu",
+      "nome": "Budo'Tsu, o Monastério Eterno",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "dádiva dura por um mês ou uma aventura (o que terminar primeiro).",
+      "descricao": "Isolado nas montanhas, em uma região com vistas e panoramas de tirar o fôlego, Budo’tsu é o lugar perfeito para longos períodos de meditação e reflexão. Os monges, que são muito previdentes, têm sempre disponíveis um conjunto de celas exclusivas para receber os peregrinos. Nesta peregrinação, a duração do ritual de comunhão se estende ao longo de uma semana, em vez da duração normal de um dia. Apesar disso, só é preciso fazer um teste estendido para o ritual. Dádivas: seu corpo e espírito encontram harmonia incomum. Quando faz um teste de Iniciativa em combate, você recebe 1d10 pontos temporários por patamar e pode escolher como quer distribuí-los entre PV e PM. OUTROS SÍTIOS SAGRADOS: templo de Nishidori (Tamu-ra), Templo de Krrat'karr (Tamu-ra), templo de Rankami (Tamu-ra) e templo de Shunn (Tamu-ra). Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro)."
+    },
+    {
+      "numero": 28,
+      "deus": "Marah",
+      "nome": "A Rota das Nuvens",
+      "tipo": "Jornada Espiritual",
+      "dadiva": "Dádiva: você permanece nas nuvens, apesar de já ter saído de Vectora. Você recebe imunidade a medo e resistência a efeitos mentais +5. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro).",
+      "descricao": "Esta jornada espiritual consiste em viver exclusivamente para apreciar arte, absorver cultura e fazer amor livre por um determinado período em uma das cidades mais incríveis e exclusivas de Arton: Vectora. A primeira etapa consiste em conseguir desembarcar na cidade voadora, o que não é tão simples quanto viajar até uma vila próxima. Uma vez no Mercado nas Nuvens, o devoto iniciará uma intensa rotina de eventos em teatros, museus e tavernas; na qual deve permanecer até a próxima parada. Quando o devoto descer de Vectora, a peregrinação estará concluída. Um aviso aos devotos: Vectora é muito cara! Junte muitos tibares de ouro antes de começar! Dádiva: você permanece nas nuvens, apesar de já ter saído de Vectora. Você recebe imunidade a medo e resistência a efeitos mentais +5. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro)."
+    },
+    {
+      "numero": 29,
+      "deus": "Marah",
+      "nome": "A Noite das Máscaras",
+      "tipo": "Jornada Espiritual",
+      "dadiva": "Dádiva: no fim da celebração, além de concluir sua jornada, o devoto também poderá ser agraciado com presentes de benfeitores locais. Role duas vezes na coluna de dinheiro da tabela de tesouros (Tormenta20, pp. 328-329) considerando ND igual ao seu nível.",
+      "descricao": "Esta jornada espiritual consiste em chegar em Thartann, capital de Ahlen, um dia antes da famosa Noite das Máscaras. Depois de descansar, o peregrino assumirá o dever sagrado de se transformar em folião e participar da maior festa de Arton até o último instante. A presença de devotos de Marah não só é esperada como é estimulada, pois evita que a celebração descambe para agressões e pancadaria entre os foliões mais exaltados. Dádiva: no fim da celebração, além de concluir sua jornada, o devoto também poderá ser agraciado com presentes de benfeitores locais. Role duas vezes na coluna de dinheiro da tabela de tesouros (Tormenta20, pp. 328-329) considerando ND igual ao seu nível."
+    },
+    {
+      "numero": 30,
+      "deus": "Marah",
+      "nome": "Campina Dourada",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você recebe o poder concedido Aura de Paz. Se já o tiver, sua CD aumenta em +5. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro). OUTROS SÍTIOS SAGRADOS: Templo da Alegria (Deheon), Colinas de Marah (Deheon) e Grimmere (Ruínas de Tyrondir).",
+      "descricao": "Uma aldeia formada por poucas casas de madeira, pomares, pastos, uma estalagem, uma forja e uma pequena igreja. Seria apenas mais uma comunidade artoniana bastante típica e simplória, se não fosse por um detalhe: Campina Dourada está localizada no meio na Conflagração do Aço, onde vilas habitadas não são nada típicas. Se depender dos clérigos de Marah, o pequeno, mas sagrado, templo só será destruído se passarem por cima de seus cadáveres. O ritual de comunhão deverá ser realizado na praça em frente ao local. Dádiva: você recebe o poder concedido Aura de Paz. Se já o tiver, sua CD aumenta em +5. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro). OUTROS SÍTIOS SAGRADOS: Templo da Alegria (Deheon), Colinas de Marah (Deheon) e Grimmere (Ruínas de Tyrondir)."
+    },
+    {
+      "numero": 31,
+      "deus": "Megalokk",
+      "nome": "A Clareira dos Mistérios",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você pratica a caça e se torna mais feral, com pelos mais grossos e presas mais longas. Em termos de regras, você recebe o poder concedido Presas Primordiais, que passa a estar sempre ativo. Se já tiver o poder, além de ele ficar sempre ativo, o dano aumenta em mais um dado do mesmo tipo. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro).",
+      "descricao": "Para os devotos do Indomável, este santuário natural, delimitado por dólmens enormes no extremo norte dos Ermos Púrpuras, possui dupla função. Além de sítio sagrado, a Clareira dos Mistérios é usada como campo de caça pelos devotos do Deus dos Monstros, que usam a mata para espreitar tanto seus rivais de Allihanna quanto os bárbaros dos Ermos que frequentam o lugar para realizar o ritual das peles púrpuras. Dádiva: você pratica a caça e se torna mais feral, com pelos mais grossos e presas mais longas. Em termos de regras, você recebe o poder concedido Presas Primordiais, que passa a estar sempre ativo. Se já tiver o poder, além de ele ficar sempre ativo, o dano aumenta em mais um dado do mesmo tipo. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro)."
+    },
+    {
+      "numero": 32,
+      "deus": "Megalokk",
+      "nome": "Pata de Megalokk",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: um monstro o acompanha como um parceiro (escolha um monstro de Ameaças de Arton; recomendamos o bulette, na p. 103). Seu patamar determina o nível de poder do parceiro: iniciante (parceiro iniciante); veterano ou campeão (parceiro veterano); lenda (parceiro mestre).",
+      "descricao": "Essa enorme depressão localizada em Aslothia é, segundo a história oral, a marca deixada pelo Deus dos Monstros ao tomar impulso para deixar Arton depois da guerra que deu fim à Era dos Monstros. No centro dela, há uma estátua de pedra representando uma criatura de seis patas e duas cabeças coroadas, um ídolo dedicado ao Indomável, feito pelos nativos do reino. Uma criatura sagrada conhecida como aspecto de Megalokk (Bestiário de Arton, p. 28) protege a estátua e ataca qualquer um que se aproxime, inclusive seus irmãos de fé. Dádiva: um monstro o acompanha como um parceiro (escolha um monstro de Ameaças de Arton; recomendamos o bulette, na p. 103). Seu patamar determina o nível de poder do parceiro: iniciante (parceiro iniciante); veterano ou campeão (parceiro veterano); lenda (parceiro mestre)."
+    },
+    {
+      "numero": 33,
+      "deus": "Megalokk",
+      "nome": "Ninho da Morte",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: nenhum mortal jamais derrotou Morte Branca e nenhum devoto de Megalokk visitaria seu covil sem desafiá-lo, então esta peregrinação jamais foi concluída com sucesso. A dádiva destinada ao autor deste feito lendário é discutida entre os devotos, com boatos incluindo transformação em um monstro poderoso, o recebimento de uma das garras do avatar como um artefato ou até se tornar o próximo sumo-sacerdote do Deus dos Monstros. OUTROS SÍTIOS SAGRADOS: Trono de Sugora (Sanguinárias) e Floresta de Megalokk (Tapista).",
+      "descricao": "O Ninho da Morte é um imenso vulcão ativo, com uma cratera de muitos quilômetros de diâmetro e é conhecido em Moreania por ser o ponto mais alto da ilha. Os poucos e breves textos sagrados de Megalokk mencionam que lá fica o covil de Morte Branca. Acredita-se que o dragão seja um avatar do Deus dos Monstros e por isso o vulcão é considerado um lugar sagrado. O Ninho da Morte é famoso entre os devotos por ser um lugar extremamente hostil e cheio de monstros poderosos. Dádiva: nenhum mortal jamais derrotou Morte Branca e nenhum devoto de Megalokk visitaria seu covil sem desafiá-lo, então esta peregrinação jamais foi concluída com sucesso. A dádiva destinada ao autor deste feito lendário é discutida entre os devotos, com boatos incluindo transformação em um monstro poderoso, o recebimento de uma das garras do avatar como um artefato ou até se tornar o próximo sumo-sacerdote do Deus dos Monstros. OUTROS SÍTIOS SAGRADOS: Trono de Sugora (Sanguinárias) e Floresta de Megalokk (Tapista)."
+    },
+    {
+      "numero": 34,
+      "deus": "Nimb",
+      "nome": "Al-Gazara, Mas Sabe-Se Lá Onde",
+      "tipo": "Jornada Espiritual",
+      "dadiva": "Dádiva: role 2d6. Se o resultado for par, você recebe essa quantidade de PV temporários. Se o resultado for ímpar, perde essa quantidade de PV. Sempre que rolar 1 ou 20 em um d20, repita a rolagem. Os PV temporários fornecidos por essa dádiva duram até serem gastos, não desaparecendo no fim da cena, e são cumulativos com PV temporários de outras fontes. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro).",
+      "descricao": "Considerar o próprio mundo um lugar sagrado é algo que só o Sábio Insano poderia fazer. Essa jornada espiritual consiste em chegar em Al-Gazara partindo de Arton. A peregrinação termina quando o devoto encontrar o lugar adequado e conseguir chamar a atenção do deus com algum feito maluco. Alguns lugares consagrados são “onde o vento faz a curva” e “onde Nimb perdeu as botas”. Se os esforços serão suficientes ou não, vai depender do humor sempre volátil de Nimb. Dádiva: role 2d6. Se o resultado for par, você recebe essa quantidade de PV temporários. Se o resultado for ímpar, perde essa quantidade de PV. Sempre que rolar 1 ou 20 em um d20, repita a rolagem. Os PV temporários fornecidos por essa dádiva duram até serem gastos, não desaparecendo no fim da cena, e são cumulativos com PV temporários de outras fontes. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro)."
+    },
+    {
+      "numero": 35,
+      "deus": "Nimb",
+      "nome": "A Cidade Normal dos Humanos",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você é abençoado pela normalidade da Cidade Normal dos Humanos com uma prática normal de um ofício aleatório no qual fica muito bom. Role 1d10 nas Opções de ofícios a seguir: 1-2) Armeiro; 3-4) Artesão; 5-6) Alquimista; 7-8) Cozinheiro; 9-10) Alfaiate. Você se torna treinado na perícia e recebe +5 nela! Se já for treinado, em vez disso, recebe +10 nela!",
+      "descricao": "Localizada na Pondsmânia, esta pequena cidade foi criada pela Rainha Thantalla para receber forasteiros e visitantes. Muito diligente, ela e seu séquito tentaram replicar tudo o que há de mais enfadonho e padrão na raça mais populosa de Arton, com resultados extremamente aleatórios. Este aspecto faz da Cidade um lugar sagrado para os devotos do Deus do Caos, que se consideram uma espécie de fiscais da “autenticidade” do lugar. Desnecessário dizer que os conselhos dados pelos devotos são bastante inconstantes. Dádiva: você é abençoado pela normalidade da Cidade Normal dos Humanos com uma prática normal de um ofício aleatório no qual fica muito bom. Role 1d10 nas Opções de ofícios a seguir: 1-2) Armeiro; 3-4) Artesão; 5-6) Alquimista; 7-8) Cozinheiro; 9-10) Alfaiate. Você se torna treinado na perícia e recebe +5 nela! Se já for treinado, em vez disso, recebe +10 nela!"
+    },
+    {
+      "numero": 36,
+      "deus": "Nimb",
+      "nome": "Yuton",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: role 1d20. Com um resultado 1, um dado gigante, laranja com bolinhas cor-de-rosa, cai dos céus e transforma você em panqueca. Com um resultado de 2 a 19, um hipogrifo (Bestiário de Arton, p. 93) passa a acompanhá-lo como parceiro. Seu patamar determina o nível de poder do parceiro: iniciante (parceiro iniciante); veterano ou campeão (parceiro veterano); lenda (parceiro mestre). Com um resultado 20, o Hipogrifo de Nimb aparece e atua como seu parceiro, mas não sem antes levá-lo para um mundo divino determinado aleatoriamente (role o dado do Panteão, se puder). Boa sorte achando o caminho de volta! Em qualquer um desses casos, os salistienses vão demorar um bom tempo encontrando uma explicação científica para a bagunça… OUTROS SÍTIOS SAGRADOS: Pista do Unicórnio Funesto (Namalkah) e A Mata dos Cem Olhos (Ahlen). SOB A SORTE DO AZAR Uma peregrinação em nome de Nimb precisa começar ou terminar em um dos Dias de Nimb, cujas datas mudam a cada novo ano. É estranho haver uma regra justamente para os devotos do Deus do Caos, mas assim foi determinado e repassado de geração em geração. Na realidade, ninguém lembra quem disse isso ou quando ouviu pela primeira vez. Talvez a determinação nem seja verdade e Nimb sequer se importe. De qualquer maneira, seus devotos consideram esse boato um dogma e tratam de obedecê-lo até as últimas consequências. Ou não.",
+      "descricao": "Se apelarmos para o bom senso, a capital de Salistick, o Reino sem Deuses, não deveria nem ser cogitada para integrar uma lista como essa, mas é justamente a ironia do fato que atrai os devotos de Nimb. Um lugar erguido por ateus, para ateus, está praticamente implorando por um pouco de emoção e de manifestações divinas. O povo de Salistick não costuma ver com bons olhos a realização de rituais em homenagem aos deuses em suas terras, o que pode exigir certa criatividade e cuidado na execução Dádiva: role 1d20. Com um resultado 1, um dado gigante, laranja com bolinhas cor-de-rosa, cai dos céus e transforma você em panqueca. Com um resultado de 2 a 19, um hipogrifo (Bestiário de Arton, p. 93) passa a acompanhá-lo como parceiro. Seu patamar determina o nível de poder do parceiro: iniciante (parceiro iniciante); veterano ou campeão (parceiro veterano); lenda (parceiro mestre). Com um resultado 20, o Hipogrifo de Nimb aparece e atua como seu parceiro, mas não sem antes levá-lo para um mundo divino determinado aleatoriamente (role o dado do Panteão, se puder). Boa sorte achando o caminho de volta! Em qualquer um desses casos, os salistienses vão demorar um bom tempo encontrando uma explicação científica para a bagunça… OUTROS SÍTIOS SAGRADOS: Pista do Unicórnio Funesto (Namalkah) e A Mata dos Cem Olhos (Ahlen). SOB A SORTE DO AZAR Uma peregrinação em nome de Nimb precisa começar ou terminar em um dos Dias de Nimb, cujas datas mudam a cada novo ano. É estranho haver uma regra justamente para os devotos do Deus do Caos, mas assim foi determinado e repassado de geração em geração. Na realidade, ninguém lembra quem disse isso ou quando ouviu pela primeira vez. Talvez a determinação nem seja verdade e Nimb sequer se importe. De qualquer maneira, seus devotos consideram esse boato um dogma e tratam de obedecê-lo até as últimas consequências. Ou não."
+    },
+    {
+      "numero": 37,
+      "deus": "Oceano",
+      "nome": "As Cataratas de Sambúrdia",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "dádiva. Se vencer e obtiver sucesso na peregrinação, recebe as recompensas e a dádiva. Dádiva: o esforço da escalada somada ao peso das águas sagradas da catarata aumenta sua Força em 1.",
+      "descricao": "As Cataratas de Sambúrdia são um complexo de cachoeiras no Rio Bastav, que nasce nas Montanhas Sanguinárias e deságua na Baía Dourada. Um raro sítio sagrado dedicado ao Oceano fora de um dos mares, louvando o domínio do deus sobre as águas. Em uma dessas cachoeiras, uma das maiores, há um antigo altar incrustado na parede da cachoeira, em uma grande rocha que salta para fora das águas como um “chifre” de narval. Para chegar no altar de difícil acesso, o peregrino precisará escalar e ao mesmo tempo enfrentar a forte corredeira da cachoeira, seja subindo o seu paredão ou descendo de seu topo. Em termos de regras, precisa vencer um teste estendido de Atletismo (CD 30, 3 sucessos). Se falhar totalmente, mas obtiver sucesso na peregrinação, recebe as recompensas, mas não a dádiva. Se vencer e obtiver sucesso na peregrinação, recebe as recompensas e a dádiva. Dádiva: o esforço da escalada somada ao peso das águas sagradas da catarata aumenta sua Força em 1."
+    },
+    {
+      "numero": 38,
+      "deus": "Oceano",
+      "nome": "Altar das Ondas",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você recebe o poder Navegador Sagrado (Deuses de Arton, 46). Se já o tiver, em vez disso recebe +5 em Pilotagem e a redução no custo de magias divinas muda para –3 PM. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro).",
+      "descricao": "Localizado em Valarur, Khubar, e construído parcialmente dentro d’água, este é o maior templo dedicado ao Oceano dentro do arquipélago. Devido ao silêncio atual do deus e à ligação do povo khubariano a ele, o lugar se tornou um centro de peregrinação onde os devotos se apoiam em crises de fé, discutem teologias e, principalmente, buscam respostas para a pergunta que não quer calar: onde ele está? Boatos sobre o que é e onde se encontra o Coração do Oceano, que dizem ser a chave para a volta do deus, circulam constantemente por aqui. De qualquer forma, seus devotos continuam sendo abençoados. Dádiva: você recebe o poder Navegador Sagrado (Deuses de Arton, 46). Se já o tiver, em vez disso recebe +5 em Pilotagem e a redução no custo de magias divinas muda para –3 PM. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro)."
+    },
+    {
+      "numero": 39,
+      "deus": "Oceano",
+      "nome": "A Jornada dos Três Mares",
+      "tipo": "Jornada Espiritual",
+      "dadiva": "Dádiva: Seus feitos são carregados pelos devotos de Oceano até os ouvidos das três maiores organizações piratas dos mares de Arton (Conclave Pirata, Frota Áurea e Piratas Independentes, que não é exatamente uma organização formal, mas será tratada como uma nessa dádiva). Você recebe +5 em testes de perícias baseadas em Carisma contra piratas. Além disso, todas as organizações passam a considerar você um interessante candidato a membro. Se já for membro de uma delas, ganha o respeito também das restantes. OUTROS SÍTIOS SAGRADOS E JORNADAS: o grande lago (Montanhas Uivantes), a foz do Rio dos Deuses (Tapista), Estátua do Grande Oceano (Sambúrdia), Jornada da Cabotagem Boreal (circunavega toda a costa de Arton Norte) e Jornada da Cabotagem Austral (circunavega toda a costa de Arton Sul).",
+      "descricao": "Esta jornada espiritual extraordinária consiste em concluir uma aventura em cada um dos Três Mares mais famosos de Arton: o Mar Negro, o Mar do Dragão-Rei e o Mar dos Monstros. Dádiva: Seus feitos são carregados pelos devotos de Oceano até os ouvidos das três maiores organizações piratas dos mares de Arton (Conclave Pirata, Frota Áurea e Piratas Independentes, que não é exatamente uma organização formal, mas será tratada como uma nessa dádiva). Você recebe +5 em testes de perícias baseadas em Carisma contra piratas. Além disso, todas as organizações passam a considerar você um interessante candidato a membro. Se já for membro de uma delas, ganha o respeito também das restantes. OUTROS SÍTIOS SAGRADOS E JORNADAS: o grande lago (Montanhas Uivantes), a foz do Rio dos Deuses (Tapista), Estátua do Grande Oceano (Sambúrdia), Jornada da Cabotagem Boreal (circunavega toda a costa de Arton Norte) e Jornada da Cabotagem Austral (circunavega toda a costa de Arton Sul)."
+    },
+    {
+      "numero": 40,
+      "deus": "Sszzaas",
+      "nome": "Ruínas Zarkhassianas",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: uma vez por dia, você pode tocar o corpo de um humanoide morto de tamanho Pequeno ou maior e extrair sua energia, decompondo-o e destruindo-o completamente. Se fizer isso, você recupera PM igual ao seu nível. Um corpo destruído dessa forma não pode ser restaurado por nenhum meio (incluindo magias de 5º círculo), o que torna esse ato um pecado hediondo.",
+      "descricao": "O império zarkhassiano foi o primeiro a causar grande impacto em Arton, e segundo os historiadores contam, caiu por culpa de sua arrogância. Mas os devotos de Sszzaas contestam essa versão. Enterrado nas ruínas do que hoje faz parte do território de Halak-Tûr, está um tesouro de poder incalculável: o conhecimento dos zarkhassianos de extrair energia da natureza, destruindo-a em troca de poder. O objetivo desta peregrinação é encontrar uma dessas ruínas e fazer o ritual de comunhão no local. Caso o peregrino sszzaazita tenha encontrado o local acompanhado de outras pessoas que não são devotos de Sszzaas, esses acompanhantes precisarão ser eliminados, presos em isolamento ou ter suas memórias apagadas, para que o local permaneça em segredo. Dádiva: uma vez por dia, você pode tocar o corpo de um humanoide morto de tamanho Pequeno ou maior e extrair sua energia, decompondo-o e destruindo-o completamente. Se fizer isso, você recupera PM igual ao seu nível. Um corpo destruído dessa forma não pode ser restaurado por nenhum meio (incluindo magias de 5º círculo), o que torna esse ato um pecado hediondo."
+    },
+    {
+      "numero": 41,
+      "deus": "Sszzaas",
+      "nome": "O Templo Maior Nagah",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: seu sangue se torna veneno. Quando você sofre dano por um ataque corpo a corpo, o atacante perde 1d6 PV por veneno. A perda aumenta em um passo para cada patamar acima de iniciante que você tiver (1d6  1d8  1d10  1d12). Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro).",
+      "descricao": "Este templo lendário, feito pelas nagah em homenagem a seu patrono, encontra-se oculto há séculos sob as areias de Halak-Tûr. Encontrá-lo, entretanto, não é apenas uma questão de achar pistas e procurar bastante. O local só se revelará para aquele peregrino que trair ao menos uma pessoa que esteja lhe ajudando na missão. Uma vez tendo encontrado o templo, o devoto precisa realizar o ritual de comunhão em absoluto sigilo. Se alguém além dele tomar conhecimento do fato, o ritual falhará. Dádiva: seu sangue se torna veneno. Quando você sofre dano por um ataque corpo a corpo, o atacante perde 1d6 PV por veneno. A perda aumenta em um passo para cada patamar acima de iniciante que você tiver (1d6  1d8  1d10  1d12). Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro)."
+    },
+    {
+      "numero": 42,
+      "deus": "Sszzaas",
+      "nome": "O Caminho Até o Topo",
+      "tipo": "Jornada Espiritual",
+      "dadiva": "Dádiva: Sszzaas recompensa sua traição com outra, levando seu item mais caro sem que você perceba (mesmo que seu item mais caro não esteja com você). Porém, seu Carisma aumenta em 1. OUTROS SÍTIOS SAGRADOS: o templo dos rubis de Deheon (Deheon) e o templo oculto de Khalifor (Ruínas de Tyrondir).",
+      "descricao": "Nessa jornada espiritual, o devoto sszzaazita escolhe uma vítima para sofrer um destino terrível. O devoto deve fingir ser amigo da vítima e ajudá-la de todas as maneiras possíveis para que esta alcance algum objetivo pessoal, como riqueza, status social ou qualquer outro propósito que não seja altruísta. Enquanto isso, o sszzaazita deverá corromper os valores morais da vítima, estimulando nela o cinismo e a desconfiança, incentivando-a a enganar e trair, visando que ela vá lentamente abrindo mão de sua empatia. No fim, quando a vítima alcançar seu objetivo, o devoto deve trabalhar para afastá-la de todos seus amigos e entes queridos, deixando-a sozinha com sua consciência suja. Dádiva: Sszzaas recompensa sua traição com outra, levando seu item mais caro sem que você perceba (mesmo que seu item mais caro não esteja com você). Porém, seu Carisma aumenta em 1. OUTROS SÍTIOS SAGRADOS: o templo dos rubis de Deheon (Deheon) e o templo oculto de Khalifor (Ruínas de Tyrondir)."
+    },
+    {
+      "numero": 43,
+      "deus": "Tanna-Toh",
+      "nome": "A Biblioteca dos Geômetras",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você aprende as bases da matemática sar-allan. Você pode lançar Concentração de Combate e Orientação como magias simuladas. Se já sabe essas magias, em vez disso, seu limite de PM para elas aumenta em +2. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro).",
+      "descricao": "A sede dos Geômetras fica na Cidade no Deserto. Este grande centro de estudos é formado por um templo de Tanna-Toh, uma vasta biblioteca e um gigantesco ábaco mecânico operado por dezenas de acólitos e capaz de cálculos complexos demais para a mente mortal. A especialidade dessa biblioteca é, não surpreendentemente, a matemática. Dádiva: você aprende as bases da matemática sar-allan. Você pode lançar Concentração de Combate e Orientação como magias simuladas. Se já sabe essas magias, em vez disso, seu limite de PM para elas aumenta em +2. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro)."
+    },
+    {
+      "numero": 44,
+      "deus": "Tanna-Toh",
+      "nome": "A Caverna do Saber",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: o Helladarion cede uma fagulha de sua sabedoria. Você se torna treinado em duas perícias à sua escolha. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro).",
+      "descricao": "Próxima à cidade de Gallienn, na Supremacia Purista, fica a notória Caverna do Saber. Lá, o peregrino poderá encontrar o famoso Helladarion, sumo-sacerdote de Tanna-Toh. O principal obstáculo para os peregrinos é o governo purista, que restringe e controla o acesso à Caverna. Patrulhas percorrem os arredores da Caverna, detendo e interrogando quaisquer viajantes sobre suas intenções, além de forjar leis ou acusações falsas para tirá-los do caminho. Dádiva: o Helladarion cede uma fagulha de sua sabedoria. Você se torna treinado em duas perícias à sua escolha. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro)."
+    },
+    {
+      "numero": 45,
+      "deus": "Tanna-Toh",
+      "nome": "A Biblioteca da Cidade dos Observatórios",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você recebe uma Luneta de Vidro Místico (item esotérico mágico que ocupa 1 espaço e vale T$ 0). A luneta fornece +5 em testes de Percepção para observar coisas em alcance longo ou além, e reduz em –2 o custo em PM de magias de adivinhação (cumulativo com outros redutores). Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro), então a luneta se desfaz em pó de vidro. OUTROS SÍTIOS SAGRADOS E JORNADAS: a Biblioteca Livre de Zorus (Wynlla), a biblioteca Sambur (Sambúrdia), A biblioteca das Duas Deusas (Valkaria), Nyatar, a biblioteca élfica perdida (Rarnaakk, antiga Lenórienn) e os museus de Khalandir (jornada espiritual em Doherimm).",
+      "descricao": "Sternachten, nas ruínas de Tyrondir, sempre foi famosa pelos seus observatórios, mas também por contar com bibliotecas maravilhosas, especializadas em astrologia e cosmologia. Uma delas, que conseguiu sobreviver ao grande saque que destruiu a cidade anos atrás, possui uma capela especial dedicada à Deusa do Conhecimento. Suas paredes são feitas de livros empilhados cobertos por camadas de cera derretidas das velas, e tanto seu altar como seus bancos são feitos com grandes tomos. Esta peregrinação tem um requisito adicional: como atualmente Sternachten não possui meios para se proteger, ela exige que todos os peregrinos se juntem de bom grado aos aventureiros que patrulham os arredores da cidade por, pelo menos, um mês. Paladinos de Tanna-toh lideram essas patrulhas e são os responsáveis por certificar que o serviço marcial obrigatório foi cumprido. Dádiva: você recebe uma Luneta de Vidro Místico (item esotérico mágico que ocupa 1 espaço e vale T$ 0). A luneta fornece +5 em testes de Percepção para observar coisas em alcance longo ou além, e reduz em –2 o custo em PM de magias de adivinhação (cumulativo com outros redutores). Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro), então a luneta se desfaz em pó de vidro. OUTROS SÍTIOS SAGRADOS E JORNADAS: a Biblioteca Livre de Zorus (Wynlla), a biblioteca Sambur (Sambúrdia), A biblioteca das Duas Deusas (Valkaria), Nyatar, a biblioteca élfica perdida (Rarnaakk, antiga Lenórienn) e os museus de Khalandir (jornada espiritual em Doherimm)."
+    },
+    {
+      "numero": 46,
+      "deus": "Tenebra",
+      "nome": "Templo das Trevas Eternas",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você recebe visão no escuro. Se já tinha visão no escuro, recebe o poder concedido Visão nas Trevas. Se já tiver o poder, recebe +2 em Percepção e Vontade. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro).",
+      "descricao": "Na cidade de Doher, em Doherimm, não longe do Pilar da Criação, está localizado este templo, o segundo construído pelo povo anão. Dedicado a Ayrelynn, como eles chamam Tenebra, é considerado o mais importante desta fé e o principal destino dos peregrinos do subterrâneo. Contrastando com o templo de Heredrimm, o templo da Deusa das Trevas é gigantesco, opulento e cheio de detalhes intrincados. A luz no interior é mínima e o lugar é frequentado por várias criaturas sobrenaturais, inclusive mortos-vivos poderosos. Para os moradores do subterrâneo, esta peregrinação não impõe grandes dificuldades, mas o mesmo não acontece para os moradores da superfície, dada a dificuldade de conseguir chegar em Doherimm, uma vez que seus caminhos são proibidos para outros povos. Dádiva: você recebe visão no escuro. Se já tinha visão no escuro, recebe o poder concedido Visão nas Trevas. Se já tiver o poder, recebe +2 em Percepção e Vontade. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro)."
+    },
+    {
+      "numero": 47,
+      "deus": "Tenebra",
+      "nome": "Vulcão Traklinn Klee",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: um corcel das trevas (Bestiário de Arton, p. 50) passa a acompanhá-lo como parceiro. Seu patamar determina o nível de poder do parceiro: iniciante (parceiro iniciante); veterano ou campeão (parceiro veterano); lenda (parceiro mestre).",
+      "descricao": "Devotos de Tenebra enxergam este vulcão khubariano que cospe cinzas como uma bênção de sua divindade, incompreendida pelos habitantes do arquipélago. Os guardiões do vulcão são chamados de Cinzas Volantes, e, embora pratiquem necromancia e estejam sempre acompanhados de mortos-vivos, são acadêmicos e filósofos, empenhados em entender como a escuridão se encaixa no Shahirik- Lokhût. O ritual de comunhão deverá ser realizado na capela de Tenebra que existe no sopé do vulcão e tem como componente adicional uma oferenda (geralmente uma pérola negra) no valor de T$ 100 por patamar do personagem. Dádiva: um corcel das trevas (Bestiário de Arton, p. 50) passa a acompanhá-lo como parceiro. Seu patamar determina o nível de poder do parceiro: iniciante (parceiro iniciante); veterano ou campeão (parceiro veterano); lenda (parceiro mestre)."
+    },
+    {
+      "numero": 48,
+      "deus": "Tenebra",
+      "nome": "O Templo da Noite Nascente",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você recebe redução de frio e de trevas com valor igual a 5 por patamar. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro). OUTROS SÍTIOS SAGRADOS E JORNADAS: Pilar de Rasthalhur (Aslothia), o templo-maior de Dearani (Trollkyrka, subterrâneo de Arton), Hazonnd e Wondaronn (Sckharshantallas) e o Fundo da Grande Fenda (Jornada espiritual pelo subterrâneo de Arton). SOB O MANTO DA DEUSA Todas as peregrinações de Tenebra possuem um requisito adicional: o ritual de comunhão só funcionará se for realizado durante a noite.",
+      "descricao": "Dentre todas as cidades de Arton, uma das que mais conta com a presença de mortos-vivos entre sua população é Milothiann, capital de Aslothia. Com a ascensão do Arquilich Ferren Asloth, todos os devotos da Deusa das Trevas puderam se revelar e cultuar Tenebra abertamente. Por essas razões, o Templo da Noite Nascente é um dos mais movimentados entre todos os dedicados à deusa, sendo frequentado tanto por devotos vivos quanto mortos-vivos. O ritual de comunhão deve ser realizado dentro do templo, em uma sala especial sob a supervisão de lacaios do Arquilich. Dádiva: você recebe redução de frio e de trevas com valor igual a 5 por patamar. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro). OUTROS SÍTIOS SAGRADOS E JORNADAS: Pilar de Rasthalhur (Aslothia), o templo-maior de Dearani (Trollkyrka, subterrâneo de Arton), Hazonnd e Wondaronn (Sckharshantallas) e o Fundo da Grande Fenda (Jornada espiritual pelo subterrâneo de Arton). SOB O MANTO DA DEUSA Todas as peregrinações de Tenebra possuem um requisito adicional: o ritual de comunhão só funcionará se for realizado durante a noite."
+    },
+    {
+      "numero": 49,
+      "deus": "Thwor",
+      "nome": "A Cratera de Thwor",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você recebe o poder concedido Almejar o Impossível. Se já tiver o poder, o efeito muda para: “Quando faz um teste de perícia, um resultado de 18 ou mais no dado sempre é um sucesso, não importando o valor a ser alcançado.” Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro).",
+      "descricao": "Localizada onde outrora se situava Cosamhir, a Cratera marca o ponto exato da queda da Flecha de Fogo, onde o corpo de Thwor foi desintegrado junto da forma física de Ragnar. Isso torna o local sagrado e importante para os seguidores do Deus dos Goblinoides, mesmo com a construção avançada do templo em Urkk’thran. O objetivo desta peregrinação é realizar o ritual de comunhão o mais próximo do fundo da cratera, onde acredita-se que a conexão com Thwor é mais forte. Além de criaturas errantes, os peregrinos ainda precisarão evitar o lodo negro, que não distingue ninguém na sua ânsia de morte. Dádiva: você recebe o poder concedido Almejar o Impossível. Se já tiver o poder, o efeito muda para: “Quando faz um teste de perícia, um resultado de 18 ou mais no dado sempre é um sucesso, não importando o valor a ser alcançado.” Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro)."
+    },
+    {
+      "numero": 50,
+      "deus": "Thwor",
+      "nome": "Urkk'Thran",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: sua natureza se aproxima de Mudança no Akzath. Você se esquece do treinamento em uma perícia e recebe treinamento em outras duas perícias.",
+      "descricao": "Após a morte de Thwor, a capital duyshidakk em Lamnor sofreu ainda mais transformações, sendo a principal delas a troca da divindade dos goblinoides. Aqui, será erguido um grande templo em sua homenagem, e, mesmo não estando ainda pronto, o lugar já é considerado um sítio sagrado. Além de realizar o ritual de comunhão, exige-se que o devoto de Thwor passe pelo menos um mês trabalhando voluntariamente na construção do templo. Dádiva: sua natureza se aproxima de Mudança no Akzath. Você se esquece do treinamento em uma perícia e recebe treinamento em outras duas perícias."
+    },
+    {
+      "numero": 51,
+      "deus": "Thwor",
+      "nome": "Farddenn",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você recebe o poder concedido Ushultt (Deuses de Arton, p. 47). Se já tiver o poder, o bônus muda de +2 para +4 (e, no caso de duyshidakk, de +3 para +5). Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro). OUTROS SÍTIOS SAGRADOS: o templo novo de Khalifor (Ruínas de Tyrondir). Não é possível encontrar o Ayrrak, mas o peregrino pode tentar encontrar seu sumo-sacerdote.",
+      "descricao": "Farddenn, em Lamnor, foi a primeira cidade conquistada por Thwor, e por isso é considerada um local sagrado. A cidade não possui um templo, mas sim um parque com estátuas brutas que representam os valores da ideologia Akzath. O ritual da comunhão deve ser realizado neste parque. Dádiva: você recebe o poder concedido Ushultt (Deuses de Arton, p. 47). Se já tiver o poder, o bônus muda de +2 para +4 (e, no caso de duyshidakk, de +3 para +5). Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro). OUTROS SÍTIOS SAGRADOS: o templo novo de Khalifor (Ruínas de Tyrondir). Não é possível encontrar o Ayrrak, mas o peregrino pode tentar encontrar seu sumo-sacerdote."
+    },
+    {
+      "numero": 52,
+      "deus": "Thyatis",
+      "nome": "Triunphus",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: suas magias de cura restauram PV adicionais iguais ao seu nível. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro).",
+      "descricao": "Como esperado, o Deus da Ressurreição é a divindade mais cultuada na lendária cidade de Triunphus. No grande Templo de Thyatis, seus devotos zelam pelos mortos durante os dias necessários até o retorno. Um devoto que quiser fazer essa peregrinação deverá ter em mente que, a menos que queira ficar preso em um ciclo eterno de vida e morte, deverá ser extremamente cauteloso com seus atos e palavras dentro da cidade. Dádiva: suas magias de cura restauram PV adicionais iguais ao seu nível. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro)."
+    },
+    {
+      "numero": 53,
+      "deus": "Thyatis",
+      "nome": "Sternachten",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você aprende e pode lançar a magia Augúrio. Se já tiver essa magia, seu custo é reduzido em –1 PM por patamar que tiver. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro).",
+      "descricao": "A Cidade dos Observatórios, praticamente destruída antes da Flecha de Fogo cair, vive atualmente uma época de renascimento e prosperidade. Os clérigos e astrólogos líderes dos cinco observatórios estão competindo entre si para ver quem consegue restaurar seu observatório melhor e mais rapidamente, e nessa disputa quem sai ganhando é o peregrino. Todos os cinco oferecem hospedagem gratuita e ajuda em tudo o que for possível; em troca, pedem apenas que o devoto faça o ritual de comunhão no observatório deles. Qualquer um dos cinco observatórios servirá como sítio sagrado, mas o peregrino só poderá realizar essa peregrinação uma vez por vida. Por fim, se o peregrino for um aventureiro, os líderes dos observatórios irão pedir que ajude a proteger a cidade das muitas ameaças que a sitiam. Dádiva: você aprende e pode lançar a magia Augúrio. Se já tiver essa magia, seu custo é reduzido em –1 PM por patamar que tiver. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro)."
+    },
+    {
+      "numero": 54,
+      "deus": "Thyatis",
+      "nome": "O Templo em Ruínas de Thyatis",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: da próxima vez que você for reduzido a 0 PV, uma labareda divina o envolve e restaura todos os seus PV. Essa dádiva só funciona uma única vez por personagem. OUTROS SÍTIOS SAGRADOS: Vulcão Azolliarathan (Sckharshantallas), Vulcão Kurur Lianth (Khubar) e o Vulcão Trondkhandar (Doherimm).",
+      "descricao": "Este sítio sagrado é formado pelas ruínas do maior templo de Thyatis na antiga Cosamhir, e fica dentro da Cratera de Thwor, lugar cultuado pelos devotos do Deus dos Goblinoides, o que pode gerar conflitos e tornar a jornada ainda mais difícil. Alguns juram que, para cada devoto que realiza a comunhão, uma pequena pedra que formava o templo se reergue, mas a maioria acredita que isso é apenas um delírio fruto de devoção excessiva. Dádiva: da próxima vez que você for reduzido a 0 PV, uma labareda divina o envolve e restaura todos os seus PV. Essa dádiva só funciona uma única vez por personagem. OUTROS SÍTIOS SAGRADOS: Vulcão Azolliarathan (Sckharshantallas), Vulcão Kurur Lianth (Khubar) e o Vulcão Trondkhandar (Doherimm)."
+    },
+    {
+      "numero": 55,
+      "deus": "Valkaria",
+      "nome": "A Estátua de Valkaria",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você recebe o poder concedido Liberdade Divina. Se já o tiver, o custo para usá-lo é reduzido em –1 PM. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro).",
+      "descricao": "Possivelmente o lugar mais famoso de Arton, a estátua de Valkaria domina a paisagem da maior cidade do mundo. E domina por completo as mentes e o coração de seus devotos. Muito poderia ser dito sobre ela, e será, por muitos viajantes e nativos, mas o mais importante para os peregrinos é saber que o ritual de comunhão deve ser feito aos seus pés, durante o dia, sob a sombra da estátua. Dádiva: você recebe o poder concedido Liberdade Divina. Se já o tiver, o custo para usá-lo é reduzido em –1 PM. Essa dádiva dura por um mês ou uma aventura (o que terminar primeiro)."
+    },
+    {
+      "numero": 56,
+      "deus": "Valkaria",
+      "nome": "Catedral de Valkaria",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você recebe os benefícios da missa Superar as Limitações, mas, em vez de apenas +1d6, você recebe 2d6 +1d6 para cada patamar que tiver acima de iniciante. Você continua só podendo gastar 1d6 por teste. Dados não gastos desaparecem após um mês ou uma aventura (o que terminar primeiro).",
+      "descricao": "A Catedral foi um dos primeiros prédios construídos em Valkaria, ainda sob a supervisão de Roramar Pruss, e desde o começo já foi considerada uma obra impressionante. Desde então, sofreu inúmeras expansões e modificações, como vitrais, relógios, torres e salas. Uma dessas adições foi a catacumba abençoada, onde está enterrada uma legião de aventureiros finados. As missas são constantes e estão sempre muito cheias de devotos de passagem, uma vez que o dogma da religião exige que estejam em constantes jornadas e jamais presos a um só templo. Dádiva: você recebe os benefícios da missa Superar as Limitações, mas, em vez de apenas +1d6, você recebe 2d6 +1d6 para cada patamar que tiver acima de iniciante. Você continua só podendo gastar 1d6 por teste. Dados não gastos desaparecem após um mês ou uma aventura (o que terminar primeiro)."
+    },
+    {
+      "numero": 57,
+      "deus": "Valkaria",
+      "nome": "Jornada Aos Quatro Cantos de Ramnor",
+      "tipo": "Jornada Espiritual",
+      "dadiva": "dádiva a seguir. Dádiva: você recebe +1 em um atributo à sua escolha.",
+      "descricao": "Esta jornada espiritual consiste em viajar, a pé ou com uma montaria, até quatro dos pontos mais extremos de Ramnor: a Cidade no Deserto, ao norte; Lysianassa, a sudoeste; Ghallistryx, a nordeste; e a Ossada de Ragnar, ao sul. Você pode fazer um ritual de comunhão quando concluir a visita aos quatro pontos. Se fizer isso, receberá uma recompensa adicional pela peregrinação e a dádiva a seguir. Dádiva: você recebe +1 em um atributo à sua escolha."
+    },
+    {
+      "numero": 58,
+      "deus": "Wynna",
+      "nome": "Academia Arcana",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: Você aprende uma magia de qualquer círculo ao qual tenha acesso.",
+      "descricao": "A prestigiosa Academia Arcana, a mais famosa escola de magia do mundo, possui diversos pontos de entrada. Valkaria, Vectora, Moreania e Tamu-ra são alguns deles. Uma vez lá dentro, o peregrino se encontrará na Praça Nereus, onde surgem aqueles que chegam por magias ou portais de acesso, diante da Administração Talude. Este prédio é um grandioso templo de Wynna, mas ainda não é o objetivo da peregrinação. O sítio sagrado que os devotos da Deusa da Magia buscam fica nos Ermos de Wynna, onde o devoto deve realizar o ritual de comunhão, permanecer por mais um dia inteiro e então voltar para Arton. Devotos de Wynna têm passagem livre dentro da Academia enquanto estiverem em peregrinação, mas espera-se que respeitem os alunos e as regras da instituição. Dádiva: Você aprende uma magia de qualquer círculo ao qual tenha acesso."
+    },
+    {
+      "numero": 59,
+      "deus": "Wynna",
+      "nome": "O Templo de Wynna",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você recebe 2 PM permanentes +1 PM para cada patamar que tiver acima de iniciante. Essa dádiva pode ser recebida novamente para cada uma das seis peregrinações nas alas e seus efeitos se acumulam.",
+      "descricao": "Na sua capital, Mirandege, os ubaneri ergueram um esplendoroso e vasto templo em homenagem a uma de suas principais divindades. Construída em forma hexagonal e com seis alas, uma para cada elemento de Ubani, o templo possui um sacerdote responsável por cada ala. Esta peregrinação tem uma característica especial: o devoto deve escolher uma das seis alas para realizar o ritual de comunhão e, no próximo ano, poderá escolher outra, até realizar um total de seis peregrinações. Cada peregrinação exige um tributo de T$ 250 por patamar do personagem, a ser entregue para o sacerdote responsável por aquela ala. Dádiva: você recebe 2 PM permanentes +1 PM para cada patamar que tiver acima de iniciante. Essa dádiva pode ser recebida novamente para cada uma das seis peregrinações nas alas e seus efeitos se acumulam."
+    },
+    {
+      "numero": 60,
+      "deus": "Wynna",
+      "nome": "Salão dos Mistérios",
+      "tipo": "Sítio Sagrado",
+      "dadiva": "Dádiva: você recebe um item mágico à sua escolha, com valor máximo igual a T$ 1.000 x seu nível. OUTROS SÍTIOS SAGRADOS: a Grã-torre (Wynnla), sítios arcanos Eiradaan (Galrasia) e A Cortina (Pondsmânia).",
+      "descricao": "Este templo erguido em Sambúrdia capital e dedicado a Wynna não é famoso pelo seu tamanho nem pela importância arcana, mas sim por suas obras de caridade, uma vez que do lado do salão há um grande orfanato onde crianças em situação de rua recebem treinamento de magia ofertado por devotos. Para obter permissão para realizar o ritual de comunhão no salão, um peregrino precisará dedicar pelo menos um mês de seu tempo a ensinar magia para as pobres crianças. Só então estará autorizado a utilizar o Salão dos Mistérios. Dádiva: você recebe um item mágico à sua escolha, com valor máximo igual a T$ 1.000 x seu nível. OUTROS SÍTIOS SAGRADOS: a Grã-torre (Wynnla), sítios arcanos Eiradaan (Galrasia) e A Cortina (Pondsmânia)."
+    }
+  ]
+}

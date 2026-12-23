@@ -9,7 +9,79 @@
     </div>
   </header>
   <div class="parasita-scroll">
-    <details class="parasita-accordion" data-acc-id="dimensoes" open>
+    <details class="parasita-accordion" data-acc-id="drop-rapido" open>
+      <summary>
+        <span class="parasita-accordion-title">Drop Rápido no Mapa (Pastas de Tokens &amp; Efeitos Diretos)</span>
+        <span class="parasita-accordion-count">{{pastasAtores.length}} pasta(s)</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        <div class="parasita-dropzone" title="Arraste uma Pasta de Atores aqui ou direto para o mapa">
+          <i class="fa-solid fa-folder-open"></i>
+          <strong>Arraste uma Pasta de Atores aqui</strong>
+          <span class="parasita-muted">ou arraste a pasta diretamente da barra lateral para cima do mapa (canvas) para soltar todos os tokens em grade.</span>
+        </div>
+
+        <div class="parasita-grid-2" style="margin-top:8px;">
+          <div class="form-group">
+            <label>Ou escolha a Pasta de Atores</label>
+            <select name="pastaDropId">
+              <option value="">— Selecione uma pasta —</option>
+              {{#each pastasAtores}}
+                <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}} ({{total}} ator(es))</option>
+              {{/each}}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Formação dos Tokens</label>
+            <select name="formacaoDrop">
+              <option value="grade" {{#if (eq estado.formacaoDrop 'grade')}}selected{{/if}}>Grade (automática)</option>
+              <option value="linha" {{#if (eq estado.formacaoDrop 'linha')}}selected{{/if}}>Linha horizontal</option>
+              <option value="circulo" {{#if (eq estado.formacaoDrop 'circulo')}}selected{{/if}}>Círculo ao redor do ponto</option>
+              <option value="empilhado" {{#if (eq estado.formacaoDrop 'empilhado')}}selected{{/if}}>Empilhado no mesmo quadrado</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="parasita-ou-row" style="justify-content:space-between; margin-top:4px;">
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <label class="parasita-check">
+              <input type="checkbox" name="incluirSubpastasDrop" {{#if estado.incluirSubpastasDrop}}checked{{/if}} />
+              Incluir subpastas
+            </label>
+            <label class="parasita-check">
+              <input type="checkbox" name="ocultarTokensDrop" {{#if estado.ocultarTokensDrop}}checked{{/if}} />
+              Começar ocultos (GM)
+            </label>
+          </div>
+          <button type="button" data-action="posicionarPastaMapa" class="primary">
+            <i class="fa-solid fa-location-crosshairs"></i> Posicionar Pasta no Mapa
+          </button>
+        </div>
+
+        <hr style="border:0; border-top:1px solid var(--p-border); margin:10px 0;" />
+
+        <div class="parasita-row-between" style="margin-bottom:6px;">
+          <strong>Colocar Efeitos, Armadilhas &amp; Luzes no Mapa (1 clique no mapa, estilo Baú)</strong>
+          <label style="display:flex; align-items:center; gap:6px; font-size:0.85em;">
+            Área:
+            <select name="tamanhoEfeitoDrop" style="width:auto; min-height:24px; padding:2px 6px;">
+              <option value="2" {{#if (eq estado.tamanhoEfeitoDrop 2)}}selected{{/if}}>2×2 (3m)</option>
+              <option value="4" {{#if (eq estado.tamanhoEfeitoDrop 4)}}selected{{/if}}>4×4 (6m)</option>
+              <option value="6" {{#if (eq estado.tamanhoEfeitoDrop 6)}}selected{{/if}}>6×6 (9m)</option>
+            </select>
+          </label>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+          {{#each presetsEfeitosMapa}}
+            <button type="button" data-action="posicionarEfeitoMapa" data-preset="{{id}}" class="parasita-btn" title="{{descricao}}">
+              <i class="{{icone}}"></i> {{nome}}
+            </button>
+          {{/each}}
+        </div>
+      </div>
+    </details>
+
+    <details class="parasita-accordion" data-acc-id="dimensoes">
       <summary>
         <span class="parasita-accordion-title">1. Dimensões da Imagem &amp; Escala Tormenta20 (1,5m / quadrado)</span>
         <span class="parasita-accordion-count">{{calc.colunas}}×{{calc.linhas}}</span>

@@ -1,12 +1,15 @@
 import argparse
 import json
 import re
+import shutil
+import subprocess
+import tempfile
 import unicodedata
 from collections import deque
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageFilter, ImageOps
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DEST_DIR = PROJECT_ROOT / "assets" / "img" / "icones_webp"
@@ -147,24 +150,93 @@ def remover_fundo_sem_perda(
     return im
 
 
+def _imagem_tem_transparencia_real(rgba: Image.Image) -> bool:
+    """Retorna True somente se existir ao menos um pixel com alpha < 255."""
+    alpha_min, _alpha_max = rgba.getchannel("A").getextrema()
+    return int(alpha_min) < 255
+
+
+def _salvar_webp_squoosh(
+    saida: Image.Image,
+    destino: Path,
+    qualidade: int,
+    lossless: bool,
+    icc_profile: bytes | None = None,
+) -> None:
+    """
+    Salva WebP com qualidade/compressão equivalente ou superior ao Squoosh:
+    - Converte para RGB quando a imagem é 100% opaca (evita canal alfa morto que infla 15–30%).
+    - Usa `cwebp` (libwebp nativo com `-sharp_yuv -m 6 -pass 6 -sns 50 -f 60 -af -alpha_q 100`)
+      automaticamente se disponível no PATH; caso contrário usa Pillow `method=6` preservando `icc_profile`.
+    """
+    tem_alpha = _imagem_tem_transparencia_real(saida)
+    img_final = saida if tem_alpha else saida.convert("RGB")
+
+    cwebp_bin = shutil.which("cwebp")
+    if cwebp_bin:
+        with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tmp:
+            tmp_png = Path(tmp.name)
+        try:
+            save_kwargs: dict[str, Any] = {"format": "PNG", "compress_level": 1}
+            if icc_profile:
+                save_kwargs["icc_profile"] = icc_profile
+            img_final.save(tmp_png, **save_kwargs)
+            if lossless:
+                cmd = [cwebp_bin, "-quiet", "-lossless", "-z", "9", "-exact", "-metadata", "icc", str(tmp_png), "-o", str(destino)]
+            else:
+                cmd = [
+                    cwebp_bin, "-quiet",
+                    "-q", str(qualidade),
+                    "-m", "6",
+                    "-pass", "6",
+                    "-sns", "50",
+                    "-f", "60",
+                    "-af",
+                    "-sharp_yuv",
+                    "-alpha_q", "100",
+                    "-mt",
+                    "-metadata", "icc",
+                    str(tmp_png), "-o", str(destino),
+                ]
+            res = subprocess.run(cmd, capture_output=True, text=True)
+            if res.returncode == 0 and destino.exists():
+                return
+        finally:
+            tmp_png.unlink(missing_ok=True)
+
+    webp_kwargs: dict[str, Any] = {
+        "format": "WEBP",
+        "method": 6,
+        "alpha_quality": 100,
+    }
+    if icc_profile:
+        webp_kwargs["icc_profile"] = icc_profile
+    if lossless:
+        img_final.save(destino, lossless=True, quality=100, exact=True, **webp_kwargs)
+    else:
+        img_final.save(destino, quality=qualidade, exact=False, **webp_kwargs)
+
+
 def converter_para_webp_quadrado(
     origem: Path,
     destino: Path,
     tamanho: int = 670,
     modo_recorte: str = "auto",
-    qualidade: int = 90,
+    qualidade: int = 82,
     remover_fundo: bool = False,
     tolerancia_fundo: int = 14,
     lossless: bool = False,
     manter_resolucao: bool = False,
 ) -> tuple[int, int]:
     """
-    Converte uma imagem para .webp (ou .png se destino terminar em .png).
-    Com `remover_fundo=True`, remove o fundo sólido a partir das bordas sem perda de qualidade
-    (usando WebP Lossless quando `lossless=True` e preservando a resolução original se `manter_resolucao=True`).
+    Converte uma imagem para .webp (ou .png se destino terminar em .png) com perfil
+    de compressão estilo Squoosh (RGB quando opaca, Sharp YUV via cwebp se disponível,
+    preservação de perfil ICC e nitidez pós-downscale).
     """
     with Image.open(origem) as im:
+        icc_profile = im.info.get("icc_profile")
         im_orientada = ImageOps.exif_transpose(im)
+        orig_w, orig_h = im_orientada.size
         rgba = im_orientada.convert("RGBA")
 
         if remover_fundo:
@@ -172,7 +244,9 @@ def converter_para_webp_quadrado(
 
         if manter_resolucao:
             saida = rgba
+            houve_downscale = False
         else:
+            houve_downscale = orig_w > tamanho or orig_h > tamanho
             modo_efetivo = "contain" if remover_fundo else modo_recorte
             cor_fundo = (0, 0, 0, 0)
             if not remover_fundo and modo_recorte in ("auto", "borda"):
@@ -204,13 +278,18 @@ def converter_para_webp_quadrado(
                 offset_y = (tamanho - copia.height) // 2
                 saida.paste(copia, (offset_x, offset_y), copia)
 
+        # Compensa o leve amaciamento do LANCZOS em downscale mantendo nitidez estilo Squoosh
+        if houve_downscale and not lossless:
+            alpha_orig = saida.getchannel("A")
+            rgb_sharp = saida.convert("RGB").filter(ImageFilter.UnsharpMask(radius=0.6, percent=35, threshold=2))
+            saida = rgb_sharp.convert("RGBA")
+            saida.putalpha(alpha_orig)
+
         destino.parent.mkdir(parents=True, exist_ok=True)
         if destino.suffix.lower() == ".png":
             saida.save(destino, format="PNG", compress_level=6)
-        elif lossless:
-            saida.save(destino, format="WEBP", lossless=True, quality=100, exact=True, method=6)
         else:
-            saida.save(destino, format="WEBP", quality=qualidade, method=6)
+            _salvar_webp_squoosh(saida, destino, qualidade=qualidade, lossless=lossless, icc_profile=icc_profile)
         return saida.width, saida.height
 
 
@@ -309,7 +388,7 @@ def main() -> None:
         default="auto",
         help="auto (padrão: estende fundo sólido ou usa cover sem lacunas; mantém alpha se transparente), cover, borda ou contain",
     )
-    parser.add_argument("--qualidade", type=int, default=90, help="Qualidade WebP 1..100 (padrão: 90)")
+    parser.add_argument("--qualidade", type=int, default=82, help="Qualidade WebP 1..100 (padrão: 82 — perfil Squoosh)")
     parser.add_argument("--remover-fundo", action="store_true", help="Remove fundo sólido a partir das bordas sem perda de detalhes internos")
     parser.add_argument("--tolerancia-fundo", type=int, default=14, help="Tolerância RGB da remoção de fundo (padrão: 14)")
     parser.add_argument("--lossless", action="store_true", help="Salva WebP sem perda (lossless=True, exact=True)")

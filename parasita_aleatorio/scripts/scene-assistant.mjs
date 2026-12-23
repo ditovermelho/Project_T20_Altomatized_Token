@@ -12,6 +12,12 @@
 import { aplicarIconeParasitaNaJanela, preservarEstadoAcordeoes } from "./ui-helpers.mjs";
 import { PRESETS_SCENE_REGIONS_T20, criarSceneRegionT20NaCena } from "./scene-regions.mjs";
 import { obterAtoresDaTokenBar, obterIntegracoesAtivas } from "./integrations.mjs";
+import {
+  PRESETS_EFEITOS_MAPA_DROP,
+  listarPastasDeAtores,
+  posicionarEfeitoDeMapaNoClique,
+  posicionarTokensDaPastaNoMapa,
+} from "./quick-drop.mjs";
 
 export const PRESETS_FXMASTER_T20 = [
   {
@@ -347,6 +353,8 @@ export class ParasitaSceneAssistantApp extends BaseAppV2 {
       aplicarPresetFxT20: ParasitaSceneAssistantApp._onAplicarPresetFxT20,
       pararFxCena: ParasitaSceneAssistantApp._onPararFxCena,
       criarSceneRegionT20: ParasitaSceneAssistantApp._onCriarSceneRegionT20,
+      posicionarPastaMapa: ParasitaSceneAssistantApp._onPosicionarPastaMapa,
+      posicionarEfeitoMapa: ParasitaSceneAssistantApp._onPosicionarEfeitoMapa,
     },
   };
 
@@ -373,6 +381,11 @@ export class ParasitaSceneAssistantApp extends BaseAppV2 {
       presetAmbiente: "dia",
       aplicarAmbiente: true,
       statusDeteccao: "",
+      pastaDropId: "",
+      formacaoDrop: "grade",
+      incluirSubpastasDrop: true,
+      ocultarTokensDrop: false,
+      tamanhoEfeitoDrop: 4,
     };
   }
 
@@ -385,12 +398,18 @@ export class ParasitaSceneAssistantApp extends BaseAppV2 {
     const fxInfo = listarOpcoesFxMaster(this.scene);
     const integracoes = obterIntegracoesAtivas();
     const qtdAtoresTokenBar = obterAtoresDaTokenBar().length;
+    const pastasAtores = listarPastasDeAtores().map((p) => ({
+      ...p,
+      selected: p.id === this.estado.pastaDropId,
+    }));
 
     return {
       scene: this.scene,
       bgSrc: this.scene.background?.src || "(Nenhuma imagem de fundo selecionada)",
       estado: this.estado,
       calc,
+      pastasAtores,
+      presetsEfeitosMapa: PRESETS_EFEITOS_MAPA_DROP,
       ambientes: PRESETS_AMBIENTE_CENA.map((a) => ({
         ...a,
         selected: a.id === this.estado.presetAmbiente,
@@ -429,6 +448,54 @@ export class ParasitaSceneAssistantApp extends BaseAppV2 {
         this.render();
       });
     });
+
+    const dropzone = root.querySelector(".parasita-dropzone");
+    if (dropzone) {
+      dropzone.addEventListener("dragover", (ev) => {
+        ev.preventDefault();
+        dropzone.classList.add("is-dragover");
+      });
+      dropzone.addEventListener("dragleave", () => {
+        dropzone.classList.remove("is-dragover");
+      });
+      dropzone.addEventListener("drop", async (ev) => {
+        ev.preventDefault();
+        dropzone.classList.remove("is-dragover");
+        let data = null;
+        try {
+          if (globalThis.TextEditor?.getDragEventData) {
+            data = TextEditor.getDragEventData(ev);
+          } else {
+            data = JSON.parse(ev.dataTransfer?.getData("text/plain") || "{}");
+          }
+        } catch {
+          data = null;
+        }
+        let folder = null;
+        if (data?.type === "Folder") {
+          if (data.uuid && typeof globalThis.fromUuidSync === "function") {
+            folder = globalThis.fromUuidSync(data.uuid);
+          }
+          if (!folder && data.id) {
+            folder = globalThis.game?.folders?.get?.(data.id);
+          }
+        }
+        if (!folder || folder.type !== "Actor") {
+          ui.notifications?.warn?.("Arraste uma Pasta de Atores da barra lateral para posicionar os tokens em lote.");
+          return;
+        }
+        this.estado.pastaDropId = folder.id;
+        this.render();
+        await this.minimize?.();
+        await posicionarTokensDaPastaNoMapa(folder.id, {
+          scene: this.scene,
+          formacao: this.estado.formacaoDrop,
+          incluirSubpastas: this.estado.incluirSubpastasDrop,
+          ocultarTokens: this.estado.ocultarTokensDrop,
+          escolherPosicaoNoMapa: true,
+        });
+      });
+    }
   }
 
   static async _onDetectarImagem() {
@@ -608,5 +675,31 @@ export class ParasitaSceneAssistantApp extends BaseAppV2 {
   static async _onCriarSceneRegionT20(_event, target) {
     const presetId = target?.dataset?.preset || "area_tormenta";
     await criarSceneRegionT20NaCena(presetId, this.scene);
+  }
+
+  static async _onPosicionarPastaMapa() {
+    const folderId = this.estado.pastaDropId;
+    if (!folderId) {
+      ui.notifications?.warn?.("Selecione ou arraste uma Pasta de Atores primeiro.");
+      return;
+    }
+    await this.minimize?.();
+    await posicionarTokensDaPastaNoMapa(folderId, {
+      scene: this.scene,
+      formacao: this.estado.formacaoDrop,
+      incluirSubpastas: this.estado.incluirSubpastasDrop,
+      ocultarTokens: this.estado.ocultarTokensDrop,
+      escolherPosicaoNoMapa: true,
+    });
+  }
+
+  static async _onPosicionarEfeitoMapa(_event, target) {
+    const presetId = target?.dataset?.preset || "area_tormenta";
+    await this.minimize?.();
+    await posicionarEfeitoDeMapaNoClique(presetId, {
+      scene: this.scene,
+      tamanhoQuadrados: Number(this.estado.tamanhoEfeitoDrop || 4),
+      escolherPosicaoNoMapa: true,
+    });
   }
 }

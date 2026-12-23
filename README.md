@@ -40,9 +40,9 @@ O fluxo é dividido em estágios desacoplados para evitar reprocessamento desnec
 - `database/`: Arquivos `.jsonl` intermediários organizados em `database/bruto/` e `database/extraido/`.
 - `foundrymodule/`: Documentos JSON consolidados prontos para validação e importação no Foundry VTT.
 - `image_queue/`: Manifestos `fila_imagens_*.json` em português para geração e pós-processamento de ícones `.webp` (`670×670px`).
-- `qa_assets/`: Validador Python de schema/HTML/packs/ícones (`validar_foundry.py`) e pós-processador de ícones `670×670 .webp` (`processar_icones.py`).
+- `qa_assets/`: Validador Python de schema/HTML/packs/ícones (`validar_foundry.py`), aplicador determinístico de materiais/melhorias/encantos (`upgrades_t20.py`) e pós-processador de ícones `670×670 .webp` estilo Squoosh (`processar_icones.py`).
 - `foundry_macros/`: Macro JS para Foundry VTT v12/v13/v14 (`importar_t20_mundo.js`) que importa `foundry_*.json` no Mundo em pastas por categoria, sem alterar compêndios.
-- `parasita_aleatorio/`: Suíte completa para Foundry VTT v14 (`ApplicationV2`, 11 janelas responsivas) acoplada ao módulo `t20-extras` ([`parasita_aleatorio/README.md`](parasita_aleatorio/README.md)) — Assistente de Criação/Evolução (com validação e persistência de atributos rolados), Regras Opcionais da Campanha (checkboxes individuais + trava de visibilidade), Inspetor Universal (Active Effects, Superiores, Encantos & **32 Maldições**, Texto/`@UUID`, Imagens, Script T20 e Nomes), **Erratas Oficiais T20** (193 erratas + alerta `!`), **Utilitários de Mesa**, **Assistente de Base & Domínio** (`base-dominio-app.mjs` — 80 Construções, Turno de Domínio & Guerra em Massa), **Motor de Regras Core T20** (`core-rules-engine.mjs` — Testes Estendidos, Fabricação, Doenças/Venenos, Viagem, Manobras, Veículos, Templates, Chefes Finais, Críticos e O&R), **Dock Flutuante + Hooks Nativos v14**, **Keybindings**, **Socket multiplayer**, **i18n `pt-BR`**, Assistente de Mapas/Cenas (**FXMaster** + **Scene Regions v14**), **Tesouros & Baú no Mapa**, **Calendário de Arton**, **Montaria Leve**, **Campanha & Manutenção QA** (incluindo auto-config de Cômodos/Mobílias de Bases), **16 catálogos JSON**, deploy (`deploy_foundry.ps1`) e suíte de testes (`npm test` — 67 testes).
+- `parasita_aleatorio/`: Suíte completa para Foundry VTT v14 (`ApplicationV2`, 11 janelas responsivas) acoplada ao módulo `t20-extras` ([`parasita_aleatorio/README.md`](parasita_aleatorio/README.md)) — Assistente de Criação/Evolução (com validação e persistência de atributos rolados), Regras Opcionais da Campanha (checkboxes individuais + trava de visibilidade), Inspetor Universal (Active Effects, Superiores, Encantos & **32 Maldições**, Texto/`@UUID`, Imagens, Script T20 e Nomes), **Erratas Oficiais T20** (193 erratas + alerta `!`), **Utilitários de Mesa**, **Assistente de Base & Domínio** (`base-dominio-app.mjs` — 80 Construções, Turno de Domínio & Guerra em Massa), **Motor de Regras Core T20** (`core-rules-engine.mjs`), **Drop Rápido no Mapa** (`quick-drop.mjs` — pastas de tokens em lote & efeitos/armadilhas/luzes no clique), **Aprimoramentos Dinâmicos de Magias** (`spell-enhancements.mjs`), **Menus Especiais** (`special-menus.mjs` — Ingredientes Monstruosos, Mutagenista/Biochoque, Ritual do Lich c/ checklist, Status Divino & Desafios Divinos), **Peregrinos e Peregrinações DB 234** (60 Sítios + Mapa Numerado), **Dock Flutuante + Hooks Nativos v14**, **Keybindings**, **Socket multiplayer**, **i18n `pt-BR`**, Assistente de Mapas/Cenas (**FXMaster** + **Scene Regions v14**), **Tesouros & Baú no Mapa**, **Calendário de Arton**, **Montaria Leve**, **Campanha & Manutenção QA**, **17 catálogos JSON**, deploy (`deploy_foundry.ps1`) e suíte de testes (`npm test` — 77 testes).
 - `requirements.txt`: Dependências Python pinadas do pipeline (`PyMuPDF`, `Pillow`).
 - `pipeline_manifest.json`: Manifesto central por seção registrando parâmetros e status de cada etapa do pipeline.
 
@@ -91,14 +91,14 @@ python .\qa_assets\validar_foundry.py --secao objetivos_heroicos
 ### 3. Assets e Importação no Foundry VTT (v12 / v13 / v14)
 
 ```powershell
-# (Opcional) Extrair ilustrações do PDF (unindo páginas duplas e filtrando em branco) -> assets/img/t20/<livro>/
-python .\Data_Extract\extrator_imagens.py --offset 2 --livro "Herois de Arton"
+# (Opcional) Extrair ilustrações do PDF (resolve o PDF automaticamente por --livro) -> assets/img/t20/<Livro>/
+python .\Data_Extract\extrator_imagens.py --offset 2 --livro "Ameacas de Arton"
 
-# Pós-processar ícones gerados externamente para 670x670 .webp -> assets/img/icones_webp/
-python .\qa_assets\processar_icones.py --origem .\pasta_com_icones --fila .\image_queue\fila_imagens_tipos_de_objetivos_heroicos.json
+# Pós-processar ícones gerados externamente para 670x670 .webp (perfil Squoosh) -> assets/img/icones_webp/
+python .\qa_assets\processar_icones.py --origem .\assets\img\"para processar" --fila .\image_queue\fila_imagens_ameacas_perigos_complexos.json
 
 # (Opcional) Remover fundo sólido sem perda de qualidade e manter resolução original em .webp
-python .\qa_assets\processar_icones.py --origem .\assets\img\"para processar" --saida .\assets\img\icones_webp --remover-fundo --lossless --manter-resolucao
+python .\qa_assets\processar_icones.py --origem .\assets\img\"para processar" --destino .\assets\img\icones_webp --remover-fundo --lossless --manter-resolucao
 ```
 
 Por fim, execute a macro [foundry_macros/importar_t20_mundo.js](foundry_macros/importar_t20_mundo.js) no Foundry VTT para importar os arquivos de `foundrymodule/` diretamente em **pastas por categoria no Mundo** (sem alterar compêndios).

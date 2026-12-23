@@ -13,6 +13,7 @@ import { aplicarIconeParasitaNaJanela } from "./ui-helpers.mjs";
 import {
   autoConfigurarPastaQA,
   importarECorrigirEfeitosPacks,
+  importarUpgradesFaltantesParaFilaQA,
   limparDuplicatasPastaQA,
   reaplicarPastaQANosCompendios,
 } from "./effect-repair.mjs";
@@ -22,6 +23,15 @@ import {
   sincronizarEfeitosDistincaoDoAtor,
 } from "./distinction-tracker.mjs";
 import { lerRegrasOpcionais } from "./regras-opcionais.mjs";
+import {
+  INGREDIENTES_MONSTRUOSOS_T20,
+  TABELA_DESAFIOS_DIVINOS_T20,
+  abrirMenuMutagenista,
+  abrirMenuRitualLich,
+  calcularBeneficiosStatusDivino,
+  construirEfeitosIngredientesMonstruosos,
+  resolverDesafioDivino,
+} from "./special-menus.mjs";
 import {
   CATALOGO_DOENCAS_VENENOS,
   MANOBRAS_COMBATE_T20,
@@ -51,6 +61,7 @@ const _BaseApp =
 
 let _cacheTipos = null;
 let _cacheCampanha = null;
+let _cachePeregrinos = null;
 
 export const REGRAS_T20_ESCUDO = [
   { categoria: "Atributos & Testes", regra: "Testes & CDs (T20 p. 220)", resumo: "1d20 + bônus da perícia ≥ CD. 20 natural = sucesso automático (crítico em ataque); 1 natural = falha automática. Margem de +5/-5 altera resultados." },
@@ -87,6 +98,18 @@ export async function carregarCatalogoCampanha() {
   if (!resp.ok) throw new Error(`Falha ao carregar regras_campanha_t20.json (${resp.status})`);
   _cacheCampanha = await resp.json();
   return _cacheCampanha;
+}
+
+export async function carregarCatalogoPeregrinos() {
+  if (_cachePeregrinos) return _cachePeregrinos;
+  try {
+    const resp = await fetch(`modules/${MODULE_ID}/parasita_aleatorio/data/peregrinos_db234.json`);
+    if (!resp.ok) return { deuses: [], sitios: [], resumo_regras: {}, mapa_img: "" };
+    _cachePeregrinos = await resp.json();
+    return _cachePeregrinos;
+  } catch {
+    return { deuses: [], sitios: [], resumo_regras: {}, mapa_img: "" };
+  }
 }
 
 export function converterNdNumerico(nd) {
@@ -357,6 +380,7 @@ export class ParasitaCampanhaApp extends _BaseApp {
       devolverQAAosCompendios: ParasitaCampanhaApp.onDevolverQAAosCompendios,
       sincronizarDistincoesAtor: ParasitaCampanhaApp.onSincronizarDistincoesAtor,
       verificarErratasT20: ParasitaCampanhaApp.onVerificarErratasT20,
+      verificarUpgradesT20: ParasitaCampanhaApp.onVerificarUpgradesT20,
       estendidoRegistrar: ParasitaCampanhaApp.onEstendidoRegistrar,
       estendidoAjuda: ParasitaCampanhaApp.onEstendidoAjuda,
       estendidoResetar: ParasitaCampanhaApp.onEstendidoResetar,
@@ -365,6 +389,13 @@ export class ParasitaCampanhaApp extends _BaseApp {
       ativarChefeFinal: ParasitaCampanhaApp.onAtivarChefeFinal,
       rolarCriticoOp: ParasitaCampanhaApp.onRolarCriticoOp,
       rolarFalhaOp: ParasitaCampanhaApp.onRolarFalhaOp,
+      abrirMutagenista: ParasitaCampanhaApp.onAbrirMutagenista,
+      abrirRitualLich: ParasitaCampanhaApp.onAbrirRitualLich,
+      abrirMapaPeregrinacoes: ParasitaCampanhaApp.onAbrirMapaPeregrinacoes,
+      enviarSitioChat: ParasitaCampanhaApp.onEnviarSitioChat,
+      aplicarDadivaSitio: ParasitaCampanhaApp.onAplicarDadivaSitio,
+      rolarDesafioDivino: ParasitaCampanhaApp.onRolarDesafioDivino,
+      salvarStatusDivinoAtor: ParasitaCampanhaApp.onSalvarStatusDivinoAtor,
     },
   };
 
@@ -415,6 +446,7 @@ export class ParasitaCampanhaApp extends _BaseApp {
       // Crafting
       pratoSelecionado: "Ensopado Reforçado",
       ingredientesSelecionados: [],
+      ingredientesMonstruososSelecionados: [],
       recursoNd: "5",
       recursoSelecionado: "Couro / Carapaça de Monstro",
       ultimoItemInteligente: null,
@@ -422,15 +454,19 @@ export class ParasitaCampanhaApp extends _BaseApp {
       categoriaMaldicao: "armas",
       // Referência
       filtroRef: "",
+      peregrinoDeus: "Todos",
+      statusDivinoSel: 1,
+      ultimoDesafioDivino: null,
       ultimoTraco: null,
       removerQaAposDevolver: true,
     };
   }
 
   async _prepareContext() {
-    const [catTipos, catCamp] = await Promise.all([
+    const [catTipos, catCamp, catPereg] = await Promise.all([
       carregarCatalogoTiposCriaturas(),
       carregarCatalogoCampanha(),
+      carregarCatalogoPeregrinos(),
     ]);
 
     const paramsAmeaca = calcularParametrosAmeaca(this.estado.ameacaPapel, this.estado.ameacaNd, catTipos);
@@ -538,6 +574,10 @@ export class ParasitaCampanhaApp extends _BaseApp {
           ...i,
           checked: this.estado.ingredientesSelecionados.includes(i.nome),
         })),
+        ingredientesMonstruosos: INGREDIENTES_MONSTRUOSOS_T20.map((im) => ({
+          ...im,
+          checked: this.estado.ingredientesMonstruososSelecionados.includes(im.id),
+        })),
         calculado: pratoCalc,
       },
       recursos: {
@@ -561,6 +601,26 @@ export class ParasitaCampanhaApp extends _BaseApp {
       totalDistincoes: (catCamp.distincoes || []).length,
       atorDistincoesNome: atorAlvo?.name || "",
       contagemDistincoesAtor,
+      peregrinosResumo: catPereg.resumo_regras || {},
+      peregrinosDeuses: (catPereg.deuses || []).map((d) => ({
+        nome: d,
+        selected: d === this.estado.peregrinoDeus,
+      })),
+      peregrinosTotal: (catPereg.sitios || []).length,
+      peregrinosSitios: (catPereg.sitios || []).filter((s) => {
+        if (this.estado.peregrinoDeus !== "Todos" && s.deus !== this.estado.peregrinoDeus) return false;
+        const q = String(this.estado.filtroRef || "").trim().toLowerCase();
+        if (!q) return true;
+        return `${s.numero} ${s.deus} ${s.nome} ${s.tipo} ${s.descricao}`.toLowerCase().includes(q);
+      }),
+      statusDivinoCalc: calcularBeneficiosStatusDivino(
+        this.estado.statusDivinoSel,
+        atorAlvo?.system?.attributes?.nivel?.value ?? null
+      ),
+      tabelaDesafiosDivinos: TABELA_DESAFIOS_DIVINOS_T20.map((d) => ({
+        ...d,
+        efeito: d.efeito.replace("{cdSuplicas}", String(20 + Number(this.estado.statusDivinoSel || 1) * 2)),
+      })),
     };
   }
 
@@ -606,6 +666,8 @@ export class ParasitaCampanhaApp extends _BaseApp {
     bind('[name="templateSel"]', "templateSel", (v) => v, false);
     bind('[name="chefeAcoesExtras"]', "chefeAcoesExtras", (v) => Number(v || 2), false);
     bind('[name="divindadeOrSel"]', "divindadeOrSel");
+    bind('[name="peregrinoDeus"]', "peregrinoDeus");
+    bind('[name="statusDivinoSel"]', "statusDivinoSel", (v) => Number(v || 1));
 
     const estComp = this.element?.querySelector('[name="estendidoComplexidade"]');
     const estCd = this.element?.querySelector('[name="estendidoCd"]');
@@ -628,6 +690,16 @@ export class ParasitaCampanhaApp extends _BaseApp {
         if (chk.checked) set.add(chk.value);
         else set.delete(chk.value);
         this.estado.ingredientesSelecionados = Array.from(set);
+        this.render();
+      });
+    });
+
+    this.element?.querySelectorAll('input[name="ingredienteMonstruoso"]').forEach((chk) => {
+      chk.addEventListener("change", () => {
+        const set = new Set(this.estado.ingredientesMonstruososSelecionados);
+        if (chk.checked) set.add(chk.value);
+        else set.delete(chk.value);
+        this.estado.ingredientesMonstruososSelecionados = Array.from(set);
         this.render();
       });
     });
@@ -715,21 +787,35 @@ export class ParasitaCampanhaApp extends _BaseApp {
   static async onCriarPratoCulinaria() {
     const cat = await carregarCatalogoCampanha();
     const prato = calcularPratoCulinaria(this.estado.pratoSelecionado, this.estado.ingredientesSelecionados, cat);
+    const efeitosMonst = construirEfeitosIngredientesMonstruosos(this.estado.ingredientesMonstruososSelecionados);
+    let descFinal = prato.descricaoHtml;
+    let nomeFinal = prato.nome;
+    if (efeitosMonst.length) {
+      const nomesMonst = efeitosMonst.map((e) => e.name.replace(/^Ingrediente:\s*/, ""));
+      nomeFinal = `${prato.nome} [${nomesMonst.join(", ")}]`;
+      const lis = efeitosMonst
+        .map((e) => `<li><strong>${escapeHtml(e.name)}:</strong> ${e.description.replace(/<\/?p>/g, "")}</li>`)
+        .join("");
+      descFinal += `<p><strong>Ingredientes Monstruosos (Mestre Cozinheiro):</strong></p><ul>${lis}</ul>`;
+    }
     const payload = {
-      name: prato.nome,
+      name: nomeFinal,
       type: "consumivel",
       img: "icons/consumables/food/bowl-stew-brown.webp",
       system: {
-        description: { value: prato.descricaoHtml },
+        description: { value: descFinal },
         preco: prato.precoTotal,
         espacos: 0.5,
         tipo: "food",
       },
+      effects: efeitosMonst,
     };
     const tokenAtor = canvas?.tokens?.controlled?.[0]?.actor;
     if (tokenAtor) {
       await tokenAtor.createEmbeddedDocuments("Item", [payload]);
-      ui.notifications?.info(`Prato "${prato.nome}" adicionado à ficha de ${tokenAtor.name}!`);
+      ui.notifications?.info(
+        `Prato "${nomeFinal}" adicionado à ficha de ${tokenAtor.name}${efeitosMonst.length ? ` com ${efeitosMonst.length} efeito(s) de Ingrediente Monstruoso` : ""}!`
+      );
     } else {
       const it = await Item.create(payload);
       ui.notifications?.info(`Prato "${it?.name}" criado nos Itens do Mundo!`);
@@ -825,6 +911,10 @@ export class ParasitaCampanhaApp extends _BaseApp {
     await importarErratasExtrasParaFilaQA("QA — Efeitos Corrigidos");
   }
 
+  static async onVerificarUpgradesT20() {
+    await importarUpgradesFaltantesParaFilaQA("QA — Efeitos Corrigidos");
+  }
+
   static async onSincronizarDistincoesAtor() {
     const ator =
       globalThis.canvas?.tokens?.controlled?.[0]?.actor ||
@@ -916,6 +1006,92 @@ export class ParasitaCampanhaApp extends _BaseApp {
       content: `<div class="parasita-chat-card"><strong>Falha Crítica (Combate Avançado)</strong><br>${escapeHtml(r.efeito)}</div>`,
     });
     this.render();
+  }
+
+  static async onAbrirMutagenista() {
+    await abrirMenuMutagenista();
+  }
+
+  static async onAbrirRitualLich() {
+    await abrirMenuRitualLich();
+  }
+
+  static async onAbrirMapaPeregrinacoes() {
+    const cat = await carregarCatalogoPeregrinos();
+    const src = cat.mapa_img || `modules/${MODULE_ID}/parasita_aleatorio/assets/mapa_peregrinacoes_db234.webp`;
+    const Popout = globalThis.foundry?.applications?.apps?.ImagePopout || globalThis.ImagePopout;
+    if (Popout) {
+      new Popout({
+        src,
+        window: { title: "Mapa Numerado de Peregrinações — 60 Sítios Sagrados (DB 234)" },
+      }).render(true);
+    } else {
+      window.open(src, "_blank");
+    }
+  }
+
+  static async onEnviarSitioChat(_event, target) {
+    const num = Number(target?.dataset?.numero || 0);
+    const cat = await carregarCatalogoPeregrinos();
+    const sitio = (cat.sitios || []).find((s) => s.numero === num);
+    if (!sitio) return;
+    await ChatMessage.create({
+      content: `<div class="parasita-chat-card"><h4>🙏 #${sitio.numero} — ${escapeHtml(sitio.nome)} (${escapeHtml(sitio.deus)})</h4><p><em>${escapeHtml(sitio.tipo)} · DB #234</em></p><p>${escapeHtml(sitio.descricao)}</p></div>`,
+    });
+    ui.notifications?.info?.(`Sítio #${sitio.numero} (${sitio.nome}) enviado ao chat.`);
+  }
+
+  static async onAplicarDadivaSitio(_event, target) {
+    const num = Number(target?.dataset?.numero || 0);
+    const cat = await carregarCatalogoPeregrinos();
+    const sitio = (cat.sitios || []).find((s) => s.numero === num);
+    if (!sitio) return;
+    const ator =
+      globalThis.canvas?.tokens?.controlled?.[0]?.actor ||
+      globalThis.game?.user?.character ||
+      null;
+    if (!ator) {
+      ui.notifications?.warn?.("Selecione um token na cena ou vincule um personagem para aplicar a Dádiva Divina.");
+      return;
+    }
+    await ator.createEmbeddedDocuments("ActiveEffect", [
+      {
+        name: `Dádiva (#${sitio.numero}): ${sitio.nome} (${sitio.deus})`,
+        type: "base",
+        img: "icons/svg/angel.svg",
+        disabled: false,
+        transfer: false,
+        description: `<p><strong>${escapeHtml(sitio.nome)} (${escapeHtml(sitio.deus)}, DB #234):</strong> ${escapeHtml(sitio.dadiva || sitio.descricao)}</p>`,
+        system: { changes: [] },
+        flags: { [MODULE_ID]: { sitioPeregrinacao: sitio.numero, deus: sitio.deus } },
+      },
+    ]);
+    ui.notifications?.info?.(`Dádiva de "${sitio.nome}" aplicada em ${ator.name}!`);
+  }
+
+  static async onRolarDesafioDivino() {
+    const status = Math.max(1, Math.min(5, Number(this.estado.statusDivinoSel || 1)));
+    const roll = await new Roll("1d10").evaluate();
+    const res = resolverDesafioDivino(roll.total, status);
+    this.estado.ultimoDesafioDivino = res;
+    await ChatMessage.create({
+      content: `<div class="parasita-chat-card"><h4>⚡ Desafio Divino — ${escapeHtml(res.nome)}</h4><p><strong>Rolagem:</strong> 1d10 (${res.d10}) + Status Divino (${res.statusDivino}) = <strong>${res.total}</strong> (faixa ${res.faixa})</p><p>${escapeHtml(res.efeito)}</p></div>`,
+    });
+    this.render();
+  }
+
+  static async onSalvarStatusDivinoAtor() {
+    const ator =
+      globalThis.canvas?.tokens?.controlled?.[0]?.actor ||
+      globalThis.game?.user?.character ||
+      null;
+    if (!ator) {
+      ui.notifications?.warn?.("Selecione um token na cena ou vincule seu personagem para salvar o Status Divino.");
+      return;
+    }
+    const status = Math.max(1, Math.min(5, Number(this.estado.statusDivinoSel || 1)));
+    await ator.setFlag(MODULE_ID, "statusDivino", status);
+    ui.notifications?.info?.(`Status Divino ${status} salvo na ficha de ${ator.name} (máx. ${status * 2} Dádivas).`);
   }
 }
 

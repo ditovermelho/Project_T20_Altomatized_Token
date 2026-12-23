@@ -46,8 +46,8 @@ Acoplado no cabeçalho de **Active Effects**, **Itens/Poderes/Magias/Armas/Equip
 ### 5. Campanha, Erratas Oficiais T20, Manutenção QA & Distinções
 - **Erratas Oficiais T20 (`errata-manager.mjs` / `data/erratas_t20.json`):** catálogo com **193 erratas** (v1.1 Nov/2026). Exibe alerta **`! Errata T20`** na barra superior de itens do sistema base com errata pendente e integra a **Fila QA** de `t20-extras` em *Manutenção QA*.
 - **Ferramentas de Campanha, Regras Core & Manutenção QA (`campaign-tools.mjs`, `core-rules-engine.mjs`, `effect-repair.mjs`, `distinction-tracker.mjs`):**
-  - Gerenciador de Regras Opcionais, Contador de Poderes de Distinção, **Lista pesquisável de Regras de T20** no Escudo GM, auto-correção/reimportação de efeitos em compêndios (incluindo auto-configuração de **Cômodos & Mobílias de Bases** com `residentes: true` e `effects: []`), construtor de **Golpe Pessoal** (`golpe-pessoal.mjs`), **Encontros & Perigos (`hazard`)** (`encounter-roller.mjs`) e **Nova Ficha** (`new-actor-app.mjs`, criando `character` com `ActorSheetT20Character` padrão).
-  - **Aba Regras Core T20 (`core-rules-engine.mjs`):** Testes Estendidos, Fabricação/Ofício & Alquimia, Doenças & Venenos, Viagem/Terreno/Ritmo de Marcha, Manobras de Combate & Modificadores Táticos, Veículos, Templates de Criatura, Chefes Finais (*Bestiário*, p. 179), Tabelas de Críticos & Falhas Críticas (*Combate Avançado*) e Obrigações & Restrições (O&R) das 20 Divindades Maiores.
+  - Gerenciador de Regras Opcionais, Contador de Poderes de Distinção, **Lista pesquisável de Regras de T20** no Escudo GM, auto-correção/reimportação de efeitos em compêndios (incluindo **`1c. Upgrades Faltantes (Fila QA)`** para aplicar automaticamente materiais especiais, melhorias e encantos ausentes em `system.upgrades`, além da auto-configuração de **Cômodos & Mobílias de Bases**), construtor de **Golpe Pessoal** (`golpe-pessoal.mjs`), **Encontros & Perigos (`hazard`)** (`encounter-roller.mjs`) e **Nova Ficha** (`new-actor-app.mjs`, criando `character` com `ActorSheetT20Character` padrão).
+  - **Aba Regras Core T20 (`core-rules-engine.mjs`):** Testes Estendidos, Fabricação/Ofício & Alquimia, Doenças & Venenos (incluindo *Coriza e Espirros — Fadas*, Deuses p. 289), Viagem/Terreno/Ritmo de Marcha, Manobras de Combate & Modificadores Táticos, Veículos, Templates de Criatura, Chefes Finais (*Bestiário*, p. 179), Tabelas de Críticos & Falhas Críticas (*Combate Avançado*) e Obrigações & Restrições (O&R) das 20 Divindades Maiores.
 - **Assistente de Base & Domínio (`base-dominio-app.mjs` / `base-dominio.hbs`):** acoplado diretamente à ficha de **Base** (`actor.type === "bases"`), validando Porte, limite de Cômodos/Mobílias, Segurança e sincronizando `ActiveEffects` aos Residentes (`grantedFromBase`). Quando a regra opcional **Domínios** está ativa, libera Nível, Terreno, Popularidade, Tesouro (LO), Fortificações, adição em 1 clique das **80 Construções de Domínio**, **Turno Completo de Domínio** e **Guerra em Massa**.
 
 ### 6. Calendário de Arton, Montaria Leve, Token Sync & Assistente de Cenas (FXMaster)
@@ -88,6 +88,12 @@ Todas degradam de forma segura caso algum módulo esteja desativado:
 | `erratas_t20.json` | 193 erratas oficiais de Tormenta 20 (v1.1 Nov/2026) para detecção de pendências na base e fila QA. |
 | `maldicoes_t20.json` | 32 Maldições oficiais de Itens Amaldiçoados (15 de Armas + 17 de Armaduras, Escudos e Acessórios). |
 | `bases_dominios.json` | Portes de Base, Terrenos/Popularidade de Domínio e 80 Construções de Domínio oficiais (*Heróis de Arton*). |
+| `peregrinos_db234.json` | Regras de Peregrinos e Peregrinações, Usurpadores e os 60 Sítios Sagrados / Jornadas Espirituais com Mapa Numerado (*Dragão Brasil #234*). |
+
+### Novos Módulos Recentes
+- **Drop Rápido no Mapa (`quick-drop.mjs`):** arraste qualquer Pasta de Atores direto no canvas (ou no Assistente de Cena) para soltar todos os tokens em formação (*Grade*, *Linha*, *Círculo*, *Empilhado*) + posicionamento 1-clique no mapa (estilo Baú) para Regiões Táticas, *Armadilha Oculta (T20)* e Luzes/Escuridão.
+- **Aprimoramentos Dinâmicos de Magias (`spell-enhancements.mjs`):** injeta e sincroniza automaticamente aprimoramentos extras válidos por ficha de personagem (*Conjurar Mortos-Vivos* para Arcanos / Devotos de Arsenal / Sszzaas, *Flecha Explosiva*, *Magia Venenosa*, *Proeminência Solar*, *Resistência à Tormenta*).
+- **Menus Especiais & Deuses Menores (`special-menus.mjs`):** *Ingredientes Monstruosos* na aba Culinária, *Menu do Mutagenista & Biochoque*, *Menu do Ritual do Lich* com checklist persistido de 9 etapas, e painel *Jogando como um Deus Menor — Status Divino (1–5) & Rolador de Desafios Divinos (`1d10 + Status Divino`)*.
 
 ---
 
@@ -122,7 +128,7 @@ Todas degradam de forma segura caso algum módulo esteja desativado:
    ]
    ```
 3. Recarregue o mundo no Foundry VTT v14 (`F5`).
-4. **Suíte automatizada de testes (Node.js — 67 testes):**
+4. **Suíte automatizada de testes (Node.js — 77 testes):**
    ```powershell
    npm test
    ```

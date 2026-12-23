@@ -217,6 +217,17 @@
             {{/each}}
           </div>
         </div>
+        <div style="margin:0.5rem 0; padding:0.45rem 0.6rem; border:1px dashed var(--p-gold, #c9a227); border-radius:6px;">
+          <strong>Ingredientes Monstruosos (Mestre Cozinheiro — Tudo que Há de Bom):</strong>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.3rem;">
+            {{#each culinaria.ingredientesMonstruosos}}
+              <label style="display:flex; align-items:center; gap:0.25rem;" title="{{resumo}}">
+                <input type="checkbox" name="ingredienteMonstruoso" value="{{id}}" {{#if checked}}checked{{/if}} />
+                {{nome}}
+              </label>
+            {{/each}}
+          </div>
+        </div>
         <p class="parasita-hint"><strong>Prato Final:</strong> {{culinaria.calculado.nome}} — <strong>CD {{culinaria.calculado.cdTotal}}</strong> · <strong>T$ {{culinaria.calculado.precoTotal}}</strong></p>
         <button type="button" class="parasita-btn parasita-btn-primary" data-action="criarPratoCulinaria">
           <i class="fa-solid fa-plus"></i> Criar Prato Consumível (Ator Selecionado ou Mundo)
@@ -275,6 +286,21 @@
         {{#if estado.ultimaMaldicao}}
           <p class="parasita-hint"><strong>Maldição ({{estado.ultimaMaldicao.nome}}):</strong> {{estado.ultimaMaldicao.efeito}}</p>
         {{/if}}
+      </div>
+    </details>
+
+    <details class="parasita-accordion">
+      <summary><span class="parasita-accordion-title"><i class="fa-solid fa-skull"></i> Mutagenista &amp; Ritual do Lich (Heróis de Arton)</span></summary>
+      <div class="parasita-accordion-body">
+        <p class="parasita-hint" style="margin-top:0;">Selecione um token na cena (ou use seu personagem vinculado) e abra o menu interativo:</p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+          <button type="button" class="parasita-btn parasita-btn-primary" data-action="abrirMutagenista">
+            <i class="fa-solid fa-flask-vial"></i> Mutagenista (Mutagênicos &amp; Biochoque)
+          </button>
+          <button type="button" class="parasita-btn parasita-btn-primary" data-action="abrirRitualLich">
+            <i class="fa-solid fa-skull"></i> Ritual do Lich (Progresso &amp; Transformação)
+          </button>
+        </div>
       </div>
     </details>
     {{/if}}
@@ -366,6 +392,9 @@
           <button type="button" class="parasita-btn" data-action="verificarErratasT20" title="Audita Erratas Oficiais T20 (Sistema Base recebe ! na ficha; t20-extras vai para a fila QA)">
             <i class="fa-solid fa-triangle-exclamation"></i> 1b. Erratas T20 (Base + Fila QA)
           </button>
+          <button type="button" class="parasita-btn" data-action="verificarUpgradesT20" title="Audita itens-magicos-extras e equipamentos-extras buscando materiais especiais, melhorias e encantos citados na descrição mas ausentes em system.upgrades">
+            <i class="fa-solid fa-hammer"></i> 1c. Upgrades Faltantes (Fila QA)
+          </button>
           <button type="button" class="parasita-btn parasita-btn-primary" data-action="autoConfigurarPastaQA">
             <i class="fa-solid fa-magic"></i> 2. Auto-Configurar Efeitos &amp; Erratas
           </button>
@@ -386,8 +415,125 @@
 
     {{#if abaReferencia}}
     <div style="margin-bottom:0.5rem;">
-      <input type="text" name="filtroRef" value="{{estado.filtroRef}}" placeholder="Filtrar Deuses Menores ({{totalDeuses}}) ou Distinções ({{totalDistincoes}})..." />
+      <input type="text" name="filtroRef" value="{{estado.filtroRef}}" placeholder="Filtrar Deuses Menores ({{totalDeuses}}), Distinções ({{totalDistincoes}}) ou Sítios Sagrados ({{peregrinosTotal}})..." />
     </div>
+
+    <details class="parasita-accordion">
+      <summary>
+        <span class="parasita-accordion-title"><i class="fa-solid fa-crown"></i> Jogando como um Deus Menor — Status Divino &amp; Desafios Divinos (Deuses, pp. 230–239)</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        <div class="parasita-ou-row" style="justify-content:space-between; margin-bottom:0.5rem;">
+          <label style="display:flex; align-items:center; gap:0.4rem;">
+            <strong>Status Divino:</strong>
+            <select name="statusDivinoSel" style="width:auto;">
+              <option value="1" {{#if (eq estado.statusDivinoSel 1)}}selected{{/if}}>Status Divino 1 (1º círculo)</option>
+              <option value="2" {{#if (eq estado.statusDivinoSel 2)}}selected{{/if}}>Status Divino 2 (2º círculo)</option>
+              <option value="3" {{#if (eq estado.statusDivinoSel 3)}}selected{{/if}}>Status Divino 3 (3º círculo)</option>
+              <option value="4" {{#if (eq estado.statusDivinoSel 4)}}selected{{/if}}>Status Divino 4 (4º círculo)</option>
+              <option value="5" {{#if (eq estado.statusDivinoSel 5)}}selected{{/if}}>Status Divino 5 (5º círculo)</option>
+            </select>
+          </label>
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <button type="button" class="parasita-btn parasita-btn-primary" data-action="rolarDesafioDivino">
+              <i class="fa-solid fa-dice-d10"></i> Rolar Desafio Divino (1d10 + {{statusDivinoCalc.statusDivino}})
+            </button>
+            <button type="button" class="parasita-btn" data-action="salvarStatusDivinoAtor" title="Salva o Status Divino na ficha selecionada">
+              <i class="fa-solid fa-floppy-disk"></i> Salvar na Ficha
+            </button>
+          </div>
+        </div>
+
+        <div class="parasita-stat-grid" style="margin-bottom:0.5rem;">
+          <div class="parasita-stat-chip"><small>Círculo Máx. Devotos</small><strong>{{statusDivinoCalc.circuloMaximoDevotos}}º</strong></div>
+          <div class="parasita-stat-chip"><small>PM Extra Devoto Divino</small><strong>+{{statusDivinoCalc.pmAdicionalDevotoDivino}} PM</strong></div>
+          <div class="parasita-stat-chip"><small>Máx. Dádivas</small><strong>{{statusDivinoCalc.maxDadivas}}</strong></div>
+          <div class="parasita-stat-chip"><small>CD Súplicas (7–8)</small><strong>CD {{statusDivinoCalc.cdSuplicas}}</strong></div>
+        </div>
+
+        <p class="parasita-hint" style="margin-top:0;">
+          <strong>Poder Concedido:</strong> cada deus menor oferece 1 poder concedido; devotos de classes divinas recebem <code>{{statusDivinoCalc.pmAdicionalFormula}}</code> no lugar do 2º poder. {{statusDivinoCalc.notaEstruturas}}
+        </p>
+
+        {{#if estado.ultimoDesafioDivino}}
+          <p class="parasita-badge" style="display:block; margin-bottom:0.5rem;">
+            <strong>Último Desafio Divino ({{estado.ultimoDesafioDivino.d10}} + {{estado.ultimoDesafioDivino.statusDivino}} = {{estado.ultimoDesafioDivino.total}}):</strong>
+            <strong>{{estado.ultimoDesafioDivino.nome}}</strong> — {{estado.ultimoDesafioDivino.efeito}}
+          </p>
+        {{/if}}
+
+        <details class="parasita-accordion parasita-accordion-nested" style="margin-bottom:0.4rem;">
+          <summary><span class="parasita-accordion-title"><i class="fa-solid fa-table"></i> Tabela de Desafios Divinos (1d10 + Status Divino)</span></summary>
+          <div class="parasita-accordion-body">
+            <table class="parasita-table">
+              <thead><tr><th>Resultado</th><th>Desafio</th><th>Efeito</th></tr></thead>
+              <tbody>
+                {{#each tabelaDesafiosDivinos}}
+                  <tr><td><strong>{{faixa}}</strong></td><td><strong>{{nome}}</strong></td><td>{{efeito}}</td></tr>
+                {{/each}}
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details class="parasita-accordion parasita-accordion-nested">
+          <summary><span class="parasita-accordion-title"><i class="fa-solid fa-ghost"></i> Regra Opcional: Ele vive em mim! (Antigos Deuses — p. 247)</span></summary>
+          <div class="parasita-accordion-body">
+            <p class="parasita-hint" style="margin:0;">
+              Glórienn, Keenn, Ragnar, Tauron e Tilliann não existem mais como deuses maiores em 1420, mas o mestre pode permitir um <em>último campeão</em> que extrai poder dos vestígios de sua essência divina — mantendo fidelidade sincera às Obrigações &amp; Restrições originais do deus caído (regras em <em>Guerra Artoniana</em> e <em>A Libertação de Valkaria</em>).
+            </p>
+          </div>
+        </details>
+      </div>
+    </details>
+
+    <details class="parasita-accordion">
+      <summary>
+        <span class="parasita-accordion-title"><i class="fa-solid fa-compass"></i> Peregrinos e Peregrinações — {{peregrinosSitios.length}} / {{peregrinosTotal}} Sítios &amp; Mapa (DB 234)</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        <div class="parasita-ou-row" style="justify-content:space-between; margin-bottom:0.5rem;">
+          <label style="display:flex; align-items:center; gap:0.4rem;">
+            <strong>Deus:</strong>
+            <select name="peregrinoDeus" style="width:auto;">
+              <option value="Todos" {{#if (eq estado.peregrinoDeus "Todos")}}selected{{/if}}>Todos os 20 Deuses (60 sítios)</option>
+              {{#each peregrinosDeuses}}
+                <option value="{{nome}}" {{#if selected}}selected{{/if}}>{{nome}}</option>
+              {{/each}}
+            </select>
+          </label>
+          <button type="button" class="parasita-btn parasita-btn-primary" data-action="abrirMapaPeregrinacoes">
+            <i class="fa-solid fa-map"></i> Abrir Mapa Numerado (60 Sítios)
+          </button>
+        </div>
+        <p class="parasita-hint" style="margin-top:0;">
+          <strong>Regras:</strong> {{peregrinosResumo.tipos}} <strong>Recompensas:</strong> {{peregrinosResumo.recompensas}}
+        </p>
+        <details class="parasita-accordion parasita-accordion-nested" style="margin-bottom:0.5rem;">
+          <summary><span class="parasita-accordion-title"><i class="fa-solid fa-mask"></i> Usurpadores (Peregrinação Profana — p. 45)</span></summary>
+          <div class="parasita-accordion-body">
+            <p class="parasita-hint" style="margin:0;">{{peregrinosResumo.usurpadores}}</p>
+          </div>
+        </details>
+        <table class="parasita-table">
+          <thead><tr><th>#</th><th>Deus</th><th>Sítio / Jornada</th><th>Tipo</th><th></th></tr></thead>
+          <tbody>
+            {{#each peregrinosSitios}}
+              <tr>
+                <td><strong>{{numero}}</strong></td>
+                <td>{{deus}}</td>
+                <td title="{{descricao}}"><strong>{{nome}}</strong></td>
+                <td><small class="parasita-muted">{{tipo}}</small></td>
+                <td style="white-space:nowrap;">
+                  <button type="button" class="parasita-btn" data-action="enviarSitioChat" data-numero="{{numero}}" title="Enviar Sítio &amp; Dádiva no Chat"><i class="fa-solid fa-comment"></i></button>
+                  <button type="button" class="parasita-btn" data-action="aplicarDadivaSitio" data-numero="{{numero}}" title="Aplicar Dádiva Divina no Personagem Selecionado"><i class="fa-solid fa-sparkles"></i></button>
+                </td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    </details>
 
     <details class="parasita-accordion" open>
       <summary><span class="parasita-accordion-title"><i class="fa-solid fa-medal"></i> Contador de Poderes de Distinção {{#if atorDistincoesNome}}— {{atorDistincoesNome}}{{/if}}</span></summary>

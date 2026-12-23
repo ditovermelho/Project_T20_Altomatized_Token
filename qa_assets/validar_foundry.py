@@ -7,6 +7,11 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
+try:
+    from upgrades_t20 import auto_aplicar_upgrades_item, verificar_upgrades_ausentes
+except ImportError:
+    from qa_assets.upgrades_t20 import auto_aplicar_upgrades_item, verificar_upgrades_ausentes
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 FOUNDRY_DIR = PROJECT_ROOT / "foundrymodule"
 IMAGE_QUEUE_DIR = PROJECT_ROOT / "image_queue"
@@ -365,7 +370,10 @@ def validar_documento(
         else:
             if not img.startswith(IMG_PREFIX_MODULO) and not img.startswith("modules/t20-extras/"):
                 erros.append(f"{ref} Campo 'img' não aponta para o módulo t20-extras ('{img}').")
-            if not img.lower().endswith(".webp"):
+            img_low = img.lower()
+            eh_token_oficial = "/img/tokens/" in img_low and img_low.endswith((".png", ".webp"))
+            eh_simbolo_oficial = ("/img/simbolos%20deuses/" in img_low or "/img/simbolos deuses/" in img_low) and img_low.endswith((".jpg", ".jpeg", ".webp"))
+            if not img_low.endswith(".webp") and not eh_token_oficial and not eh_simbolo_oficial:
                 avisos.append(f"{ref} Campo 'img' não termina em .webp ('{img}').")
             nome_arq_img = Path(img).name
             if re.search(r"\s", nome_arq_img):
@@ -415,6 +423,14 @@ def validar_documento(
 
         if desc_chat.startswith("{") or desc_chat.startswith("["):
             erros.append(f"{ref} 'system.description.chat' parece conter JSON bruto.")
+
+        if tipo_low in {"arma", "equipamento"}:
+            faltando_up = verificar_upgrades_ausentes(doc)
+            if faltando_up:
+                avisos.append(
+                    f"{ref} Descrição cita upgrade(s) não aplicado(s) em system.upgrades: "
+                    f"{', '.join(faltando_up)} (use --auto-corrigir)."
+                )
 
         effects = doc.get("effects")
         if isinstance(effects, list):
@@ -591,6 +607,10 @@ def auto_corrigir_arquivo(
                     corrigidos += 1
         if auto_configurar_efeitos_documento(doc):
             corrigidos += 1
+        if tipo_low in {"arma", "equipamento"}:
+            ups_aplicados = auto_aplicar_upgrades_item(doc)
+            if ups_aplicados:
+                corrigidos += len(ups_aplicados)
 
         # 6. Monta entrada enxuta na fila de imagens (pula ícones genéricos já existentes no módulo)
         eh_generico = arq_icone.lower() in ICONES_GENERICOS_SET

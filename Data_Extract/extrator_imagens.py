@@ -8,12 +8,13 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-import fitz
+import pymupdf
 from PIL import Image
 
 BASE_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BASE_DIR.parent
-DEFAULT_PDF = BASE_DIR / "data" / "T20-Herois-de-Arton-v1-1.pdf"
+DEFAULT_PDF_DIR = BASE_DIR / "data"
+DEFAULT_PDF = DEFAULT_PDF_DIR / "T20-Herois-de-Arton-v1-1.pdf"
 DEFAULT_IMG_ROOT = PROJECT_ROOT / "assets" / "img" / "t20"
 
 
@@ -25,14 +26,41 @@ def _slug_livro(texto: str) -> str:
     return slug or "livro"
 
 
+def _nome_pasta_limpo(texto: str) -> str:
+    limpo = re.sub(r'[<>:"/\\|?*]+', "", texto).strip()
+    limpo = re.sub(r"\s+", " ", limpo)
+    return limpo or "Livro"
+
+
+def resolver_pdf_por_livro(livro: str) -> Path:
+    """Resolve automaticamente o PDF em Data_Extract/data/ a partir do nome informado em --livro."""
+    alvo_tokens = [t for t in _slug_livro(livro).split("_") if t not in {"de", "do", "da", "dos", "das", "t20"}]
+    candidatos = sorted(DEFAULT_PDF_DIR.rglob("*.pdf"))
+    melhor: Path | None = None
+    melhor_score = 0
+    for pdf in candidatos:
+        stem_slug = _slug_livro(pdf.stem)
+        score = sum(1 for tok in alvo_tokens if tok in stem_slug)
+        if score == len(alvo_tokens) and score > melhor_score:
+            melhor = pdf
+            melhor_score = score
+    if melhor is not None:
+        return melhor
+    disponiveis = "\n  - ".join(str(p.relative_to(PROJECT_ROOT)) for p in candidatos[:20])
+    raise FileNotFoundError(
+        f"Nenhum PDF encontrado em Data_Extract/data/ para --livro '{livro}'.\n"
+        f"Informe --pdf explicitamente. PDFs disponíveis:\n  - {disponiveis}"
+    )
+
+
 def resolver_diretorio_saida(out_dir: Path | None, pdf_path: Path, livro: str | None = None) -> Path:
     if out_dir is not None:
         return out_dir
     nome_base = livro.strip() if (livro and livro.strip()) else pdf_path.stem
-    return DEFAULT_IMG_ROOT / _slug_livro(nome_base)
+    return DEFAULT_IMG_ROOT / _nome_pasta_limpo(nome_base)
 
 
-def _contar_repeticoes_xref(doc: fitz.Document, idx_ini: int, idx_fim: int) -> Counter[int]:
+def _contar_repeticoes_xref(doc: pymupdf.Document, idx_ini: int, idx_fim: int) -> Counter[int]:
     """Conta em quantas páginas cada xref aparece para filtrar fundos/bordas repetitivos."""
     contagem: Counter[int] = Counter()
     for idx in range(idx_ini, idx_fim + 1):
@@ -42,17 +70,17 @@ def _contar_repeticoes_xref(doc: fitz.Document, idx_ini: int, idx_fim: int) -> C
     return contagem
 
 
-def _extrair_bytes_imagem(doc: fitz.Document, xref: int, smask: int) -> tuple[bytes, str, int, int]:
+def _extrair_bytes_imagem(doc: pymupdf.Document, xref: int, smask: int) -> tuple[bytes, str, int, int]:
     """
     Extrai os bytes da imagem. Quando há soft mask (smask > 0), recompõe o canal alfa
     via Pixmap e salva como PNG para preservar transparência.
     """
     if smask > 0:
-        pix_base = fitz.Pixmap(doc, xref)
+        pix_base = pymupdf.Pixmap(doc, xref)
         if pix_base.colorspace is None or pix_base.colorspace.n > 3:
-            pix_base = fitz.Pixmap(fitz.csRGB, pix_base)
-        pix_mask = fitz.Pixmap(doc, smask)
-        pix_final = fitz.Pixmap(pix_base, pix_mask)
+            pix_base = pymupdf.Pixmap(pymupdf.csRGB, pix_base)
+        pix_mask = pymupdf.Pixmap(doc, smask)
+        pix_final = pymupdf.Pixmap(pix_base, pix_mask)
         return pix_final.tobytes("png"), "png", pix_final.width, pix_final.height
 
     info = doc.extract_image(xref)
@@ -186,7 +214,7 @@ def extrair_imagens_pdf(
     juntar_paginas_duplas: bool = True,
 ) -> dict[str, Any]:
     out_dir = resolver_diretorio_saida(out_dir, pdf_path, livro)
-    doc = fitz.open(str(pdf_path))
+    doc = pymupdf.open(str(pdf_path))
     total_paginas = len(doc)
 
     pag_ini_pdf = (inicio + offset) if inicio is not None else 1
@@ -375,7 +403,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Extrai imagens incorporadas de um PDF (do começo ao fim ou por intervalo) para assets/img/<livro>/"
     )
-    parser.add_argument("--pdf", type=Path, default=DEFAULT_PDF, help="Caminho para o PDF de origem")
+    parser.add_argument("--pdf", type=Path, default=None, help="Caminho para o PDF de origem (se omitido com --livro, resolve automaticamente em Data_Extract/data/)")
     parser.add_argument(
         "--livro",
         type=str,
@@ -404,12 +432,20 @@ def main() -> None:
     parser.add_argument("--sem-indice", action="store_true", help="Não gera o arquivo indice_imagens.json")
     args = parser.parse_args()
 
-    if not args.pdf.exists():
-        print(f"PDF não encontrado em: {args.pdf}")
+    if args.pdf is not None:
+        pdf_path = args.pdf
+    elif args.livro:
+        pdf_path = resolver_pdf_por_livro(args.livro)
+    else:
+        pdf_path = DEFAULT_PDF
+
+    if not pdf_path.exists():
+        print(f"PDF não encontrado em: {pdf_path}")
         return
 
+    print(f"PDF selecionado: {pdf_path.name}")
     resumo = extrair_imagens_pdf(
-        pdf_path=args.pdf,
+        pdf_path=pdf_path,
         out_dir=args.out_dir,
         livro=args.livro,
         inicio=args.inicio,

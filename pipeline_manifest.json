@@ -1406,12 +1406,10 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
-        "assets": "nao_aplicavel",
-        "importacao": "pendente"
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido"
       }
     },
     {
@@ -1447,12 +1445,10 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
-        "assets": "nao_aplicavel",
-        "importacao": "pendente"
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido"
       }
     },
     {
@@ -1488,12 +1484,10 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
-        "assets": "pendente",
-        "importacao": "pendente"
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido"
       }
     },
     {
@@ -1529,12 +1523,10 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
-        "assets": "pendente",
-        "importacao": "pendente"
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido"
       }
     },
     {
@@ -1570,12 +1562,10 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
-        "assets": "pendente",
-        "importacao": "pendente"
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido"
       }
     },
     {
@@ -1611,12 +1601,10 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
-        "assets": "nao_aplicavel",
-        "importacao": "pendente"
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido"
       }
     },
     {
@@ -1652,12 +1640,10 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
-        "assets": "pendente",
-        "importacao": "pendente"
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido"
       }
     },
     {
@@ -1693,12 +1679,10 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
-        "assets": "nao_aplicavel",
-        "importacao": "pendente"
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido"
       }
     },
     {
@@ -1734,12 +1718,10 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
-        "assets": "nao_aplicavel",
-        "importacao": "pendente"
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido"
       }
     },
     {
@@ -1775,12 +1757,10 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
-        "assets": "nao_aplicavel",
-        "importacao": "pendente"
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido"
       }
     },
     {
@@ -1816,12 +1796,10 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
-        "assets": "nao_aplicavel",
-        "importacao": "pendente"
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido"
       }
     },
     {
@@ -2067,6 +2045,158 @@
         "estruturacao": "pendente",
         "validacao": "pendente",
         "assets": "nao_aplicavel",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "deuses_bloco1_equipamentos_magias",
+      "livro": "Deuses de Arton",
+      "categoria": "Equipamentos Religiosos, Melhorias, Itens Litúrgicos e Magias Divinas",
+      "inicio": 50,
+      "fim": 67,
+      "offset": 0,
+      "status": {
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido"
+      }
+    },
+    {
+      "id": "deuses_bloco2_distincoes",
+      "livro": "Deuses de Arton",
+      "categoria": "23 Distinções e 7 Caixas de Subpoderes",
+      "inicio": 70,
+      "fim": 143,
+      "offset": 0,
+      "status": {
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido"
+      }
+    },
+    {
+      "id": "deuses_bloco3_avatares_artefatos_menores",
+      "livro": "Deuses de Arton",
+      "categoria": "20 Avatares, Deuses Menores, Artefatos e Journals Cap. 3",
+      "inicio": 146,
+      "fim": 251,
+      "offset": 0,
+      "status": {
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido"
+      }
+    },
+    {
+      "id": "deuses_bloco4_ameacas_perigos_cap4",
+      "livro": "Deuses de Arton",
+      "categoria": "56 Ameaças Divinas, 3 Perigos Complexos, Itens e Regras Cap. 4",
+      "inicio": 254,
+      "fim": 320,
+      "offset": 0,
+      "status": {
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido"
+      }
+    },
+    {
+      "id": "db234_peregrinos",
+      "livro": "Dragão Brasil 234",
+      "categoria": "Peregrinos e Peregrinações (60 Sítios + Mapa)",
+      "inicio": 14,
+      "fim": 45,
+      "offset": 0,
+      "status": {
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido"
+      }
+    },
+    {
+      "id": "ameacas_perigos_complexos",
+      "titulo": "Ameaças de Arton — Perigos Complexos (10 hazards, pp. 365–369)",
+      "extracao": {
+        "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Ameaças de Arton",
+        "inicio": 365,
+        "fim": 369,
+        "offset": 0,
+        "categoria": "Perigos Complexos",
+        "bruto": "database/bruto/bruto_ameacas_perigos_complexos.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Perigos Complexos",
+        "saida_itens": "database/extraido/extraido_ameacas_perigos_complexos.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_ameacas_perigos_complexos.jsonl",
+          "caso": "ameacas-extras",
+          "tipo_padrao": "hazard",
+          "subtipo": "",
+          "pack": "ameacas-extras",
+          "pasta_mundo": "Ameaças de Arton / Perigos Complexos",
+          "saida_foundry": "foundrymodule/foundry_ameacas_perigos_complexos.json",
+          "fila_imagens": "image_queue/fila_imagens_ameacas_perigos_complexos.json"
+        }
+      ],
+      "status": {
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "ameacas_cap1_lote_01",
+      "titulo": "Ameaças de Arton — Cap. 1 Lote 1 (Áreas de Tormenta, Brutos & Indomáveis, Capangas & Bandoleiros, Culto de Aharadak, Dragões — pp. 20–79)",
+      "extracao": {
+        "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Ameaças de Arton",
+        "inicio": 20,
+        "fim": 79,
+        "offset": 0,
+        "categoria": "Ameaças Lote 1",
+        "bruto": "database/bruto/bruto_ameacas_cap1_lote_01.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Ameaças Lote 1",
+        "saida_itens": "database/extraido/extraido_ameacas_cap1_lote_01.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_ameacas_cap1_lote_01.jsonl",
+          "caso": "ameacas-extras",
+          "tipo_padrao": "npc",
+          "subtipo": "",
+          "pack": "ameacas-extras",
+          "pasta_mundo": "Ameaças de Arton / Cap. 1 — Lote 1",
+          "saida_foundry": "foundrymodule/foundry_ameacas_cap1_lote_01.json",
+          "fila_imagens": "image_queue/fila_imagens_ameacas_cap1_lote_01.json"
+        }
+      ],
+      "status": {
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
+        "assets": "pendente",
         "importacao": "pendente"
       }
     }

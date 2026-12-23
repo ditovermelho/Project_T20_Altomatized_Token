@@ -117,10 +117,12 @@ python .\Data_Extract\segmentador.py --secao papeis_no_grupo
 
 ### 3. Extração de Imagens do PDF (`extrator_imagens.py`)
 
+Usa `pymupdf` (sem aviso de depreciação `fitz`), resolve automaticamente o PDF em `Data_Extract/data/` a partir de `--livro` e grava na pasta limpa `assets/img/t20/<Livro>/` (unindo páginas duplas e filtrando em branco/repetidas):
+
 ```powershell
-# Extrair imagens do PDF inteiro para assets/img/t20/<livro>/ (une páginas duplas e filtra em branco/repetidas)
-python .\Data_Extract\extrator_imagens.py --offset 2 --livro "Herois de Arton"
+# Extrair imagens do PDF inteiro (resolve automaticamente Ameacas-de-Arton-*.pdf)
+python .\Data_Extract\extrator_imagens.py --offset 2 --livro "Ameacas de Arton"
 
 # Extrair apenas de um intervalo de páginas (amostra rápida)
-python .\Data_Extract\extrator_imagens.py --inicio 292 --fim 295 --offset 2
+python .\Data_Extract\extrator_imagens.py --livro "Herois de Arton" --inicio 292 --fim 295 --offset 2
 ```

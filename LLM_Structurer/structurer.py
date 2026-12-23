@@ -3,10 +3,16 @@ import functools
 import json
 import os
 import re
+import sys
 import time
 import unicodedata
 from pathlib import Path
 from typing import Any
+
+_PROJECT_ROOT_FOR_QA = str(Path(__file__).resolve().parent.parent)
+if _PROJECT_ROOT_FOR_QA not in sys.path:
+    sys.path.insert(0, _PROJECT_ROOT_FOR_QA)
+from qa_assets.upgrades_t20 import auto_aplicar_upgrades_item
 
 from config import (
     DEFAULT_CASE,
@@ -611,10 +617,11 @@ def processar_lote(
             )
 
             injetar_habilidades_tipo_criatura(doc_foundry, str(reg.get("texto_limpo", "")))
+            auto_aplicar_upgrades_item(doc_foundry)
 
             tipo_doc_lower = str(doc_foundry.get("type", "")).lower()
             eh_avatar_deus = "avatar_de_" in slug_item or "avatar" in slugify(str(categoria))
-            token_existente = tokens_existentes.get(slug_item) if tipo_doc_lower == "npc" else None
+            token_existente = tokens_existentes.get(slug_item) if tipo_doc_lower in ("npc", "hazard") else None
 
             if token_existente:
                 doc_foundry["img"] = token_existente

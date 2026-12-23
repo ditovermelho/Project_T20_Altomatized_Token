@@ -4,7 +4,13 @@ Scripts JS da **Fase D** do pipeline para importação assistida no **Foundry VT
 
 ## `importar_t20_mundo.js`
 
-Importa um ou mais arquivos `foundrymodule/foundry_*.json` criando os documentos **diretamente no Mundo** (abas *Itens*, *Diários* e *Atores*), organizados automaticamente em **pastas hierárquicas por categoria** — **sem fazer inserções em compêndios**.
+Importa um ou mais arquivos `foundrymodule/foundry_*.json` criando os documentos **diretamente no Mundo** (abas *Itens*, *Diários* e *Atores* — incluindo `npc`, `simple`, `character`, `vehicle`, `hazard` e `bases`), organizados automaticamente em **pastas hierárquicas por categoria** — **sem fazer inserções em compêndios**.
+
+### Recursos de Auto-Configuração & Checagem no Import
+- Saneia `system.tipo` e `equipamento.system.equipado` para conformidade com `tormenta20` v1.6.7.
+- Auto-aplica material especial em `system.upgrades` quando citado na descrição de armas/armaduras/escudos.
+- Auto-configura ActiveEffects v14 a partir de `flags.t20-automatized.efeitos_sugeridos` ou padrões mecânicos T20.
+- Executa checagem pós-importação reportando resumo no chat.
 
 ### Como usar no Foundry VTT
 1. No Foundry VTT (como Mestre/GM), abra a barra de macros e crie uma nova macro do tipo **Script**.

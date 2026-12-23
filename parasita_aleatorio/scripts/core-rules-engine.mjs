@@ -71,6 +71,7 @@ export const CATALOGO_DOENCAS_VENENOS = [
   { id: "febre_esgoto", tipo: "Doença", nome: "Febre do Esgoto", cd: 15, efeito: "Diária: Fatigado; 2ª falha: Exausto; 3ª falha: –1 em For/Des/Con até curar." },
   { id: "praga_coral", tipo: "Doença", nome: "Praga Coral", cd: 20, efeito: "Diária: Enjoado; 2ª falha: Fraco e 1d6 dano não recuperável; exige 2 sucessos seguidos." },
   { id: "corrupcao_tormenta", tipo: "Doença", nome: "Corrupção da Tormenta", cd: 25, efeito: "Diária: –1 em Carisma (cumulativo); ao chegar a –5, torna-se lefeu." },
+  { id: "coriza_e_espirros", tipo: "Doença", nome: "Coriza e Espirros (Fadas — Deuses p. 289)", cd: 20, efeito: "Ao fim da 1ª cena interagindo com criaturas feéricas: Fortitude CD 20 ou contrai Febre do Riso (T20 p. 318) ou Rinite Feérica (Ameaças p. 360)." },
 ];
 
 export function resolverTesteDoencaVeneno(itemId, rolagemFortitude) {

@@ -76,6 +76,16 @@ import {
 } from "./regras-opcionais.mjs";
 import { ParasitaSceneAssistantApp } from "./scene-assistant.mjs";
 import {
+  posicionarEfeitoDeMapaNoClique,
+  posicionarTokensDaPastaNoMapa,
+  registrarHookDropPastaNoMapa,
+} from "./quick-drop.mjs";
+import { abrirMenuMutagenista, abrirMenuRitualLich } from "./special-menus.mjs";
+import {
+  registrarHooksAprimoramentosMagias,
+  sincronizarAprimoramentosMagiasDoAtor,
+} from "./spell-enhancements.mjs";
+import {
   ParasitaUtilitiesApp,
   adicionarMultiplaIniciativa,
   executarDescansoGrupo,
@@ -510,6 +520,8 @@ Hooks.once("init", () => {
   registrarHooksEscolhasItens();
   registrarGatilhosTransformacao({ abrirTransformacao: () => abrirUtilitarios("transformacao") });
   registrarHooksNativosFoundry(estaAtivo);
+  registrarHookDropPastaNoMapa(estaAtivo);
+  registrarHooksAprimoramentosMagias(estaAtivo);
   carregarErratasT20().catch(() => {});
 
   // Invalida cache de índices quando itens soltos do Mundo são criados/editados/removidos
@@ -527,6 +539,11 @@ Hooks.once("init", () => {
       abrirParasita,
       abrirInspetorParasita,
       abrirAssistenteCena,
+      posicionarTokensDaPastaNoMapa,
+      posicionarEfeitoDeMapaNoClique,
+      abrirMenuMutagenista,
+      abrirMenuRitualLich,
+      sincronizarAprimoramentosMagiasDoAtor,
       abrirRoladorTesouros,
       abrirCalendarioArton,
       abrirUtilitarios,

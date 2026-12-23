@@ -1,9 +1,10 @@
 {
   "pasta_base": "templates_e_regras/templates",
-  "total_arquivos": 207,
+  "total_arquivos": 208,
   "erros_leitura": [],
   "tipos_de_item": {
     "npc": 1,
+    "hazard": 1,
     "classe": 1,
     "simple": 3,
     "equipamento": 14,
@@ -344,6 +345,10 @@
     {
       "arquivo": "ameacas-extras\\fvtt-Actor-aucharai-OHDBzRGoYXmv4pvD.json",
       "img": "modules/t20-extras/img/Tokens/Token%20-%20Aucharai.png"
+    },
+    {
+      "arquivo": "ameacas-extras\\fvtt-Actor-perigo-complexo.json",
+      "img": "icons/svg/hazard.svg"
     },
     {
       "arquivo": "classe-extras\\fvtt-Item-frade-tJDHiBWKSJ3z787m.json",
@@ -1084,6 +1089,23 @@
         "pericias",
         "resources",
         "tracos"
+      ]
+    },
+    {
+      "arquivo": "ameacas-extras\\fvtt-Actor-perigo-complexo.json",
+      "nome": "Perigo Complexo",
+      "type": "hazard",
+      "img": "icons/svg/hazard.svg",
+      "fonte_info": {
+        "source": null,
+        "fonte": null,
+        "origem": null
+      },
+      "qtd_effects": 0,
+      "effects": [],
+      "chaves_system": [
+        "attributes",
+        "detalhes"
       ]
     },
     {

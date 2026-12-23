@@ -11,7 +11,7 @@
  */
 
 (async () => {
-  const TIPOS_ATOR = new Set(["npc", "simple", "character", "vehicle"]);
+  const TIPOS_ATOR = new Set(["npc", "simple", "character", "vehicle", "hazard", "bases"]);
 
   function resolverClasseDocumento(tipoFoundry) {
     const t = String(tipoFoundry || "").trim().toLowerCase();
@@ -86,6 +86,45 @@
     equipamento: { vestuario: "traje", roupa: "traje", aventura: "acessorio", outro: "acessorio" },
   };
 
+  const MATERIAIS_IMPORT = {
+    "aco-rubi": "rubySteel", "aco rubi": "rubySteel", "adamante": "adamant",
+    "gelo eterno": "everlastingIce", "madeira tollon": "darkWood", "madeira de tollon": "darkWood",
+    "materia vermelha": "redMatter", "mitral": "mithril", "couro de dragao": "dragonLeather",
+    "metal arco-iris": "rainbowMetal", "casco de monstro": "monsterHull",
+    "couraca de kaiju": "kaijuPlating", "couro de bulette": "buletteLeather",
+    "cristal de sol": "sunCrystal", "ferro coral": "ironCoral", "pena de kraken": "krakenFeather",
+    "quitina quelicerossauro": "razzaChitin", "quitina razza": "razzaChitin",
+  };
+
+  function autoAplicarMaterialNoImport(doc, tLow) {
+    if (tLow !== "arma" && tLow !== "equipamento") return false;
+    const sys = doc.system || {};
+    const desc = String(sys?.description?.value || "")
+      .replace(/<[^>]+>/g, " ")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+    if (!desc) return false;
+    const primeiraFrase = desc.split(/[.!?]\s+/)[0] || desc;
+    const up = sys.upgrades && typeof sys.upgrades === "object" ? sys.upgrades : null;
+    if (up && (up.materialEspecial1 || (Array.isArray(up.material) && up.material.length > 0))) return false;
+    for (const [termo, matId] of Object.entries(MATERIAIS_IMPORT)) {
+      const rx = new RegExp(`(?:de|em|material\\s+especial(?:\\s+de)?)\\s+${termo.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`);
+      if (rx.test(primeiraFrase) || rx.test(desc)) {
+        sys.upgrades = up || {
+          itemType: [tLow === "arma" ? "weapon" : (sys.tipo === "escudo" ? "shield" : "armor")],
+          improvement: [], material: [], enchantment: [], curse: [], innovation: [],
+          melhoria1: "", melhoria2: "", melhoria3: "", melhoria4: "",
+          materialEspecial1: "", encanto1: "", encanto2: "", encanto3: "", enableAutoUpgrades: true,
+        };
+        sys.upgrades.materialEspecial1 = matId;
+        sys.upgrades.enableAutoUpgrades = true;
+        return true;
+      }
+    }
+    return false;
+  }
+
   function autoConfigurarDocumentoNoImport(doc, docType) {
     if (docType !== "Item" || !doc || typeof doc !== "object") return { efeitosGerados: 0, schemaCorrigido: false };
     let schemaCorrigido = false;
@@ -99,6 +138,9 @@
     }
     if (tLow === "equipamento" && typeof sys.equipado !== "boolean" && sys.equipado !== undefined) {
       sys.equipado = Boolean(sys.equipado);
+      schemaCorrigido = true;
+    }
+    if (autoAplicarMaterialNoImport(doc, tLow)) {
       schemaCorrigido = true;
     }
 

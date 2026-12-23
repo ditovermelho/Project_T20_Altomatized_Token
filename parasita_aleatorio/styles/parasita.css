@@ -1875,3 +1875,28 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Drop Rápido de Pastas & Efeitos no Mapa */
+.parasita-aleatorio .parasita-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 14px 12px;
+  border: 2px dashed var(--p-gold, #c9a227);
+  border-radius: 8px;
+  background: rgba(201, 162, 39, 0.06);
+  text-align: center;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+  cursor: copy;
+}
+.parasita-aleatorio .parasita-dropzone i {
+  font-size: 1.4rem;
+  color: var(--p-gold, #c9a227);
+}
+.parasita-aleatorio .parasita-dropzone.is-dragover,
+.parasita-aleatorio .parasita-dropzone:hover {
+  border-color: var(--p-crimson, #c81d25);
+  background: rgba(200, 29, 37, 0.12);
+}
