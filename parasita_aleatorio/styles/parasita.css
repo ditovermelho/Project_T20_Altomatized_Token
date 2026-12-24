@@ -99,7 +99,7 @@
   border-bottom: 1px solid var(--p-gold-soft);
   background:
     linear-gradient(135deg, rgba(36, 16, 22, 0.92) 0%, rgba(20, 16, 22, 0.88) 100%),
-    url("../assets/tormenta_header_bg.webp") center 22% / cover no-repeat;
+    url("../assets/header_bg.webp") center 22% / cover no-repeat;
   flex-shrink: 0;
 }
 
@@ -1830,8 +1830,8 @@
 .parasita-dock {
   border: 1px solid rgba(217, 164, 65, 0.35) !important;
   background:
-    linear-gradient(180deg, rgba(28, 16, 22, 0.94) 0%, rgba(16, 13, 18, 0.95) 100%),
-    url("../assets/tormenta_header_bg.webp") center 20% / cover no-repeat !important;
+    radial-gradient(ellipse at 50% 0%, rgba(168, 32, 48, 0.24) 0%, transparent 70%),
+    linear-gradient(180deg, rgba(28, 16, 22, 0.96) 0%, rgba(16, 13, 18, 0.97) 100%) !important;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55) !important;
 }
 

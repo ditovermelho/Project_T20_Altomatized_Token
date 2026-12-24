@@ -1018,7 +1018,7 @@ export class ParasitaCampanhaApp extends _BaseApp {
 
   static async onAbrirMapaPeregrinacoes() {
     const cat = await carregarCatalogoPeregrinos();
-    const src = cat.mapa_img || `modules/${MODULE_ID}/parasita_aleatorio/assets/mapa_peregrinacoes_db234.webp`;
+    const src = cat.mapa_img || `modules/${MODULE_ID}/img/Extraidas%20dos%20Livros/Dragao%20Brasil%20234/mapa_peregrinacoes_db234.webp`;
     const Popout = globalThis.foundry?.applications?.apps?.ImagePopout || globalThis.ImagePopout;
     if (Popout) {
       new Popout({
