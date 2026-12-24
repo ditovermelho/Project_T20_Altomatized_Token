@@ -141,6 +141,55 @@ MAPA_ATRIBUTOS_AUTO = {
 }
 
 
+_RX_ATIVACAO_PM = re.compile(
+    r"(?:gastar|pagar|gastando)\s+"
+    r"(?:(?:uma\s+)?a[çc][ãa]o\s+(?P<exec>padr[ãa]o|movimento|completa|livre|rea[çc][ãa]o)\s+e\s+)?"
+    r"(?P<custo>\d+)\s*pm\s+(?:para\s+)?(?P<texto>[^.]{8,160})",
+    re.IGNORECASE,
+)
+
+_MAPA_EXEC_PM = {
+    "padrao": "padrao",
+    "movimento": "movimento",
+    "completa": "completa",
+    "livre": "livre",
+    "reacao": "reacao",
+}
+
+
+def detectar_ativacao_pm_na_descricao(doc: dict[str, Any]) -> dict[str, Any] | None:
+    """
+    Detecta ativações com gasto de PM na descrição de `arma` ou `equipamento`
+    (ex.: 'gastar 1 PM para explodir dados ímpares', 'gastar uma ação completa e 5 PM para...').
+    """
+    tipo_low = str(doc.get("type", "")).strip().lower()
+    if tipo_low not in {"arma", "equipamento"}:
+        return None
+    system = doc.get("system") if isinstance(doc.get("system"), dict) else {}
+    desc_html = str(system.get("description", {}).get("value", ""))
+    desc = re.sub(r"<[^>]+>", " ", desc_html)
+    desc = re.sub(r"\s+", " ", desc).strip()
+    if not desc:
+        return None
+    norm = unicodedata.normalize("NFD", desc).encode("ascii", "ignore").decode("ascii").lower()
+    m = _RX_ATIVACAO_PM.search(norm)
+    if not m:
+        return None
+    custo = int(m.group("custo"))
+    if custo <= 0 or custo > 20:
+        return None
+    exec_raw = (m.group("exec") or "").strip()
+    exec_norm = _MAPA_EXEC_PM.get(exec_raw, "")
+    # Captura a sentença original com acentuação preservada para a descrição do ActiveEffect
+    trecho_orig = desc
+    for sent in re.split(r"(?<=[.!?])\s+", desc):
+        s_norm = unicodedata.normalize("NFD", sent).encode("ascii", "ignore").decode("ascii").lower()
+        if _RX_ATIVACAO_PM.search(s_norm):
+            trecho_orig = sent.strip()
+            break
+    return {"custo": custo, "execucao": exec_norm, "descricao": trecho_orig[:260]}
+
+
 def auto_configurar_efeitos_documento(doc: dict[str, Any]) -> bool:
     """
     Auto-gera um ActiveEffect Foundry v14 (`type: "base"`, `system.changes[]`) para Itens
@@ -211,7 +260,37 @@ def auto_configurar_efeitos_documento(doc: dict[str, Any]) -> bool:
                 add_ch(f"system.pericias.{sigla}.bonus", m.group(1))
 
     if not changes:
-        return False
+        ativ_pm = detectar_ativacao_pm_na_descricao(doc)
+        if not ativ_pm:
+            return False
+        ch_pm: list[dict[str, Any]] = []
+        if ativ_pm["execucao"]:
+            ch_pm.append({"key": "execucao", "value": ativ_pm["execucao"], "type": "override", "phase": "initial", "priority": 20})
+        sufixo_exec = f", {ativ_pm['execucao'].capitalize()}" if ativ_pm["execucao"] else ""
+        doc["effects"] = [
+            {
+                "name": f"{doc.get('name', 'Item')} ({ativ_pm['custo']} PM{sufixo_exec})",
+                "type": "base",
+                "img": doc.get("img") or "icons/svg/aura.svg",
+                "transfer": False,
+                "disabled": False,
+                "duration": {},
+                "flags": {"tormenta20": {"onuse": True, "self": True, "custo": str(ativ_pm["custo"]), "aumenta": False}},
+                "system": {
+                    "onuse": True,
+                    "abilityUse": {
+                        "description": ativ_pm["descricao"],
+                        "automatic": False,
+                        "aumenta": False,
+                        "custo": ativ_pm["custo"],
+                        "names": [],
+                        "types": ["self"],
+                    },
+                    "changes": ch_pm,
+                },
+            }
+        ]
+        return True
 
     doc["effects"] = [
         {
@@ -431,6 +510,12 @@ def validar_documento(
                     f"{ref} Descrição cita upgrade(s) não aplicado(s) em system.upgrades: "
                     f"{', '.join(faltando_up)} (use --auto-corrigir)."
                 )
+            if not (isinstance(doc.get("effects"), list) and len(doc["effects"]) > 0):
+                ativ_pm = detectar_ativacao_pm_na_descricao(doc)
+                if ativ_pm:
+                    avisos.append(
+                        f"{ref} Descrição cita ativação com gasto de {ativ_pm['custo']} PM mas 'effects' está vazio (use --auto-corrigir)."
+                    )
 
         effects = doc.get("effects")
         if isinstance(effects, list):
@@ -560,9 +645,16 @@ def auto_corrigir_arquivo(
             system["equipado"] = bool(system["equipado"])
             corrigidos += 1
 
-        # 3. Normaliza img para modules/t20-extras/img/Icones/ (reaproveita ícones genéricos do módulo)
-        icone_gen = detectar_icone_generico(doc)
-        if icone_gen:
+        # 3. Normaliza img para modules/t20-extras/img/Icones/ (preserva Tokens/, Extraidas dos Livros/ e Simbolos deuses/)
+        img_atual = str(doc.get("img", "")).strip()
+        img_low_atual = img_atual.lower()
+        eh_caminho_oficial_modulo = img_atual.startswith("modules/t20-extras/img/") and any(
+            seg in img_low_atual for seg in ("/img/tokens/", "/img/extraidas%20dos%20livros/", "/img/simbolos%20deuses/")
+        )
+        icone_gen = None if eh_caminho_oficial_modulo else detectar_icone_generico(doc)
+        if eh_caminho_oficial_modulo:
+            arq_icone = Path(img_atual).name
+        elif icone_gen:
             alvo_img = f"{IMG_PREFIX_MODULO}{icone_gen}"
             if doc.get("img") != alvo_img:
                 doc["img"] = alvo_img
@@ -571,7 +663,6 @@ def auto_corrigir_arquivo(
         else:
             slug = slugify_icone(nome)
             arq_icone = f"{slug}.webp"
-            img_atual = str(doc.get("img", "")).strip()
             if not img_atual.startswith(IMG_PREFIX_MODULO) or not img_atual.lower().endswith(".webp") or re.search(r"\s", Path(img_atual).name):
                 doc["img"] = f"{IMG_PREFIX_MODULO}{arq_icone}"
                 corrigidos += 1

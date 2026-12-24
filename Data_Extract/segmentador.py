@@ -1,6 +1,7 @@
 import argparse
 import json
 import re
+import unicodedata
 import sys
 from pathlib import Path
 from typing import Any
@@ -471,6 +472,157 @@ def filtrar_por_titulos(
     return selecionados
 
 
+_RX_CABECALHO_AMEACA = re.compile(
+    r"(?m)^(?:ND\s+(?:[0-9/]+|S\+?|-|—|–)\s+)?(?P<nome>(?!Tesouro\b|For\s|Per[íi]cias\b|Equipamento\b)[A-ZÁÉÍÓÚÂÊÔÃÕÇ][^\n]{1,75})\n+"
+    r"(?:ND\s+(?P<nd>[0-9/]+|S\+?|-|—|–)\s*\n+)?"
+    r"(?P<tipo>(?:Animal|Construto|Esp[íi]rito|Humanoide|Monstro|Morto-?vivo)"
+    r"(?:\s*\([^)\n]+\))?\s+"
+    r"(?:Min[úu]scul[oa]|Pequen[oa]|M[ée]di[oa]|Grande|Enorme|Colossal))\s+"
+    r"(?=Iniciativa\s+[+-–—]?\d+|Defesa\s+\d+|Defesa\s+[—–-])",
+)
+
+
+_CABECALHOS_SECAO_IGNORAR = {
+    "elementais da agua", "elementais do ar", "elementais do fogo", "elementais da terra",
+    "centauros", "duyshidakk", "elementais", "ermos", "gnolls", "golens",
+    "areas de tormenta", "brutos & indomaveis", "capangas & bandoleiros",
+    "culto de aharadak", "dragoes",
+}
+
+
+def _norm_titulo_ameaca(txt: str) -> str:
+    return unicodedata.normalize("NFKD", txt).encode("ascii", "ignore").decode("ascii").lower().strip()
+
+
+def segmentar_ameacas(
+    registros_brutos: list[dict[str, Any]],
+    categoria: str,
+    livro: str,
+) -> list[dict[str, Any]]:
+    """
+    Segmenta fichas completas de Ameaças T20 (statblocks com Tipo/Tamanho, Iniciativa,
+    Defesa, Pontos de Vida, Atributos e Tesouro/ND) preservando destaques de página inteira,
+    evitando cabeçalhos de seção / duplicatas e limpando glifos órfãos ` e `.
+    """
+    partes: list[tuple[int, str]] = []
+    for reg in registros_brutos:
+        pag = int(reg.get("pagina") or 0)
+        txt = str(reg.get("texto_limpo") or reg.get("texto") or "").strip()
+        if txt:
+            partes.append((pag, txt))
+        for dst in reg.get("destaques") or []:
+            if isinstance(dst, dict):
+                dnome = str(dst.get("nome") or "").strip()
+                dtxt = str(dst.get("texto_limpo") or dst.get("texto") or "").strip()
+                if dtxt and ("Pontos de Vida" in dtxt or "Iniciativa" in dtxt):
+                    # Separa eventual "ND X" colado no fim do título do destaque
+                    m_nd_fim = re.match(r"^(?P<n>.+?)\s+(ND\s+(?:[0-9/]+|S\+?|-|—|–))$", dnome)
+                    if m_nd_fim:
+                        cab = f"{m_nd_fim.group('n').strip()}\n\n{m_nd_fim.group(2).strip()}"
+                    else:
+                        cab = dnome
+                    partes.append((pag, f"{cab}\n\n{dtxt}" if cab else dtxt))
+            else:
+                dtxt = str(dst).strip()
+                if dtxt and ("Pontos de Vida" in dtxt or "Iniciativa" in dtxt):
+                    partes.append((pag, dtxt))
+
+    blocos_saida: list[dict[str, Any]] = []
+    vistos: set[str] = set()
+
+    texto_total = ""
+    offsets: list[tuple[int, int]] = []
+    for pag, txt in partes:
+        offsets.append((len(texto_total), pag))
+        texto_total += txt + "\n\n"
+
+    def _pag_de_pos(pos: int) -> int:
+        pag_atual = offsets[0][1] if offsets else 0
+        for off, p in offsets:
+            if off <= pos:
+                pag_atual = p
+            else:
+                break
+        return pag_atual
+
+    matches = list(_RX_CABECALHO_AMEACA.finditer(texto_total))
+    for i, m in enumerate(matches):
+        ini = m.start()
+        fim = matches[i + 1].start() if i + 1 < len(matches) else len(texto_total)
+        trecho = texto_total[ini:fim].strip()
+        m_tes = re.search(r"(?m)Tesouro\s+[^\n]+(?:\n+ND\s+[^\n]+)?", trecho)
+        if m_tes:
+            trecho = trecho[: m_tes.end()].strip()
+
+        nome = re.sub(r"\s+", " ", m.group("nome")).strip(" \t.:—-")
+        # Se há 2 títulos curtos empilhados antes do statblock (vazamento de 2 colunas: ex. "Golem de Barro\n\nGolem de Bronze"),
+        # verifica qual dos dois nomes aparece citado no corpo do próprio statblock.
+        antes_linhas = [
+            ln.strip(" \t.:—-")
+            for ln in texto_total[max(0, ini - 120):ini].strip().splitlines()
+            if ln.strip() and len(ln.strip()) <= 50 and not ln.strip().endswith(".") and not ln.strip().startswith(("ND ", "Tesouro ", "For ", "Perícias "))
+        ]
+        if antes_linhas:
+            cand_acima = re.sub(r"\s+", " ", antes_linhas[-1]).strip()
+            pal_ac = cand_acima.split()
+            if len(pal_ac) >= 2 and len(pal_ac) % 2 == 0 and pal_ac[: len(pal_ac) // 2] == pal_ac[len(pal_ac) // 2 :]:
+                cand_acima = " ".join(pal_ac[: len(pal_ac) // 2])
+            corpo_norm = _norm_titulo_ameaca(trecho[len(m.group(0)) : len(m.group(0)) + 900])
+            n_atual = _norm_titulo_ameaca(nome)
+            n_acima = _norm_titulo_ameaca(cand_acima)
+            if n_atual in _CABECALHOS_SECAO_IGNORAR:
+                nome = cand_acima
+            elif n_acima and n_acima not in _CABECALHOS_SECAO_IGNORAR and n_acima in corpo_norm and n_atual not in corpo_norm:
+                nome = cand_acima
+
+        # Limpa duplicação de legenda de arte ("Serpentaar Serpentaar" -> "Serpentaar")
+        palavras = nome.split()
+        if len(palavras) >= 2 and len(palavras) % 2 == 0 and palavras[: len(palavras) // 2] == palavras[len(palavras) // 2 :]:
+            nome = " ".join(palavras[: len(palavras) // 2])
+
+        # Corrige letras maiúsculas anômalas de fonte do PDF (ex.: "Kaijin BRUTO" -> "Kaijin Bruto", "Kappa BrigãO" -> "Kappa Brigão", "Kobold-MÃE" -> "Kobold-Mãe")
+        def _fix_caps_palavra(w: str) -> str:
+            if w in {"I", "II", "III", "IV", "V", "VI", "ND", "PM", "PV", "CD", "RD"}:
+                return w
+            if "-" in w:
+                return "-".join(_fix_caps_palavra(p) for p in w.split("-"))
+            if len(w) >= 3 and (w.isupper() or (w[0].isupper() and w[-1].isupper() and any(c.islower() for c in w))):
+                return w[0].upper() + w[1:].lower()
+            return w
+
+        nome = " ".join(_fix_caps_palavra(w) for w in nome.split())
+
+        pag = _pag_de_pos(ini)
+        chave = _norm_titulo_ameaca(nome)
+        if not nome or chave in vistos or chave in _CABECALHOS_SECAO_IGNORAR:
+            continue
+        vistos.add(chave)
+
+        trecho_limpo = re.sub(r"\.\s+e\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])", ".\n", trecho)
+        trecho_limpo = re.sub(r"\s+e\s*$", "", trecho_limpo, flags=re.MULTILINE).strip()
+
+        # Se este statblock não tem ND mas o início do próximo match carregou "ND <X> <OutroNome>",
+        # esse ND pertence a esta ficha (vazamento de selo ND à direita no PDF em 2 colunas).
+        if not re.search(r"(?m)^ND\s+([0-9/]+|S\+?)\b", trecho_limpo) and i + 1 < len(matches):
+            prox_ini = texto_total[matches[i + 1].start() : matches[i + 1].start() + 30]
+            m_nd_prox = re.match(r"^ND\s+([0-9/]+|S\+?)\s+", prox_ini)
+            if m_nd_prox:
+                trecho_limpo = f"{trecho_limpo}\nND {m_nd_prox.group(1)}"
+
+        blocos_saida.append(
+            {
+                "nome": nome,
+                "categoria": categoria,
+                "pagina": pag,
+                "source_sugerido": f"{livro}, p. {pag}" if pag else livro,
+                "texto_limpo": trecho_limpo,
+                "tabelas": [],
+            }
+        )
+
+    return blocos_saida
+
+
 def _distribuir_tabelas(
     segmentados: list[dict[str, Any]],
     regras_segmentadas: list[dict[str, Any]],
@@ -540,7 +692,7 @@ def main() -> None:
     parser.add_argument(
         "--modo",
         type=str,
-        choices=["itens", "titulos", "blocos"],
+        choices=["itens", "titulos", "blocos", "ameacas"],
         default=None,
         help="Estratégia genérica de segmentação aplicada ao bruto",
     )
@@ -631,6 +783,10 @@ def main() -> None:
         segmentados = segmentar_itens(corpo, marcadores, categoria, args.livro)
     elif args.modo == "titulos":
         segmentados = segmentar_titulos(corpo, marcadores, categoria, args.livro)
+    elif args.modo == "ameacas":
+        segmentados = segmentar_ameacas(registros_brutos, categoria, args.livro)
+        if args.titulos:
+            segmentados = filtrar_por_titulos(segmentados, args.titulos)
     else:
         segmentados, regras_segmentadas = segmentar_blocos(
             corpo=corpo,

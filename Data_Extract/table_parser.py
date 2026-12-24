@@ -1,7 +1,7 @@
 import html as html_lib
 import re
 import unicodedata
-import fitz
+import pymupdf
 
 from text_cleaning import converter_sobrescritos_linha
 
@@ -241,7 +241,7 @@ def _extrair_limites_colunas(tab, cols_uteis: list[int]) -> list[tuple[float, fl
 
 
 def _reconstruir_linha_por_coordenadas(
-    page: fitz.Page,
+    page: pymupdf.Page,
     row_obj,
     col_bounds: list[tuple[float, float]],
 ) -> list[str] | None:
@@ -252,7 +252,7 @@ def _reconstruir_linha_por_coordenadas(
     bbox = getattr(row_obj, "bbox", None)
     if not bbox or not col_bounds:
         return None
-    rect = fitz.Rect(bbox)
+    rect = pymupdf.Rect(bbox)
     palavras = page.get_text("words", clip=rect)
     if not palavras:
         return None
@@ -359,12 +359,12 @@ def _agrupar_minitabelas_sem_borda(tabelas: list[dict]) -> list[dict]:
     return agrupadas
 
 
-def _extrair_celula_com_sobrescritos(page: fitz.Page, cell_bbox, texto_fallback: str) -> str:
+def _extrair_celula_com_sobrescritos(page: pymupdf.Page, cell_bbox, texto_fallback: str) -> str:
     """Re-lê uma célula via dict quando o bbox existe para preservar ¹, ², ³, º, ª."""
     if not cell_bbox:
         return texto_fallback
     try:
-        rect = fitz.Rect(cell_bbox)
+        rect = pymupdf.Rect(cell_bbox)
         if rect.width <= 0 or rect.height <= 0:
             return texto_fallback
         dados = page.get_text("dict", clip=rect)
@@ -389,9 +389,9 @@ REGEX_TITULO_TABELA_ACIMA = re.compile(
 )
 
 
-def _capturar_titulo_tabela(page: fitz.Page, tab_bbox: fitz.Rect) -> tuple[str, fitz.Rect | None]:
+def _capturar_titulo_tabela(page: pymupdf.Page, tab_bbox: pymupdf.Rect) -> tuple[str, pymupdf.Rect | None]:
     """Busca o título oficial (ex.: 'Tabela 3-13: ...') logo acima do bbox da tabela."""
-    clip = fitz.Rect(
+    clip = pymupdf.Rect(
         max(0.0, tab_bbox.x0 - 8.0),
         max(52.0, tab_bbox.y0 - 52.0),
         min(page.rect.width, tab_bbox.x1 + 8.0),
@@ -400,7 +400,7 @@ def _capturar_titulo_tabela(page: fitz.Page, tab_bbox: fitz.Rect) -> tuple[str, 
     if clip.height <= 4:
         return "", None
     dados = page.get_text("dict", clip=clip)
-    candidatos: list[tuple[float, str, fitz.Rect]] = []
+    candidatos: list[tuple[float, str, pymupdf.Rect]] = []
     for blk in dados.get("blocks", []):
         if blk.get("type") != 0:
             continue
@@ -410,7 +410,7 @@ def _capturar_titulo_tabela(page: fitz.Page, tab_bbox: fitz.Rect) -> tuple[str, 
                 continue
             m = REGEX_TITULO_TABELA_ACIMA.search(txt)
             if m:
-                lb = fitz.Rect(ln.get("bbox", clip))
+                lb = pymupdf.Rect(ln.get("bbox", clip))
                 candidatos.append((lb.y1, m.group(1).strip(), lb))
     if not candidatos:
         return "", None
@@ -420,11 +420,11 @@ def _capturar_titulo_tabela(page: fitz.Page, tab_bbox: fitz.Rect) -> tuple[str, 
 
 
 def _capturar_ultima_linha_zebrada(
-    page: fitz.Page,
-    tab_bbox: fitz.Rect,
+    page: pymupdf.Page,
+    tab_bbox: pymupdf.Rect,
     col_bounds: list[tuple[float, float]] | None,
     num_cols: int,
-) -> tuple[list[str] | None, fitz.Rect | None]:
+) -> tuple[list[str] | None, pymupdf.Rect | None]:
     """
     Em PDFs de T20 com zebra-striping (linhas cinza/branco alternadas), `find_tables()`
     frequentemente corta a última linha quando ela tem fundo branco. Esta função
@@ -447,7 +447,7 @@ def _capturar_ultima_linha_zebrada(
     except Exception:
         pass
 
-    faixa = fitz.Rect(tab_bbox.x0 - 3.0, tab_bbox.y1 + 0.5, tab_bbox.x1 + 3.0, limite_y1)
+    faixa = pymupdf.Rect(tab_bbox.x0 - 3.0, tab_bbox.y1 + 0.5, tab_bbox.x1 + 3.0, limite_y1)
     if faixa.height < 6:
         return None, None
 
@@ -496,7 +496,7 @@ def _capturar_ultima_linha_zebrada(
         if len(resultado) < num_cols:
             resultado.extend([""] * (num_cols - len(resultado)))
         y_max = max(float(w[3]) for w in palavras_ord)
-        return resultado[:num_cols], fitz.Rect(tab_bbox.x0, tab_bbox.y1, tab_bbox.x1, y_max + 2.0)
+        return resultado[:num_cols], pymupdf.Rect(tab_bbox.x0, tab_bbox.y1, tab_bbox.x1, y_max + 2.0)
     return None, None
 
 
@@ -566,7 +566,7 @@ def auditar_qualidade_extracao(
     return alertas
 
 
-def extrair_tabelas_pagina(page: fitz.Page, pag_ref: int) -> list[dict]:
+def extrair_tabelas_pagina(page: pymupdf.Page, pag_ref: int) -> list[dict]:
     tabelas_extraidas: list[dict] = []
     try:
         finder = page.find_tables()
@@ -649,14 +649,14 @@ def extrair_tabelas_pagina(page: fitz.Page, pag_ref: int) -> list[dict]:
             corpo_linhas.append(linha_ajustada)
 
         # Tenta capturar última linha branca de zebra-striping que find_tables() eventualmente cortou
-        tab_bbox_rect = fitz.Rect(tab.bbox)
+        tab_bbox_rect = pymupdf.Rect(tab.bbox)
         ultima_extra, rect_extra = _capturar_ultima_linha_zebrada(page, tab_bbox_rect, col_bounds, len(cabecalhos))
         if ultima_extra:
             corpo_linhas.append(ultima_extra)
             if rect_extra is not None:
                 tab_bbox_rect = tab_bbox_rect | rect_extra
 
-        titulo_tab, rect_titulo = _capturar_titulo_tabela(page, fitz.Rect(tab.bbox))
+        titulo_tab, rect_titulo = _capturar_titulo_tabela(page, pymupdf.Rect(tab.bbox))
         if rect_titulo is not None:
             tab_bbox_rect = tab_bbox_rect | rect_titulo
 

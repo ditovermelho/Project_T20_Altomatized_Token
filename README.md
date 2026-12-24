@@ -40,7 +40,8 @@ O fluxo é dividido em estágios desacoplados para evitar reprocessamento desnec
 - `database/`: Arquivos `.jsonl` intermediários organizados em `database/bruto/` e `database/extraido/`.
 - `foundrymodule/`: Documentos JSON consolidados prontos para validação e importação no Foundry VTT.
 - `image_queue/`: Manifestos `fila_imagens_*.json` em português para geração e pós-processamento de ícones `.webp` (`670×670px`).
-- `qa_assets/`: Validador Python de schema/HTML/packs/ícones (`validar_foundry.py`), aplicador determinístico de materiais/melhorias/encantos (`upgrades_t20.py`) e pós-processador de ícones `670×670 .webp` estilo Squoosh (`processar_icones.py`).
+- `run_pipeline.py`: Orquestrador de 1 comando que executa os 4 estágios oficiais (`extrator_bruto` → `segmentador` → `structurer` → `validar_foundry`) para qualquer `--secao` de `pipeline_manifest.json` (use `--listar-secoes` para consultar os IDs).
+- `qa_assets/`: Validador Python de schema/HTML/packs/ícones (`validar_foundry.py`), aplicador determinístico de materiais/melhorias/encantos (`upgrades_t20.py`), painel de saúde/checagem/limpeza do projeto (`status_projeto.py`) e pós-processador de ícones `670×670 .webp` estilo Squoosh (`processar_icones.py`).
 - `foundry_macros/`: Macro JS para Foundry VTT v12/v13/v14 (`importar_t20_mundo.js`) que importa `foundry_*.json` no Mundo em pastas por categoria, sem alterar compêndios.
 - `parasita_aleatorio/`: Suíte completa para Foundry VTT v14 (`ApplicationV2`, 11 janelas responsivas) acoplada ao módulo `t20-extras` ([`parasita_aleatorio/README.md`](parasita_aleatorio/README.md)) — Assistente de Criação/Evolução (com validação e persistência de atributos rolados), Regras Opcionais da Campanha (checkboxes individuais + trava de visibilidade), Inspetor Universal (Active Effects, Superiores, Encantos & **32 Maldições**, Texto/`@UUID`, Imagens, Script T20 e Nomes), **Erratas Oficiais T20** (193 erratas + alerta `!`), **Utilitários de Mesa**, **Assistente de Base & Domínio** (`base-dominio-app.mjs` — 80 Construções, Turno de Domínio & Guerra em Massa), **Motor de Regras Core T20** (`core-rules-engine.mjs`), **Drop Rápido no Mapa** (`quick-drop.mjs` — pastas de tokens em lote & efeitos/armadilhas/luzes no clique), **Aprimoramentos Dinâmicos de Magias** (`spell-enhancements.mjs`), **Menus Especiais** (`special-menus.mjs` — Ingredientes Monstruosos, Mutagenista/Biochoque, Ritual do Lich c/ checklist, Status Divino & Desafios Divinos), **Peregrinos e Peregrinações DB 234** (60 Sítios + Mapa Numerado), **Dock Flutuante + Hooks Nativos v14**, **Keybindings**, **Socket multiplayer**, **i18n `pt-BR`**, Assistente de Mapas/Cenas (**FXMaster** + **Scene Regions v14**), **Tesouros & Baú no Mapa**, **Calendário de Arton**, **Montaria Leve**, **Campanha & Manutenção QA**, **17 catálogos JSON**, deploy (`deploy_foundry.ps1`) e suíte de testes (`npm test` — 77 testes).
 - `requirements.txt`: Dependências Python pinadas do pipeline (`PyMuPDF`, `Pillow`).
@@ -72,20 +73,36 @@ pip install -r requirements.txt
 
 ### 2. Executar o pipeline completo de uma seção (`pipeline_manifest.json`)
 
-Cada etapa com `--secao <id>` lê os parâmetros de `pipeline_manifest.json` e **atualiza automaticamente** o `status` da seção ao concluir:
+Você pode rodar os 4 estágios em **1 comando** com `run_pipeline.py` (ou etapa por etapa):
+
+```powershell
+# Listar seções registradas no manifesto (ex.: ameacas_cap1_lote_02 .. ameacas_cap1_lote_06)
+python .\run_pipeline.py --listar-secoes --filtro ameacas
+
+# Executar todos os 4 estágios de uma seção em sequência
+python .\run_pipeline.py --secao ameacas_cap1_lote_02 --auto-corrigir
+
+# Checar saúde do projeto, atualizar status pós-importação e rodar testes
+python .\qa_assets\status_projeto.py --checar-compendios --atualizar-manifesto --testes
+
+# Limpar arquivos de foundrymodule/, database/ e image_queue/ já importados no compêndio
+python .\qa_assets\status_projeto.py --limpar-importados
+```
+
+Ou executar cada etapa manualmente:
 
 ```powershell
 # Etapa 1 (opcional se o bruto já existir): Extração bruta do PDF -> database/bruto/
-python .\Data_Extract\extrator_bruto.py --secao objetivos_heroicos
+python .\Data_Extract\extrator_bruto.py --secao ameacas_cap1_lote_02
 
 # Etapa 2: Segmentação -> database/extraido/
-python .\Data_Extract\segmentador.py --secao objetivos_heroicos
+python .\Data_Extract\segmentador.py --secao ameacas_cap1_lote_02
 
-# Etapa 3: Estruturação via Ollama -> foundrymodule/ e image_queue/
-python .\LLM_Structurer\structurer.py --secao objetivos_heroicos
+# Etapa 3: Estruturação -> foundrymodule/ e image_queue/
+python .\LLM_Structurer\structurer.py --secao ameacas_cap1_lote_02
 
-# Etapa 4: Validação QA -> confere schema, HTML, packs e campos obrigatórios
-python .\qa_assets\validar_foundry.py --secao objetivos_heroicos
+# Etapa 4: Validação QA -> confere schema, HTML, packs, upgrades e ativação PM
+python .\qa_assets\validar_foundry.py --secao ameacas_cap1_lote_02
 ```
 
 ### 3. Assets e Importação no Foundry VTT (v12 / v13 / v14)

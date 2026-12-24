@@ -59,7 +59,7 @@ O fluxo foi dividido em duas etapas independentes para evitar reabrir o PDF a ca
 | :--- | :--- | :--- | :--- |
 | `--secao` | `str` | `None` | ID de seção em `pipeline_manifest.json` (carrega parâmetros e atualiza `status.segmentacao`) |
 | `--bruto` | `Path` | Condicional* | Caminho para o arquivo `.jsonl` em `database/bruto/` (*obrigatório sem `--secao`) |
-| `--modo` | `itens` \| `titulos` \| `blocos` | Condicional* | Estratégia genérica de segmentação aplicada ao bruto (*obrigatório sem `--secao`) |
+| `--modo` | `itens` \| `titulos` \| `blocos` \| `ameacas` | Condicional* | Estratégia genérica de segmentação aplicada ao bruto (`ameacas` isola statblocks NPC T20 limpando glifos `e`) (*obrigatório sem `--secao`) |
 | `--separar-regras` | `flag` | `False` | No modo `blocos`, separa introdução/regras iniciais e quadros de destaque em `*_regras.jsonl` |
 | `--inicio-itens` | `str` | `None` | No modo `blocos` com `--separar-regras`, marca o primeiro título de item estruturado (tudo antes vai para regras) |
 | `--primeiro` | `str` | `None` | Primeiro título do intervalo a manter na saída |

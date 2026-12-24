@@ -49,8 +49,8 @@
         "segmentacao": "concluido",
         "estruturacao": "concluido",
         "validacao": "concluido",
-        "assets": "pendente",
-        "importacao": "pendente"
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -98,8 +98,8 @@
         "segmentacao": "concluido",
         "estruturacao": "concluido",
         "validacao": "concluido",
-        "assets": "pendente",
-        "importacao": "pendente"
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -107,7 +107,7 @@
       "titulo": "Ameacas de Arton — Introdução: Mundo Ameaçador",
       "extracao": {
         "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
-        "livro": "Ameacas de Arton",
+        "livro": "Ameaças de Arton",
         "inicio": 10,
         "fim": 11,
         "offset": 0,
@@ -135,12 +135,12 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
-        "assets": "pendente",
-        "importacao": "pendente"
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -148,7 +148,7 @@
       "titulo": "Ameacas de Arton — Capítulo 1: Ameaças",
       "extracao": {
         "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
-        "livro": "Ameacas de Arton",
+        "livro": "Ameaças de Arton",
         "inicio": 12,
         "fim": 373,
         "offset": 0,
@@ -181,7 +181,7 @@
         "estruturacao": "pendente",
         "validacao": "pendente",
         "assets": "pendente",
-        "importacao": "pendente"
+        "importacao": "nao_aplicavel"
       }
     },
     {
@@ -189,7 +189,7 @@
       "titulo": "Ameacas de Arton — Capítulo 2: Regras Avançadas de Ameaças",
       "extracao": {
         "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
-        "livro": "Ameacas de Arton",
+        "livro": "Ameaças de Arton",
         "inicio": 374,
         "fim": 391,
         "offset": 0,
@@ -230,7 +230,7 @@
       "titulo": "Ameacas de Arton — Capítulo 3: Bazar Monstruoso",
       "extracao": {
         "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
-        "livro": "Ameacas de Arton",
+        "livro": "Ameaças de Arton",
         "inicio": 392,
         "fim": 407,
         "offset": 0,
@@ -258,12 +258,12 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
-        "assets": "nao_aplicavel",
-        "importacao": "pendente"
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -271,7 +271,7 @@
       "titulo": "Ameacas de Arton — Lista de Apoiadores",
       "extracao": {
         "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
-        "livro": "Ameacas de Arton",
+        "livro": "Ameaças de Arton",
         "inicio": 408,
         "fim": 417,
         "offset": 0,
@@ -304,7 +304,7 @@
         "estruturacao": "pendente",
         "validacao": "pendente",
         "assets": "nao_aplicavel",
-        "importacao": "pendente"
+        "importacao": "nao_aplicavel"
       }
     },
     {
@@ -312,7 +312,7 @@
       "titulo": "Ameacas de Arton — Apêndice A: Raças e Parceiros",
       "extracao": {
         "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
-        "livro": "Ameacas de Arton",
+        "livro": "Ameaças de Arton",
         "inicio": 418,
         "fim": 419,
         "offset": 0,
@@ -345,7 +345,7 @@
         "estruturacao": "pendente",
         "validacao": "pendente",
         "assets": "pendente",
-        "importacao": "pendente"
+        "importacao": "nao_aplicavel"
       }
     },
     {
@@ -353,7 +353,7 @@
       "titulo": "Ameacas de Arton — Apêndice B: Criaturas \npor Ordem Alfabética",
       "extracao": {
         "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
-        "livro": "Ameacas de Arton",
+        "livro": "Ameaças de Arton",
         "inicio": 420,
         "fim": 421,
         "offset": 0,
@@ -386,7 +386,7 @@
         "estruturacao": "pendente",
         "validacao": "pendente",
         "assets": "pendente",
-        "importacao": "pendente"
+        "importacao": "nao_aplicavel"
       }
     },
     {
@@ -394,7 +394,7 @@
       "titulo": "Ameacas de Arton — Apêndice C: Criaturas por ND",
       "extracao": {
         "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
-        "livro": "Ameacas de Arton",
+        "livro": "Ameaças de Arton",
         "inicio": 422,
         "fim": 423,
         "offset": 0,
@@ -427,7 +427,7 @@
         "estruturacao": "pendente",
         "validacao": "pendente",
         "assets": "pendente",
-        "importacao": "pendente"
+        "importacao": "nao_aplicavel"
       }
     },
     {
@@ -435,7 +435,7 @@
       "titulo": "Ameacas de Arton — Apêndice D: Encontros Aleatórios",
       "extracao": {
         "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
-        "livro": "Ameacas de Arton",
+        "livro": "Ameaças de Arton",
         "inicio": 424,
         "fim": 435,
         "offset": 0,
@@ -476,7 +476,7 @@
       "titulo": "Ameacas de Arton — 4ª Capa",
       "extracao": {
         "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
-        "livro": "Ameacas de Arton",
+        "livro": "Ameaças de Arton",
         "inicio": 436,
         "fim": 436,
         "offset": 0,
@@ -509,7 +509,7 @@
         "estruturacao": "pendente",
         "validacao": "pendente",
         "assets": "nao_aplicavel",
-        "importacao": "pendente"
+        "importacao": "nao_aplicavel"
       }
     },
     {
@@ -1409,7 +1409,9 @@
         "extracao": "concluido",
         "segmentacao": "concluido",
         "estruturacao": "concluido",
-        "validacao": "concluido"
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -1448,7 +1450,9 @@
         "extracao": "concluido",
         "segmentacao": "concluido",
         "estruturacao": "concluido",
-        "validacao": "concluido"
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -1487,7 +1491,9 @@
         "extracao": "concluido",
         "segmentacao": "concluido",
         "estruturacao": "concluido",
-        "validacao": "concluido"
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -1526,7 +1532,9 @@
         "extracao": "concluido",
         "segmentacao": "concluido",
         "estruturacao": "concluido",
-        "validacao": "concluido"
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -1565,7 +1573,9 @@
         "extracao": "concluido",
         "segmentacao": "concluido",
         "estruturacao": "concluido",
-        "validacao": "concluido"
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -1604,7 +1614,9 @@
         "extracao": "concluido",
         "segmentacao": "concluido",
         "estruturacao": "concluido",
-        "validacao": "concluido"
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -1643,7 +1655,9 @@
         "extracao": "concluido",
         "segmentacao": "concluido",
         "estruturacao": "concluido",
-        "validacao": "concluido"
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -1682,7 +1696,9 @@
         "extracao": "concluido",
         "segmentacao": "concluido",
         "estruturacao": "concluido",
-        "validacao": "concluido"
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -1721,7 +1737,9 @@
         "extracao": "concluido",
         "segmentacao": "concluido",
         "estruturacao": "concluido",
-        "validacao": "concluido"
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -1760,7 +1778,9 @@
         "extracao": "concluido",
         "segmentacao": "concluido",
         "estruturacao": "concluido",
-        "validacao": "concluido"
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -1799,7 +1819,9 @@
         "extracao": "concluido",
         "segmentacao": "concluido",
         "estruturacao": "concluido",
-        "validacao": "concluido"
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -1835,12 +1857,12 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
-        "assets": "nao_aplicavel",
-        "importacao": "pendente"
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -1876,12 +1898,12 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
-        "assets": "nao_aplicavel",
-        "importacao": "pendente"
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -1917,12 +1939,12 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
-        "assets": "pendente",
-        "importacao": "pendente"
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -1958,12 +1980,12 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
-        "assets": "nao_aplicavel",
-        "importacao": "pendente"
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -1999,12 +2021,12 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
-        "assets": "nao_aplicavel",
-        "importacao": "pendente"
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -2040,12 +2062,12 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
-        "assets": "nao_aplicavel",
-        "importacao": "pendente"
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -2059,7 +2081,9 @@
         "extracao": "concluido",
         "segmentacao": "concluido",
         "estruturacao": "concluido",
-        "validacao": "concluido"
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -2073,7 +2097,9 @@
         "extracao": "concluido",
         "segmentacao": "concluido",
         "estruturacao": "concluido",
-        "validacao": "concluido"
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -2087,7 +2113,9 @@
         "extracao": "concluido",
         "segmentacao": "concluido",
         "estruturacao": "concluido",
-        "validacao": "concluido"
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -2101,7 +2129,9 @@
         "extracao": "concluido",
         "segmentacao": "concluido",
         "estruturacao": "concluido",
-        "validacao": "concluido"
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -2115,7 +2145,9 @@
         "extracao": "concluido",
         "segmentacao": "concluido",
         "estruturacao": "concluido",
-        "validacao": "concluido"
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -2155,8 +2187,8 @@
         "segmentacao": "concluido",
         "estruturacao": "concluido",
         "validacao": "concluido",
-        "assets": "pendente",
-        "importacao": "pendente"
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -2196,6 +2228,387 @@
         "segmentacao": "concluido",
         "estruturacao": "concluido",
         "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
+      }
+    },
+    {
+      "id": "ameacas_cap1_lote_02",
+      "titulo": "Ameaças de Arton — Cap. 1 Lote 2 (Duyshidakk, Elementais, Ermos, Gnolls, Golens — pp. 80–137)",
+      "extracao": {
+        "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Ameaças de Arton",
+        "inicio": 80,
+        "fim": 137,
+        "offset": 0,
+        "categoria": "Ameacas Cap1 Lote 02",
+        "bruto": "database/bruto/bruto_ameacas_cap1_lote_02.jsonl"
+      },
+      "segmentacao": {
+        "modo": "ameacas",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Ameacas Cap1 Lote 02",
+        "saida_itens": "database/extraido/extraido_ameacas_cap1_lote_02.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_ameacas_cap1_lote_02.jsonl",
+          "caso": "ameacas-extras",
+          "tipo_padrao": "npc",
+          "subtipo": "",
+          "pack": "ameacas-extras",
+          "pasta_mundo": "Ameaças de Arton",
+          "saida_foundry": "foundrymodule/foundry_ameacas_cap1_lote_02.json",
+          "fila_imagens": "image_queue/fila_imagens_ameacas_cap1_lote_02.json",
+          "subsecoes": [
+            {
+              "nome": "Duyshidakk",
+              "inicio": 80,
+              "fim": 89
+            },
+            {
+              "nome": "Elementais",
+              "inicio": 90,
+              "fim": 103
+            },
+            {
+              "nome": "Ermos",
+              "inicio": 104,
+              "fim": 115
+            },
+            {
+              "nome": "Gnolls",
+              "inicio": 116,
+              "fim": 125
+            },
+            {
+              "nome": "Golens",
+              "inicio": 126,
+              "fim": 137
+            }
+          ]
+        }
+      ],
+      "status": {
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
+      }
+    },
+    {
+      "id": "ameacas_cap1_lote_03",
+      "titulo": "Ameaças de Arton — Cap. 1 Lote 3 (Igreja de Arsenal, Igreja de Kallyadranoch, Império de Jade, Império de Tauron, Kobolds — pp. 138–191)",
+      "extracao": {
+        "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Ameaças de Arton",
+        "inicio": 138,
+        "fim": 191,
+        "offset": 0,
+        "categoria": "Ameacas Cap1 Lote 03",
+        "bruto": "database/bruto/bruto_ameacas_cap1_lote_03.jsonl"
+      },
+      "segmentacao": {
+        "modo": "ameacas",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Ameacas Cap1 Lote 03",
+        "saida_itens": "database/extraido/extraido_ameacas_cap1_lote_03.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_ameacas_cap1_lote_03.jsonl",
+          "caso": "ameacas-extras",
+          "tipo_padrao": "npc",
+          "subtipo": "",
+          "pack": "ameacas-extras",
+          "pasta_mundo": "Ameaças de Arton",
+          "saida_foundry": "foundrymodule/foundry_ameacas_cap1_lote_03.json",
+          "fila_imagens": "image_queue/fila_imagens_ameacas_cap1_lote_03.json",
+          "subsecoes": [
+            {
+              "nome": "Igreja de Arsenal",
+              "inicio": 138,
+              "fim": 145
+            },
+            {
+              "nome": "Igreja de Kallyadranoch",
+              "inicio": 146,
+              "fim": 155
+            },
+            {
+              "nome": "Império de Jade",
+              "inicio": 156,
+              "fim": 169
+            },
+            {
+              "nome": "Império de Tauron",
+              "inicio": 170,
+              "fim": 179
+            },
+            {
+              "nome": "Kobolds",
+              "inicio": 180,
+              "fim": 191
+            }
+          ]
+        }
+      ],
+      "status": {
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
+        "assets": "pendente",
+        "importacao": "concluido"
+      }
+    },
+    {
+      "id": "ameacas_cap1_lote_04",
+      "titulo": "Ameaças de Arton — Cap. 1 Lote 4 (Mascotes & Familiares, Masmorras, Montarias, Mortos-Vivos, Mundo Perdido — pp. 192–253)",
+      "extracao": {
+        "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Ameaças de Arton",
+        "inicio": 192,
+        "fim": 253,
+        "offset": 0,
+        "categoria": "Ameacas Cap1 Lote 04",
+        "bruto": "database/bruto/bruto_ameacas_cap1_lote_04.jsonl"
+      },
+      "segmentacao": {
+        "modo": "ameacas",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Ameacas Cap1 Lote 04",
+        "saida_itens": "database/extraido/extraido_ameacas_cap1_lote_04.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_ameacas_cap1_lote_04.jsonl",
+          "caso": "ameacas-extras",
+          "tipo_padrao": "npc",
+          "subtipo": "",
+          "pack": "ameacas-extras",
+          "pasta_mundo": "Ameaças de Arton",
+          "saida_foundry": "foundrymodule/foundry_ameacas_cap1_lote_04.json",
+          "fila_imagens": "image_queue/fila_imagens_ameacas_cap1_lote_04.json",
+          "subsecoes": [
+            {
+              "nome": "Mascotes & Familiares",
+              "inicio": 192,
+              "fim": 199
+            },
+            {
+              "nome": "Masmorras",
+              "inicio": 200,
+              "fim": 211
+            },
+            {
+              "nome": "Montarias",
+              "inicio": 212,
+              "fim": 229
+            },
+            {
+              "nome": "Mortos-Vivos",
+              "inicio": 230,
+              "fim": 243
+            },
+            {
+              "nome": "Mundo Perdido",
+              "inicio": 244,
+              "fim": 253
+            }
+          ]
+        }
+      ],
+      "status": {
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "ameacas_cap1_lote_05",
+      "titulo": "Ameaças de Arton — Cap. 1 Lote 5 (Piratas & Pistoleiros, Povos-Trovão, Puristas, Reino dos Mortos, Reinos de Moreania — pp. 254–307)",
+      "extracao": {
+        "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Ameaças de Arton",
+        "inicio": 254,
+        "fim": 307,
+        "offset": 0,
+        "categoria": "Ameacas Cap1 Lote 05",
+        "bruto": "database/bruto/bruto_ameacas_cap1_lote_05.jsonl"
+      },
+      "segmentacao": {
+        "modo": "ameacas",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Ameacas Cap1 Lote 05",
+        "saida_itens": "database/extraido/extraido_ameacas_cap1_lote_05.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_ameacas_cap1_lote_05.jsonl",
+          "caso": "ameacas-extras",
+          "tipo_padrao": "npc",
+          "subtipo": "",
+          "pack": "ameacas-extras",
+          "pasta_mundo": "Ameaças de Arton",
+          "saida_foundry": "foundrymodule/foundry_ameacas_cap1_lote_05.json",
+          "fila_imagens": "image_queue/fila_imagens_ameacas_cap1_lote_05.json",
+          "subsecoes": [
+            {
+              "nome": "Piratas & Pistoleiros",
+              "inicio": 254,
+              "fim": 265
+            },
+            {
+              "nome": "Povos-Trovão",
+              "inicio": 266,
+              "fim": 275
+            },
+            {
+              "nome": "Puristas",
+              "inicio": 276,
+              "fim": 285
+            },
+            {
+              "nome": "Reino dos Mortos",
+              "inicio": 286,
+              "fim": 297
+            },
+            {
+              "nome": "Reinos de Moreania",
+              "inicio": 298,
+              "fim": 307
+            }
+          ]
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "ameacas_cap1_lote_06",
+      "titulo": "Ameaças de Arton — Cap. 1 Lote 6 (Sanguinárias, Sob as Ondas, Sszzaazitas, Trolls Nobres, Uivantes — pp. 308–359)",
+      "extracao": {
+        "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Ameaças de Arton",
+        "inicio": 308,
+        "fim": 359,
+        "offset": 0,
+        "categoria": "Ameacas Cap1 Lote 06",
+        "bruto": "database/bruto/bruto_ameacas_cap1_lote_06.jsonl"
+      },
+      "segmentacao": {
+        "modo": "ameacas",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Ameacas Cap1 Lote 06",
+        "saida_itens": "database/extraido/extraido_ameacas_cap1_lote_06.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_ameacas_cap1_lote_06.jsonl",
+          "caso": "ameacas-extras",
+          "tipo_padrao": "npc",
+          "subtipo": "",
+          "pack": "ameacas-extras",
+          "pasta_mundo": "Ameaças de Arton",
+          "saida_foundry": "foundrymodule/foundry_ameacas_cap1_lote_06.json",
+          "fila_imagens": "image_queue/fila_imagens_ameacas_cap1_lote_06.json",
+          "subsecoes": [
+            {
+              "nome": "Sanguinárias",
+              "inicio": 308,
+              "fim": 315
+            },
+            {
+              "nome": "Sob as Ondas",
+              "inicio": 316,
+              "fim": 327
+            },
+            {
+              "nome": "Sszzaazitas",
+              "inicio": 328,
+              "fim": 339
+            },
+            {
+              "nome": "Trolls Nobres",
+              "inicio": 340,
+              "fim": 349
+            },
+            {
+              "nome": "Uivantes",
+              "inicio": 350,
+              "fim": 359
+            }
+          ]
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "ameacas_parceiros",
+      "titulo": "Ameaças de Arton — Parceiros Faltantes (Apêndice A + Caixas Cap. 1)",
+      "extracao": {
+        "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Ameaças de Arton",
+        "inicio": 418,
+        "fim": 419,
+        "offset": 0,
+        "categoria": "Ameacas Parceiros",
+        "bruto": "database/bruto/bruto_ameacas_parceiros.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Ameacas Parceiros",
+        "saida_itens": "database/extraido/extraido_ameacas_parceiros.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_ameacas_parceiros.jsonl",
+          "caso": "parceiros-extras",
+          "tipo_padrao": "poder",
+          "subtipo": "Parceiro",
+          "pack": "parceiros-extras",
+          "pasta_mundo": "Ameaças de Arton / Parceiros",
+          "saida_foundry": "foundrymodule/foundry_ameacas_parceiros.json",
+          "fila_imagens": "image_queue/fila_imagens_ameacas_parceiros.json"
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
         "assets": "pendente",
         "importacao": "pendente"
       }

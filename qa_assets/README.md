@@ -21,7 +21,23 @@ python .\qa_assets\validar_foundry.py --todos
 ### 2. `upgrades_t20.py`
 Detector e aplicador determinístico de **Materiais Especiais**, **Melhorias** e **Encantos** oficiais do sistema `tormenta20` v1.6.7 (`system.upgrades` + `enableAutoUpgrades: true`). Acionado automaticamente no `LLM_Structurer/structurer.py` e no `validar_foundry.py` (com proteção contra falsos positivos em itens mundanos e acessórios).
 
-### 3. `processar_icones.py`
+### 3. `status_projeto.py`
+Ferramenta unificada de **checagem, saúde e atualização de andamento do projeto** (para uso manual ou por agentes):
+- Verifica higiene estrutural (`Data_Extract/` sem pastas indevidas) e arquivos pendentes em `foundrymodule/`, `database/` e `image_queue/`.
+- `--checar-compendios --atualizar-manifesto`: cruza (somente-leitura) os JSONs de `foundrymodule/` com os compêndios reais do `t20-extras` e atualiza `status.importacao` e `status.assets` em `pipeline_manifest.json`.
+- `--limpar-importados`: remove arquivos intermediários/JSONs apenas de seções já marcadas como `importacao: "concluido"`.
+- `--sync-assets --livro "<Livro>"`: copia `.webp` prontos para `Extraidas dos Livros/<Livro>/` e `Icones/` no módulo `t20-extras`.
+- `--testes`: roda `validar_foundry.py --todos` e `npm test` (77 testes).
+
+```powershell
+# Painel completo + testes
+python .\qa_assets\status_projeto.py --testes
+
+# Checar se tudo em foundrymodule/ já está no compêndio, atualizar manifesto e limpar
+python .\qa_assets\status_projeto.py --checar-compendios --atualizar-manifesto --limpar-importados
+```
+
+### 4. `processar_icones.py`
 Converte imagens brutas (`.png`, `.jpg`, `.jpeg`, `.webp`, etc.) para **670×670px em `.webp`** em `assets/img/icones_webp/` com perfil de compressão estilo **Squoosh**:
 - Converte automaticamente imagens 100% opacas para **RGB** (economiza 15–30% evitando canal alfa morto) e preserva `icc_profile`.
 - Qualidade padrão **`82`** (`method=6`) + `UnsharpMask` leve pós-downscale `LANCZOS`.

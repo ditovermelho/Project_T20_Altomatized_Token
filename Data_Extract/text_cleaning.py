@@ -1,6 +1,6 @@
 import re
 import unicodedata
-import fitz
+import pymupdf
 
 REGEX_ENTRADA_PONTO = re.compile(
     r"(?:^|\n\n)([A-ZÁÉÍÓÚÂÊÔÃÕÇ][^\n.]{1,70}?)\.(?=\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇa-záéíóúâêôãõç0-9\"“\(])"
@@ -108,7 +108,7 @@ def normalizar_bloco_bruto(texto: str, manter_tabelas: bool = False) -> str:
     return texto_limpo.strip()
 
 
-def eh_ruido_bloco(rect: fitz.Rect, page_height: float, texto: str, manter_tabelas: bool = False) -> bool:
+def eh_ruido_bloco(rect: pymupdf.Rect, page_height: float, texto: str, manter_tabelas: bool = False) -> bool:
     limpo = texto.strip()
     if not limpo:
         return True

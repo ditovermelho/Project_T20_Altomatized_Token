@@ -1,5 +1,5 @@
 import re
-import fitz
+import pymupdf
 
 from text_cleaning import (
     REGEX_ENTRADA_PONTO,
@@ -50,21 +50,21 @@ def _parece_frase_narrativa(titulo: str) -> bool:
     return False
 
 
-def obter_areas_destaque(page: fitz.Page) -> list[fitz.Rect]:
-    areas: list[fitz.Rect] = []
+def obter_areas_destaque(page: pymupdf.Page) -> list[pymupdf.Rect]:
+    areas: list[pymupdf.Rect] = []
     for desenho in page.get_drawings():
         if desenho.get("fill") is not None:
             rect = desenho.get("rect")
             if rect and rect.width > 45 and rect.height > 45:
-                areas.append(fitz.Rect(rect))
+                areas.append(pymupdf.Rect(rect))
     return areas
 
 
-def bloco_em_area_destaque(bloco_rect: fitz.Rect, areas_destaque: list[fitz.Rect]) -> fitz.Rect | None:
+def bloco_em_area_destaque(bloco_rect: pymupdf.Rect, areas_destaque: list[pymupdf.Rect]) -> pymupdf.Rect | None:
     cx = (bloco_rect.x0 + bloco_rect.x1) / 2
     cy = (bloco_rect.y0 + bloco_rect.y1) / 2
     for area in areas_destaque:
-        if area.contains(fitz.Point(cx, cy)):
+        if area.contains(pymupdf.Point(cx, cy)):
             return area
     return None
 
@@ -93,7 +93,7 @@ def _montar_item_destaque(texto_box: str, pag_ref: int, categoria: str, livro: s
     }
 
 
-def _extrair_subblocos_por_estilo(page: fitz.Page) -> list[tuple[float, float, float, float, str]]:
+def _extrair_subblocos_por_estilo(page: pymupdf.Page) -> list[tuple[float, float, float, float, str]]:
     """
     Extrai blocos de texto via get_text('dict') separando sub-blocos quando há
     salto relevante de tamanho de fonte (>= 2.5pt), evitando fundir títulos
@@ -168,7 +168,7 @@ def extrair_paginas(
     ini_pdf = pag_inicio + offset
     fim_pdf = pag_fim + offset
 
-    doc = fitz.open(pdf_path)
+    doc = pymupdf.open(pdf_path)
     total = len(doc)
     paginas: list[dict] = []
     destaques: list[dict] = []
@@ -185,18 +185,18 @@ def extrair_paginas(
         areas_destaque = obter_areas_destaque(page)
         pag_ref = num_pag_pdf - offset
 
-        rects_tabelas: list[fitz.Rect] = []
+        rects_tabelas: list[pymupdf.Rect] = []
         if manter_tabelas:
             tabs_pag = extrair_tabelas_pagina(page, pag_ref)
             for t in tabs_pag:
                 bb = t.pop("_bbox", None)
                 if bb and len(bb) == 4:
-                    rects_tabelas.append(fitz.Rect(bb))
+                    rects_tabelas.append(pymupdf.Rect(bb))
             tabelas_geral.extend(tabs_pag)
             if not rects_tabelas:
                 try:
                     for tab in page.find_tables().tables:
-                        rects_tabelas.append(fitz.Rect(tab.bbox))
+                        rects_tabelas.append(pymupdf.Rect(tab.bbox))
                 except Exception:
                     pass
 
@@ -204,7 +204,7 @@ def extrair_paginas(
         blocos_principais: list[tuple[int, float, float, str]] = []
 
         for x0, y0, x1, y1, txt in _extrair_subblocos_por_estilo(page):
-            rect = fitz.Rect(x0, y0, x1, y1)
+            rect = pymupdf.Rect(x0, y0, x1, y1)
             if eh_ruido_bloco(rect, altura, txt, manter_tabelas=manter_tabelas):
                 continue
 

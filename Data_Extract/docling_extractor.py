@@ -15,7 +15,7 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
-import fitz
+import pymupdf
 
 from table_parser import _linha_parece_cabecalho, renderizar_tabela_html
 
@@ -111,11 +111,11 @@ def extrair_paginas_docling(
     ini_pdf = pag_inicio + offset
     fim_pdf = pag_fim + offset
 
-    src = fitz.open(pdf_path)
+    src = pymupdf.open(pdf_path)
     total = len(src)
     mapa_paginas: dict[int, tuple[int, int]] = {}  # pag_slice_1based -> (pag_ref, num_pag_pdf)
 
-    slice_doc = fitz.open()
+    slice_doc = pymupdf.open()
     for num_pag_pdf in range(ini_pdf, fim_pdf + 1):
         idx = num_pag_pdf - 1
         if 0 <= idx < total:

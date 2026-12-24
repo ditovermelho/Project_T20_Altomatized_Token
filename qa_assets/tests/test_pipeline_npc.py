@@ -1,0 +1,238 @@
+"""
+Suíte de testes de regressão Python para o pipeline T20 (Data_Extract + LLM_Structurer + qa_assets).
+
+Garante que os bugs reais encontrados em produção NÃO voltem a ocorrer:
+  1. Zero vazamento do template Aucharai ('abissal', itens residuais, ataques/perícias herdadas).
+  2. Segmentação de statblocks em 2 colunas (prefixo ND colado, título de próxima coluna, destaques de chefes).
+  3. Parsing de ataques com quebra de linha dentro de parênteses e múltiplos ataques separados em itens `arma`.
+  4. Parsing de habilidades inline logo após 'Corpo a Corpo ...).' em itens `poder` + corte de 'Parceiro' no Tesouro.
+  5. Casamento de tokens com apóstrofo tipográfico (Aquin'ne/T'Peel/Hallus'tir), consoante dobrada (Pakk->Pak) e família.
+  6. Preservação de caminhos oficiais `Tokens/` e `Extraidas dos Livros/` no `--auto-corrigir`.
+  7. Upgrades (materiais/melhorias/encantos) sem falsos positivos mundanos + ativação por PM em `validar_foundry.py`.
+  8. Auditor local (`auditar_lote.py`) reprovando vazamentos de template Aucharai/abissal.
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+if str(PROJECT_ROOT / "LLM_Structurer") not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT / "LLM_Structurer"))
+
+from Data_Extract.segmentador import segmentar_ameacas
+from LLM_Structurer.structurer import preencher_statblock_npc_cpu, resolver_pasta_por_subsecao, resolver_token_existente
+from qa_assets.auditar_lote import auditar_arquivo_foundry
+from qa_assets.upgrades_t20 import auto_aplicar_upgrades_item, verificar_upgrades_ausentes
+from qa_assets.validar_foundry import (
+    auto_configurar_efeitos_documento,
+    auto_corrigir_arquivo,
+    detectar_ativacao_pm_na_descricao,
+)
+
+
+def _mock_template_aucharai() -> dict:
+    return {
+        "name": "Aucharai",
+        "type": "npc",
+        "img": "icons/svg/mystery-man.svg",
+        "system": {
+            "detalhes": {
+                "biography": {"value": "<p>Texto.</p>", "public": ""},
+                "raca": "abissal",
+                "tipo": "esp",
+                "tesouro": "Padrão.",
+                "ataquescac": "Duas espadas curtas +20 (2d6+18, 19).",
+                "ataquesad": "",
+            },
+            "tracos": {
+                "tamanho": "med",
+                "resistencias": {
+                    "acido": {"value": 0, "base": 0, "imunidade": True, "vulnerabilidade": False, "bonus": []},
+                    "dano": {"value": 0, "base": 5, "imunidade": False, "vulnerabilidade": False, "bonus": []},
+                },
+                "ic": {"value": ["veneno", "envenenado"], "custom": ""},
+            },
+            "attributes": {
+                "nd": "6",
+                "cd": 24,
+                "pv": {"value": 240, "min": 0, "max": 240, "temp": 0},
+                "pm": {"value": 0, "min": 0, "max": 0, "temp": 0},
+                "defesa": {"base": 21, "value": 10, "outros": 0, "pda": 0, "bonus": []},
+                "sentidos": {"value": ["escuro"], "custom": ""},
+                "movement": {k: {"base": 12 if k == "walk" else 0, "bonus": []} for k in ("walk", "fly", "swim", "climb", "burrow")},
+            },
+            "atributos": {k: {"value": 4} for k in ("for", "des", "con", "int", "sab", "car")},
+            "pericias": {k: {"outros": 10, "treinado": True} for k in ("inic", "perc", "fort", "refl", "vont", "acro", "furt")},
+        },
+        "items": [
+            {"name": "Duas espadas curtas", "type": "arma", "system": {"description": {"value": "<p>Aucharai</p>"}}},
+            {"name": "Visão Abissal", "type": "poder", "system": {"description": {"value": "<p>O aucharai...</p>"}}},
+        ],
+        "effects": [{"name": "Efeito Residual"}],
+    }
+
+
+class TestPipelineRegressoes(unittest.TestCase):
+    def test_reset_total_template_aucharai_sem_vazamento_abissal(self) -> None:
+        doc = _mock_template_aucharai()
+        doc["name"] = "Hiena"
+        statblock = (
+            "Hiena\n\nND 1\n\nAnimal Médio Iniciativa +5, Percepção +6, faro, visão na penumbra "
+            "Defesa 14, Fort +9, Ref +6, Von +1 Pontos de Vida 17 Deslocamento 15m (10q)\n\n"
+            "Corpo a Corpo Mordida +9 (1d6+7, x3). Derrubar (Livre) Mordida (teste +9). "
+            "Oportunista A hiena recebe +2 em rolagens de dano contra inimigos.\n\n"
+            "For 3, Des 3, Con 3, Int –4, Sab 2, Car –2\n\n"
+            "Perícias Furtividade +5.\n"
+            "Tesouro Nenhum. Parceiro A hiena é um parceiro especial."
+        )
+        preencher_statblock_npc_cpu(doc, statblock)
+
+        self.assertEqual(doc["system"]["detalhes"]["tipo"], "ani")
+        self.assertEqual(doc["system"]["detalhes"]["raca"], "")
+        self.assertEqual(doc["system"]["attributes"]["nd"], "1")
+        self.assertEqual(doc["system"]["attributes"]["pv"]["max"], 17)
+        self.assertEqual(doc["system"]["attributes"]["defesa"]["base"], 14)
+        self.assertEqual(doc["system"]["detalhes"]["tesouro"], "Nenhum.")
+        self.assertEqual(doc["system"]["tracos"]["ic"]["value"], [])
+        self.assertFalse(doc["system"]["tracos"]["resistencias"]["acido"]["imunidade"])
+        self.assertEqual(doc["system"]["tracos"]["resistencias"]["dano"]["base"], 0)
+        nomes_itens = [it["name"] for it in doc["items"]]
+        self.assertNotIn("Duas espadas curtas", nomes_itens)
+        self.assertNotIn("Visão Abissal", nomes_itens)
+        self.assertIn("Mordida", nomes_itens)
+        self.assertIn("Derrubar", nomes_itens)
+        self.assertIn("Oportunista", nomes_itens)
+
+    def test_ataque_com_quebra_linha_em_parenteses_e_subtipo_lefeu(self) -> None:
+        doc = _mock_template_aucharai()
+        doc["name"] = "Golem de Matéria Vermelha"
+        statblock = (
+            "Golem de Matéria Vermelha\n\nND 18\n\nConstruto (lefeu) Enorme Iniciativa +15, Percepção +20, visão no escuro "
+            "Defesa 50, Fort +32, Ref +26, Von +18, redução de dano 20 Pontos de Vida 900 Deslocamento 9m (6q)\n\n"
+            "Corpo a Corpo Duas pancadas +50 (3d10+30, x3, mais 2d6\n\nmatéria vermelha). "
+            "Abraço Corrosivo (Livre) O golem cobre de ácido uma criatura.\n\n"
+            "For 14, Des 2, Con 10, Int –4, Sab 0, Car –5\nTesouro Nenhum."
+        )
+        preencher_statblock_npc_cpu(doc, statblock)
+
+        self.assertEqual(doc["system"]["detalhes"]["tipo"], "con")
+        self.assertEqual(doc["system"]["detalhes"]["raca"], "lefeu")
+        self.assertEqual(doc["system"]["tracos"]["resistencias"]["dano"]["base"], 20)
+        armas = [it for it in doc["items"] if it["type"] == "arma"]
+        poderes = [it for it in doc["items"] if it["type"] == "poder"]
+        self.assertEqual(len(armas), 1)
+        self.assertEqual(armas[0]["name"], "Duas pancadas")
+        self.assertEqual(armas[0]["system"]["ataque"], 50)
+        self.assertTrue(any(p["name"] == "Abraço Corrosivo" for p in poderes))
+
+    def test_segmentar_ameacas_destaques_chefes_e_prefixo_nd(self) -> None:
+        brutos = [
+            {
+                "pagina": 89,
+                "texto_limpo": (
+                    "Pamgra\n\nEspírito (elemental) Médio Iniciativa +7, Percepção +6 Defesa 31 Pontos de Vida 280\n"
+                    "Tesouro Nenhum.\n\n"
+                    "ND 7 Bando de Pamgras\n\nND 11\n\nEspírito (elemental) Grande Iniciativa +9, Percepção +8 Defesa 36 Pontos de Vida 400\n"
+                    "Tesouro Nenhum."
+                ),
+                "destaques": [
+                    {
+                        "nome": "Sangue do Ayrrak ND 19",
+                        "texto_limpo": "Humanoide (bugbear) Médio Iniciativa +21, Percepção +17 Defesa 59 Pontos de Vida 950\nTesouro Dobro.",
+                    }
+                ],
+            }
+        ]
+        segs = segmentar_ameacas(brutos, "Lote Teste", "Ameaças de Arton")
+        nomes = [s["nome"] for s in segs]
+        self.assertEqual(nomes, ["Pamgra", "Bando de Pamgras", "Sangue do Ayrrak"])
+        # Pamgra deve ter recuperado ND 7 do selo colado no próximo bloco
+        self.assertIn("ND 7", segs[0]["texto_limpo"])
+        self.assertIn("ND 19", segs[2]["texto_limpo"])
+
+    def test_resolver_token_apostrofos_consoante_dobrada_e_familia(self) -> None:
+        indice = {
+            "aquinne": "modules/t20-extras/img/Tokens/Token%20-%20Aquin%27ne.png",
+            "tpeel": "modules/t20-extras/img/Tokens/Token%20-%20T%27peel.png",
+            "hallustir": "modules/t20-extras/img/Tokens/Token%20C%20-%20Hallus%27tir.png",
+            "pak": "modules/t20-extras/img/Tokens/Token%20-%20Pak.png",
+            "gnoll xama": "modules/t20-extras/img/Tokens/Token%20-%20Gnoll%20Xam%E2%95%9E.png",
+            "goblin de ferro": "modules/t20-extras/img/Tokens/Token%20-%20Goblin%20de%20Ferro.png",
+        }
+        self.assertEqual(resolver_token_existente("Aquin’ne", indice), indice["aquinne"])
+        self.assertEqual(resolver_token_existente("T’Peel", indice), indice["tpeel"])
+        self.assertEqual(resolver_token_existente("Hallus’tir", indice), indice["hallustir"])
+        self.assertEqual(resolver_token_existente("Pakk", indice), indice["pak"])
+        self.assertEqual(resolver_token_existente("Gnoll Xamã de Marah", indice), indice["gnoll xama"])
+        self.assertEqual(resolver_token_existente("Goblin de Ferro Mark II", indice), indice["goblin de ferro"])
+
+    def test_auto_corrigir_preserva_tokens_e_extraidas(self) -> None:
+        doc = {
+            "name": "Golem de Ferro",
+            "type": "npc",
+            "img": "modules/t20-extras/img/Tokens/Token%20G%20-%20Golem%20de%20Ferro.png",
+            "system": {"detalhes": {"biography": {"value": "<p>Ok</p>"}}},
+            "flags": {"t20-automatized": {"pack_sugerido": "ameacas-extras", "pasta_mundo": "Teste", "efeitos_sugeridos": []}},
+        }
+        with tempfile.TemporaryDirectory() as td:
+            arq = Path(td) / "foundry_teste.json"
+            arq.write_text(json.dumps([doc]), encoding="utf-8")
+            auto_corrigir_arquivo(arq)
+            res = json.loads(arq.read_text(encoding="utf-8"))[0]
+            self.assertEqual(res["img"], doc["img"])
+
+    def test_upgrades_e_ativacao_pm_sem_falsos_positivos_mundanos(self) -> None:
+        artefato = {
+            "name": "Armadura de Arsenal",
+            "type": "equipamento",
+            "system": {"tipo": "pesada", "description": {"value": "<p>Propriedades: Esta é uma armadura completa de adamante guardiã invulnerável protetora.</p>"}},
+        }
+        self.assertTrue(len(verificar_upgrades_ausentes(artefato)) >= 3)
+        auto_aplicar_upgrades_item(artefato)
+        self.assertEqual(artefato["system"]["upgrades"]["materialEspecial1"], "adamant")
+        self.assertEqual(verificar_upgrades_ausentes(artefato), [])
+
+        mundano = {
+            "name": "Shuriken",
+            "type": "arma",
+            "system": {"tipo": "exotica", "description": {"value": "<p>Uma arma de arremesso. Pode gastar 1 PM para fazer um ataque adicional contra o mesmo alvo.</p>"}},
+            "effects": [],
+        }
+        self.assertEqual(verificar_upgrades_ausentes(mundano), [])
+        ativ = detectar_ativacao_pm_na_descricao(mundano)
+        self.assertIsNotNone(ativ)
+        self.assertEqual(ativ["custo"], 1)
+        self.assertTrue(auto_configurar_efeitos_documento(mundano))
+        self.assertEqual(len(mundano["effects"]), 1)
+
+    def test_auditor_local_reprova_vazamento_aucharai(self) -> None:
+        doc_vazado = copy.deepcopy(_mock_template_aucharai())
+        doc_vazado["name"] = "Hiena"
+        with tempfile.TemporaryDirectory() as td:
+            arq = Path(td) / "foundry_vazado.json"
+            arq.write_text(json.dumps([doc_vazado]), encoding="utf-8")
+            res = auditar_arquivo_foundry(arq)
+            self.assertTrue(any("abissal" in e.lower() or "aucharai" in e.lower() for e in res["erros"]))
+
+
+    def test_resolver_pasta_por_subsecao_cria_pastas_por_secao(self) -> None:
+        subs = [
+            {"nome": "Duyshidakk", "inicio": 80, "fim": 89},
+            {"nome": "Elementais", "inicio": 90, "fim": 103},
+            {"nome": "Golens", "inicio": 126, "fim": 137},
+        ]
+        self.assertEqual(resolver_pasta_por_subsecao("Ameaças de Arton", 84, subs), "Ameaças de Arton / Duyshidakk")
+        self.assertEqual(resolver_pasta_por_subsecao("Ameaças de Arton", 96, subs), "Ameaças de Arton / Elementais")
+        self.assertEqual(resolver_pasta_por_subsecao("Ameaças de Arton", 132, subs), "Ameaças de Arton / Golens")
+
+
+if __name__ == "__main__":
+    unittest.main()
