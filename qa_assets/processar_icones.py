@@ -156,6 +156,14 @@ def _imagem_tem_transparencia_real(rgba: Image.Image) -> bool:
     return int(alpha_min) < 255
 
 
+PERFIS_DIMENSAO = {
+    "icone": 670,
+    "token": 300,
+    "token-grande": 600,
+    "original": 0,
+}
+
+
 def _salvar_webp_squoosh(
     saida: Image.Image,
     destino: Path,
@@ -164,10 +172,11 @@ def _salvar_webp_squoosh(
     icc_profile: bytes | None = None,
 ) -> None:
     """
-    Salva WebP com qualidade/compressão equivalente ou superior ao Squoosh:
+    Salva WebP com qualidade/compressão equivalente ao Squoosh:
     - Converte para RGB quando a imagem é 100% opaca (evita canal alfa morto que infla 15–30%).
-    - Usa `cwebp` (libwebp nativo com `-sharp_yuv -m 6 -pass 6 -sns 50 -f 60 -af -alpha_q 100`)
-      automaticamente se disponível no PATH; caso contrário usa Pillow `method=6` preservando `icc_profile`.
+    - Remove metadados EXIF/XMP/ICC desnecessários no modo lossy (igual Squoosh padrão) para reduzir tamanho.
+    - Usa `cwebp` (libwebp nativo com `-q <qualidade> -m 6 -pass 6 -sns 50 -f 60 -af -sharp_yuv -alpha_q 100`)
+      automaticamente se disponível no PATH; caso contrário usa Pillow `method=6`.
     """
     tem_alpha = _imagem_tem_transparencia_real(saida)
     img_final = saida if tem_alpha else saida.convert("RGB")
@@ -177,12 +186,9 @@ def _salvar_webp_squoosh(
         with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as tmp:
             tmp_png = Path(tmp.name)
         try:
-            save_kwargs: dict[str, Any] = {"format": "PNG", "compress_level": 1}
-            if icc_profile:
-                save_kwargs["icc_profile"] = icc_profile
-            img_final.save(tmp_png, **save_kwargs)
+            img_final.save(tmp_png, format="PNG", compress_level=1)
             if lossless:
-                cmd = [cwebp_bin, "-quiet", "-lossless", "-z", "9", "-exact", "-metadata", "icc", str(tmp_png), "-o", str(destino)]
+                cmd = [cwebp_bin, "-quiet", "-lossless", "-z", "9", "-exact", str(tmp_png), "-o", str(destino)]
             else:
                 cmd = [
                     cwebp_bin, "-quiet",
@@ -195,7 +201,6 @@ def _salvar_webp_squoosh(
                     "-sharp_yuv",
                     "-alpha_q", "100",
                     "-mt",
-                    "-metadata", "icc",
                     str(tmp_png), "-o", str(destino),
                 ]
             res = subprocess.run(cmd, capture_output=True, text=True)
@@ -209,9 +214,9 @@ def _salvar_webp_squoosh(
         "method": 6,
         "alpha_quality": 100,
     }
-    if icc_profile:
-        webp_kwargs["icc_profile"] = icc_profile
     if lossless:
+        if icc_profile:
+            webp_kwargs["icc_profile"] = icc_profile
         img_final.save(destino, lossless=True, quality=100, exact=True, **webp_kwargs)
     else:
         img_final.save(destino, quality=qualidade, exact=False, **webp_kwargs)
@@ -380,7 +385,14 @@ def main() -> None:
         default=DEFAULT_DEST_DIR,
         help="Pasta de saída .webp (padrão: assets/img/icones_webp)",
     )
-    parser.add_argument("--tamanho", type=int, default=670, help="Dimensão quadrada em px (padrão: 670)")
+    parser.add_argument(
+        "--perfil",
+        type=str,
+        choices=["icone", "token", "token-grande", "original"],
+        default="icone",
+        help="Perfil de dimensão: icone (670x670), token (300x300), token-grande (600x600) ou original (sem redimensionar)",
+    )
+    parser.add_argument("--tamanho", type=int, default=None, help="Dimensão quadrada em px (sobrescreve --perfil)")
     parser.add_argument(
         "--modo-recorte",
         type=str,
@@ -388,7 +400,7 @@ def main() -> None:
         default="auto",
         help="auto (padrão: estende fundo sólido ou usa cover sem lacunas; mantém alpha se transparente), cover, borda ou contain",
     )
-    parser.add_argument("--qualidade", type=int, default=82, help="Qualidade WebP 1..100 (padrão: 82 — perfil Squoosh)")
+    parser.add_argument("--qualidade", type=int, default=75, help="Qualidade WebP 1..100 (padrão: 75 — igual Squoosh padrão)")
     parser.add_argument("--remover-fundo", action="store_true", help="Remove fundo sólido a partir das bordas sem perda de detalhes internos")
     parser.add_argument("--tolerancia-fundo", type=int, default=14, help="Tolerância RGB da remoção de fundo (padrão: 14)")
     parser.add_argument("--lossless", action="store_true", help="Salva WebP sem perda (lossless=True, exact=True)")
@@ -402,10 +414,13 @@ def main() -> None:
     )
     args = parser.parse_args()
 
+    manter_res_efetivo = args.manter_resolucao or args.perfil == "original"
+    tamanho_efetivo = args.tamanho if args.tamanho is not None else (PERFIS_DIMENSAO.get(args.perfil, 670) or 670)
+
     res = processar_diretorio_icones(
         origem_dir=args.origem,
         destino_dir=args.destino,
-        tamanho=args.tamanho,
+        tamanho=tamanho_efetivo,
         modo_recorte=args.modo_recorte,
         qualidade=args.qualidade,
         sobrescrever=args.sobrescrever,
@@ -413,10 +428,13 @@ def main() -> None:
         remover_fundo=args.remover_fundo,
         tolerancia_fundo=args.tolerancia_fundo,
         lossless=args.lossless or args.remover_fundo,
-        manter_resolucao=args.manter_resolucao,
+        manter_resolucao=manter_res_efetivo,
     )
+    dim_label = "original" if manter_res_efetivo else f"{tamanho_efetivo}x{tamanho_efetivo}"
+    motor_webp = "cwebp (libwebp Squoosh)" if shutil.which("cwebp") else "Pillow (instale Google.Libwebp para cwebp nativo)"
+    print(f"Motor WebP: {motor_webp}")
     print(f"Imagens encontradas na origem: {res['encontrados_origem']}")
-    print(f"Convertidas ({args.tamanho}x{args.tamanho} .webp): {res['convertidos']} | Puladas: {res['pulados']}")
+    print(f"Convertidas ({dim_label} .webp): {res['convertidos']} | Puladas: {res['pulados']}")
     print(f"Destino: {res['destino']}")
     if res["erros"]:
         print(f"Erros ({len(res['erros'])}):")

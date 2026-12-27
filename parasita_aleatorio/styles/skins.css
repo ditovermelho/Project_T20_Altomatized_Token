@@ -1,0 +1,1680 @@
+/* ============================================================================
+ * ParasitaAleatório — Skins Temáticas para Fichas T20, Ficha Parasita e Chat (v14)
+ * Suporta: Padrão + 3 Temas (incl. Rubi da Tormenta com wallpaper), 4 Fichas Estilizadas
+ * (bico-de-pena oficial) e 20 Deuses Maiores de Arton (com Símbolo Sagrado no fundo).
+ * Corrige todos os fundos/bordas/textos hardcoded do tormenta20.css (#c9c7b8, #eeede0, #4b4a44)
+ * e garante alto contraste nos botões da barra de título (ApplicationV2 e V1).
+ * ============================================================================ */
+
+[data-t20-skin] {
+  --color-text-primary: var(--t20-skin-text);
+  --color-text-secondary: var(--t20-skin-muted);
+  --color-text-dark-primary: var(--t20-skin-text);
+  --color-text-dark-secondary: var(--t20-skin-muted);
+  --color-text-dark-3: var(--t20-skin-muted);
+  --color-dark-2: var(--t20-skin-muted);
+  --color-border-light-tertiary: var(--t20-skin-border);
+  --color-border-light-primary: var(--t20-skin-border);
+}
+
+/* Janela raiz e cabeçalho (inclui botões ApplicationV2 <button class="header-control"> e V1 <a>) */
+[data-t20-skin].application,
+[data-t20-skin].window-app,
+[data-t20-skin].sheet.actor {
+  background: var(--t20-skin-bg) !important;
+  color: var(--t20-skin-text) !important;
+  border: 2px solid var(--t20-skin-border) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55) !important;
+}
+
+[data-t20-skin].application .window-header,
+[data-t20-skin].window-app .window-header,
+[data-t20-skin].sheet.actor .window-header {
+  background: var(--t20-skin-header-bg, var(--t20-skin-surface)) !important;
+  border-bottom: 2px solid var(--t20-skin-accent) !important;
+  color: var(--t20-skin-header-text, var(--t20-skin-text)) !important;
+}
+
+[data-t20-skin].application .window-header .window-title,
+[data-t20-skin].window-app .window-header .window-title,
+[data-t20-skin].sheet.actor .window-header .window-title,
+[data-t20-skin].application .window-header a,
+[data-t20-skin].window-app .window-header a,
+[data-t20-skin].sheet.actor .window-header a,
+[data-t20-skin].application .window-header button,
+[data-t20-skin].window-app .window-header button,
+[data-t20-skin].sheet.actor .window-header button,
+[data-t20-skin].application .window-header .header-control,
+[data-t20-skin].sheet.actor .window-header .header-control,
+[data-t20-skin].application .window-header i,
+[data-t20-skin].sheet.actor .window-header i {
+  color: var(--t20-skin-header-text, var(--t20-skin-text)) !important;
+  text-shadow: none !important;
+}
+
+[data-t20-skin].application .window-header button:hover,
+[data-t20-skin].application .window-header .header-control:hover,
+[data-t20-skin].window-app .window-header a:hover,
+[data-t20-skin].sheet.actor .window-header a:hover {
+  color: var(--t20-skin-accent) !important;
+  background: color-mix(in srgb, var(--t20-skin-accent) 14%, transparent) !important;
+  border-radius: 4px;
+}
+
+[data-t20-skin].application .window-content,
+[data-t20-skin].window-app .window-content,
+[data-t20-skin].sheet.actor .window-content {
+  position: relative;
+  background: var(--t20-skin-bg) !important;
+  background-image: none !important;
+  color: var(--t20-skin-text) !important;
+}
+
+/* ============================================================================
+ * Fundos Especiais: Wallpaper (Rubi da Tormenta), Fichas Estilizadas e 20 Deuses
+ * ============================================================================ */
+
+/* 1) Wallpaper (Rubi da Tormenta, Seda & Vazio) e Skin Customizada (Retrato do Jogador no Fundo) */
+[data-t20-skin-kind="wallpaper"].sheet.actor .window-content,
+[data-t20-skin-kind="wallpaper"].application .window-content {
+  background-image:
+    linear-gradient(180deg, rgba(14, 10, 18, 0.56), rgba(10, 8, 14, 0.78)),
+    var(--t20-skin-bg-image) !important;
+  background-size: var(--t20-skin-bg-size, cover) !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+
+[data-t20-skin-kind="wallpaper"][data-t20-skin-tone="light"].sheet.actor .window-content,
+[data-t20-skin-kind="wallpaper"][data-t20-skin-tone="light"].application .window-content {
+  background-image:
+    linear-gradient(180deg, rgba(246, 242, 234, 0.68), rgba(242, 237, 228, 0.84)),
+    var(--t20-skin-bg-image) !important;
+  background-size: var(--t20-skin-bg-size, contain) !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* 1b) 16 Cartas de Classes & Variantes T20: Emblema temático SVG + faixa tonalizada */
+[data-t20-skin-kind="classe"].sheet.actor .window-content::after,
+[data-t20-skin-kind="classe"].application .window-content::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  width: min(76%, 400px);
+  aspect-ratio: 1 / 1;
+  background-image: var(--t20-skin-watermark);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-t20-skin-kind="classe"].sheet.actor .window-content > *,
+[data-t20-skin-kind="classe"].application .window-content > * {
+  position: relative;
+  z-index: 1;
+}
+
+[data-t20-skin-kind="classe"] .p-hayd-topo {
+  border-top: 4px solid var(--t20-skin-accent) !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--t20-skin-accent) 18%, var(--t20-skin-surface)), var(--t20-skin-surface)) !important;
+}
+
+[data-t20-skin-kind="custom"][data-t20-skin-tone="dark"].sheet.actor .window-content,
+[data-t20-skin-kind="custom"][data-t20-skin-tone="dark"].application .window-content {
+  background-image:
+    linear-gradient(180deg, color-mix(in srgb, var(--t20-skin-bg) 72%, transparent), color-mix(in srgb, var(--t20-skin-bg) 88%, transparent)),
+    var(--t20-skin-bg-image) !important;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+}
+
+[data-t20-skin-kind="custom"][data-t20-skin-tone="light"].sheet.actor .window-content,
+[data-t20-skin-kind="custom"][data-t20-skin-tone="light"].application .window-content {
+  background-image:
+    linear-gradient(180deg, color-mix(in srgb, var(--t20-skin-bg) 78%, transparent), color-mix(in srgb, var(--t20-skin-bg) 90%, transparent)),
+    var(--t20-skin-bg-image) !important;
+  background-size: cover !important;
+  background-position: center top !important;
+  background-repeat: no-repeat !important;
+}
+
+/* 1c) Skin Carta Oficial T20 (Baralho de Personagens): pergaminho envelhecido + faixa vinho escura no nome + aura rubi */
+[data-t20-skin-kind="carta_t20"].sheet.actor .window-content,
+[data-t20-skin-kind="carta_t20"].application .window-content {
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(255, 252, 244, 0.72) 0%, rgba(196, 174, 142, 0.45) 100%),
+    var(--t20-skin-bg) !important;
+  box-shadow: inset 0 0 0 6px #4a080d, inset 0 0 28px rgba(110, 14, 20, 0.35) !important;
+}
+
+[data-t20-skin-kind="carta_t20"] .p-hayd-linha-nome {
+  background: linear-gradient(180deg, #33080e, #180306);
+  padding: 6px 14px;
+  margin: -4px -4px 4px;
+  border-top: 2px solid #b82931;
+  border-bottom: 2px solid #b82931;
+  clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%);
+}
+
+[data-t20-skin-kind="carta_t20"] .p-hero-name {
+  color: #fff6ec !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+[data-t20-skin-kind="carta_t20"] .p-hayd-acoes button {
+  background: rgba(255, 245, 235, 0.14) !important;
+  color: #fff6ec !important;
+  border-color: rgba(255, 210, 190, 0.45) !important;
+}
+
+[data-t20-skin-kind="carta_t20"] .p-hayd-defesa,
+[data-t20-skin-kind="carta_t20"] .p-hayd-atr-btn {
+  border-color: #7d1118 !important;
+  box-shadow: inset 0 -3px 0 #7d1118 !important;
+}
+
+/* 2) 4 Fichas Estilizadas (Bico-de-Pena Oficial): faixa de pergaminho rasgado bem visível + medalhões arredondados só nos atributos */
+[data-t20-skin-kind="estilizada"].sheet.actor .window-content,
+[data-t20-skin-kind="estilizada"].application .window-content {
+  background-image: radial-gradient(ellipse at 50% 40%, rgba(255, 250, 236, 0.42) 0%, rgba(168, 140, 96, 0.24) 100%) !important;
+}
+
+[data-t20-skin-kind="estilizada"].sheet.actor .window-content::after,
+[data-t20-skin-kind="estilizada"].application .window-content::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: var(--t20-skin-watermark);
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: auto 76%;
+  opacity: var(--t20-skin-watermark-opacity, 0.34);
+  mix-blend-mode: var(--t20-skin-watermark-blend, multiply);
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-t20-skin-kind="estilizada"].sheet.actor .window-content > *,
+[data-t20-skin-kind="estilizada"].application .window-content > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Faixa superior de pergaminho rasgado com haste horizontal bem visível (fiel às Fichas Estilizadas oficiais) */
+[data-t20-skin-kind="estilizada"] .p-hayd-topo {
+  border-top: 7px double var(--t20-skin-border) !important;
+  border-bottom: none !important;
+  background:
+    linear-gradient(180deg, rgba(138, 108, 66, 0.34) 0%, rgba(252, 246, 232, 0.94) 14%, rgba(246, 236, 214, 0.94) 80%, rgba(162, 130, 84, 0.42) 100%) !important;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 89%, 96% 97%, 91% 88%, 85% 98%, 79% 89%, 73% 97%, 67% 88%, 60% 98%, 54% 89%, 47% 97%, 40% 88%, 33% 98%, 26% 89%, 19% 97%, 12% 88%, 6% 97%, 0% 90%);
+  padding-bottom: 18px !important;
+  filter: drop-shadow(0 4px 5px rgba(40, 26, 12, 0.32));
+}
+
+/* Bordas bico-de-pena de duplo anel arredondadas SOMENTE nos 6 Atributos */
+[data-t20-skin-kind="estilizada"] .p-hayd-atr-btn {
+  border-radius: 50% / 26px !important;
+  border: 2.5px solid var(--t20-skin-border) !important;
+  box-shadow:
+    inset 0 0 0 2.5px var(--t20-skin-bg),
+    inset 0 0 0 4px var(--t20-skin-accent),
+    0 2px 6px rgba(0, 0, 0, 0.16) !important;
+  padding: 8px 6px !important;
+}
+
+[data-t20-skin-kind="estilizada"] .p-deck-frame {
+  border: 2px solid var(--t20-skin-border) !important;
+  background: color-mix(in srgb, var(--t20-skin-surface) 74%, transparent) !important;
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.16),
+    inset 0 0 0 3px var(--t20-skin-bg),
+    inset 0 0 0 4.5px var(--t20-skin-border) !important;
+}
+
+[data-t20-skin-kind="estilizada"] .p-hero-name,
+[data-t20-skin-kind="estilizada"] .p-panel > summary,
+[data-t20-skin-kind="estilizada"] .p-hayd-pericias-header {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-bottom: 1.5px solid var(--t20-skin-border);
+}
+
+/* 3) 20 Deuses Maiores: Símbolo Sagrado oficial em WebP com fundo transparente (alpha nativo) */
+[data-t20-skin-kind="deus"].sheet.actor .window-content::after,
+[data-t20-skin-kind="deus"].application .window-content::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: min(82%, 460px);
+  aspect-ratio: 1 / 1;
+  background-image: var(--t20-skin-watermark);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  opacity: var(--t20-skin-watermark-opacity, 0.24);
+  mix-blend-mode: var(--t20-skin-watermark-blend, normal);
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-t20-skin-kind="deus"].sheet.actor .window-content > *,
+[data-t20-skin-kind="deus"].application .window-content > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 3b) Skin Pergaminho de Arton: fundo ilustrado com Pergaminho, Pena & Tinteiro em tinta sépia */
+[data-t20-skin-kind="pergaminho"].sheet.actor .window-content::after,
+[data-t20-skin-kind="pergaminho"].application .window-content::after {
+  content: "";
+  position: absolute;
+  inset: 2%;
+  width: 96%;
+  height: 96%;
+  background: linear-gradient(155deg, #5c3c20, #3a2312);
+  -webkit-mask-image: var(--t20-skin-watermark);
+  mask-image: var(--t20-skin-watermark);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center center;
+  mask-position: center center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-t20-skin-kind="pergaminho"].sheet.actor .window-content > *,
+[data-t20-skin-kind="pergaminho"].application .window-content > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================================
+ * Compatibilidade Completa com a Ficha Padrão do Sistema Tormenta 20 (V1/V2)
+ * ============================================================================ */
+
+[data-t20-skin].sheet.actor nav.sheet-tabs,
+[data-t20-skin].sheet.actor nav.tabs {
+  border-color: var(--t20-skin-border) !important;
+}
+
+[data-t20-skin].sheet.actor nav.sheet-tabs .item,
+[data-t20-skin].sheet.actor nav.tabs .item {
+  color: var(--t20-skin-muted) !important;
+  border-color: transparent !important;
+}
+
+[data-t20-skin].sheet.actor nav.sheet-tabs .item.active,
+[data-t20-skin].sheet.actor nav.tabs .item.active {
+  color: var(--t20-skin-accent) !important;
+  border-bottom: 2px solid var(--t20-skin-accent) !important;
+  text-shadow: none !important;
+}
+
+[data-t20-skin].sheet.actor h1,
+[data-t20-skin].sheet.actor h2,
+[data-t20-skin].sheet.actor h3,
+[data-t20-skin].sheet.actor h4,
+[data-t20-skin].sheet.actor h4.box-title {
+  color: var(--t20-skin-accent) !important;
+  border-color: var(--t20-skin-border) !important;
+}
+
+[data-t20-skin].sheet.actor .ability-scores,
+[data-t20-skin].sheet.actor .ability,
+[data-t20-skin].sheet.actor .attribute,
+[data-t20-skin].sheet.actor .skills-list,
+[data-t20-skin].sheet.actor .sheet-header .summary > li,
+[data-t20-skin].sheet.actor .traits .trait-list {
+  border-color: var(--t20-skin-border) !important;
+}
+
+[data-t20-skin].sheet.actor .sheet-header .summary > li,
+[data-t20-skin].sheet.actor .sheet-header .header-exp .charlevel,
+[data-t20-skin].sheet.actor .sheet-header .header-exp .charlevel a,
+[data-t20-skin].sheet.actor .skills-list .skill .item-abl span,
+[data-t20-skin].sheet.actor .spell-school,
+[data-t20-skin].sheet.actor .spell-action {
+  color: var(--t20-skin-muted) !important;
+}
+
+[data-t20-skin].sheet.actor .item-list,
+[data-t20-skin].sheet.actor .sheet-header .header-exp .charlevel .level,
+[data-t20-skin].sheet.actor .tab .currency .currency-item,
+[data-t20-skin].sheet.actor .effects-list,
+[data-t20-skin].sheet.actor .tab.journal article {
+  background-color: var(--t20-skin-surface) !important;
+  color: var(--t20-skin-text) !important;
+  border-color: var(--t20-skin-border) !important;
+}
+
+[data-t20-skin].sheet.actor .item-list .items-header,
+[data-t20-skin].sheet.actor .effects-list .items-header,
+[data-t20-skin].sheet.actor .skills-list .skill.item-header {
+  background-color: color-mix(in srgb, var(--t20-skin-accent) 16%, var(--t20-skin-surface)) !important;
+  color: var(--t20-skin-text) !important;
+  border-color: var(--t20-skin-border) !important;
+}
+
+[data-t20-skin].sheet.actor .skills-list .skill:not(.item-header, .create-skill):nth-child(odd) {
+  background: color-mix(in srgb, var(--t20-skin-surface) 75%, var(--t20-skin-bg)) !important;
+  color: var(--t20-skin-text) !important;
+}
+
+[data-t20-skin].sheet.actor .skills-list .skill:not(.item-header, .create-skill):nth-child(even) {
+  background: transparent !important;
+  color: var(--t20-skin-text) !important;
+}
+
+[data-t20-skin].sheet.actor .item-list .item,
+[data-t20-skin].sheet.actor .item-list .item .item-name,
+[data-t20-skin].sheet.actor .effects-list .item,
+[data-t20-skin].sheet.actor .effects-list .item .item-name,
+[data-t20-skin].sheet.actor .item-controls a,
+[data-t20-skin].sheet.actor .traits .tag {
+  color: var(--t20-skin-text) !important;
+  border-color: var(--t20-skin-border) !important;
+}
+
+[data-t20-skin].sheet.actor input[type="text"],
+[data-t20-skin].sheet.actor input[type="number"] {
+  background: transparent !important;
+  color: var(--t20-skin-text) !important;
+  border: 1px solid transparent !important;
+}
+
+[data-t20-skin].sheet.actor input[type="text"]:hover,
+[data-t20-skin].sheet.actor input[type="number"]:hover,
+[data-t20-skin].sheet.actor input[type="text"]:focus,
+[data-t20-skin].sheet.actor input[type="number"]:focus {
+  background: var(--t20-skin-surface) !important;
+  border-color: var(--t20-skin-accent) !important;
+}
+
+[data-t20-skin].sheet.actor select,
+[data-t20-skin].sheet.actor textarea {
+  background: var(--t20-skin-surface) !important;
+  color: var(--t20-skin-text) !important;
+  border: 1px solid var(--t20-skin-border) !important;
+}
+
+/* Cartões de Chat com alto contraste */
+.chat-message[data-t20-skin] {
+  background: var(--t20-skin-chat-bg) !important;
+  color: var(--t20-skin-text) !important;
+  border: 1px solid var(--t20-skin-border) !important;
+  border-left: 3px solid var(--t20-skin-accent) !important;
+}
+
+.chat-message[data-t20-skin] .message-header,
+.chat-message[data-t20-skin] .message-sender {
+  color: var(--t20-skin-accent) !important;
+}
+
+.chat-message[data-t20-skin] .message-metadata,
+.chat-message[data-t20-skin] .flavor-text {
+  color: var(--t20-skin-muted) !important;
+}
+
+/* ============================================================================
+ * Moldura Ornamental de Carta de Baralho T20 (Landing Page + Ficha Parasita)
+ * Dupla moldura com filete interno + cantos chanfrados/ornamentais sem tampar o header
+ * ============================================================================ */
+.p-deck-frame {
+  position: relative;
+  background: color-mix(in srgb, var(--t20-skin-surface, #fbf7ee) 88%, transparent);
+  border: 2px solid var(--t20-skin-border, #9e8356);
+  border-radius: 10px;
+  box-shadow:
+    0 5px 16px rgba(0, 0, 0, 0.24),
+    inset 0 0 0 3px color-mix(in srgb, var(--t20-skin-bg, #f3ede0) 80%, transparent),
+    inset 0 0 0 4px color-mix(in srgb, var(--t20-skin-accent, #8c1d18) 50%, transparent);
+}
+
+.p-deck-frame::before {
+  content: "◆";
+  position: absolute;
+  top: 2px;
+  right: 7px;
+  font-size: 0.62rem;
+  color: var(--t20-skin-accent, #8c1d18);
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.p-deck-mini {
+  position: relative;
+  background: color-mix(in srgb, var(--t20-skin-surface, #fbf7ee) 90%, transparent);
+  border: 1.5px solid var(--t20-skin-border, #9e8356);
+  border-top: 3px solid var(--t20-skin-accent, #8c1d18);
+  border-bottom: 3px solid var(--t20-skin-accent, #8c1d18);
+  border-radius: 8px;
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.16),
+    inset 0 0 0 2px color-mix(in srgb, var(--t20-skin-bg, #f3ede0) 70%, transparent);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.p-deck-mini:hover {
+  transform: translateY(-2px);
+  border-color: var(--t20-skin-accent, #8c1d18);
+}
+
+.p-deck-card {
+  position: relative;
+  cursor: pointer;
+  width: 274px;
+  padding: 16px 14px 14px;
+  border-radius: 12px;
+  background: linear-gradient(
+    165deg,
+    var(--t20-skin-surface, rgba(28, 22, 34, 0.96)),
+    var(--t20-skin-bg, rgba(14, 11, 18, 0.98))
+  );
+  border: 14px solid transparent;
+  border-image: var(--t20-card-frame-url, url('/modules/t20-extras/parasita_aleatorio/assets/moldura_carta_t20.svg')) 30 round;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+  text-align: center;
+  color: var(--t20-skin-text, #f3ebe2);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.p-deck-card:hover {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.78), 0 0 16px color-mix(in srgb, var(--t20-skin-accent, #d4a64a) 45%, transparent);
+}
+
+/* Camada dedicada de Moldura SVG 9-slice (stretch nos trilhos retos = zero repetição quebrada!) */
+.p-frame-overlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 7;
+  box-sizing: border-box;
+  border: 24px solid transparent;
+  border-image-source: var(--t20-card-frame-url);
+  border-image-slice: 32;
+  border-image-width: 24px;
+  border-image-repeat: stretch;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.38));
+}
+
+/* Emblema único ancorado no topo central (Coroa Vitoriana, Crânio de Corvo, Brasão Imperial) */
+.p-frame-crest {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 36px;
+  pointer-events: none;
+  z-index: 9;
+  background: var(--t20-crest-svg-url) no-repeat center / contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.52));
+}
+
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="baralho_t20"] > .p-frame-crest,
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="coroa_vitoriana"] > .p-frame-crest,
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="corvo_galhos"] > .p-frame-crest,
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="hollow_knight"] > .p-frame-crest,
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="heraldico_imperial"] > .p-frame-crest,
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="taro_astral"] > .p-frame-crest,
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="gotico_catedral"] > .p-frame-crest,
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="runico_arcano"] > .p-frame-crest,
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="floral_art_nouveau"] > .p-frame-crest,
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="arabesco_simetrico"] > .p-frame-crest,
+.p-deck-card[data-t20-moldura] > .p-frame-crest {
+  display: block;
+}
+
+/* Marcadores laterais esculpidos (pontas triangulares estilo Baralho de Personagens T20) */
+.p-frame-side {
+  display: none;
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 44px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 8;
+  background: linear-gradient(180deg, var(--t20-skin-border, #a89068), var(--t20-skin-accent, #8c1d18), var(--t20-skin-border, #a89068));
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.52));
+}
+
+.p-fs-l {
+  left: 4px;
+  clip-path: polygon(0% 0%, 100% 50%, 0% 100%, 24% 50%);
+}
+
+.p-fs-r {
+  right: 4px;
+  clip-path: polygon(100% 0%, 0% 50%, 100% 100%, 76% 50%);
+}
+
+.p-hayd-shell.p-com-moldura-carta > .p-frame-side {
+  display: block;
+}
+
+.p-hayd-shell.p-com-moldura-carta {
+  position: relative;
+  padding: 30px 30px !important;
+  box-shadow:
+    inset 0 0 0 22px color-mix(in srgb, var(--t20-skin-bg, #f3ede0) 32%, transparent),
+    inset 0 0 28px rgba(0, 0, 0, 0.28),
+    inset 0 0 18px color-mix(in srgb, var(--t20-skin-accent, #8c1d18) 18%, transparent);
+}
+
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura-tipo="svg"] > .p-frame-overlay,
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura-tipo="svg_corners"] > .p-frame-overlay,
+.p-hayd-shell.p-com-moldura-carta:not([data-t20-moldura-tipo]) > .p-frame-overlay {
+  display: block;
+}
+
+/* Ficha Padrão T20 também recebe a moldura SVG 9-slice no contorno da janela */
+.sheet.actor:not(.parasita-actor-sheet)[data-t20-moldura-tipo="svg"] .window-content {
+  box-sizing: border-box;
+  border: 16px solid transparent !important;
+  border-image-source: var(--t20-card-frame-url) !important;
+  border-image-slice: 30 !important;
+  border-image-width: 16px !important;
+  border-image-repeat: round !important;
+}
+
+/* Sub-painéis internos recebem filete duplo limpo + brilho interno sutil */
+.p-hayd-shell.p-com-moldura-carta .p-deck-frame {
+  border: 1.5px solid var(--t20-skin-border, #a89068) !important;
+  border-image: none !important;
+  box-shadow:
+    0 3px 12px rgba(0, 0, 0, 0.18),
+    inset 0 0 0 2px color-mix(in srgb, var(--t20-skin-bg, #f3ede0) 75%, transparent),
+    inset 0 0 0 3px color-mix(in srgb, var(--t20-skin-accent, #8c1d18) 38%, transparent),
+    inset 0 0 14px color-mix(in srgb, var(--t20-skin-accent, #8c1d18) 12%, transparent) !important;
+}
+
+.p-hayd-shell.p-com-moldura-carta .p-deck-frame::before {
+  display: none !important;
+}
+
+/* Molduras Ornamentais (Cantos Ancorados 58×58px na margem perimetral — ZERO sobreposição sobre retrato/botões/perícias!) */
+.p-frame-corner {
+  display: none;
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  pointer-events: none;
+  z-index: 8;
+  background: linear-gradient(135deg, var(--t20-skin-accent, #d4a64a) 0%, var(--t20-skin-border, #8a6220) 65%, var(--t20-skin-accent, #d4a64a) 100%);
+  -webkit-mask-image: var(--t20-corner-mask-url);
+  mask-image: var(--t20-corner-mask-url);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.54));
+  opacity: 0.96;
+}
+
+.p-deck-card > .p-frame-corner {
+  width: 48px;
+  height: 48px;
+}
+
+.p-fc-tl { top: 2px; left: 2px; }
+.p-fc-tr { top: 2px; right: 2px; transform: scaleX(-1); }
+.p-fc-bl { bottom: 2px; left: 2px; transform: scaleY(-1); }
+.p-fc-br { bottom: 2px; right: 2px; transform: scale(-1, -1); }
+
+.p-deck-card[data-t20-moldura-tipo="mask"],
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura-tipo="mask"] {
+  position: relative;
+  border: 3px solid var(--t20-skin-accent, #c99b42) !important;
+  border-image: none !important;
+  box-shadow:
+    inset 0 0 0 4px color-mix(in srgb, var(--t20-skin-bg, #141016) 82%, transparent),
+    inset 0 0 0 7px var(--t20-skin-border, #c99b42),
+    inset 0 0 0 10px color-mix(in srgb, var(--t20-skin-bg, #141016) 72%, transparent),
+    inset 0 0 24px color-mix(in srgb, var(--t20-skin-accent, #d4a64a) 22%, transparent) !important;
+  padding: 32px 32px !important;
+}
+
+.p-deck-card[data-t20-moldura-tipo="mask"] > .p-frame-corner,
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura-tipo="mask"] > .p-frame-corner {
+  display: block;
+}
+
+/* Barra trançada extraída do original da Barroca Real aplicada no contorno superior/inferior */
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="barroca_real"]::before,
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="barroca_real"]::after {
+  content: "";
+  position: absolute;
+  left: 56px;
+  right: 56px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 7;
+  background: linear-gradient(90deg, var(--t20-skin-border, #8a6220), var(--t20-skin-accent, #d4a64a), var(--t20-skin-border, #8a6220));
+  -webkit-mask-image: url('/modules/t20-extras/parasita_aleatorio/assets/molduras/barra_barroca_real.webp');
+  mask-image: url('/modules/t20-extras/parasita_aleatorio/assets/molduras/barra_barroca_real.webp');
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-size: auto 100%;
+  mask-size: auto 100%;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
+}
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="barroca_real"]::before { top: 4px; }
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="barroca_real"]::after { bottom: 4px; transform: scaleY(-1); }
+
+/* Seletor Visual de Skins (Abas + Busca + Grid de Miniaturas) */
+.p-skin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.p-skin-tabs button {
+  padding: 3px 8px;
+  font-size: 0.76rem;
+  border-radius: 6px;
+  border: 1px solid rgba(180, 150, 90, 0.4);
+  background: rgba(20, 18, 26, 0.55);
+  color: inherit;
+  cursor: pointer;
+}
+.p-skin-tabs button.is-active {
+  background: rgba(180, 120, 40, 0.35);
+  border-color: #d4a64a;
+  font-weight: 700;
+}
+.p-skin-grid {
+  display: grid;
+  width: 100%;
+  box-sizing: border-box;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 8px;
+  max-height: 290px;
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid rgba(180, 150, 90, 0.35);
+  border-radius: 6px;
+  background: rgba(10, 10, 16, 0.28);
+}
+.p-skin-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  height: auto !important;
+  min-height: 82px;
+  gap: 5px;
+  padding: 5px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(160, 140, 100, 0.35);
+  background: rgba(24, 22, 30, 0.72);
+  color: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+.p-skin-card:hover { border-color: #d4a64a; }
+.p-skin-card.is-selected {
+  border-color: #f0c243;
+  box-shadow: 0 0 0 2px rgba(240, 194, 67, 0.45);
+}
+.p-skin-swatch {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.p-skin-dots {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  display: flex;
+  gap: 3px;
+}
+.p-skin-dots i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+.p-skin-card-name {
+  font-size: 0.74rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Molduras Vetoriais com Cantos Ilustrados Multi-Tom (enquadrados na margem de 30px sem invadir botões/retrato) */
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura-tipo="svg_corners"] > .p-frame-corner,
+.p-deck-card[data-t20-moldura-tipo="svg_corners"] > .p-frame-corner {
+  display: block;
+  width: 68px;
+  height: 68px;
+  background: var(--t20-corner-svg-url) no-repeat center / contain !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.48));
+  opacity: 0.98;
+  z-index: 8;
+}
+
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura-tipo="svg_corners"] > .p-fc-bl,
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura-tipo="svg_corners"] > .p-fc-br {
+  width: 62px;
+  height: 62px;
+  background: var(--t20-corner-bottom-svg-url, var(--t20-corner-svg-url)) no-repeat center / contain !important;
+}
+
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="corvo_galhos"] > .p-fc-tl,
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="corvo_galhos"] > .p-fc-tr {
+  width: 82px;
+  height: 64px;
+}
+
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="runico_arcano"] > .p-frame-corner {
+  width: 60px;
+  height: 60px;
+}
+
+.p-deck-card[data-t20-moldura-tipo="svg_corners"] > .p-frame-corner {
+  width: 52px;
+  height: 52px;
+}
+
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura-tipo="svg_corners"] > .p-fc-tl { top: 0; left: 0; }
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura-tipo="svg_corners"] > .p-fc-tr { top: 0; right: 0; transform: scaleX(-1); }
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura-tipo="svg_corners"] > .p-fc-bl { bottom: 0; left: 0; transform: scaleY(-1); }
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura-tipo="svg_corners"] > .p-fc-br { bottom: 0; right: 0; transform: scale(-1, -1); }
+
+/* Faixa de título escura chanfrada fiel ao Baralho Oficial T20 (HUMANO / TRABALHO DE AVENTUREIRO) */
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="baralho_t20"] .p-hero-name {
+  padding: 3px 18px;
+  color: #fff !important;
+  background: linear-gradient(180deg, #2d0b10, #160407);
+  border: 1.5px solid var(--t20-skin-border, #a89068);
+  clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0% 50%);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+
+/* Cartela chanfrada + selo circular quebrado quando usando Corvos & Vinhas (Ravenswatch) */
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="corvo_galhos"] .p-hero-name {
+  padding: 2px 14px;
+  border: 1.5px solid var(--t20-skin-border, #a89068);
+  background: color-mix(in srgb, var(--t20-skin-surface, #fbf7ee) 88%, transparent);
+  clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0% 50%);
+  letter-spacing: 0.04em;
+}
+
+.p-deck-card[data-t20-moldura="corvo_galhos"] .p-deck-card-portrait,
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="corvo_galhos"] .p-sheet-avatar {
+  border-radius: 50%;
+  border: 2px solid var(--t20-skin-border, #a89068);
+  outline: 2px dashed var(--t20-skin-accent, #8c1d18);
+  outline-offset: 4px;
+}
+
+.p-deck-card-corner {
+  position: absolute;
+  font-size: 0.72rem;
+  color: var(--t20-skin-accent, #d4a64a);
+  opacity: 0.85;
+  pointer-events: none;
+}
+.p-corner-tl { top: 4px; left: 6px; }
+.p-corner-tr { top: 4px; right: 6px; }
+.p-corner-bl { bottom: 4px; left: 6px; }
+.p-corner-br { bottom: 4px; right: 6px; }
+
+.p-deck-card-portrait-wrap {
+  position: relative;
+  display: block;
+  margin: 4px auto 16px;
+  width: 184px;
+}
+
+.p-deck-card-portrait {
+  width: 184px;
+  height: 204px;
+  object-fit: cover;
+  border-radius: 56px 56px 14px 14px;
+  border: 3px solid var(--t20-skin-accent, #8c1d18);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.55),
+    inset 0 0 14px rgba(0, 0, 0, 0.45);
+}
+
+.p-deck-card .p-level-crest {
+  left: 50%;
+  right: auto;
+  bottom: -14px;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #3a0d14, #140407);
+  border: 2.5px solid var(--t20-skin-border, #d4a64a);
+  font-size: 0.76rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
+}
+
+.p-deck-card-banner {
+  margin: 0 -4px 10px;
+  padding: 10px 12px 7px;
+  background: linear-gradient(180deg, #28090d, #130407);
+  border-top: 2px solid var(--t20-skin-border, #c99b42);
+  border-bottom: 2px solid var(--t20-skin-border, #c99b42);
+  clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0% 50%);
+}
+
+.p-deck-card-title {
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: 1.08rem;
+  color: #f8f1e5;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.p-deck-card-sub {
+  font-size: 0.74rem;
+  color: #d6c2a5;
+  margin: 2px 0 0;
+}
+
+.p-deck-card-numeral {
+  display: none;
+  font-family: Georgia, serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  color: var(--t20-skin-accent, #d4a64a);
+  margin-bottom: 4px;
+}
+
+/* Padrão 2 — Art Nouveau Dourada (Identity V / download 2, 3, 5, 6): arco dourado + fundo losangular + fita flutuante */
+.p-deck-card[data-t20-carta-estilo="art_nouveau_foil"] {
+  background:
+    repeating-linear-gradient(45deg, rgba(212, 166, 74, 0.08) 0 10px, transparent 10px 20px),
+    repeating-linear-gradient(-45deg, rgba(212, 166, 74, 0.08) 0 10px, transparent 10px 20px),
+    linear-gradient(180deg, #faf3e0, #efe0be) !important;
+  color: #2b2116 !important;
+}
+.p-deck-card[data-t20-carta-estilo="art_nouveau_foil"] .p-deck-card-portrait {
+  border-radius: 92px 92px 16px 16px;
+  border: 3px solid #c99b42;
+  box-shadow: 0 0 0 3px #faf3e0, 0 0 0 5px #b08030, 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+.p-deck-card[data-t20-carta-estilo="art_nouveau_foil"] .p-deck-card-banner {
+  background: linear-gradient(180deg, #fff9ea, #f0dfb6);
+  border: 2px solid #b58632;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+.p-deck-card[data-t20-carta-estilo="art_nouveau_foil"] .p-deck-card-title { color: #362512; }
+.p-deck-card[data-t20-carta-estilo="art_nouveau_foil"] .p-deck-card-sub { color: #6e5534; }
+
+/* Padrão 3 — Tarô Vintage Xilogravura (The Sun / download 4): borda preta grossa, numeral romano, auréola solar */
+.p-deck-card[data-t20-carta-estilo="taro_xilogravura"] {
+  background:
+    radial-gradient(circle at 50% 34%, color-mix(in srgb, var(--t20-skin-accent, #e8a82e) 36%, transparent) 0%, transparent 56%),
+    linear-gradient(180deg, #f5e9cb, #e8d4a2) !important;
+  border: 6px solid #18130e !important;
+  border-image: none !important;
+  box-shadow: inset 0 0 0 3px #f5e9cb, inset 0 0 0 5px #18130e, 0 12px 28px rgba(0, 0, 0, 0.65) !important;
+  color: #18130e !important;
+}
+.p-deck-card[data-t20-carta-estilo="taro_xilogravura"] .p-deck-card-numeral { display: block; color: #18130e; }
+.p-deck-card[data-t20-carta-estilo="taro_xilogravura"] .p-deck-card-portrait {
+  border-radius: 10px;
+  border: 3px solid #18130e;
+  box-shadow: 0 0 0 4px #f5e9cb, 0 0 22px color-mix(in srgb, var(--t20-skin-accent, #e8a82e) 65%, transparent);
+}
+.p-deck-card[data-t20-carta-estilo="taro_xilogravura"] .p-deck-card-banner {
+  background: #f5e9cb;
+  border-top: 3px solid #18130e;
+  border-bottom: 3px solid #18130e;
+  clip-path: none;
+}
+.p-deck-card[data-t20-carta-estilo="taro_xilogravura"] .p-deck-card-title { color: #18130e; letter-spacing: 0.1em; }
+.p-deck-card[data-t20-carta-estilo="taro_xilogravura"] .p-deck-card-sub { color: #4d3d28; }
+
+/* Padrão 4 — Vitral Ocultista / Grimório (The Fool / Temperance / download 7, 8): obsidiana + arco bronze + astrolábio */
+.p-deck-card[data-t20-carta-estilo="vitral_ocultista"] {
+  background:
+    radial-gradient(circle at 50% 36%, color-mix(in srgb, var(--t20-skin-accent, #d4a64a) 26%, transparent) 0%, rgba(10, 10, 16, 0.96) 62%),
+    #0b0a12 !important;
+  border: 4px solid #b58d46 !important;
+  box-shadow: inset 0 0 0 4px #0b0a12, inset 0 0 0 6px #785b2c, 0 14px 32px rgba(0, 0, 0, 0.85) !important;
+}
+.p-deck-card[data-t20-carta-estilo="vitral_ocultista"] .p-deck-card-numeral { display: block; color: #e2be76; }
+.p-deck-card[data-t20-carta-estilo="vitral_ocultista"] .p-deck-card-portrait {
+  border-radius: 96px 96px 8px 8px;
+  border: 2.5px solid #c99d52;
+  outline: 2px dashed rgba(226, 190, 118, 0.55);
+  outline-offset: 5px;
+}
+.p-deck-card[data-t20-carta-estilo="vitral_ocultista"] .p-deck-card-banner {
+  background: linear-gradient(180deg, rgba(24, 18, 30, 0.95), rgba(10, 8, 16, 0.98));
+  border-top: 1.5px solid #c99d52;
+  border-bottom: 1.5px solid #c99d52;
+}
+
+.p-deck-card-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ============================================================================
+ * Template Dedicado: Ficha ParasitaAleatório (Estética Hayd + Skins T20)
+ * Quando Skin = "Padrão do Sistema" (sem data-t20-skin), usa Pergaminho Clássico T20
+ * ============================================================================ */
+.parasita-actor-sheet {
+  --t20-skin-bg: #f3ede0;
+  --t20-skin-surface: #fbf7ee;
+  --t20-skin-accent: #8c1d18;
+  --t20-skin-border: #a89068;
+  --t20-skin-text: #221913;
+  --t20-skin-muted: #5c4b3c;
+  --t20-skin-header-bg: #e7decb;
+  --t20-skin-header-text: #221913;
+  background: var(--t20-skin-bg);
+  color: var(--t20-skin-text);
+}
+
+.parasita-actor-sheet .window-header {
+  background: var(--t20-skin-header-bg, var(--t20-skin-surface)) !important;
+  border-bottom: 2px solid var(--t20-skin-accent) !important;
+  color: var(--t20-skin-header-text, var(--t20-skin-text)) !important;
+}
+
+.parasita-actor-sheet .window-header .window-title,
+.parasita-actor-sheet .window-header button,
+.parasita-actor-sheet .window-header .header-control,
+.parasita-actor-sheet .window-header a,
+.parasita-actor-sheet .window-header i {
+  color: var(--t20-skin-header-text, var(--t20-skin-text)) !important;
+  text-shadow: none !important;
+}
+
+.parasita-actor-sheet .window-content {
+  background: var(--t20-skin-bg);
+  color: var(--t20-skin-text);
+  padding: 0 !important;
+}
+
+.parasita-actor-sheet .p-sheet-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 7px 10px;
+  background: color-mix(in srgb, var(--t20-skin-surface) 92%, transparent);
+  border-bottom: 1px solid var(--t20-skin-border);
+}
+
+.parasita-actor-sheet .p-sheet-topbar button {
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  background: color-mix(in srgb, var(--t20-skin-bg) 72%, transparent);
+  color: var(--t20-skin-text);
+  border: 1px solid var(--t20-skin-border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.parasita-actor-sheet .p-sheet-topbar button:hover {
+  border-color: var(--t20-skin-accent);
+  color: var(--t20-skin-accent);
+}
+
+.parasita-actor-sheet .p-sheet-scroll {
+  padding: 10px;
+}
+
+.parasita-actor-sheet .p-sheet-hero {
+  display: grid;
+  grid-template-columns: 94px 1fr auto;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+  align-items: center;
+}
+
+.parasita-actor-sheet .p-avatar-wrap {
+  position: relative;
+  width: 92px;
+  height: 92px;
+}
+
+.parasita-actor-sheet .p-sheet-avatar {
+  width: 92px;
+  height: 92px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid var(--t20-skin-accent);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.p-level-crest {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  min-width: 26px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--t20-skin-accent, #8c1d18);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.74rem;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.parasita-actor-sheet .p-hero-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.parasita-actor-sheet .p-hero-name {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 1.32rem;
+  color: var(--t20-skin-accent);
+}
+
+.parasita-actor-sheet .p-hero-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--t20-skin-border);
+  background: color-mix(in srgb, var(--t20-skin-accent) 14%, transparent);
+  color: var(--t20-skin-text);
+}
+
+.parasita-actor-sheet .p-hero-sub {
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin: 2px 0;
+}
+
+.parasita-actor-sheet .p-hero-meta {
+  display: flex;
+  gap: 12px;
+  font-size: 0.76rem;
+  color: var(--t20-skin-muted);
+  margin-bottom: 6px;
+}
+
+.p-bars-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.p-bar-box {
+  position: relative;
+  height: 22px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(20, 14, 14, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.p-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  transition: width 0.2s ease;
+}
+
+.p-bar-pv .p-bar-fill { background: linear-gradient(90deg, #7f1d1d, #dc2626); }
+.p-bar-pm .p-bar-fill { background: linear-gradient(90deg, #1e3a8a, #2563eb); }
+
+.p-bar-label {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.parasita-actor-sheet .p-hero-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.parasita-actor-sheet .p-shield-badge {
+  min-width: 62px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1.5px solid var(--t20-skin-accent);
+  background: color-mix(in srgb, var(--t20-skin-bg) 76%, transparent);
+  text-align: center;
+}
+
+.parasita-actor-sheet .p-badge-lbl {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--t20-skin-accent);
+  letter-spacing: 0.05em;
+}
+
+.parasita-actor-sheet .p-badge-num {
+  font-size: 1.05rem;
+  color: var(--t20-skin-text);
+}
+
+.parasita-actor-sheet .p-sheet-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.parasita-actor-sheet .p-stat-card {
+  padding: 6px 4px;
+  text-align: center;
+}
+
+.parasita-actor-sheet .p-stat-card .p-stat-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--t20-skin-accent);
+  letter-spacing: 0.06em;
+}
+
+.parasita-actor-sheet .p-stat-card .p-stat-val {
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: var(--t20-skin-text);
+}
+
+.parasita-actor-sheet .p-sheet-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.parasita-actor-sheet .p-tab-btn {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--t20-skin-border);
+  background: color-mix(in srgb, var(--t20-skin-surface) 84%, transparent);
+  color: var(--t20-skin-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.parasita-actor-sheet .p-tab-btn.is-active {
+  color: var(--t20-skin-accent);
+  border-color: var(--t20-skin-accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--t20-skin-accent) 28%, transparent);
+}
+
+.parasita-actor-sheet .p-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.parasita-actor-sheet .p-panel {
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.parasita-actor-sheet .p-panel > summary {
+  font-family: Georgia, serif;
+  font-weight: 700;
+  color: var(--t20-skin-accent);
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+
+.parasita-actor-sheet .p-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 4px;
+}
+
+.parasita-actor-sheet .p-skill-pill {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 7px;
+  font-size: 0.78rem;
+  border-radius: 5px;
+  border: 1px solid var(--t20-skin-border);
+  background: color-mix(in srgb, var(--t20-skin-bg) 62%, transparent);
+  color: var(--t20-skin-text);
+  cursor: pointer;
+}
+
+.parasita-actor-sheet .p-skill-pill.is-trained {
+  border-color: var(--t20-skin-accent);
+}
+
+.parasita-actor-sheet .p-mini-tag {
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--t20-skin-border);
+  color: var(--t20-skin-muted);
+}
+
+.parasita-actor-sheet .p-sheet-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--t20-skin-border) 60%, transparent);
+}
+
+.parasita-actor-sheet .p-sheet-list-row button {
+  padding: 3px 9px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  border-radius: 5px;
+  border: 1px solid var(--t20-skin-border);
+  background: color-mix(in srgb, var(--t20-skin-bg) 82%, transparent);
+  color: var(--t20-skin-text);
+  cursor: pointer;
+}
+
+.parasita-actor-sheet .p-sheet-list-row button:hover {
+  border-color: var(--t20-skin-accent);
+  color: var(--t20-skin-accent);
+}
+
+/* ============================================================================
+ * Layout Fiel ao T20 Hayd UI (Topo + Abas + Lateral 1-coluna Perícias + Itens)
+ * ============================================================================ */
+.parasita-actor-sheet .p-hayd-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding: 8px;
+  gap: 8px;
+}
+
+.parasita-actor-sheet .p-hayd-topo {
+  flex: 0 0 auto;
+  padding: 10px 12px 6px;
+}
+
+.parasita-actor-sheet .p-hayd-cabecalho {
+  display: grid;
+  grid-template-columns: 98px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.parasita-actor-sheet .p-hayd-retrato-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.parasita-actor-sheet .p-hayd-nivel {
+  width: 100%;
+  text-align: center;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--t20-skin-accent);
+  color: #fff;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.parasita-actor-sheet .p-hayd-sob-retrato {
+  font-size: 0.74rem;
+  color: var(--t20-skin-muted);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.parasita-actor-sheet .p-hayd-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.parasita-actor-sheet .p-hayd-linha-nome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.parasita-actor-sheet .p-hayd-acoes {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.parasita-actor-sheet .p-hayd-acoes button {
+  padding: 3px 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid var(--t20-skin-border);
+  background: color-mix(in srgb, var(--t20-skin-bg) 78%, transparent);
+  color: var(--t20-skin-text);
+  cursor: pointer;
+}
+
+.parasita-actor-sheet .p-hayd-acoes button:hover,
+.parasita-actor-sheet .p-hayd-acoes button.is-active {
+  border-color: var(--t20-skin-accent);
+  color: var(--t20-skin-accent);
+}
+
+.parasita-actor-sheet .p-hayd-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.parasita-actor-sheet .p-bar-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 4px;
+}
+
+.parasita-actor-sheet .p-bar-step {
+  width: 20px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.parasita-actor-sheet .p-bar-step:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.parasita-actor-sheet .p-hayd-atributos-row {
+  display: grid;
+  grid-template-columns: 68px repeat(6, 1fr);
+  gap: 6px;
+  align-items: stretch;
+}
+
+.parasita-actor-sheet .p-hayd-defesa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 8px;
+  border: 2px solid var(--t20-skin-accent);
+  background: color-mix(in srgb, var(--t20-skin-bg) 82%, transparent);
+}
+
+.parasita-actor-sheet .p-hayd-atr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 2px;
+  cursor: pointer;
+}
+
+.parasita-actor-sheet .p-hayd-atr .p-stat-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--t20-skin-accent);
+}
+
+.parasita-actor-sheet .p-hayd-atr .p-stat-val {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--t20-skin-text);
+}
+
+.parasita-actor-sheet .p-hayd-abas {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid color-mix(in srgb, var(--t20-skin-border) 60%, transparent);
+  flex-wrap: wrap;
+}
+
+.parasita-actor-sheet .p-hayd-toggle-lat {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--t20-skin-border);
+  background: color-mix(in srgb, var(--t20-skin-bg) 75%, transparent);
+  color: var(--t20-skin-text);
+  cursor: pointer;
+}
+
+.parasita-actor-sheet .p-hayd-abas .p-tab-btn b {
+  margin-left: 3px;
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
+
+.parasita-actor-sheet .p-hayd-corpo {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 255px 1fr;
+  gap: 8px;
+}
+
+.parasita-actor-sheet .p-hayd-corpo.sem-lateral {
+  grid-template-columns: 1fr;
+}
+
+.parasita-actor-sheet .p-hayd-lateral {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 8px;
+}
+
+.parasita-actor-sheet .p-hayd-lat-titulo {
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--t20-skin-accent);
+  padding-bottom: 5px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid color-mix(in srgb, var(--t20-skin-border) 65%, transparent);
+}
+
+.parasita-actor-sheet .p-hayd-pericias-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.parasita-actor-sheet .p-hayd-pericias {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.parasita-actor-sheet .p-hayd-pericia-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 16px 1fr 30px 32px;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--t20-skin-text);
+  font-size: 0.8rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.parasita-actor-sheet .p-hayd-pericia:nth-child(odd) .p-hayd-pericia-btn {
+  background: color-mix(in srgb, var(--t20-skin-bg) 42%, transparent);
+}
+
+.parasita-actor-sheet .p-hayd-pericia.treinada .p-pericia-treino {
+  color: var(--t20-skin-accent);
+}
+
+.parasita-actor-sheet .p-hayd-pericia-btn:hover {
+  border-color: var(--t20-skin-accent);
+  background: color-mix(in srgb, var(--t20-skin-accent) 12%, transparent);
+}
+
+.parasita-actor-sheet .p-pericia-nome {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.parasita-actor-sheet .p-pericia-atr {
+  font-size: 0.68rem;
+  color: var(--t20-skin-muted);
+  text-align: right;
+}
+
+.parasita-actor-sheet .p-pericia-val {
+  text-align: right;
+  font-size: 0.82rem;
+}
+
+.parasita-actor-sheet .p-hayd-conteudo {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.parasita-actor-sheet .p-hayd-item {
+  display: grid;
+  grid-template-columns: 34px 1fr 28px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px;
+  border-bottom: 1px solid color-mix(in srgb, var(--t20-skin-border) 50%, transparent);
+}
+
+.parasita-actor-sheet .p-item-roll-icon {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1.5px solid var(--t20-skin-border);
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.parasita-actor-sheet .p-item-roll-icon i {
+  opacity: 0;
+  font-size: 1rem;
+  color: #fff;
+  text-shadow: 0 1px 4px #000;
+  transition: opacity 0.14s ease;
+}
+
+.parasita-actor-sheet .p-item-roll-icon:hover {
+  border-color: var(--t20-skin-accent);
+}
+
+.parasita-actor-sheet .p-item-roll-icon:hover i {
+  opacity: 1;
+}
+
+.parasita-actor-sheet .p-hayd-item-info {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.parasita-actor-sheet .p-hayd-item-info strong {
+  font-size: 0.86rem;
+  color: var(--t20-skin-text);
+}
+
+.parasita-actor-sheet .p-hayd-item-sub {
+  font-size: 0.74rem;
+  color: var(--t20-skin-muted);
+}
+
+.parasita-actor-sheet .p-hayd-edit-btn {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--t20-skin-muted);
+  cursor: pointer;
+}
+
+.parasita-actor-sheet .p-hayd-edit-btn:hover {
+  border-color: var(--t20-skin-border);
+  color: var(--t20-skin-accent);
+}

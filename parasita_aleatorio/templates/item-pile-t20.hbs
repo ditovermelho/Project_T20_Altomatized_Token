@@ -1,0 +1,101 @@
+<div class="parasita-container">
+  <div class="parasita-header-bar" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;">
+    <h3 style="margin:0;">{{#if ehMercador}}Mercador / Loja T20{{else}}Pilha de Loot / Baú{{/if}}: {{alvoNome}}</h3>
+    <div style="display:flex;align-items:center;gap:6px;">
+      {{#if ehGM}}
+      <button type="button" data-action="alternarModoPilha" title="Alternar entre Pilha/Baú e Mercador/Loja">
+        <i class="fas fa-repeat"></i> {{#if ehMercador}}Mudar p/ Baú{{else}}Mudar p/ Loja{{/if}}
+      </button>
+      {{/if}}
+      <span class="parasita-badge">{{compradorNome}} — {{carteira.to}} TO · {{carteira.ts}} T$ · {{carteira.tc}} TC</span>
+    </div>
+  </div>
+
+  <div class="parasita-scroll">
+    {{#unless ehMercador}}
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;margin-bottom:8px;border:1px solid var(--p-border-accent,#7a5c2e);border-radius:6px;background:rgba(18,16,22,0.5);">
+      <span><i class="fas fa-coins"></i> <strong>Moedas no Baú:</strong> {{carteiraAlvo.to}} TO · {{carteiraAlvo.ts}} T$ · {{carteiraAlvo.tc}} TC</span>
+      <button type="button" data-action="dividirMoedasBau" {{#unless temMoedasAlvo}}disabled{{/unless}}>
+        <i class="fas fa-scale-balanced"></i> Dividir entre o Grupo
+      </button>
+    </div>
+    {{/unless}}
+
+    <details open class="parasita-accordion" data-accordion-key="alvo">
+      <summary>{{#if ehMercador}}Itens à Venda{{else}}Itens Disponíveis no Baú{{/if}} ({{itensAlvo.length}})</summary>
+      <div class="parasita-list">
+        {{#each itensAlvo}}
+        <div class="parasita-row" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <img src="{{this.img}}" width="28" height="28" style="border-radius:4px;" />
+            <strong>{{this.name}}</strong>
+            <small>(×{{this.qtd}})</small>
+          </div>
+          <div>
+            {{#if ../ehMercador}}
+            <button type="button" data-action="comprarItem" data-item-id="{{this.id}}">Comprar (T$ {{this.preco}})</button>
+            {{else}}
+            <button type="button" data-action="saquearItem" data-item-id="{{this.id}}">Pegar</button>
+            {{/if}}
+          </div>
+        </div>
+        {{else}}
+        <p class="parasita-muted">Nenhum item físico disponível.</p>
+        {{/each}}
+      </div>
+    </details>
+
+    <details class="parasita-accordion" data-accordion-key="jogador" style="margin-top:8px;">
+      <summary>{{#if ehMercador}}Vender do Inventário de {{compradorNome}}{{else}}Depositar no Baú ({{compradorNome}}){{/if}} ({{itensJogador.length}})</summary>
+      <div class="parasita-list">
+        {{#each itensJogador}}
+        <div class="parasita-row" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <img src="{{this.img}}" width="28" height="28" style="border-radius:4px;" />
+            <span>{{this.name}} (×{{this.qtd}})</span>
+          </div>
+          {{#if ../ehMercador}}
+          <button type="button" data-action="venderItem" data-item-id="{{this.id}}">Vender (+T$ {{this.precoVenda}})</button>
+          {{else}}
+          <button type="button" data-action="depositarItem" data-item-id="{{this.id}}">Depositar</button>
+          {{/if}}
+        </div>
+        {{else}}
+        <p class="parasita-muted">Nenhum item negociável no inventário.</p>
+        {{/each}}
+      </div>
+    </details>
+
+    <details class="parasita-accordion" data-accordion-key="troca" style="margin-top:8px;">
+      <summary><i class="fas fa-handshake"></i> Troca Direta entre PJs ({{compradorNome}} → Aliado)</summary>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 4px;">
+        <label style="display:flex;flex-direction:column;gap:3px;font-size:0.84rem;">
+          Destinatário (PJ):
+          <select name="trocaDestinoId">
+            {{#each outrosPJs}}
+            <option value="{{this.id}}">{{this.name}}</option>
+            {{else}}
+            <option value="">Nenhum outro PJ no mundo</option>
+            {{/each}}
+          </select>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:3px;font-size:0.84rem;">
+          Moedas em T$ (opcional, aceita 0.5):
+          <input type="number" name="trocaMoedasTS" min="0" step="0.5" value="0" />
+        </label>
+        <label style="display:flex;flex-direction:column;gap:3px;font-size:0.84rem;grid-column:1 / -1;">
+          Item do Inventário (opcional):
+          <select name="trocaItemId">
+            <option value="">— Apenas moedas —</option>
+            {{#each itensJogador}}
+            <option value="{{this.id}}">{{this.name}} (×{{this.qtd}})</option>
+            {{/each}}
+          </select>
+        </label>
+        <div style="grid-column:1 / -1;display:flex;justify-content:flex-end;">
+          <button type="button" data-action="executarTrocaUI"><i class="fas fa-right-left"></i> Enviar Troca</button>
+        </div>
+      </div>
+    </details>
+  </div>
+</div>

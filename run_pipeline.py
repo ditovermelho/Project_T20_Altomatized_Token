@@ -66,6 +66,7 @@ def main() -> None:
     parser.add_argument("--auto-corrigir", action="store_true", help="Passa --auto-corrigir ao Estágio 4 (validar_foundry.py)")
     parser.add_argument("--gerar-fila", action="store_true", help="Passa --gerar-fila ao Estágio 4 (usar com --auto-corrigir)")
     parser.add_argument("--pasta-tokens", type=Path, default=None, help="Pasta com tokens oficiais (padrão: detecta t20-extras/img/Tokens)")
+    parser.add_argument("--sem-deduplicar", action="store_true", help="Desativa a deduplicação automática contra t20-extras/packs/* no Estágio 3")
     parser.add_argument("--sem-auditoria", action="store_true", help="Pula o Estágio 5 (qa_assets/auditar_lote.py)")
     args = parser.parse_args()
 
@@ -89,6 +90,8 @@ def main() -> None:
     executar_etapa("Estágio 2 — Segmentação", [py, "Data_Extract/segmentador.py", "--secao", args.secao])
 
     cmd_s3 = [py, "LLM_Structurer/structurer.py", "--secao", args.secao]
+    if not args.sem_deduplicar:
+        cmd_s3.append("--deduplicar-compendio")
     pasta_tokens = args.pasta_tokens or detectar_pasta_tokens()
     if pasta_tokens and pasta_tokens.exists():
         cmd_s3.extend(["--pasta-tokens", str(pasta_tokens)])

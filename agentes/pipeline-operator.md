@@ -12,6 +12,7 @@ Sempre que o usuário pedir para **"executar o projeto e deixar a ponto de impor
 > 1. **PROIBIDO** pular `Data_Extract/segmentador.py` ou `LLM_Structurer/structurer.py` e criar scripts Python temporários ad-hoc para preencher templates manualmente. Se faltar alguma capacidade nos scripts oficiais, reporte para evoluir o script oficial (respeitando o gate de aprovação do usuário).
 > 2. **PROIBIDO** criar qualquer pasta de saída ou de imagens dentro de `Data_Extract/` (ex.: `Data_Extract/img_extraidas` é proibido). Imagens extraídas de PDFs via `Data_Extract/extrator_imagens.py` ficam em `assets/img/t20/<Nome do Livro>/`.
 > 3. **PROIBIDO** remover fundo de imagens geradas sem solicitação explícita do usuário.
+> 4. **REGRA PERMANENTE — FALHAS VIRAM TESTE:** Todo bug ou falha corrigido no pipeline (extração, segmentação, estruturação, QA, imagens ou Parasita) **DEVE** virar um teste automatizado de regressão permanente em `qa_assets/tests/` (Python) ou `parasita_aleatorio/tests/` (JS), garantindo que erros já corrigidos nunca voltem.
 
 ---
 

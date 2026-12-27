@@ -1,0 +1,205 @@
+<div class="parasita-container p-hayd-shell {{#if molduraCarta}}p-com-moldura-carta{{/if}}" data-t20-moldura="{{molduraAtual.id}}" data-t20-moldura-tipo="{{molduraAtual.tipo}}" style="{{molduraStyle}}">
+  <div class="p-frame-overlay" aria-hidden="true"></div>
+  <span class="p-frame-crest" aria-hidden="true"></span>
+  <span class="p-frame-side p-fs-l" aria-hidden="true"></span>
+  <span class="p-frame-side p-fs-r" aria-hidden="true"></span>
+  <span class="p-frame-corner p-fc-tl" aria-hidden="true"></span>
+  <span class="p-frame-corner p-fc-tr" aria-hidden="true"></span>
+  <span class="p-frame-corner p-fc-bl" aria-hidden="true"></span>
+  <span class="p-frame-corner p-fc-br" aria-hidden="true"></span>
+  {{!-- Topo estilo T20 Hayd UI: Retrato + Nome/Ações + Chips + PV/PM + Defesa & 6 Atributos roláveis --}}
+  <header class="p-hayd-topo p-deck-frame">
+    <div class="p-hayd-cabecalho">
+      <div class="p-hayd-retrato-col">
+        <div class="p-avatar-wrap">
+          <img class="p-sheet-avatar" src="{{img}}" alt="{{nome}}" />
+        </div>
+        <div class="p-hayd-nivel" title="Nível">
+          <span>NV</span> <strong>{{nivel}}</strong>
+        </div>
+        <div class="p-hayd-sob-retrato">
+          <span title="Deslocamento"><i class="fas fa-person-running"></i> {{deslocamento}}m</span>
+        </div>
+      </div>
+
+      <div class="p-hayd-info-col">
+        <div class="p-hayd-linha-nome">
+          <h1 class="p-hero-name">{{nome}}</h1>
+          <div class="p-hayd-acoes">
+            <button type="button" data-action="abrirWizard" title="Evoluir Personagem"><i class="fas fa-wand-magic-sparkles"></i> Evoluir</button>
+            <button type="button" data-action="abrirSkin" title="Skin &amp; Moldura: {{skinAtual.nome}}"><i class="fas fa-palette"></i> Skin &amp; Moldura</button>
+            <button type="button" data-action="abrirSimplificada" title="Ficha Simplificada / PDF"><i class="fas fa-file-pdf"></i></button>
+            <button type="button" data-action="sincronizarVisao" title="Sincronizar Visão T20"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+
+        <div class="p-hayd-chips">
+          <span class="p-hero-pill">{{raca}}</span>
+          <span class="p-hero-pill p-pill-classe">{{classes}}</span>
+          <span class="p-hero-pill"><i class="fas fa-compass"></i> {{origem}}</span>
+          <span class="p-hero-pill"><i class="fas fa-sun"></i> {{divindade}}</span>
+        </div>
+
+        <div class="p-bars-row">
+          <div class="p-bar-box p-bar-pv">
+            <div class="p-bar-fill" style="width:{{pvPct}}%;"></div>
+            <div class="p-bar-content">
+              <button type="button" class="p-bar-step" data-action="ajustarRecurso" data-recurso="pv" data-delta="-1" title="-1 PV">−</button>
+              <span class="p-bar-label"><i class="fas fa-heart"></i> PV {{pvAtual}} / {{pvMax}}</span>
+              <button type="button" class="p-bar-step" data-action="ajustarRecurso" data-recurso="pv" data-delta="1" title="+1 PV">+</button>
+            </div>
+          </div>
+          <div class="p-bar-box p-bar-pm">
+            <div class="p-bar-fill" style="width:{{pmPct}}%;"></div>
+            <div class="p-bar-content">
+              <button type="button" class="p-bar-step" data-action="ajustarRecurso" data-recurso="pm" data-delta="-1" title="-1 PM">−</button>
+              <span class="p-bar-label"><i class="fas fa-sparkles"></i> PM {{pmAtual}} / {{pmMax}}</span>
+              <button type="button" class="p-bar-step" data-action="ajustarRecurso" data-recurso="pm" data-delta="1" title="+1 PM">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-hayd-atributos-row">
+          <div class="p-hayd-defesa" title="Defesa">
+            <span class="p-badge-lbl">DEF</span>
+            <strong class="p-badge-num">{{defesa}}</strong>
+          </div>
+          {{#each atributos}}
+          <button type="button" class="p-hayd-atr p-deck-mini" data-action="rolarAtributo" data-atributo="{{this.key}}" title="Rolar {{this.nome}}">
+            <span class="p-stat-label">{{this.label}}</span>
+            <strong class="p-stat-val {{#if this.negativo}}is-neg{{/if}}">{{this.sinal}}{{this.value}}</strong>
+          </button>
+          {{/each}}
+        </div>
+      </div>
+    </div>
+
+    <nav class="p-hayd-abas">
+      <button type="button" class="p-hayd-toggle-lat" data-action="alternarLateral" title="Mostrar/Ocultar Perícias">
+        <i class="fas {{#if lateralAberta}}fa-angles-left{{else}}fa-angles-right{{/if}}"></i>
+      </button>
+      <button type="button" data-action="trocarAba" data-aba="combate" class="p-tab-btn {{#if ehCombate}}is-active{{/if}}"><i class="fas fa-swords"></i> Combate <b>{{armas.length}}</b></button>
+      <button type="button" data-action="trocarAba" data-aba="poderes" class="p-tab-btn {{#if ehPoderes}}is-active{{/if}}"><i class="fas fa-bolt"></i> Poderes <b>{{poderes.length}}</b></button>
+      <button type="button" data-action="trocarAba" data-aba="magias" class="p-tab-btn {{#if ehMagias}}is-active{{/if}}"><i class="fas fa-wand-sparkles"></i> Magias <b>{{magias.length}}</b></button>
+      <button type="button" data-action="trocarAba" data-aba="inventario" class="p-tab-btn {{#if ehInventario}}is-active{{/if}}"><i class="fas fa-coins"></i> Inventário <b>{{equipamentos.length}}</b></button>
+      <button type="button" data-action="trocarAba" data-aba="auditoria" class="p-tab-btn {{#if ehAuditoria}}is-active{{/if}}"><i class="fas fa-list-check"></i> Efeitos & Auditoria</button>
+    </nav>
+  </header>
+
+  {{!-- Corpo 2 zonas estilo Hayd: Lateral de Perícias (1 coluna, nomes completos) + Conteúdo da Aba --}}
+  <section class="p-hayd-corpo {{#unless lateralAberta}}sem-lateral{{/unless}}">
+    {{#if lateralAberta}}
+    <aside class="p-hayd-lateral p-deck-frame">
+      <div class="p-hayd-lat-titulo"><i class="fas fa-dice-d20"></i> Perícias ({{pericias.length}})</div>
+      <div class="parasita-scroll p-hayd-pericias-scroll">
+        <ul class="p-hayd-pericias">
+          {{#each pericias}}
+          <li class="p-hayd-pericia {{#if this.treinado}}treinada{{/if}}">
+            <button type="button" class="p-hayd-pericia-btn" data-action="rolarPericia" data-pericia="{{this.key}}" title="Rolar {{this.nome}}">
+              <span class="p-pericia-treino">{{#if this.treinado}}◆{{else}}◇{{/if}}</span>
+              <span class="p-pericia-nome">{{this.nome}}</span>
+              <span class="p-pericia-atr">{{this.atributo}}</span>
+              <strong class="p-pericia-val {{#if this.negativo}}is-neg{{/if}}">{{this.sinal}}{{this.valor}}</strong>
+            </button>
+          </li>
+          {{/each}}
+        </ul>
+      </div>
+    </aside>
+    {{/if}}
+
+    <div class="parasita-scroll p-hayd-conteudo">
+      {{#if ehCombate}}
+      <details class="p-panel p-deck-frame" open>
+        <summary>Armas & Ataques ({{armas.length}}) — clique no ícone para rolar</summary>
+        {{#each armas}}
+        <div class="p-hayd-item">
+          <button type="button" class="p-item-roll-icon" data-action="rolarItem" data-item-id="{{this.id}}" title="Rolar {{this.name}}" style="background-image:url('{{this.img}}');">
+            <i class="fas fa-dice-d20"></i>
+          </button>
+          <div class="p-hayd-item-info" data-action="abrirItem" data-item-id="{{this.id}}" title="Abrir ficha do item">
+            <strong>{{this.name}}</strong>
+            <span class="p-hayd-item-sub">{{#if this.dano}}Dano: {{this.dano}}{{/if}}{{#if this.critico}} · Crít {{this.critico}}{{/if}}</span>
+          </div>
+          <button type="button" class="p-hayd-edit-btn" data-action="abrirItem" data-item-id="{{this.id}}" title="Editar"><i class="fas fa-pen"></i></button>
+        </div>
+        {{else}}<p class="parasita-muted">Nenhuma arma equipada.</p>{{/each}}
+      </details>
+      {{/if}}
+
+      {{#if ehPoderes}}
+      <details class="p-panel p-deck-frame" open>
+        <summary>Poderes & Habilidades ({{poderes.length}}) — clique no ícone para usar</summary>
+        {{#each poderes}}
+        <div class="p-hayd-item">
+          <button type="button" class="p-item-roll-icon" data-action="rolarItem" data-item-id="{{this.id}}" title="Usar {{this.name}}" style="background-image:url('{{this.img}}');">
+            <i class="fas fa-dice-d20"></i>
+          </button>
+          <div class="p-hayd-item-info" data-action="abrirItem" data-item-id="{{this.id}}">
+            <strong>{{this.name}}</strong>
+            <span class="p-hayd-item-sub">{{this.tipo}}{{#if this.custoPm}} · {{this.custoPm}} PM{{/if}}</span>
+          </div>
+          <button type="button" class="p-hayd-edit-btn" data-action="abrirItem" data-item-id="{{this.id}}" title="Editar"><i class="fas fa-pen"></i></button>
+        </div>
+        {{else}}<p class="parasita-muted">Nenhum poder cadastrado.</p>{{/each}}
+      </details>
+      {{/if}}
+
+      {{#if ehMagias}}
+      <details class="p-panel p-deck-frame" open>
+        <summary>Magias ({{magias.length}}) — clique no ícone para lançar</summary>
+        {{#each magias}}
+        <div class="p-hayd-item">
+          <button type="button" class="p-item-roll-icon" data-action="rolarItem" data-item-id="{{this.id}}" title="Lançar {{this.name}}" style="background-image:url('{{this.img}}');">
+            <i class="fas fa-dice-d20"></i>
+          </button>
+          <div class="p-hayd-item-info" data-action="abrirItem" data-item-id="{{this.id}}">
+            <strong>{{this.name}}</strong>
+            <span class="p-hayd-item-sub">{{this.circulo}}º círculo{{#if this.custoPm}} · {{this.custoPm}} PM{{/if}}</span>
+          </div>
+          <button type="button" class="p-hayd-edit-btn" data-action="abrirItem" data-item-id="{{this.id}}" title="Editar"><i class="fas fa-pen"></i></button>
+        </div>
+        {{else}}<p class="parasita-muted">Nenhuma magia cadastrada.</p>{{/each}}
+      </details>
+      {{/if}}
+
+      {{#if ehInventario}}
+      <details class="p-panel p-deck-frame" open>
+        <summary>Equipamentos & Consumíveis ({{equipamentos.length}}) · {{dinheiro.to}} TO · {{dinheiro.ts}} T$ · {{dinheiro.tc}} TC</summary>
+        {{#each equipamentos}}
+        <div class="p-hayd-item">
+          <button type="button" class="p-item-roll-icon" data-action="rolarItem" data-item-id="{{this.id}}" title="Usar {{this.name}}" style="background-image:url('{{this.img}}');">
+            <i class="fas fa-dice-d20"></i>
+          </button>
+          <div class="p-hayd-item-info" data-action="abrirItem" data-item-id="{{this.id}}">
+            <strong>{{this.name}}</strong>
+            <span class="p-hayd-item-sub">Qtd: ×{{this.qtd}}</span>
+          </div>
+          <button type="button" class="p-hayd-edit-btn" data-action="abrirItem" data-item-id="{{this.id}}" title="Editar"><i class="fas fa-pen"></i></button>
+        </div>
+        {{else}}<p class="parasita-muted">Inventário vazio.</p>{{/each}}
+      </details>
+      {{/if}}
+
+      {{#if ehAuditoria}}
+      <details class="p-panel p-deck-frame" open>
+        <summary>Active Effects ({{efeitos.length}})</summary>
+        {{#each efeitos}}
+        <div class="p-sheet-list-row">
+          <span>{{this.name}}</span>
+          <span class="p-mini-tag">{{#if this.disabled}}Desativado{{else}}Ativo{{/if}}</span>
+        </div>
+        {{else}}<p class="parasita-muted">Nenhum efeito ativo.</p>{{/each}}
+      </details>
+      <details class="p-panel p-deck-frame" open>
+        <summary>Passo-a-passo & Auditoria da Ficha</summary>
+        <ul style="margin:6px 0;padding-left:18px;">
+          {{#each auditoria.passos}}
+          <li style="margin-bottom:4px;"><strong>{{this.etapa}}:</strong> {{this.resumo}}</li>
+          {{/each}}
+        </ul>
+      </details>
+      {{/if}}
+    </div>
+  </section>
+</div>

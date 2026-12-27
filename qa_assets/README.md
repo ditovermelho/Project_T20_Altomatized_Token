@@ -1,6 +1,10 @@
 # QA e Assets (`qa_assets/`)
 
-Módulo responsável pela **Fase C** do pipeline: validação automatizada dos JSONs do Foundry VTT e pós-processamento dos ícones `.webp`.
+Módulo responsável pela **Fase C** do pipeline: validação automatizada dos JSONs do Foundry VTT, testes de regressão e pós-processamento dos ícones `.webp`.
+
+> **Regra Permanente — Falhas viram teste:** Toda falha ou bug encontrado e corrigido no pipeline (extração, segmentação, estruturação, QA ou imagens) **deve** ganhar um teste automatizado em `qa_assets/tests/` (Python) ou `parasita_aleatorio/tests/` (JS) antes de encerrar a correção, evitando que erros já resolvidos voltem em lotes futuros. Execute tudo com `python .\qa_assets\status_projeto.py --testes`.
+>
+> **Regra de Congelamento de Monólitos:** `LLM_Structurer/structurer.py` (teto 530L), `Data_Extract/segmentador.py` (teto 710L) e `qa_assets/validar_foundry.py` (teto 600L) estão congelados para crescimento líquido — novas regras nascem em módulos isolados (`npc_parser.py`, `asset_resolver.py`, `compendium_dedup.py`, `journal_builder.py`, `segmentador_ameacas.py`, `effect_autofix.py`, `upgrades_t20.py`, `navegador_pdf.py`) e o teste `test_teto_congelamento_monolitos` bloqueia regressões automaticamente.
 
 ## Scripts
 
@@ -18,8 +22,15 @@ python .\qa_assets\validar_foundry.py --arquivo .\foundrymodule\foundry_exemplo.
 python .\qa_assets\validar_foundry.py --todos
 ```
 
-### 2. `upgrades_t20.py`
-Detector e aplicador determinístico de **Materiais Especiais**, **Melhorias** e **Encantos** oficiais do sistema `tormenta20` v1.6.7 (`system.upgrades` + `enableAutoUpgrades: true`). Acionado automaticamente no `LLM_Structurer/structurer.py` e no `validar_foundry.py` (com proteção contra falsos positivos em itens mundanos e acessórios).
+### 2. `effect_autofix.py` & `upgrades_t20.py`
+- `effect_autofix.py`: Auto-geração de `ActiveEffects` Foundry v14 (`type: "base"`, `system.changes[]`), detecção de ativações com gasto de PM (`detectar_ativacao_pm_na_descricao`) e detecção de ícones genéricos do módulo (`detectar_icone_generico`).
+- `upgrades_t20.py`: Detector e aplicador determinístico de **Materiais Especiais**, **Melhorias** e **Encantos** oficiais do sistema `tormenta20` v1.6.7 (`system.upgrades` + `enableAutoUpgrades: true`). Acionado automaticamente no `LLM_Structurer/structurer.py` e no `validar_foundry.py` (com proteção contra falsos positivos em itens mundanos e acessórios).
+
+### 3. `auditar_lote.py` & Auditores Permanentes do Módulo/Mundo (`.mjs`)
+- `auditar_lote.py`: Auditor local do **Estágio 5** (equivalente local do `pipeline-inspector`): valida duplicatas, PV/Defesa/ND, vazamento de template `Aucharai`/`abissal`, ataques fundidos, `<p>` quebrados, glifos `e`, caminhos físicos de imagens e formato estrito de 3 chaves da fila de imagens.
+- `auditar_imagens_modulo.mjs`: Auditor somente-leitura de todas as imagens do `t20-extras` (`Tokens/`, `Icones/`, `Extraidas dos Livros/`, `Simbolos deuses/`) cruzadas contra os compêndios (usadas, órfãs, referências quebradas e repetições). Acionável também via `status_projeto.py --auditar-imagens`.
+- `auditar_mundo.mjs`: Inspetor somente-leitura da raiz do mundo Foundry (`--mundo teste --comparar-foundry`) para detectar fantasmas, vazamentos `abissal`, tesouros truncados e tokens repetidos antes de subir aos compêndios. Acionável via `status_projeto.py --auditar-mundo`.
+- `auditar_efeitos_packs.mjs`: Valida todos os `ActiveEffects` reais dentro de `t20-extras/packs/*` contra `effect-validator.mjs` e `chaves_efeitos_t20.json` (Foundry v14). Acionável via `status_projeto.py --auditar-efeitos`.
 
 ### 3. `status_projeto.py`
 Ferramenta unificada de **checagem, saúde e atualização de andamento do projeto** (para uso manual ou por agentes):

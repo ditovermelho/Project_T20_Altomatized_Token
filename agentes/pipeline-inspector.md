@@ -34,8 +34,9 @@ Auditar de forma independente todo trabalho executado pelo `pipeline-operator` a
    - Confirmar o formato enxuto estrito de **3 chaves** (`nome`, `descricao_visual`, `arquivo_saida`) — zero campos extras.
    - Confirmar que todo `arquivo_saida` bate 1-para-1 com `doc.img` e que ícones genéricos/tokens oficiais não foram enfileirados sem necessidade.
 
-5. **Verificação Anti-Duplicata:**
+5. **Verificação Anti-Duplicata e Regressão ("Falhas Viram Teste"):**
    - Confirmar que não há nomes duplicados dentro do mesmo JSON nem itens já existentes no compêndio (conforme lista do `pdf-navigator`).
+   - **Regra Permanente ("Falhas viram teste"):** Ao reportar ou validar a correção de qualquer erro/regressão no pipeline ou no Parasita, exigir que o caso tenha sido transformado em teste automatizado permanente em `qa_assets/tests/` ou `parasita_aleatorio/tests/` e que toda a suíte esteja passando (`python .\qa_assets\status_projeto.py --testes`).
 
 6. **Formato do Relatório Final:**
    - **Veredito:** `APROVADO PARA IMPORTAÇÃO` ou `REPROVADO (CORREÇÕES NECESSÁRIAS)`.

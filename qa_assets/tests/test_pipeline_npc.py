@@ -27,7 +27,9 @@ if str(PROJECT_ROOT) not in sys.path:
 if str(PROJECT_ROOT / "LLM_Structurer") not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT / "LLM_Structurer"))
 
+from Data_Extract.navegador_pdf import registrar_lotes_manifesto, sugerir_lotes_balanceados
 from Data_Extract.segmentador import segmentar_ameacas
+from LLM_Structurer.compendium_dedup import filtrar_registros_novos, normalizar_chave_dedup
 from LLM_Structurer.structurer import preencher_statblock_npc_cpu, resolver_pasta_por_subsecao, resolver_token_existente
 from qa_assets.auditar_lote import auditar_arquivo_foundry
 from qa_assets.upgrades_t20 import auto_aplicar_upgrades_item, verificar_upgrades_ausentes
@@ -158,21 +160,25 @@ class TestPipelineRegressoes(unittest.TestCase):
         self.assertIn("ND 7", segs[0]["texto_limpo"])
         self.assertIn("ND 19", segs[2]["texto_limpo"])
 
-    def test_resolver_token_apostrofos_consoante_dobrada_e_familia(self) -> None:
+    def test_resolver_token_apostrofos_consoante_dobrada_e_sem_repeticao_indevida(self) -> None:
         indice = {
             "aquinne": "modules/t20-extras/img/Tokens/Token%20-%20Aquin%27ne.png",
             "tpeel": "modules/t20-extras/img/Tokens/Token%20-%20T%27peel.png",
             "hallustir": "modules/t20-extras/img/Tokens/Token%20C%20-%20Hallus%27tir.png",
             "pak": "modules/t20-extras/img/Tokens/Token%20-%20Pak.png",
-            "gnoll xama": "modules/t20-extras/img/Tokens/Token%20-%20Gnoll%20Xam%E2%95%9E.png",
-            "goblin de ferro": "modules/t20-extras/img/Tokens/Token%20-%20Goblin%20de%20Ferro.png",
+            "raangoran": "modules/t20-extras/img/Tokens/Token%20G%20-%20Raangoran.png",
+            "tarso": "modules/t20-extras/img/Tokens/Token%20C%20-%20Tarso.png",
+            "cavalo": "modules/t20-extras/img/Tokens/Token%20G%20-%20Cavalo.png",
         }
         self.assertEqual(resolver_token_existente("Aquin’ne", indice), indice["aquinne"])
         self.assertEqual(resolver_token_existente("T’Peel", indice), indice["tpeel"])
         self.assertEqual(resolver_token_existente("Hallus’tir", indice), indice["hallustir"])
         self.assertEqual(resolver_token_existente("Pakk", indice), indice["pak"])
-        self.assertEqual(resolver_token_existente("Gnoll Xamã de Marah", indice), indice["gnoll xama"])
-        self.assertEqual(resolver_token_existente("Goblin de Ferro Mark II", indice), indice["goblin de ferro"])
+        self.assertEqual(resolver_token_existente("Raagoran", indice), indice["raangoran"])
+        self.assertEqual(resolver_token_existente("Tarso, Dragão-Rei dos Mortos", indice), indice["tarso"])
+        # Não deve repetir token genérico 'Cavalo' em variantes distintas
+        self.assertIsNone(resolver_token_existente("Cavalo Glacial", indice))
+        self.assertIsNone(resolver_token_existente("Cavalo Esqueleto", indice))
 
     def test_auto_corrigir_preserva_tokens_e_extraidas(self) -> None:
         doc = {
@@ -232,6 +238,111 @@ class TestPipelineRegressoes(unittest.TestCase):
         self.assertEqual(resolver_pasta_por_subsecao("Ameaças de Arton", 84, subs), "Ameaças de Arton / Duyshidakk")
         self.assertEqual(resolver_pasta_por_subsecao("Ameaças de Arton", 96, subs), "Ameaças de Arton / Elementais")
         self.assertEqual(resolver_pasta_por_subsecao("Ameaças de Arton", 132, subs), "Ameaças de Arton / Golens")
+
+
+    def test_tesouro_multilinha_sem_corte_e_sem_fantasma_e(self) -> None:
+        brutos = [
+            {
+                "pagina": 195,
+                "texto_limpo": (
+                    "O escudeiro lembra um besouro encouraçado de carapaça óssea reluzente.\n\n"
+                    "Escudeiro\n\nND 1/2\n\nAnimal Minúsculo Iniciativa +2, Percepção +3 Defesa 15 Pontos de Vida 12\n"
+                    "Tesouro Carapaça óssea (CD 15 para extrair; vale T$ 50 para\n"
+                    "fabricar um escudo superior). Familiar Um escudeiro concede +1 na Defesa.\n\n"
+                    "e\n\nAnimal Pequeno Iniciativa +1, Percepção +1 Defesa 12 Pontos de Vida 8\nTesouro Nenhum."
+                ),
+                "destaques": [],
+            }
+        ]
+        segs = segmentar_ameacas(brutos, "Mascotes", "Ameaças de Arton")
+        self.assertEqual([s["nome"] for s in segs], ["Escudeiro"])
+        doc = _mock_template_aucharai()
+        doc["name"] = "Escudeiro"
+        preencher_statblock_npc_cpu(doc, segs[0]["texto_limpo"])
+        self.assertEqual(
+            doc["system"]["detalhes"]["tesouro"],
+            "Carapaça óssea (CD 15 para extrair; vale T$ 50 para fabricar um escudo superior).",
+        )
+        self.assertTrue(segs[0]["descricao_visual_sugerida"].startswith("O escudeiro"))
+
+    def test_deduplicacao_compendio_ignora_existentes_com_normalizacao(self) -> None:
+        existentes = {
+            normalizar_chave_dedup("Aquin'ne"),
+            normalizar_chave_dedup("Parceiro: Pakk"),
+            normalizar_chave_dedup("Besta de Carga"),
+        }
+        registros = [
+            {"nome": "Aquin’ne"},
+            {"nome": "Pakk"},
+            {"nome": "Besta de Carga"},
+            {"nome": "Asa-assassina"},
+            {"nome": "Capivara"},
+        ]
+        novos, ignorados = filtrar_registros_novos(registros, existentes)
+        self.assertEqual([r["nome"] for r in novos], ["Asa-assassina", "Capivara"])
+        self.assertEqual(ignorados, ["Aquin’ne", "Pakk", "Besta de Carga"])
+
+    def test_navegador_pdf_lotes_balanceados_e_manifesto_sem_duplicata(self) -> None:
+        secoes = [
+            {"nivel": 2, "titulo": "Duyshidakk", "leitor_inicio": 80, "leitor_fim": 89, "statblocks_estimados": 40},
+            {"nivel": 2, "titulo": "Elementais", "leitor_inicio": 90, "leitor_fim": 103, "statblocks_estimados": 35},
+            {"nivel": 2, "titulo": "Golens", "leitor_inicio": 126, "leitor_fim": 137, "statblocks_estimados": 20},
+        ]
+        lotes = sugerir_lotes_balanceados(secoes, max_por_lote=60)
+        self.assertEqual(len(lotes), 2)
+        self.assertEqual([s["nome"] for s in lotes[0]["subsecoes"]], ["Duyshidakk"])
+        self.assertEqual([s["nome"] for s in lotes[1]["subsecoes"]], ["Elementais", "Golens"])
+
+        with tempfile.TemporaryDirectory() as td:
+            mpath = Path(td) / "manifest.json"
+            mpath.write_text(json.dumps({"secoes": []}), encoding="utf-8")
+            mapa = {"pdf": "Data_Extract/data/Teste.pdf", "offset_estimado": 2}
+            q1 = registrar_lotes_manifesto(mapa, lotes, prefixo="teste_cap1", livro="Livro Teste", manifest_path=mpath)
+            q2 = registrar_lotes_manifesto(mapa, lotes, prefixo="teste_cap1", livro="Livro Teste", manifest_path=mpath)
+            self.assertEqual(q1, 2)
+            self.assertEqual(q2, 0)  # Idempotente: não duplica seções já registradas
+
+    def test_pirata_nao_casa_com_prata_em_icones(self) -> None:
+        """Regressão: 'Pirata' nunca deve fazer fuzzy match com 'Icones/Prata.webp', mas casa com 'token_pirata.webp'."""
+        tokens = {
+            "prata": "modules/t20-extras/img/Icones/Prata.webp",
+            "raagoran": "modules/t20-extras/img/Tokens/Token - Raagoran.webp",
+        }
+        self.assertIsNone(resolver_token_existente("Pirata", tokens))
+        tokens["pirata"] = "modules/t20-extras/img/Icones/token_pirata.webp"
+        self.assertEqual(
+            resolver_token_existente("Pirata", tokens),
+            "modules/t20-extras/img/Icones/token_pirata.webp",
+        )
+
+    def test_teto_congelamento_monolitos(self) -> None:
+        """Regra de congelamento: novas regras devem nascer em módulos isolados, sem inflar os 3 monólitos."""
+        tetos = {
+            "LLM_Structurer/structurer.py": 530,
+            "Data_Extract/segmentador.py": 710,
+            "qa_assets/validar_foundry.py": 600,
+            "parasita_aleatorio/scripts/effect-repair.mjs": 830,
+            "parasita_aleatorio/scripts/campaign-tools.mjs": 870,
+            "parasita_aleatorio/scripts/inspector-app.mjs": 1970,
+        }
+        for rel, max_linhas in tetos.items():
+            linhas = len((PROJECT_ROOT / rel).read_text(encoding="utf-8").splitlines())
+            self.assertLessEqual(
+                linhas,
+                max_linhas,
+                f"{rel} atingiu {linhas} linhas (teto={max_linhas}). Extraia lógica para um módulo dedicado!",
+            )
+
+    def test_auditores_permanentes_mjs_sem_caminhos_hardcoded(self) -> None:
+        """Garante que os 3 auditores permanentes em qa_assets/ não contenham caminhos locais de disco."""
+        for nome in ("auditar_imagens_modulo.mjs", "auditar_mundo.mjs", "auditar_efeitos_packs.mjs"):
+            arq = PROJECT_ROOT / "qa_assets" / nome
+            self.assertTrue(arq.exists(), f"Auditor permanente ausente: {nome}")
+            txt = arq.read_text(encoding="utf-8")
+            self.assertNotIn("C:\\Users\\", txt, f"Caminho hardcoded em {nome}")
+            self.assertNotIn("C:/Users/", txt, f"Caminho hardcoded em {nome}")
+            self.assertNotIn("D:\\Documents\\", txt, f"Caminho hardcoded em {nome}")
+            self.assertNotIn("d:/Documents/", txt, f"Caminho hardcoded em {nome}")
 
 
 if __name__ == "__main__":

@@ -115,6 +115,79 @@ import {
   registrarHooksSincronizacaoTokens,
   sincronizarTokenDoAtor,
 } from "./token-sync.mjs";
+import {
+  SETTING_VISAO_AUTOMATICA_T20,
+  calcularConfigVisaoTokenT20,
+  extrairSentidosT20,
+  registrarHooksVisaoT20,
+  sincronizarVisaoTokenT20,
+} from "./t20-vision.mjs";
+import {
+  ParasitaItemPileApp,
+  abrirItemPileT20,
+  calcularTrocoRealistaT20,
+  executarCompraLojaT20,
+  executarSaquePilhaT20,
+  executarTrocaEntreAtoresT20,
+  executarVendaLojaT20,
+  marcarComoPilhaOuMercador,
+  registrarSocketItemPilesT20,
+} from "./item-piles-t20.mjs";
+import {
+  CATALOGO_AURAS_T20,
+  CATALOGO_DANO_CONTINUO_T20,
+  calcularTokensNaAura,
+  formatarEstadoSaudeMetagame,
+  processarDanoContinuoTurno,
+  registrarAuraNoToken,
+  registrarDanoContinuo,
+  registrarHooksAurasEDanoContinuo,
+} from "./t20-auras-dot.mjs";
+import {
+  CATALOGO_VENENOS_T20,
+  alternarIdentificacaoItemT20,
+  aplicarDanoComResistenciaT20,
+  aplicarVenenoNaArmaT20,
+  calcularDanoEsperadoT20,
+  consumirMunicaoT20,
+  converterMagiaEmEngenhocaT20,
+  montarAtaqueComEscudoT20,
+} from "./t20-combat-automations.mjs";
+import {
+  CATALOGO_SKINS_T20,
+  SETTING_SKIN_GLOBAL_T20,
+  abrirSeletorSkinT20,
+  aoMudarSkinGlobal,
+  aplicarSkinEmElemento,
+  definirSkinDoAtor,
+  listarSkinsDisponiveis,
+  obterSkinDoAtor,
+  registrarHooksSkinsT20,
+} from "./t20-skins.mjs";
+import {
+  PERFIS_LANDING_PAGE_T20,
+  ParasitaLandingPageApp,
+  abrirLandingPageT20,
+  gerarSpecTilesMATT,
+  montarCartasJogadores,
+  montarSpecCenaLandingPage,
+  posicionarMobiliaNaCenaBase,
+  registrarSocketLandingPage,
+} from "./landing-page-builder.mjs";
+import {
+  abrirFichaSimplificadaT20,
+  gerarLogAuditoriaFichaT20,
+  gerarStatblockSimplificadoHTML,
+} from "./ficha-auditoria.mjs";
+import {
+  abrirImportadorFichasDeNimb,
+  importarFichaNimbParaDadosAtor,
+} from "./fichas-nimb-tools.mjs";
+import {
+  ParasitaActorSheet,
+  prepararContextoFichaParasita,
+  registrarFichaParasitaT20,
+} from "./parasita-actor-sheet.mjs";
 import { ParasitaWizardApp } from "./wizard-app.mjs";
 
 const SETTING_ATIVO = "parasitaAtivo";
@@ -406,8 +479,36 @@ Hooks.once("init", () => {
     },
   });
 
+  game.settings.register(MODULE_ID, SETTING_VISAO_AUTOMATICA_T20, {
+    name: "Visão & Sentidos Automáticos T20 (Foundry v14)",
+    hint: "Sincroniza automaticamente os sentidos da ficha T20 (Visão no Escuro, Penumbra, Percepção às Cegas, Faro, Ver o Invisível, Visão da Verdade) para a visão nativa do token sem monkey-patch.",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: true,
+  });
+
+  game.settings.register(MODULE_ID, SETTING_SKIN_GLOBAL_T20, {
+    name: "Skin Global T20 (Fichas & Chat)",
+    hint: "Define o tema visual padrão aplicado às fichas do sistema Tormenta 20 e aos cartões de chat (cada personagem também pode escolher uma skin individual).",
+    scope: "client",
+    config: true,
+    type: String,
+    choices: Object.fromEntries(listarSkinsDisponiveis().map((s) => [s.id, s.nome])),
+    default: "padrao",
+    onChange: () => aoMudarSkinGlobal(),
+  });
+
   const _acoesDock = {
     wizard: () => abrirParasita(),
+    landingPage: () => abrirLandingPageT20(),
+    skin: () => abrirSeletorSkinT20(game.user?.character || null),
+    lojaOuPilha: () => {
+      const sel = canvas?.tokens?.controlled?.[0]?.actor;
+      const pilha = sel || game.actors?.find((a) => a.flags?.[MODULE_ID]?.itemPileT20?.ativo);
+      abrirItemPileT20(pilha, game.user?.character || null);
+    },
+    importarNimb: () => abrirImportadorFichasDeNimb(),
     condicoes: () => abrirUtilitarios("condicoes"),
     descanso: () => abrirUtilitarios("descanso"),
     turnos: () => abrirUtilitarios("turnos"),
@@ -485,6 +586,8 @@ Hooks.once("init", () => {
       const base = game.actors?.get(baseId);
       if (base) await sincronizarEfeitosBaseParaResidentes(base);
     });
+    registrarSocketItemPilesT20();
+    registrarSocketLandingPage();
     inicializarSocketParasita();
   });
   Hooks.on("canvasReady", _agendarAtualizacaoDock);
@@ -522,6 +625,10 @@ Hooks.once("init", () => {
   registrarHooksNativosFoundry(estaAtivo);
   registrarHookDropPastaNoMapa(estaAtivo);
   registrarHooksAprimoramentosMagias(estaAtivo);
+  registrarHooksVisaoT20(estaAtivo);
+  registrarHooksAurasEDanoContinuo(estaAtivo);
+  registrarHooksSkinsT20(estaAtivo);
+  registrarFichaParasitaT20();
   carregarErratasT20().catch(() => {});
 
   // Invalida cache de índices quando itens soltos do Mundo são criados/editados/removidos
@@ -577,6 +684,53 @@ Hooks.once("init", () => {
       obterIntegracoesAtivas,
       sincronizarTokenDoAtor,
       lerRegrasOpcionais,
+      // Fase 1: Visão & Sentidos T20 v14
+      extrairSentidosT20,
+      calcularConfigVisaoTokenT20,
+      sincronizarVisaoTokenT20,
+      // Fase 2: Pilhas de Loot, Mercador/Loja & Trocas T20
+      abrirItemPileT20,
+      marcarComoPilhaOuMercador,
+      calcularTrocoRealistaT20,
+      executarSaquePilhaT20,
+      executarCompraLojaT20,
+      executarVendaLojaT20,
+      executarTrocaEntreAtoresT20,
+      // Fase 3: Auras, DoT, Metagame & Automações de Combate
+      CATALOGO_AURAS_T20,
+      CATALOGO_DANO_CONTINUO_T20,
+      CATALOGO_VENENOS_T20,
+      calcularTokensNaAura,
+      formatarEstadoSaudeMetagame,
+      registrarAuraNoToken,
+      registrarDanoContinuo,
+      processarDanoContinuoTurno,
+      montarAtaqueComEscudoT20,
+      consumirMunicaoT20,
+      aplicarVenenoNaArmaT20,
+      alternarIdentificacaoItemT20,
+      converterMagiaEmEngenhocaT20,
+      calcularDanoEsperadoT20,
+      aplicarDanoComResistenciaT20,
+      // Skins de Fichas & Chat T20
+      CATALOGO_SKINS_T20,
+      abrirSeletorSkinT20,
+      definirSkinDoAtor,
+      obterSkinDoAtor,
+      aplicarSkinEmElemento,
+      // Landing Page + Carrossel de Cartas + Base Interativa
+      PERFIS_LANDING_PAGE_T20,
+      abrirLandingPageT20,
+      montarCartasJogadores,
+      gerarSpecTilesMATT,
+      montarSpecCenaLandingPage,
+      posicionarMobiliaNaCenaBase,
+      // Fichas de Nimb Tools (Itens 2-4: Importador JSON, Log Auditoria, Ficha Simplificada/PDF)
+      importarFichaNimbParaDadosAtor,
+      gerarLogAuditoriaFichaT20,
+      gerarStatblockSimplificadoHTML,
+      abrirFichaSimplificadaT20,
+      abrirImportadorFichasDeNimb,
     };
   }
 
@@ -615,6 +769,25 @@ Hooks.once("init", () => {
     pedirTeste: solicitarTesteTokenBar,
     integracoes: obterIntegracoesAtivas,
     sincronizarToken: sincronizarTokenDoAtor,
+    sincronizarVisao: sincronizarVisaoTokenT20,
+    lojaOuPilha: abrirItemPileT20,
+    marcarPilha: marcarComoPilhaOuMercador,
+    registrarAura: registrarAuraNoToken,
+    registrarDanoContinuo,
+    estadoSaude: formatarEstadoSaudeMetagame,
+    atacarComEscudo: montarAtaqueComEscudoT20,
+    consumirMunicao: consumirMunicaoT20,
+    aplicarVeneno: aplicarVenenoNaArmaT20,
+    alternarIdentificacao: alternarIdentificacaoItemT20,
+    converterEngenhoca: converterMagiaEmEngenhocaT20,
+    calcularDano: calcularDanoEsperadoT20,
+    aplicarDanoRD: aplicarDanoComResistenciaT20,
+    skin: abrirSeletorSkinT20,
+    definirSkinAtor: definirSkinDoAtor,
+    landingPage: abrirLandingPageT20,
+    importarNimb: abrirImportadorFichasDeNimb,
+    fichaSimplificada: abrirFichaSimplificadaT20,
+    auditoriaFicha: gerarLogAuditoriaFichaT20,
   };
 });
 
@@ -646,6 +819,7 @@ Hooks.on("getHeaderControlsActorSheetV2", (sheet, controls) => {
   if (actor.type === "character") {
     if (!actor.isOwner && !game.user.isGM) return;
     _adicionarControleV2(controls, "parasita-wizard", "ParasitaAleatório", () => abrirParasita(actor));
+    _adicionarControleV2(controls, "parasita-skin-ator", "Skin da Ficha", () => abrirSeletorSkinT20(actor), "fa-solid fa-palette");
   } else if (actor.type === "bases") {
     if (!actor.isOwner && !game.user.isGM) return;
     _adicionarControleV2(controls, "parasita-base-dominio", "Parasita (Base & Domínio)", () => abrirAssistenteBaseDominio(actor), "fa-solid fa-chess-rook");
@@ -665,6 +839,7 @@ Hooks.on("getActorSheetHeaderButtons", (sheet, buttons) => {
   if (actor.type === "character") {
     if (!actor.isOwner && !game.user.isGM) return;
     _adicionarBotaoV1(buttons, "parasita-btn-wizard", "ParasitaAleatório", () => abrirParasita(actor));
+    _adicionarBotaoV1(buttons, "parasita-btn-skin-ator", "Skin", () => abrirSeletorSkinT20(actor), "fas fa-palette");
   } else if (actor.type === "bases") {
     if (!actor.isOwner && !game.user.isGM) return;
     _adicionarBotaoV1(buttons, "parasita-btn-base-dominio", "Base & Domínio", () => abrirAssistenteBaseDominio(actor), "fas fa-chess-rook");
@@ -750,6 +925,20 @@ Hooks.on("getHeaderControlsApplicationV2", (app, controls) => {
   if (!estaAtivo()) return;
   const doc = app?.document;
   if (!doc) return;
+  if (doc.documentName === "Actor") {
+    if (doc.type === "character" && (doc.isOwner || game.user.isGM)) {
+      _adicionarControleV2(controls, "parasita-wizard", "ParasitaAleatório", () => abrirParasita(doc));
+      _adicionarControleV2(controls, "parasita-skin-ator", "Skin da Ficha", () => abrirSeletorSkinT20(doc), "fa-solid fa-palette");
+    } else if (doc.type === "bases" && (doc.isOwner || game.user.isGM)) {
+      _adicionarControleV2(controls, "parasita-base-dominio", "Parasita (Base & Domínio)", () => abrirAssistenteBaseDominio(doc), "fa-solid fa-chess-rook");
+    } else if (game.user.isGM) {
+      _adicionarControleV2(controls, "parasita-validar-ator", "Parasita (Validar)", () => abrirInspetorParasita(doc), "fa-solid fa-shield-halved");
+      if (["npc", "simple"].includes(doc.type)) {
+        _adicionarControleV2(controls, "parasita-tesouro-ator", "Parasita (Tesouro)", () => abrirRoladorTesouros(doc), "fa-solid fa-coins");
+      }
+    }
+    return;
+  }
   if (doc.documentName === "Item") {
     const indErr = obterIndiceErratasSincrono();
     if (indErr && verificarErrataNoDocumento(doc, indErr).temPendente) {

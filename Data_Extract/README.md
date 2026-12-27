@@ -26,9 +26,11 @@ O fluxo foi dividido em duas etapas independentes para evitar reabrir o PDF a ca
 
 | Arquivo / Pasta | Papel | Status |
 | :--- | :--- | :--- |
+| `navegador_pdf.py` | Navegador local de PDFs (versão CLI sem LLM do `pdf-navigator`): lista PDFs, extrai TOC/offset automático, estima statblocks, cruza com `t20-extras/packs/*` e registra lotes balanceados em `pipeline_manifest.json`. | Ativo |
 | `extrator_bruto.py` | CLI da **Etapa 1**: extrai páginas, destaques e tabelas do PDF para `database/bruto/` (`--engine pymupdf\|docling`) com auditoria QA automática pós-extração. | Ativo |
 | `docling_extractor.py` | Motor opcional de alta precisão baseado em **IBM Docling + TableFormer** (`--engine docling`, 100% offline em CPU), recortando apenas o intervalo solicitado. | Ativo |
-| `segmentador.py` | CLI da **Etapa 2**: segmenta o `.jsonl` bruto em `itens`, `titulos` ou `blocos` (+ regras). | Ativo |
+| `segmentador.py` | CLI da **Etapa 2**: segmenta o `.jsonl` bruto em `itens`, `titulos`, `blocos` (+ regras) ou `ameacas` (delegando a `segmentador_ameacas.py`). | Ativo |
+| `segmentador_ameacas.py` | Módulo isolado de segmentação de fichas de Ameaças T20 (statblocks, destaques de chefes, tesouros multi-linha, 2 colunas e limpeza de glifos `e`). | Ativo |
 | `slicing.py` | Núcleo de leitura em `PyMuPDF` (sub-blocos por estilo, colunas, destaques, preservação de sobrescritos via `converter_sobrescritos_linha()`) e utilitários de marcadores/mesclagem. | Ativo |
 | `text_cleaning.py` | Normalização Unicode **`NFC`** (preservando sobrescritos `¹ ² ³ º ª °`), preservação de hifenização PT-BR (prefixos/compostos/pronomes), limpeza de ruído, regexes de entrada e sanitização de slugs. | Ativo |
 | `table_parser.py` | Extração e higienização de tabelas (`cabecalhos`, `linhas`, `titulo`, `html`) com captura da última linha branca de zebra-striping (`_capturar_ultima_linha_zebrada`), vínculo automático do título `Tabela X-Y:` e auditoria QA (`auditar_qualidade_extracao`). | Ativo |

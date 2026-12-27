@@ -267,6 +267,9 @@ def main() -> None:
     parser.add_argument("--limpar-importados", action="store_true", help="Remove artefatos em foundrymodule/, database/ e image_queue/ de seções já marcadas como importacao='concluido'")
     parser.add_argument("--sync-assets", action="store_true", help="Copia .webp de assets/img/t20/<livro>/ e assets/img/icones_webp/ para o módulo t20-extras")
     parser.add_argument("--livro", type=str, default=None, help="Nome limpo do livro para --sync-assets (ex.: 'Ameacas de Arton')")
+    parser.add_argument("--auditar-imagens", action="store_true", help="Roda qa_assets/auditar_imagens_modulo.mjs (imagens usadas/órfãs/quebradas)")
+    parser.add_argument("--auditar-mundo", nargs="?", const="teste", default=None, help="Roda qa_assets/auditar_mundo.mjs na raiz do mundo (padrão: teste)")
+    parser.add_argument("--auditar-efeitos", action="store_true", help="Roda qa_assets/auditar_efeitos_packs.mjs nos compêndios t20-extras")
     parser.add_argument("--testes", action="store_true", help="Executa também validar_foundry.py --todos e npm test")
     args = parser.parse_args()
 
@@ -330,8 +333,28 @@ def main() -> None:
             f"{cnt['pronto_import']} prontas p/ import | {cnt['pendente']} pendentes"
         )
 
-    # 7. Testes automatizados
+    # 7. Auditores permanentes (somente-leitura via Node)
     falhou = False
+    if args.auditar_imagens:
+        print("\nRodando auditar_imagens_modulo.mjs...")
+        r_img = subprocess.run(["node", str(PROJECT_ROOT / "qa_assets" / "auditar_imagens_modulo.mjs")], cwd=str(PROJECT_ROOT))
+        if r_img.returncode != 0:
+            falhou = True
+    if args.auditar_mundo:
+        print(f"\nRodando auditar_mundo.mjs (--mundo {args.auditar_mundo} --comparar-foundry)...")
+        r_mun = subprocess.run(
+            ["node", str(PROJECT_ROOT / "qa_assets" / "auditar_mundo.mjs"), "--mundo", args.auditar_mundo, "--comparar-foundry"],
+            cwd=str(PROJECT_ROOT),
+        )
+        if r_mun.returncode != 0:
+            falhou = True
+    if args.auditar_efeitos:
+        print("\nRodando auditar_efeitos_packs.mjs...")
+        r_ef = subprocess.run(["node", str(PROJECT_ROOT / "qa_assets" / "auditar_efeitos_packs.mjs")], cwd=str(PROJECT_ROOT))
+        if r_ef.returncode != 0:
+            falhou = True
+
+    # 8. Testes automatizados
     if args.testes:
         f_arqs = listar_arquivos_pendentes(FOUNDRY_DIR)
         if f_arqs:
@@ -348,8 +371,10 @@ def main() -> None:
             cwd=str(PROJECT_ROOT),
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
         )
-        for linha in (r_py.stderr or r_py.stdout).splitlines():
+        for linha in ((r_py.stderr or "") + "\n" + (r_py.stdout or "")).splitlines():
             if linha.startswith("Ran ") or linha.startswith("OK") or linha.startswith("FAILED"):
                 print(" ", linha)
         if r_py.returncode != 0:
@@ -358,8 +383,15 @@ def main() -> None:
 
         print("Rodando npm test (ParasitaAleatório)...")
         npm_cmd = "npm.cmd" if os.name == "nt" else "npm"
-        r_npm = subprocess.run([npm_cmd, "test"], cwd=str(PROJECT_ROOT), capture_output=True, text=True)
-        for linha in r_npm.stdout.splitlines():
+        r_npm = subprocess.run(
+            [npm_cmd, "test"],
+            cwd=str(PROJECT_ROOT),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+        for linha in (r_npm.stdout or "").splitlines():
             if linha.startswith("# tests") or linha.startswith("# pass") or linha.startswith("# fail"):
                 print(" ", linha)
         if r_npm.returncode != 0:

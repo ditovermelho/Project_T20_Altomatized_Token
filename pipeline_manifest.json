@@ -217,13 +217,14 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
-        "assets": "pendente",
-        "importacao": "pendente"
-      }
+        "extracao": "nao_aplicavel",
+        "segmentacao": "nao_aplicavel",
+        "estruturacao": "nao_aplicavel",
+        "validacao": "nao_aplicavel",
+        "assets": "nao_aplicavel",
+        "importacao": "nao_aplicavel"
+      },
+      "observacao": "Coberto nativamente pelo ParasitaAleatório (Gerador de Ameaças / Tabelas)."
     },
     {
       "id": "ameacas_capitulo_3_bazar_monstruoso",
@@ -463,13 +464,14 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
+        "extracao": "nao_aplicavel",
+        "segmentacao": "nao_aplicavel",
+        "estruturacao": "nao_aplicavel",
+        "validacao": "nao_aplicavel",
         "assets": "nao_aplicavel",
-        "importacao": "pendente"
-      }
+        "importacao": "nao_aplicavel"
+      },
+      "observacao": "Coberto nativamente pelo ParasitaAleatório (Gerador de Ameaças / Tabelas)."
     },
     {
       "id": "ameacas_4a_capa",
@@ -845,7 +847,7 @@
       "titulo": "Dragao Brasil 233 — Ancestral Ubani",
       "extracao": {
         "pdf": "Data_Extract/data/DB-233-20261124-U4B1N444-1-001.pdf",
-        "livro": "Dragao Brasil 233",
+        "livro": "Dragão Brasil 233",
         "inicio": 10,
         "fim": 43,
         "offset": 0,
@@ -886,7 +888,7 @@
       "titulo": "Dragao Brasil 233 — Supremo Tribunal Regreiro",
       "extracao": {
         "pdf": "Data_Extract/data/DB-233-20261124-U4B1N444-1-001.pdf",
-        "livro": "Dragao Brasil 233",
+        "livro": "Dragão Brasil 233",
         "inicio": 44,
         "fim": 49,
         "offset": 0,
@@ -927,7 +929,7 @@
       "titulo": "Dragao Brasil 233 — Breves Jornadas",
       "extracao": {
         "pdf": "Data_Extract/data/DB-233-20261124-U4B1N444-1-001.pdf",
-        "livro": "Dragao Brasil 233",
+        "livro": "Dragão Brasil 233",
         "inicio": 50,
         "fim": 59,
         "offset": 0,
@@ -968,7 +970,7 @@
       "titulo": "Dragao Brasil 233 — Gazeta do Reinado",
       "extracao": {
         "pdf": "Data_Extract/data/DB-233-20261124-U4B1N444-1-001.pdf",
-        "livro": "Dragao Brasil 233",
+        "livro": "Dragão Brasil 233",
         "inicio": 60,
         "fim": 61,
         "offset": 0,
@@ -1091,7 +1093,7 @@
       "titulo": "Bestiario de Arton — Regras de Criaturas",
       "extracao": {
         "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
-        "livro": "Bestiario de Arton",
+        "livro": "Bestiário de Arton",
         "inicio": 11,
         "fim": 22,
         "offset": 0,
@@ -1132,7 +1134,7 @@
       "titulo": "Bestiario de Arton — Criaturas",
       "extracao": {
         "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
-        "livro": "Bestiario de Arton",
+        "livro": "Bestiário de Arton",
         "inicio": 23,
         "fim": 178,
         "offset": 0,
@@ -1173,7 +1175,7 @@
       "titulo": "Bestiario de Arton — Chefes Finais",
       "extracao": {
         "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
-        "livro": "Bestiario de Arton",
+        "livro": "Bestiário de Arton",
         "inicio": 179,
         "fim": 186,
         "offset": 0,
@@ -1214,7 +1216,7 @@
       "titulo": "Bestiario de Arton — Apêndice A: Raças e Parceiros",
       "extracao": {
         "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
-        "livro": "Bestiario de Arton",
+        "livro": "Bestiário de Arton",
         "inicio": 187,
         "fim": 187,
         "offset": 0,
@@ -1255,7 +1257,7 @@
       "titulo": "Bestiario de Arton — Apêndice B: Criaturas por ND",
       "extracao": {
         "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
-        "livro": "Bestiario de Arton",
+        "livro": "Bestiário de Arton",
         "inicio": 188,
         "fim": 189,
         "offset": 0,
@@ -1296,7 +1298,7 @@
       "titulo": "Bestiario de Arton — 4ª Capa",
       "extracao": {
         "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
-        "livro": "Bestiario de Arton",
+        "livro": "Bestiário de Arton",
         "inicio": 190,
         "fim": 190,
         "offset": 0,
@@ -1337,7 +1339,7 @@
       "titulo": "Bestiario de Arton — Extra digital: Baú Secreto dos Monstros",
       "extracao": {
         "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
-        "livro": "Bestiario de Arton",
+        "livro": "Bestiário de Arton",
         "inicio": 191,
         "fim": 194,
         "offset": 0,
@@ -1829,7 +1831,7 @@
       "titulo": "Herois de Arton — Sobre este Livro",
       "extracao": {
         "pdf": "Data_Extract/data/T20-Herois-de-Arton-v1-1.pdf",
-        "livro": "Herois de Arton",
+        "livro": "Heróis de Arton",
         "inicio": 7,
         "fim": 7,
         "offset": 0,
@@ -1870,7 +1872,7 @@
       "titulo": "Herois de Arton — Capítulo 1: Campeões de Arton",
       "extracao": {
         "pdf": "Data_Extract/data/T20-Herois-de-Arton-v1-1.pdf",
-        "livro": "Herois de Arton",
+        "livro": "Heróis de Arton",
         "inicio": 8,
         "fim": 103,
         "offset": 0,
@@ -1911,7 +1913,7 @@
       "titulo": "Herois de Arton — Capítulo 2: Distinções",
       "extracao": {
         "pdf": "Data_Extract/data/T20-Herois-de-Arton-v1-1.pdf",
-        "livro": "Herois de Arton",
+        "livro": "Heróis de Arton",
         "inicio": 104,
         "fim": 215,
         "offset": 0,
@@ -1952,7 +1954,7 @@
       "titulo": "Herois de Arton — Capítulo 3: Arsenal dos Heróis",
       "extracao": {
         "pdf": "Data_Extract/data/T20-Herois-de-Arton-v1-1.pdf",
-        "livro": "Herois de Arton",
+        "livro": "Heróis de Arton",
         "inicio": 216,
         "fim": 279,
         "offset": 0,
@@ -1993,7 +1995,7 @@
       "titulo": "Herois de Arton — Capítulo 4: Regras Opcionais",
       "extracao": {
         "pdf": "Data_Extract/data/T20-Herois-de-Arton-v1-1.pdf",
-        "livro": "Herois de Arton",
+        "livro": "Heróis de Arton",
         "inicio": 280,
         "fim": 331,
         "offset": 0,
@@ -2034,7 +2036,7 @@
       "titulo": "Herois de Arton — 4ª Capa",
       "extracao": {
         "pdf": "Data_Extract/data/T20-Herois-de-Arton-v1-1.pdf",
-        "livro": "Herois de Arton",
+        "livro": "Heróis de Arton",
         "inicio": 332,
         "fim": 332,
         "offset": 0,
@@ -2496,10 +2498,10 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
         "assets": "pendente",
         "importacao": "pendente"
       }
@@ -2564,51 +2566,10 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
-        "assets": "pendente",
-        "importacao": "pendente"
-      }
-    },
-    {
-      "id": "ameacas_parceiros",
-      "titulo": "Ameaças de Arton — Parceiros Faltantes (Apêndice A + Caixas Cap. 1)",
-      "extracao": {
-        "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
-        "livro": "Ameaças de Arton",
-        "inicio": 418,
-        "fim": 419,
-        "offset": 0,
-        "categoria": "Ameacas Parceiros",
-        "bruto": "database/bruto/bruto_ameacas_parceiros.jsonl"
-      },
-      "segmentacao": {
-        "modo": "blocos",
-        "separar_regras": false,
-        "inicio_itens": null,
-        "categoria_itens": "Ameacas Parceiros",
-        "saida_itens": "database/extraido/extraido_ameacas_parceiros.jsonl",
-        "saida_regras": null
-      },
-      "estruturacao": [
-        {
-          "entrada": "database/extraido/extraido_ameacas_parceiros.jsonl",
-          "caso": "parceiros-extras",
-          "tipo_padrao": "poder",
-          "subtipo": "Parceiro",
-          "pack": "parceiros-extras",
-          "pasta_mundo": "Ameaças de Arton / Parceiros",
-          "saida_foundry": "foundrymodule/foundry_ameacas_parceiros.json",
-          "fila_imagens": "image_queue/fila_imagens_ameacas_parceiros.json"
-        }
-      ],
-      "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
         "assets": "pendente",
         "importacao": "pendente"
       }

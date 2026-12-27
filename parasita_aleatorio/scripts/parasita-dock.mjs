@@ -265,6 +265,7 @@ export function obterGruposDock({ ehGM = false, recursos = null } = {}) {
 
   const player = [
     { id: "wizard", label: "Assistente T20+ (Ficha do Player em Cena)", icon: "fa-solid fa-user-plus", destaque: true },
+    { id: "landingPage", label: "Landing Page (Home, Carrossel de Cartas & Base Interativa)", icon: "fa-solid fa-compass" },
     { id: "descanso", label: "Descanso (Personagem / Grupo + Itens de Descanso)", icon: "fa-solid fa-campground" },
     { id: "calendario", label: "Calendário de Arton (Dias, Nimb & Feriados)", icon: "fa-solid fa-calendar-days" },
     { id: "montar", label: "Montar / Desmontar Token (+ Regras de Cavalgar T20)", icon: "fa-solid fa-horse" },
@@ -291,6 +292,8 @@ export function obterGruposDock({ ehGM = false, recursos = null } = {}) {
         { id: "iniciativa", label: "Iniciar Combate & Iniciativa Única", icon: "fa-solid fa-shield-halved" },
         { id: "encontros", label: "Encontros Aleatórios, NPCs, Aliados & Familiares", icon: "fa-solid fa-dragon" },
         { id: "tesouro", label: "Rolador de Tesouros T20", icon: "fa-solid fa-coins" },
+        { id: "lojaOuPilha", label: "Loja / Mercador / Baú Interativo T20", icon: "fa-solid fa-store" },
+        { id: "importarNimb", label: "Importar Ficha do Fichas de Nimb (.json)", icon: "fa-solid fa-file-import" },
         { id: "cena", label: "Assistente de Mapa / Cena T20", icon: "fa-solid fa-map" },
         { id: "campanha", label: "Regras & Ferramentas T20 (Ameaças, Masmorra, Culinária, Escudo, Deuses)", icon: "fa-solid fa-book-open" },
       ]

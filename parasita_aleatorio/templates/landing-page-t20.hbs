@@ -1,0 +1,171 @@
+<div class="parasita-container">
+  <div class="parasita-header-bar" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      {{#each perfis}}
+      <button type="button" data-action="trocarPerfil" data-perfil="{{this.id}}" class="{{#if this.ativo}}parasita-btn-active{{/if}}">
+        {{this.nome}}
+      </button>
+      {{/each}}
+    </div>
+    {{#if ehGM}}
+    <div style="display:flex;gap:6px;">
+      {{#if ehHome}}
+      <button type="button" data-action="criarCenaLanding"><i class="fas fa-map"></i> Criar Cena + Tiles MATT</button>
+      {{/if}}
+      <button type="button" data-action="injetarTilesMATT"><i class="fas fa-bolt"></i> Inserir Botões MATT na Cena</button>
+    </div>
+    {{/if}}
+  </div>
+
+  <div class="parasita-scroll">
+    {{#if ehHome}}
+    <div style="position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--p-border-accent, #7a5c2e);margin-bottom:10px;background-size:cover;background-position:center;{{#if backgroundPreview}}background-image:linear-gradient(rgba(12,10,16,0.72),rgba(12,10,16,0.88)),url('{{backgroundPreview}}');{{/if}}padding:14px;">
+      <h3 style="margin:0 0 6px 0;text-align:center;">{{perfil.nome}}</h3>
+      <p style="margin:0 0 12px 0;text-align:center;opacity:0.85;">{{perfil.descricao}}</p>
+
+      <details open>
+        <summary>Carrossel de Cartas dos Jogadores ({{indiceAtual}}/{{totalCartas}})</summary>
+        {{#if cartaDestaque}}
+        <div style="display:flex;align-items:center;justify-content:center;gap:16px;padding:14px 0;">
+          <button type="button" data-action="carrosselPrev" title="Carta Anterior">◀</button>
+          <div class="p-deck-card" data-action="abrirCartaAtor" data-actor-id="{{cartaDestaque.id}}" data-t20-moldura="{{cartaDestaque.molduraId}}" data-t20-moldura-tipo="{{cartaDestaque.molduraTipo}}" data-t20-carta-estilo="{{cartaDestaque.estiloCartaId}}" style="{{cartaDestaque.skinStyle}}" title="Skin: {{cartaDestaque.skinNome}} — clique para abrir ficha">
+            <span class="p-deck-card-numeral" aria-hidden="true">{{cartaDestaque.estiloCartaNumeral}}</span>
+            <span class="p-frame-crest" aria-hidden="true"></span>
+            <span class="p-frame-corner p-fc-tl" aria-hidden="true"></span>
+            <span class="p-frame-corner p-fc-tr" aria-hidden="true"></span>
+            <span class="p-frame-corner p-fc-bl" aria-hidden="true"></span>
+            <span class="p-frame-corner p-fc-br" aria-hidden="true"></span>
+            <div class="p-deck-card-portrait-wrap">
+              <img class="p-deck-card-portrait" src="{{cartaDestaque.img}}" alt="{{cartaDestaque.name}}" />
+              <span class="p-level-crest" title="Nível">Nv {{cartaDestaque.nivel}}</span>
+            </div>
+            <div class="p-deck-card-banner">
+              <div class="p-deck-card-title">{{cartaDestaque.name}}</div>
+              <div class="p-deck-card-sub">{{cartaDestaque.raca}} · {{cartaDestaque.classes}}</div>
+            </div>
+            <div class="p-deck-card-bars">
+              <div class="p-bar-box p-bar-pv"><div class="p-bar-fill" style="width:{{cartaDestaque.pvPct}}%;"></div><span class="p-bar-label">PV {{cartaDestaque.pvAtual}}/{{cartaDestaque.pvMax}}</span></div>
+              <div class="p-bar-box p-bar-pm"><div class="p-bar-fill" style="width:{{cartaDestaque.pmPct}}%;"></div><span class="p-bar-label">PM {{cartaDestaque.pmAtual}}/{{cartaDestaque.pmMax}}</span></div>
+            </div>
+          </div>
+          <button type="button" data-action="carrosselNext" title="Próxima Carta">▶</button>
+        </div>
+        {{else}}
+        <p class="parasita-muted" style="text-align:center;">Nenhum personagem jogador (character) encontrado no mundo.</p>
+        {{/if}}
+      </details>
+
+      <details open>
+        <summary>Menu Rápido da Mesa (mesmos gatilhos dos Tiles MATT)</summary>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;padding-top:8px;">
+          {{#each botoesMenu}}
+          <button type="button" data-action="acaoMenuHome" data-botao-id="{{this.id}}">
+            <i class="{{this.icone}}"></i> {{this.label}}
+          </button>
+          {{/each}}
+        </div>
+      </details>
+    </div>
+    {{/if}}
+
+    {{#if ehBase}}
+    <details open>
+      <summary>Construtor de Cômodos no Mapa — Cena Ativa: {{cenaAtivaNome}}</summary>
+      <div style="padding:8px 0;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+          <div style="display:flex;gap:14px;align-items:center;">
+            <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+              <input type="checkbox" name="comParedes" checked /> Gerar Paredes + Porta frontal
+            </label>
+            <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+              <input type="checkbox" name="comLuz" checked /> Gerar Luz interna
+            </label>
+          </div>
+          {{#if baseId}}
+          <button type="button" data-action="abrirFichaBase" data-base-id="{{baseId}}">
+            <i class="fas fa-chess-rook"></i> Abrir Assistente de Base & Domínio
+          </button>
+          {{/if}}
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;">
+          {{#each catalogoComodos}}
+          <div style="display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid {{this.corBorda}};border-radius:8px;background:rgba(18,16,22,0.55);">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>{{this.nome}}</strong>
+              <span style="font-size:0.75rem;opacity:0.85;">{{this.largura}}×{{this.altura}}q · {{this.custo}}</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" data-action="construirComodoClique" data-comodo-id="{{this.id}}" style="flex:1;" title="Minimiza a janela e constrói onde você clicar no mapa">
+                <i class="fas fa-crosshairs"></i> Clicar no Mapa
+              </button>
+              <button type="button" data-action="construirComodoCentro" data-comodo-id="{{this.id}}" title="Constrói automaticamente no centro/grade livre">
+                <i class="fas fa-hammer"></i> Construir
+              </button>
+            </div>
+          </div>
+          {{/each}}
+        </div>
+      </div>
+    </details>
+
+    <details open style="margin-top:10px;">
+      <summary>Cômodos Construídos nesta Cena ({{comodosConstruidos.length}})</summary>
+      <div style="padding:8px 0;display:flex;flex-direction:column;gap:6px;">
+        {{#each comodosConstruidos}}
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border:1px solid var(--p-border-subtle,#444);border-radius:6px;">
+          <span><strong>{{this.nome}}</strong> <small style="opacity:0.75;">(x:{{this.x}}, y:{{this.y}})</small></span>
+          <button type="button" data-action="demolirComodo" data-build-id="{{this.buildId}}"><i class="fas fa-trash"></i> Demolir</button>
+        </div>
+        {{else}}
+        <p class="parasita-muted">Nenhum cômodo construído nesta cena ainda. Use os botões acima para erguer sua Base no mapa!</p>
+        {{/each}}
+      </div>
+    </details>
+
+    <details open style="margin-top:10px;">
+      <summary>Mobiliamento da Base — Posicionar no Mapa ({{mobiliasPosicionadas.length}} ativa(s))</summary>
+      <div style="padding:8px 0;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px;margin-bottom:8px;">
+          {{#each catalogoMobilias}}
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;border:1px solid var(--p-border-subtle,#555);border-radius:6px;background:rgba(18,16,22,0.5);">
+            <span style="font-size:0.84rem;"><strong>{{this.nome}}</strong> <small style="opacity:0.7;">({{this.tamanhoGrid}}×{{this.tamanhoGrid}}q)</small></span>
+            <div style="display:flex;gap:4px;">
+              <button type="button" data-action="posicionarMobiliaClique" data-mobilia-id="{{this.id}}" title="Clicar no mapa"><i class="fas fa-crosshairs"></i></button>
+              <button type="button" data-action="posicionarMobiliaCatalogo" data-mobilia-id="{{this.id}}" title="Posicionar no centro"><i class="fas fa-couch"></i></button>
+            </div>
+          </div>
+          {{/each}}
+        </div>
+        {{#if mobiliasPosicionadas.length}}
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          {{#each mobiliasPosicionadas}}
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 8px;border:1px solid var(--p-border-subtle,#444);border-radius:6px;">
+            <span><i class="fas fa-couch"></i> <strong>{{this.nome}}</strong> <small style="opacity:0.75;">(x:{{this.x}}, y:{{this.y}})</small></span>
+            <button type="button" data-action="removerMobilia" data-tile-id="{{this.tileId}}"><i class="fas fa-trash"></i> Remover</button>
+          </div>
+          {{/each}}
+        </div>
+        {{/if}}
+      </div>
+    </details>
+
+    {{#if mobiliasBase.length}}
+    <details style="margin-top:10px;">
+      <summary>Mobílias & Itens da Ficha de Base ({{baseNome}})</summary>
+      <div style="padding:8px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px;">
+        {{#each mobiliasBase}}
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px;border:1px solid var(--p-border-subtle,#444);border-radius:6px;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <img src="{{this.img}}" width="24" height="24" style="border-radius:4px;" />
+            <span>{{this.name}}</span>
+          </div>
+          <button type="button" data-action="posicionarMobilia" data-item-id="{{this.id}}">Colocar Tile</button>
+        </div>
+        {{/each}}
+      </div>
+    </details>
+    {{/if}}
+    {{/if}}
+  </div>
+</div>
