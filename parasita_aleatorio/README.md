@@ -75,7 +75,7 @@ Todas degradam de forma segura caso algum módulo esteja desativado:
 
 ---
 
-## Catálogos JSON (`data/` — 17 arquivos)
+## Catálogos JSON (`data/` — 18 arquivos)
 | Arquivo | Conteúdo |
 | :--- | :--- |
 | `divindades.json` | 20 divindades maiores (*Básico* + *Deuses de Arton*) + seções separadas para Deuses Menores e Deuses Antigos/Mortos. |
@@ -95,11 +95,14 @@ Todas degradam de forma segura caso algum módulo esteja desativado:
 | `maldicoes_t20.json` | 32 Maldições oficiais de Itens Amaldiçoados (15 de Armas + 17 de Armaduras, Escudos e Acessórios). |
 | `bases_dominios.json` | Portes de Base, Terrenos/Popularidade de Domínio e 80 Construções de Domínio oficiais (*Heróis de Arton*). |
 | `peregrinos_db234.json` | Regras de Peregrinos e Peregrinações, Usurpadores e os 60 Sítios Sagrados / Jornadas Espirituais com Mapa Numerado (*Dragão Brasil #234*). |
+| `regras_campanha_t20.json` | Tabelas e parâmetros de campanha consumidos por `campaign-calculators.mjs` e `distinction-tracker.mjs`. |
 
-### Novos Módulos Recentes
+### Módulos Auxiliares & Automações Ativas (`scripts/`)
 - **Drop Rápido no Mapa (`quick-drop.mjs`):** arraste qualquer Pasta de Atores direto no canvas (ou no Assistente de Cena) para soltar todos os tokens em formação (*Grade*, *Linha*, *Círculo*, *Empilhado*) + posicionamento 1-clique no mapa (estilo Baú) para Regiões Táticas, *Armadilha Oculta (T20)* e Luzes/Escuridão.
 - **Aprimoramentos Dinâmicos de Magias (`spell-enhancements.mjs`):** injeta e sincroniza automaticamente aprimoramentos extras válidos por ficha de personagem (*Conjurar Mortos-Vivos* para Arcanos / Devotos de Arsenal / Sszzaas, *Flecha Explosiva*, *Magia Venenosa*, *Proeminência Solar*, *Resistência à Tormenta*).
 - **Menus Especiais & Deuses Menores (`special-menus.mjs`):** *Ingredientes Monstruosos* na aba Culinária, *Menu do Mutagenista & Biochoque*, *Menu do Ritual do Lich* com checklist persistido de 9 etapas, e painel *Jogando como um Deus Menor — Status Divino (1–5) & Rolador de Desafios Divinos (`1d10 + Status Divino`)*.
+- **Combate, Auras & Visão:** `t20-auras-dot.mjs` (auras e dano contínuo por turno), `t20-combat-automations.mjs` (automações de combate T20) e `t20-vision.mjs` (regras de visão/iluminação).
+- **Auditoria, Importação & Utilitários Internos:** `ficha-auditoria.mjs` (auditoria da ficha do jogador), `fichas-nimb-tools.mjs` (importador de JSON do Fichas de Nimb), `campaign-calculators.mjs` (calculadoras de campanha), `upgrades-audit.mjs` (auditoria de melhorias/encantos), `item-choices-hooks.mjs` (escolhas de itens), `effect-recipes.mjs` (receitas de ActiveEffects), `inspector-helpers.mjs`, `name-generator.mjs` e `text-utils.mjs`.
 
 ---
 

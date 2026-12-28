@@ -40,10 +40,10 @@ O fluxo é dividido em estágios desacoplados para evitar reprocessamento desnec
 - `database/`: Arquivos `.jsonl` intermediários organizados em `database/bruto/` e `database/extraido/`.
 - `foundrymodule/`: Documentos JSON consolidados prontos para validação e importação no Foundry VTT.
 - `image_queue/`: Manifestos `fila_imagens_*.json` em português para geração e pós-processamento de ícones `.webp` (`670×670px`).
-- `run_pipeline.py`: Orquestrador de 1 comando que executa os 5 estágios oficiais (`extrator_bruto` → `segmentador` → `structurer` com `--deduplicar-compendio` → `validar_foundry` → `auditar_lote`) para qualquer `--secao` de `pipeline_manifest.json` (use `--listar-secoes` para consultar os IDs).
-- `qa_assets/`: Validador de schema/HTML/packs/ícones (`validar_foundry.py`), auto-configuração de `ActiveEffects`/ativação PM (`effect_autofix.py`), aplicador determinístico de materiais/melhorias/encantos (`upgrades_t20.py`), auditor local Estágio 5 (`auditar_lote.py`), painel de saúde/checagem/limpeza (`status_projeto.py`), pós-processador de ícones `.webp` estilo Squoosh (`processar_icones.py`), conversor em lote por regra de categoria (`converter_ativos_por_regra.py`), rechecagem de links em compêndios/mundo (`rechecagem_imagens.mjs`), vetorizador de molduras (`vetorizar_molduras_svg.py`) e suíte de regressão (`qa_assets/tests/` — **15 testes Python**).
-- `foundry_macros/`: Macro JS para Foundry VTT v12/v13/v14 (`importar_t20_mundo.js`) que importa `foundry_*.json` no Mundo em pastas por categoria, sem alterar compêndios.
-- `parasita_aleatorio/`: Suíte completa para Foundry VTT v14 (`ApplicationV2`, janelas responsivas com `scrollable: [".parasita-scroll"]`) acoplada ao módulo `t20-extras` ([`parasita_aleatorio/README.md`](parasita_aleatorio/README.md)) — Assistente de Criação/Evolução (incluindo importador **Fichas de Nimb** integrado em *Nova Ficha*), **Ficha Dedicada Parasita T20** + **Sistema de Skins & Molduras Unificadas** (**70 Skins** + Skin Customizada Teoria das Cores + **30 Molduras SVG Unificadas** com CSS 9-Slice e Seletor Visual em Grade), **Landing Page, Carrossel de Cartas & Base Interativa** (com `FA Nexus` / `FA Battlemaps` / `Baileywiki`, persistência `landingPageConfig` e máscaras PixiJS v8), **Calculadora de ND RT20** (ajuste por nº de jogadores e perfil da mesa), **Loja / Baú / Trocas (`item-piles-t20`)**, Regras Opcionais da Campanha, Inspetor Universal, **Erratas Oficiais T20** (193 erratas), **Utilitários de Mesa**, **Assistente de Base & Domínio**, **Motor de Regras Core T20**, **Drop Rápido no Mapa**, **Aprimoramentos Dinâmicos de Magias**, **Menus Especiais**, **Peregrinos DB 234**, **Dock Flutuante Dinâmico + Hooks Nativos v14**, **Keybindings**, **Socket multiplayer**, **i18n `pt-BR`**, Assistente de Mapas/Cenas (**FXMaster** + **Scene Regions v14**), **Tesouros & Baú no Mapa**, **Calendário de Arton**, **Montaria Leve**, **17 catálogos JSON**, deploy (`deploy_foundry.ps1`) e suíte de testes (`npm test` — **89 testes JS**).
+- `run_pipeline.py`: Orquestrador de 1 comando que executa os **5 estágios oficiais** (`extrator_bruto` → `segmentador` → `structurer` com `--deduplicar-compendio` → `validar_foundry` → `auditar_lote`) para qualquer `--secao` de `pipeline_manifest.json` (flags: `--listar-secoes`, `--filtro`, `--secao`, `--auto-corrigir`, `--pular-extracao`, `--gerar-fila`, `--pasta-tokens`, `--sem-deduplicar`, `--sem-auditoria`).
+- `qa_assets/`: Validador de schema/HTML/packs/ícones (`validar_foundry.py`), auto-configuração de `ActiveEffects`/ativação PM (`effect_autofix.py`), aplicador determinístico de materiais/melhorias/encantos (`upgrades_t20.py`), auditor local Estágio 5 (`auditar_lote.py`), painel de saúde/checagem/limpeza (`status_projeto.py`), pós-processador de ícones e tokens `.webp` estilo Squoosh (`processar_icones.py`, com `--perfil icone|token|token-grande|original`), conversor em lote por regra de categoria (`converter_ativos_por_regra.py`), rechecagem de links em compêndios/mundo (`rechecagem_imagens.mjs`) e suíte de regressão (`qa_assets/tests/` — **24 testes Python**).
+- `foundry_macros/`: Macros JS para Foundry VTT v12/v13/v14 (`importar_t20_mundo.js` para importação no Mundo em pastas por categoria, e `atualizar_caminhos_webp.js` para migração pontual `.png/.jpg → .webp`).
+- `parasita_aleatorio/`: Suíte completa para Foundry VTT v14 (`ApplicationV2`, janelas responsivas com `scrollable: [".parasita-scroll"]`) acoplada ao módulo `t20-extras` ([`parasita_aleatorio/README.md`](parasita_aleatorio/README.md)) — Assistente de Criação/Evolução (incluindo importador **Fichas de Nimb** integrado em *Nova Ficha*), **Ficha Dedicada Parasita T20** + **Sistema de Skins & Molduras Unificadas** (**70 Skins** + Skin Customizada Teoria das Cores + **30 Molduras SVG Unificadas** com CSS 9-Slice e Seletor Visual em Grade), **Landing Page, Carrossel de Cartas & Base Interativa** (com `FA Nexus` / `FA Battlemaps` / `Baileywiki`, persistência `landingPageConfig` e máscaras PixiJS v8), **Calculadora de ND RT20** (ajuste por nº de jogadores e perfil da mesa), **Loja / Baú / Trocas (`item-piles-t20`)**, Regras Opcionais da Campanha, Inspetor Universal, **Erratas Oficiais T20** (193 erratas), **Utilitários de Mesa**, **Assistente de Base & Domínio**, **Motor de Regras Core T20**, **Drop Rápido no Mapa**, **Aprimoramentos Dinâmicos de Magias**, **Menus Especiais**, **Peregrinos DB 234**, **Dock Flutuante Dinâmico + Hooks Nativos v14**, **Keybindings**, **Socket multiplayer**, **i18n `pt-BR`**, Assistente de Mapas/Cenas (**FXMaster** + **Scene Regions v14**), **Tesouros & Baú no Mapa**, **Calendário de Arton**, **Montaria Leve**, **18 catálogos JSON**, deploy (`deploy_foundry.ps1`) e suíte de testes (`npm test` — **89+ testes JS**).
 - `requirements.txt`: Dependências Python pinadas do pipeline (`PyMuPDF`, `Pillow`).
 - `pipeline_manifest.json`: Manifesto central por seção registrando parâmetros e status de cada etapa do pipeline.
 
@@ -72,7 +72,7 @@ O fluxo é dividido em estágios desacoplados para evitar reprocessamento desnec
   - **Móveis / Tiles de Cenário:** máx. `1024px`, RGBA, `.webp` (`q=80`).
   - **Molduras Unificadas (`parasita_aleatorio/assets/landing/moldura/`):** `.svg` com `preserveAspectRatio="none"` e centro 100% transparente.
 - **Regras de Engenharia & QA:**
-  - **Falhas viram teste:** toda regressão corrigida ganha teste unitário em `parasita_aleatorio/tests/` (**89 testes JS**) ou `qa_assets/tests/` (**15 testes Python**).
+  - **Falhas viram teste:** toda regressão corrigida ganha teste unitário em `parasita_aleatorio/tests/` (**89+ testes JS**) ou `qa_assets/tests/` (**24 testes Python**).
   - **Congelamento de Monólitos (`test_pipeline_npc.py`):** arquivos centrais não crescem sem extração modular; manter separação de responsabilidades (ex.: `skins-catalog.mjs`, `npc_parser.py`).
   - **Foundry VTT v14:** não modificar o sistema `tormenta20` nem escrever direto nos compêndios; toda janela `ApplicationV2` declara `scrollable: [".parasita-scroll"]` e preserva acordeões (`<details>`).
   - **Isolamento de extração:** sempre validar `validar_foundry.py --todos` com **0 erros** antes de importar no Foundry.
@@ -90,16 +90,33 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 2. Executar o pipeline completo de uma seção (`pipeline_manifest.json`)
+### 2. Mapear um livro e registrar lotes no manifesto (`navegador_pdf.py` — Etapa 0)
 
-Você pode rodar os 4 estágios em **1 comando** com `run_pipeline.py` (ou etapa por etapa):
+Antes de extrair um livro novo, use o `navegador_pdf.py` para inspecionar o sumário (TOC), detectar o `offset` real das páginas, cruzar contra os compêndios já importados e registrar os lotes em `pipeline_manifest.json`:
 
 ```powershell
-# Listar seções registradas no manifesto (ex.: ameacas_cap1_lote_02 .. ameacas_cap1_lote_06)
-python .\run_pipeline.py --listar-secoes --filtro ameacas
+# Listar os PDFs disponíveis em Data_Extract/data/
+python .\Data_Extract\navegador_pdf.py --listar-pdfs
 
-# Executar todos os 4 estágios de uma seção em sequência
-python .\run_pipeline.py --secao ameacas_cap1_lote_02 --auto-corrigir
+# Inspecionar TOC, offset, contagem de statblocks e cruzar com t20-extras/packs/
+python .\Data_Extract\navegador_pdf.py --pdf "Bestiario" --checar-pack ameacas-extras --max-por-lote 65
+
+# Registrar os lotes sugeridos automaticamente em pipeline_manifest.json
+python .\Data_Extract\navegador_pdf.py --pdf "Bestiario" --checar-pack ameacas-extras --max-por-lote 65 --registrar-manifesto
+```
+
+### 3. Executar o pipeline completo de uma seção (`pipeline_manifest.json`)
+
+Você pode rodar os **5 estágios** em **1 comando** com `run_pipeline.py` (ou etapa por etapa):
+
+```powershell
+# Listar seções registradas no manifesto (ex.: bestiario_criaturas_lote_01 .. bestiario_criaturas_lote_04)
+python .\run_pipeline.py --listar-secoes --filtro bestiario
+
+# Executar todos os 5 estágios de uma seção em sequência
+python .\run_pipeline.py --secao bestiario_criaturas_lote_02 --auto-corrigir
+
+# Opções avançadas de run_pipeline.py: --pular-extracao, --gerar-fila, --pasta-tokens <dir>, --sem-deduplicar, --sem-auditoria
 
 # Checar saúde do projeto, atualizar status pós-importação e rodar testes
 python .\qa_assets\status_projeto.py --checar-compendios --atualizar-manifesto --testes
@@ -124,7 +141,7 @@ python .\LLM_Structurer\structurer.py --secao ameacas_cap1_lote_02
 python .\qa_assets\validar_foundry.py --secao ameacas_cap1_lote_02
 ```
 
-### 3. Assets e Importação no Foundry VTT (v12 / v13 / v14)
+### 4. Assets e Importação no Foundry VTT (v12 / v13 / v14)
 
 ```powershell
 # (Opcional) Extrair ilustrações do PDF (resolve o PDF automaticamente por --livro) -> assets/img/t20/<Livro>/
@@ -132,6 +149,9 @@ python .\Data_Extract\extrator_imagens.py --offset 2 --livro "Ameacas de Arton"
 
 # Pós-processar ícones gerados externamente para 670x670 .webp (perfil Squoosh) -> assets/img/icones_webp/
 python .\qa_assets\processar_icones.py --origem .\assets\img\"para processar" --fila .\image_queue\fila_imagens_ameacas_perigos_complexos.json
+
+# Processar tokens (preservando resolução original RGBA ou 300x300 / 600x600 via --perfil token|token-grande|original)
+python .\qa_assets\processar_icones.py --origem .\assets\img\"para processar" --perfil original --qualidade 75
 
 # (Opcional) Remover fundo sólido sem perda de qualidade e manter resolução original em .webp
 python .\qa_assets\processar_icones.py --origem .\assets\img\"para processar" --destino .\assets\img\icones_webp --remover-fundo --lossless --manter-resolucao

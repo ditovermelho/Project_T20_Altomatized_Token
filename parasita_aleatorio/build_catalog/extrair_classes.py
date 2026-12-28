@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import unicodedata
 from pathlib import Path
@@ -382,7 +383,7 @@ def gerar_catalogo_classes() -> dict[str, Any]:
     )
 
     mistico = extrair_classes_livro(
-        pdf_name="DB-233-20261124-U4B1N444-1-001.pdf",
+        pdf_name=os.environ.get("T20_DB233_PDF", "Dragao-Brasil-233.pdf"),
         pag_ini_leitor=24,
         pag_fim_leitor=25,
         offset=0,
@@ -415,7 +416,7 @@ def gerar_catalogo_classes() -> dict[str, Any]:
             "T20-Basico29092026-v1.3.pdf (p. 36-82: Arcanista..Paladino)",
             "T20-Herois-de-Arton-v1-1.pdf (p. 16-45: Treinador..Ventanista)",
             "T20-Deuses-de-Arton-v1-1.pdf (p. 38-40: Frade)",
-            "DB-233-20261124-U4B1N444-1-001.pdf (p. 24-25: Místico)",
+            "Dragao-Brasil-233.pdf (p. 24-25: Místico)",
         ],
         "total_classes": len(todas),
         "classes": todas,

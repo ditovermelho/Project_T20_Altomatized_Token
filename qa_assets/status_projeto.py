@@ -33,6 +33,18 @@ EXTRAIDO_DIR = PROJECT_ROOT / "database" / "extraido"
 DATA_EXTRACT_DIR = PROJECT_ROOT / "Data_Extract"
 
 
+def _resolver_python_venv() -> str:
+    """Retorna o executável Python da venv do projeto se existir, com fallback em sys.executable."""
+    candidatos = [
+        PROJECT_ROOT / "venv" / "Scripts" / "python.exe",
+        PROJECT_ROOT / "venv" / "bin" / "python",
+    ]
+    for cand in candidatos:
+        if cand.exists() and cand.is_file():
+            return str(cand)
+    return sys.executable
+
+
 def normalizar_nome_compendio(nome: str) -> str:
     """Normaliza nome para comparação insensível a acentos, caixa e traços tipográficos."""
     s = unicodedata.normalize("NFD", str(nome or ""))
@@ -368,10 +380,11 @@ def main() -> None:
 
     # 8. Testes automatizados
     if args.testes:
+        py_exec = _resolver_python_venv()
         f_arqs = listar_arquivos_pendentes(FOUNDRY_DIR)
         if f_arqs:
             print("\nRodando validar_foundry.py --todos...")
-            r_val = subprocess.run([sys.executable, str(PROJECT_ROOT / "qa_assets" / "validar_foundry.py"), "--todos"], cwd=str(PROJECT_ROOT))
+            r_val = subprocess.run([py_exec, str(PROJECT_ROOT / "qa_assets" / "validar_foundry.py"), "--todos"], cwd=str(PROJECT_ROOT))
             if r_val.returncode != 0:
                 falhou = True
         else:
@@ -379,17 +392,29 @@ def main() -> None:
 
         print("Rodando testes Python do pipeline (qa_assets/tests)...")
         r_py = subprocess.run(
-            [sys.executable, "-m", "unittest", "discover", "-s", "qa_assets/tests", "-v"],
+            [py_exec, "-m", "unittest", "discover", "-s", "qa_assets/tests", "-v"],
             cwd=str(PROJECT_ROOT),
             capture_output=True,
             text=True,
             encoding="utf-8",
             errors="replace",
         )
-        for linha in ((r_py.stderr or "") + "\n" + (r_py.stdout or "")).splitlines():
+        linhas_py = ((r_py.stderr or "") + "\n" + (r_py.stdout or "")).splitlines()
+        for linha in linhas_py:
             if linha.startswith("Ran ") or linha.startswith("OK") or linha.startswith("FAILED"):
                 print(" ", linha)
         if r_py.returncode != 0:
+            marcadores_erro = (
+                "ModuleNotFoundError",
+                "ImportError",
+                "AssertionError",
+                "SyntaxError",
+                "FAIL:",
+                "ERROR:",
+            )
+            for linha in linhas_py:
+                if any(m in linha for m in marcadores_erro):
+                    print(" ", linha)
             print("[ERRO] Testes Python falharam!")
             falhou = True
 

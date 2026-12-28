@@ -351,21 +351,21 @@
     },
     {
       "id": "ameacas_apendice_b_criaturas_por_ordem_alfabetica",
-      "titulo": "Ameacas de Arton — Apêndice B: Criaturas \npor Ordem Alfabética",
+      "titulo": "Ameacas de Arton — Apêndice B: Criaturas por Ordem Alfabética",
       "extracao": {
         "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
         "livro": "Ameaças de Arton",
         "inicio": 420,
         "fim": 421,
         "offset": 0,
-        "categoria": "Apêndice B: Criaturas \npor Ordem Alfabética",
+        "categoria": "Apêndice B: Criaturas por Ordem Alfabética",
         "bruto": "database/bruto/bruto_ameacas_apendice_b_criaturas_por_ordem_alfabetica.jsonl"
       },
       "segmentacao": {
         "modo": "blocos",
         "separar_regras": false,
         "inicio_itens": null,
-        "categoria_itens": "Apêndice B: Criaturas \npor Ordem Alfabética",
+        "categoria_itens": "Apêndice B: Criaturas por Ordem Alfabética",
         "saida_itens": "database/extraido/extraido_ameacas_apendice_b_criaturas_por_ordem_alfabetica.jsonl",
         "saida_regras": null
       },
@@ -376,7 +376,7 @@
           "tipo_padrao": "npc",
           "subtipo": "",
           "pack": "convocacoes-extras",
-          "pasta_mundo": "Ameaças / Apêndice B: Criaturas \npor Ordem Alfabética",
+          "pasta_mundo": "Ameaças / Apêndice B: Criaturas por Ordem Alfabética",
           "saida_foundry": "foundrymodule/foundry_ameacas_apendice_b_criaturas_por_ordem_alfabetica.json",
           "fila_imagens": "image_queue/fila_imagens_ameacas_apendice_b_criaturas_por_ordem_alfabetica.json"
         }
@@ -846,7 +846,7 @@
       "id": "db233_ancestral_ubani",
       "titulo": "Dragao Brasil 233 — Ancestral Ubani",
       "extracao": {
-        "pdf": "Data_Extract/data/DB-233-20261124-U4B1N444-1-001.pdf",
+        "pdf": "Data_Extract/data/Dragao-Brasil-233.pdf",
         "livro": "Dragão Brasil 233",
         "inicio": 10,
         "fim": 43,
@@ -887,7 +887,7 @@
       "id": "db233_supremo_tribunal_regreiro",
       "titulo": "Dragao Brasil 233 — Supremo Tribunal Regreiro",
       "extracao": {
-        "pdf": "Data_Extract/data/DB-233-20261124-U4B1N444-1-001.pdf",
+        "pdf": "Data_Extract/data/Dragao-Brasil-233.pdf",
         "livro": "Dragão Brasil 233",
         "inicio": 44,
         "fim": 49,
@@ -928,7 +928,7 @@
       "id": "db233_breves_jornadas",
       "titulo": "Dragao Brasil 233 — Breves Jornadas",
       "extracao": {
-        "pdf": "Data_Extract/data/DB-233-20261124-U4B1N444-1-001.pdf",
+        "pdf": "Data_Extract/data/Dragao-Brasil-233.pdf",
         "livro": "Dragão Brasil 233",
         "inicio": 50,
         "fim": 59,
@@ -969,7 +969,7 @@
       "id": "db233_gazeta_do_reinado",
       "titulo": "Dragao Brasil 233 — Gazeta do Reinado",
       "extracao": {
-        "pdf": "Data_Extract/data/DB-233-20261124-U4B1N444-1-001.pdf",
+        "pdf": "Data_Extract/data/Dragao-Brasil-233.pdf",
         "livro": "Dragão Brasil 233",
         "inicio": 60,
         "fim": 61,
@@ -1089,76 +1089,76 @@
       }
     },
     {
-      "id": "bestiario_regras_de_criaturas",
-      "titulo": "Bestiario de Arton — Regras de Criaturas",
+      "id": "bestiario_criaturas_lote_01",
+      "titulo": "Bestiário de Arton — Criaturas Lote 01 (Abelha-Grifo → Drachnir, p. 19-57)",
       "extracao": {
         "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
         "livro": "Bestiário de Arton",
-        "inicio": 11,
-        "fim": 22,
-        "offset": 0,
-        "categoria": "Regras de Criaturas",
-        "bruto": "database/bruto/bruto_bestiario_regras_de_criaturas.jsonl"
+        "inicio": 19,
+        "fim": 57,
+        "offset": 4,
+        "categoria": "Criaturas Lote 01",
+        "bruto": "database/bruto/bruto_bestiario_criaturas_lote_01.jsonl"
       },
       "segmentacao": {
-        "modo": "blocos",
+        "modo": "ameacas",
         "separar_regras": false,
         "inicio_itens": null,
-        "categoria_itens": "Regras de Criaturas",
-        "saida_itens": "database/extraido/extraido_bestiario_regras_de_criaturas.jsonl",
+        "categoria_itens": "Criaturas Lote 01",
+        "saida_itens": "database/extraido/extraido_bestiario_criaturas_lote_01.jsonl",
         "saida_regras": null
       },
       "estruturacao": [
         {
-          "entrada": "database/extraido/extraido_bestiario_regras_de_criaturas.jsonl",
-          "caso": "convocacoes-extras",
+          "entrada": "database/extraido/extraido_bestiario_criaturas_lote_01.jsonl",
+          "caso": "ameacas-extras",
           "tipo_padrao": "npc",
           "subtipo": "",
-          "pack": "convocacoes-extras",
-          "pasta_mundo": "Ameaças / Regras de Criaturas",
-          "saida_foundry": "foundrymodule/foundry_bestiario_regras_de_criaturas.json",
-          "fila_imagens": "image_queue/fila_imagens_bestiario_regras_de_criaturas.json"
+          "pack": "ameacas-extras",
+          "pasta_mundo": "Bestiário de Arton / Criaturas — Lote 01",
+          "saida_foundry": "foundrymodule/foundry_bestiario_criaturas_lote_01.json",
+          "fila_imagens": "image_queue/fila_imagens_bestiario_criaturas_lote_01.json"
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
         "assets": "pendente",
         "importacao": "pendente"
       }
     },
     {
-      "id": "bestiario_criaturas",
-      "titulo": "Bestiario de Arton — Criaturas",
+      "id": "bestiario_criaturas_lote_02",
+      "titulo": "Bestiário de Arton — Criaturas Lote 02 (Dragão-de-Aço → Hipopótamo, p. 58-96)",
       "extracao": {
         "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
         "livro": "Bestiário de Arton",
-        "inicio": 23,
-        "fim": 178,
-        "offset": 0,
-        "categoria": "Criaturas",
-        "bruto": "database/bruto/bruto_bestiario_criaturas.jsonl"
+        "inicio": 58,
+        "fim": 96,
+        "offset": 4,
+        "categoria": "Criaturas Lote 02",
+        "bruto": "database/bruto/bruto_bestiario_criaturas_lote_02.jsonl"
       },
       "segmentacao": {
-        "modo": "blocos",
+        "modo": "ameacas",
         "separar_regras": false,
         "inicio_itens": null,
-        "categoria_itens": "Criaturas",
-        "saida_itens": "database/extraido/extraido_bestiario_criaturas.jsonl",
+        "categoria_itens": "Criaturas Lote 02",
+        "saida_itens": "database/extraido/extraido_bestiario_criaturas_lote_02.jsonl",
         "saida_regras": null
       },
       "estruturacao": [
         {
-          "entrada": "database/extraido/extraido_bestiario_criaturas.jsonl",
-          "caso": "convocacoes-extras",
+          "entrada": "database/extraido/extraido_bestiario_criaturas_lote_02.jsonl",
+          "caso": "ameacas-extras",
           "tipo_padrao": "npc",
           "subtipo": "",
-          "pack": "convocacoes-extras",
-          "pasta_mundo": "Ameaças / Criaturas",
-          "saida_foundry": "foundrymodule/foundry_bestiario_criaturas.json",
-          "fila_imagens": "image_queue/fila_imagens_bestiario_criaturas.json"
+          "pack": "ameacas-extras",
+          "pasta_mundo": "Bestiário de Arton / Criaturas — Lote 02",
+          "saida_foundry": "foundrymodule/foundry_bestiario_criaturas_lote_02.json",
+          "fila_imagens": "image_queue/fila_imagens_bestiario_criaturas_lote_02.json"
         }
       ],
       "status": {
@@ -1171,117 +1171,35 @@
       }
     },
     {
-      "id": "bestiario_chefes_finais",
-      "titulo": "Bestiario de Arton — Chefes Finais",
+      "id": "bestiario_criaturas_lote_03",
+      "titulo": "Bestiário de Arton — Criaturas Lote 03 (Javali → Príncipe Centauro, p. 97-135)",
       "extracao": {
         "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
         "livro": "Bestiário de Arton",
-        "inicio": 179,
-        "fim": 186,
-        "offset": 0,
-        "categoria": "Chefes Finais",
-        "bruto": "database/bruto/bruto_bestiario_chefes_finais.jsonl"
+        "inicio": 97,
+        "fim": 135,
+        "offset": 4,
+        "categoria": "Criaturas Lote 03",
+        "bruto": "database/bruto/bruto_bestiario_criaturas_lote_03.jsonl"
       },
       "segmentacao": {
-        "modo": "blocos",
+        "modo": "ameacas",
         "separar_regras": false,
         "inicio_itens": null,
-        "categoria_itens": "Chefes Finais",
-        "saida_itens": "database/extraido/extraido_bestiario_chefes_finais.jsonl",
+        "categoria_itens": "Criaturas Lote 03",
+        "saida_itens": "database/extraido/extraido_bestiario_criaturas_lote_03.jsonl",
         "saida_regras": null
       },
       "estruturacao": [
         {
-          "entrada": "database/extraido/extraido_bestiario_chefes_finais.jsonl",
-          "caso": "JournalEntry",
-          "tipo_padrao": "JournalEntry",
-          "subtipo": "",
-          "pack": "regras-efeitos-extras",
-          "pasta_mundo": "Regras / Chefes Finais",
-          "saida_foundry": "foundrymodule/foundry_bestiario_chefes_finais.json",
-          "fila_imagens": null
-        }
-      ],
-      "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
-        "assets": "nao_aplicavel",
-        "importacao": "pendente"
-      }
-    },
-    {
-      "id": "bestiario_apendice_a_racas_e_parceiros",
-      "titulo": "Bestiario de Arton — Apêndice A: Raças e Parceiros",
-      "extracao": {
-        "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
-        "livro": "Bestiário de Arton",
-        "inicio": 187,
-        "fim": 187,
-        "offset": 0,
-        "categoria": "Apêndice A: Raças e Parceiros",
-        "bruto": "database/bruto/bruto_bestiario_apendice_a_racas_e_parceiros.jsonl"
-      },
-      "segmentacao": {
-        "modo": "blocos",
-        "separar_regras": false,
-        "inicio_itens": null,
-        "categoria_itens": "Apêndice A: Raças e Parceiros",
-        "saida_itens": "database/extraido/extraido_bestiario_apendice_a_racas_e_parceiros.jsonl",
-        "saida_regras": null
-      },
-      "estruturacao": [
-        {
-          "entrada": "database/extraido/extraido_bestiario_apendice_a_racas_e_parceiros.jsonl",
-          "caso": "raca-extras",
-          "tipo_padrao": "race",
-          "subtipo": "",
-          "pack": "raca-extras",
-          "pasta_mundo": "Raças / Apêndice A: Raças e Parceiros",
-          "saida_foundry": "foundrymodule/foundry_bestiario_apendice_a_racas_e_parceiros.json",
-          "fila_imagens": "image_queue/fila_imagens_bestiario_apendice_a_racas_e_parceiros.json"
-        }
-      ],
-      "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
-        "assets": "pendente",
-        "importacao": "pendente"
-      }
-    },
-    {
-      "id": "bestiario_apendice_b_criaturas_por_nd",
-      "titulo": "Bestiario de Arton — Apêndice B: Criaturas por ND",
-      "extracao": {
-        "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
-        "livro": "Bestiário de Arton",
-        "inicio": 188,
-        "fim": 189,
-        "offset": 0,
-        "categoria": "Apêndice B: Criaturas por ND",
-        "bruto": "database/bruto/bruto_bestiario_apendice_b_criaturas_por_nd.jsonl"
-      },
-      "segmentacao": {
-        "modo": "blocos",
-        "separar_regras": false,
-        "inicio_itens": null,
-        "categoria_itens": "Apêndice B: Criaturas por ND",
-        "saida_itens": "database/extraido/extraido_bestiario_apendice_b_criaturas_por_nd.jsonl",
-        "saida_regras": null
-      },
-      "estruturacao": [
-        {
-          "entrada": "database/extraido/extraido_bestiario_apendice_b_criaturas_por_nd.jsonl",
-          "caso": "convocacoes-extras",
+          "entrada": "database/extraido/extraido_bestiario_criaturas_lote_03.jsonl",
+          "caso": "ameacas-extras",
           "tipo_padrao": "npc",
           "subtipo": "",
-          "pack": "convocacoes-extras",
-          "pasta_mundo": "Ameaças / Apêndice B: Criaturas por ND",
-          "saida_foundry": "foundrymodule/foundry_bestiario_apendice_b_criaturas_por_nd.json",
-          "fila_imagens": "image_queue/fila_imagens_bestiario_apendice_b_criaturas_por_nd.json"
+          "pack": "ameacas-extras",
+          "pasta_mundo": "Bestiário de Arton / Criaturas — Lote 03",
+          "saida_foundry": "foundrymodule/foundry_bestiario_criaturas_lote_03.json",
+          "fila_imagens": "image_queue/fila_imagens_bestiario_criaturas_lote_03.json"
         }
       ],
       "status": {
@@ -1294,35 +1212,35 @@
       }
     },
     {
-      "id": "bestiario_4a_capa",
-      "titulo": "Bestiario de Arton — 4ª Capa",
+      "id": "bestiario_criaturas_lote_04",
+      "titulo": "Bestiário de Arton — Criaturas Lote 04 (Protetor das Matas → Zumbis Monstruosos, p. 136-174)",
       "extracao": {
         "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
         "livro": "Bestiário de Arton",
-        "inicio": 190,
-        "fim": 190,
-        "offset": 0,
-        "categoria": "4ª Capa",
-        "bruto": "database/bruto/bruto_bestiario_4a_capa.jsonl"
+        "inicio": 136,
+        "fim": 174,
+        "offset": 4,
+        "categoria": "Criaturas Lote 04",
+        "bruto": "database/bruto/bruto_bestiario_criaturas_lote_04.jsonl"
       },
       "segmentacao": {
-        "modo": "blocos",
+        "modo": "ameacas",
         "separar_regras": false,
         "inicio_itens": null,
-        "categoria_itens": "4ª Capa",
-        "saida_itens": "database/extraido/extraido_bestiario_4a_capa.jsonl",
+        "categoria_itens": "Criaturas Lote 04",
+        "saida_itens": "database/extraido/extraido_bestiario_criaturas_lote_04.jsonl",
         "saida_regras": null
       },
       "estruturacao": [
         {
-          "entrada": "database/extraido/extraido_bestiario_4a_capa.jsonl",
-          "caso": "JournalEntry",
-          "tipo_padrao": "JournalEntry",
+          "entrada": "database/extraido/extraido_bestiario_criaturas_lote_04.jsonl",
+          "caso": "ameacas-extras",
+          "tipo_padrao": "npc",
           "subtipo": "",
-          "pack": "regras-efeitos-extras",
-          "pasta_mundo": "Regras / 4ª Capa",
-          "saida_foundry": "foundrymodule/foundry_bestiario_4a_capa.json",
-          "fila_imagens": null
+          "pack": "ameacas-extras",
+          "pasta_mundo": "Bestiário de Arton / Criaturas — Lote 04",
+          "saida_foundry": "foundrymodule/foundry_bestiario_criaturas_lote_04.json",
+          "fila_imagens": "image_queue/fila_imagens_bestiario_criaturas_lote_04.json"
         }
       ],
       "status": {
@@ -1330,9 +1248,51 @@
         "segmentacao": "pendente",
         "estruturacao": "pendente",
         "validacao": "pendente",
-        "assets": "nao_aplicavel",
+        "assets": "pendente",
         "importacao": "pendente"
       }
+    },
+    {
+      "id": "bestiario_parceiros",
+      "titulo": "Bestiário de Arton — Parceiros & Familiares (26 parceiros da Tabela A-2, p. 19–167)",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
+        "livro": "Bestiário de Arton",
+        "inicio": 19,
+        "fim": 167,
+        "offset": 4,
+        "categoria": "Parceiros",
+        "bruto": "database/bruto/bruto_bestiario_parceiros.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Parceiros",
+        "saida_itens": "database/extraido/extraido_bestiario_parceiros.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_bestiario_parceiros.jsonl",
+          "caso": "parceiros-extras",
+          "tipo_padrao": "poder",
+          "subtipo": "Parceiro",
+          "pack": "parceiros-extras",
+          "pasta_mundo": "Bestiário de Arton / Parceiros",
+          "saida_foundry": "foundrymodule/foundry_bestiario_parceiros.json",
+          "fila_imagens": "image_queue/fila_imagens_bestiario_parceiros.json"
+        }
+      ],
+      "status": {
+        "extracao": "pendente",
+        "segmentacao": "pendente",
+        "estruturacao": "pendente",
+        "validacao": "pendente",
+        "assets": "pendente",
+        "importacao": "pendente"
+      },
+      "observacao": "Auditado 1-a-1 contra Parceiros-Extras: 0/26 presentes no módulo; todos os 26 faltam extrair."
     },
     {
       "id": "bestiario_extra_digital_bau_secreto_dos_monstros",
@@ -1367,13 +1327,14 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
+        "extracao": "nao_aplicavel",
+        "segmentacao": "nao_aplicavel",
+        "estruturacao": "nao_aplicavel",
+        "validacao": "nao_aplicavel",
         "assets": "nao_aplicavel",
-        "importacao": "pendente"
-      }
+        "importacao": "nao_aplicavel"
+      },
+      "observacao": "Auditado 1-a-1: 2/2 raças (Drigg, Khelk'kar) já em raca-extras, 8/8 poderes de raça já em poderes-extras, Chefe Final coberto pelo ParasitaAleatório e Errata já aplicada no PDF v1.1."
     },
     {
       "id": "deuses_introducao",
@@ -2563,6 +2524,150 @@
               "fim": 359
             }
           ]
+        }
+      ],
+      "status": {
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
+      }
+    },
+    {
+      "id": "ameacas_parceiros",
+      "titulo": "Ameaças de Arton — Parceiros & Montarias (64 parceiros do Apêndice A, pp. 12–373)",
+      "extracao": {
+        "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Ameaças de Arton",
+        "inicio": 12,
+        "fim": 373,
+        "offset": 0,
+        "categoria": "Parceiros",
+        "bruto": "database/bruto/bruto_ameacas_parceiros.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Parceiros",
+        "saida_itens": "database/extraido/extraido_ameacas_parceiros.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_ameacas_parceiros.jsonl",
+          "caso": "parceiros-extras",
+          "tipo_padrao": "poder",
+          "subtipo": "Parceiro",
+          "pack": "parceiros-extras",
+          "pasta_mundo": "Ameaças de Arton / Parceiros",
+          "saida_foundry": "foundrymodule/foundry_ameacas_parceiros.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
+      },
+      "observacao": "64/64 parceiros auditados e confirmados no compêndio Parceiros-Extras (0 ícones genéricos, 64/64 descrições e ícones atualizados)."
+    },
+    {
+      "id": "ameacas_destaques_cap1",
+      "titulo": "Ameaças de Arton — Caixas de Destaque Cap. 1 (Itens, Poderes & Regras, pp. 20–359)",
+      "extracao": {
+        "pdf": "Data_Extract/data/Ameacas-de-Arton-v1.0-17-11-2023.pdf",
+        "livro": "Ameaças de Arton",
+        "inicio": 20,
+        "fim": 359,
+        "offset": 0,
+        "categoria": "Caixas de Destaque Cap. 1",
+        "bruto": "database/bruto/bruto_ameacas_destaques_cap1.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Caixas de Destaque Cap. 1",
+        "saida_itens": "database/extraido/extraido_ameacas_destaques_cap1_itens.jsonl",
+        "saida_regras": "database/extraido/extraido_ameacas_destaques_cap1_regras.jsonl"
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_ameacas_destaques_cap1_itens.jsonl",
+          "caso": "equipamentos-extras",
+          "tipo_padrao": "equipamento",
+          "subtipo": "",
+          "pack": "equipamentos-extras",
+          "pasta_mundo": "Ameaças de Arton / Destaques — Itens e Poderes",
+          "saida_foundry": "foundrymodule/foundry_ameacas_destaques_cap1_itens.json",
+          "fila_imagens": "image_queue/fila_imagens_ameacas_destaques_cap1_itens.json"
+        },
+        {
+          "entrada": "database/extraido/extraido_ameacas_destaques_cap1_regras.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Ameaças de Arton / Destaques — Regras",
+          "saida_foundry": "foundrymodule/foundry_ameacas_destaques_cap1_regras.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
+        "assets": "concluido",
+        "importacao": "concluido"
+      }
+    },
+    {
+      "id": "bestiario_lote_01_destaques",
+      "titulo": "Bestiário de Arton — Caixas de Destaque Lote 01 (Materiais, Itens & Regras, pp. 19–57)",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
+        "livro": "Bestiário de Arton",
+        "inicio": 19,
+        "fim": 57,
+        "offset": 4,
+        "categoria": "Caixas de Destaque Lote 01",
+        "bruto": "database/bruto/bruto_bestiario_criaturas_lote_01.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Caixas de Destaque Lote 01",
+        "saida_itens": "database/extraido/extraido_bestiario_criaturas_lote_01_destaques.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_bestiario_criaturas_lote_01_destaques.jsonl",
+          "caso": "equipamentos-extras",
+          "tipo_padrao": "equipamento",
+          "subtipo": "",
+          "pack": "equipamentos-extras",
+          "pasta_mundo": "Bestiário de Arton / Destaques Lote 01 — Itens e Materiais",
+          "saida_foundry": "foundrymodule/foundry_bestiario_lote_01_destaques_itens.json",
+          "fila_imagens": "image_queue/fila_imagens_bestiario_lote_01_destaques_itens.json"
+        },
+        {
+          "entrada": "database/extraido/extraido_bestiario_criaturas_lote_01_destaques.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Bestiário de Arton / Destaques Lote 01 — Regras",
+          "saida_foundry": "foundrymodule/foundry_bestiario_lote_01_destaques_regras.json",
+          "fila_imagens": null
         }
       ],
       "status": {

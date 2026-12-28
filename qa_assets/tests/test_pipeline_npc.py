@@ -101,7 +101,8 @@ class TestPipelineRegressoes(unittest.TestCase):
         self.assertEqual(doc["system"]["detalhes"]["raca"], "")
         self.assertEqual(doc["system"]["attributes"]["nd"], "1")
         self.assertEqual(doc["system"]["attributes"]["pv"]["max"], 17)
-        self.assertEqual(doc["system"]["attributes"]["defesa"]["base"], 14)
+        self.assertEqual(doc["system"]["attributes"]["defesa"]["base"], 11)  # 14 (PDF) - 3 (Des)
+        self.assertEqual(doc["system"]["attributes"]["defesa"]["base"] + doc["system"]["atributos"]["des"]["value"], 14)
         self.assertEqual(doc["system"]["detalhes"]["tesouro"], "Nenhum.")
         self.assertEqual(doc["system"]["tracos"]["ic"]["value"], [])
         self.assertFalse(doc["system"]["tracos"]["resistencias"]["acido"]["imunidade"])
@@ -353,6 +354,73 @@ class TestPipelineRegressoes(unittest.TestCase):
         self.assertEqual(normalizar_nome_compendio("Aquin’ne – Chefe"), "aquin'ne - chefe")
         src = (PROJECT_ROOT / "qa_assets" / "status_projeto.py").read_text(encoding="utf-8")
         self.assertIn('encoding="utf-8"', src)
+
+    def test_status_projeto_resolve_python_venv(self) -> None:
+        """Regressão: status_projeto.py deve resolver venv/Scripts/python.exe quando a venv existe."""
+        from qa_assets.status_projeto import _resolver_python_venv
+
+        resolvido = Path(_resolver_python_venv())
+        venv_win = PROJECT_ROOT / "venv" / "Scripts" / "python.exe"
+        venv_posix = PROJECT_ROOT / "venv" / "bin" / "python"
+        if venv_win.exists():
+            self.assertEqual(resolvido.resolve(), venv_win.resolve())
+        elif venv_posix.exists():
+            self.assertEqual(resolvido.resolve(), venv_posix.resolve())
+        else:
+            self.assertEqual(resolvido.resolve(), Path(sys.executable).resolve())
+
+    def test_navegador_pdf_checar_pack_todos_unifica_multi_packs_e_filtra_ja_importados(self) -> None:
+        """Regressão: navegador_pdf.py deve unificar múltiplos packs em --checar-pack todos e evitar sugerir seções 100% no módulo."""
+        from Data_Extract.navegador_pdf import PACKS_RELEVANTES_PADRAO, carregar_nomes_existentes_packs
+
+        with tempfile.TemporaryDirectory() as td:
+            mod_dir = Path(td)
+            packs_dir = mod_dir / "packs"
+            for nome_pack in ("ameacas-extras", "Parceiros-Extras", "poderes-extras"):
+                (packs_dir / nome_pack).mkdir(parents=True)
+
+            dados_fake = {
+                "ameacas-extras": {"dragao jovem", "hiena"},
+                "Parceiros-Extras": {"baleote"},
+                "poderes-extras": {"coracao de dragao"},
+            }
+            existentes, carregados = carregar_nomes_existentes_packs(
+                "todos",
+                pasta_modulo=mod_dir,
+                loader_fn=lambda p, _m: dados_fake.get(p, set()),
+            )
+            self.assertEqual(carregados, ["ameacas-extras", "Parceiros-Extras", "poderes-extras"])
+            self.assertEqual(existentes, {"dragao jovem", "hiena", "baleote", "coracao de dragao"})
+            self.assertIn("ameacas-extras", PACKS_RELEVANTES_PADRAO)
+            self.assertIn("Parceiros-Extras", PACKS_RELEVANTES_PADRAO)
+            self.assertIn("classe-extras", PACKS_RELEVANTES_PADRAO)
+
+            # Modo 'nenhum' retorna vazio
+            vazio, car_vazio = carregar_nomes_existentes_packs("nenhum", pasta_modulo=mod_dir)
+            self.assertEqual((vazio, car_vazio), (set(), []))
+
+            # Lotes sugeridos devem pular seção 100% já presente nos packs
+            secoes = [
+                {
+                    "nivel": 2,
+                    "titulo": "Já Importada",
+                    "leitor_inicio": 10,
+                    "leitor_fim": 15,
+                    "statblocks_estimados": 2,
+                    "todos_statblocks": ["Dragão Jovem", "Hiena"],
+                },
+                {
+                    "nivel": 2,
+                    "titulo": "Nova Seção",
+                    "leitor_inicio": 16,
+                    "leitor_fim": 25,
+                    "statblocks_estimados": 2,
+                    "todos_statblocks": ["Abelha-Grifo", "Drachnir"],
+                },
+            ]
+            lotes = sugerir_lotes_balanceados(secoes, max_por_lote=50, existentes=existentes)
+            self.assertEqual(len(lotes), 1)
+            self.assertEqual([s["nome"] for s in lotes[0]["subsecoes"]], ["Nova Seção"])
 
 
 if __name__ == "__main__":

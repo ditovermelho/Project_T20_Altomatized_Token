@@ -1,17 +1,20 @@
-# Extração de Dados (`data_extract/`)
+# Extração de Dados (`Data_Extract/`)
 
 Esta pasta é responsável pela **Fase A (CPU)** do pipeline de extração automatizada de dados de **Tormenta 20**, convertendo PDFs de regras em registros `.jsonl` limpos e isolados por entrada antes da estruturação pela LLM na GPU (`LLM_Structurer/`).
 
-## Arquitetura em Duas Etapas
+## Arquitetura em Três Etapas
 
-O fluxo foi dividido em duas etapas independentes para evitar reabrir o PDF a cada ajuste de segmentação:
+O fluxo foi dividido em etapas independentes para mapear livros com precisão e evitar reabrir o PDF a cada ajuste de segmentação:
+
+0. **Etapa 0 — Navegação, TOC e Registro no Manifesto (`navegador_pdf.py` → `pipeline_manifest.json`):**
+   - Lista PDFs em `Data_Extract/data/`, extrai o sumário (TOC), calcula o `offset` automático entre página do leitor e página física, estima statblocks por seção, cruza (somente-leitura) com `t20-extras/packs/*` para deduplicação e registra lotes balanceados em `pipeline_manifest.json`.
 
 1. **Etapa 1 — Extração Bruta (`extrator_bruto.py` → `database/bruto/`):**
    - Lê as páginas do PDF em CPU com `PyMuPDF` (`fitz`).
    - Preserva a ordem natural das colunas, separa sub-blocos por salto de tamanho de fonte (evitando fundir títulos ao parágrafo anterior), isola quadros de destaque (`destaques`) e extrai tabelas estruturadas (`tabelas`) sem poluir o texto corrido.
    - Gera `database/bruto/bruto_<categoria>.jsonl` (um registro por página).
 
-2. **Etapa 2 — Segmentação e Agrupamento (`segmentador.py` → `database/`):**
+2. **Etapa 2 — Segmentação e Agrupamento (`segmentador.py` → `database/extraido/`):**
    - Opera **somente** sobre o arquivo `.jsonl` bruto (sem reabrir o PDF).
    - Corrige letras capitulares isoladas, reconstrói parágrafos partidos por quebra de página/coluna e aplica uma estratégia genérica de segmentação (`--modo`):
      - `itens`: entradas iniciadas por título seguido de ponto (ex.: poderes, maldições, acessórios).
@@ -34,17 +37,33 @@ O fluxo foi dividido em duas etapas independentes para evitar reabrir o PDF a ca
 | `slicing.py` | Núcleo de leitura em `PyMuPDF` (sub-blocos por estilo, colunas, destaques, preservação de sobrescritos via `converter_sobrescritos_linha()`) e utilitários de marcadores/mesclagem. | Ativo |
 | `text_cleaning.py` | Normalização Unicode **`NFC`** (preservando sobrescritos `¹ ² ³ º ª °`), preservação de hifenização PT-BR (prefixos/compostos/pronomes), limpeza de ruído, regexes de entrada e sanitização de slugs. | Ativo |
 | `table_parser.py` | Extração e higienização de tabelas (`cabecalhos`, `linhas`, `titulo`, `html`) com captura da última linha branca de zebra-striping (`_capturar_ultima_linha_zebrada`), vínculo automático do título `Tabela X-Y:` e auditoria QA (`auditar_qualidade_extracao`). | Ativo |
+| `extrator_imagens.py` | Extração de ilustrações diretamente de PDFs (unindo páginas duplas e filtrando imagens em branco/repetidas) para `assets/img/t20/<Livro>/`. | Ativo |
 | `data/` | PDFs locais de origem (fora do versionamento público do Git). | Ativo (local) |
 
 ---
 
 ## Parâmetros da CLI
 
+### Etapa 0 — `navegador_pdf.py`
+
+| Parâmetro | Tipo | Padrão | Descrição |
+| :--- | :--- | :--- | :--- |
+| `--listar-pdfs` | `flag` | `False` | Lista todos os PDFs disponíveis em `Data_Extract/data/` com total de páginas |
+| `--pdf` | `str` | `None` | Nome parcial ou caminho do PDF a inspecionar (ex.: `"Bestiario"`, `"Atlas"`) |
+| `--checar-pack` | `str` | `"todos"` | Cruza os títulos encontrados contra `t20-extras/packs/<pack>` ou `"todos"` (padrão: todos os 8 packs relevantes, somente-leitura) |
+| `--max-por-lote` | `int` | `65` | Limite sugerido de entradas/statblocks por lote balanceado |
+| `--max-nivel` | `int` | `2` | Profundidade máxima de títulos do TOC a exibir/considerar |
+| `--prefixo` | `str` | `None` | Prefixo customizado para IDs das seções ao registrar no manifesto |
+| `--livro` | `str` | `None` | Sobrescreve o rótulo de livro gravado no manifesto |
+| `--pack` | `str` | `None` | Define o pack alvo ao registrar lotes no manifesto |
+| `--registrar-manifesto` | `flag` | `False` | Registra os lotes sugeridos diretamente em `pipeline_manifest.json` sem duplicar IDs |
+
 ### Etapa 1 — `extrator_bruto.py`
 
 | Parâmetro | Tipo | Padrão | Descrição |
 | :--- | :--- | :--- | :--- |
 | `--secao` | `str` | `None` | ID de seção em `pipeline_manifest.json` (carrega parâmetros e atualiza `status.extracao`) |
+| `--manifesto` | `Path` | `pipeline_manifest.json` | Caminho alternativo para o manifesto central |
 | `--inicio` | `int` | Condicional* | Página inicial conforme a numeração do leitor (*obrigatório sem `--secao`) |
 | `--fim` | `int` | Condicional* | Página final conforme a numeração do leitor (*obrigatório sem `--secao`) |
 | `--offset` | `int` | `0` | Deslocamento entre a numeração do leitor e a página física do PDF |
@@ -60,6 +79,7 @@ O fluxo foi dividido em duas etapas independentes para evitar reabrir o PDF a ca
 | Parâmetro | Tipo | Padrão | Descrição |
 | :--- | :--- | :--- | :--- |
 | `--secao` | `str` | `None` | ID de seção em `pipeline_manifest.json` (carrega parâmetros e atualiza `status.segmentacao`) |
+| `--manifesto` | `Path` | `pipeline_manifest.json` | Caminho alternativo para o manifesto central |
 | `--bruto` | `Path` | Condicional* | Caminho para o arquivo `.jsonl` em `database/bruto/` (*obrigatório sem `--secao`) |
 | `--modo` | `itens` \| `titulos` \| `blocos` \| `ameacas` | Condicional* | Estratégia genérica de segmentação aplicada ao bruto (`ameacas` isola statblocks NPC T20 limpando glifos `e`) (*obrigatório sem `--secao`) |
 | `--separar-regras` | `flag` | `False` | No modo `blocos`, separa introdução/regras iniciais e quadros de destaque em `*_regras.jsonl` |
@@ -70,7 +90,22 @@ O fluxo foi dividido em duas etapas independentes para evitar reabrir o PDF a ca
 | `--saida-regras` | `Path` | `database/extraido_<slug>_regras.jsonl` | Caminho explícito opcional do `.jsonl` de regras |
 | `--categoria` | `str` | Categoria do bruto | Sobrescreve a categoria nos itens de saída (regras preservam a categoria do bruto) |
 | `--livro` | `str` | `"Herois de Arton"` | Nome do livro para `source_sugerido` |
-| `--out` | `Path` | `database/extraido_<slug>.jsonl` | Caminho explícito opcional do `.jsonl` segmentado |
+| `--out` | `Path` | `database/extraido/extraido_<slug>.jsonl` | Caminho explícito opcional do `.jsonl` segmentado |
+
+### Extração de Imagens — `extrator_imagens.py`
+
+| Parâmetro | Tipo | Padrão | Descrição |
+| :--- | :--- | :--- | :--- |
+| `--pdf` | `Path` | Auto por `--livro` | Caminho explícito do PDF de origem |
+| `--livro` | `str` | `None` | Nome do livro (resolve o PDF em `Data_Extract/data/` e define pasta de saída) |
+| `--out-dir` | `Path` | `assets/img/t20/<Livro>` | Diretório de saída das ilustrações extraídas |
+| `--inicio` / `--fim` | `int` | PDF inteiro | Intervalo de páginas do leitor a extrair |
+| `--offset` | `int` | `0` | Deslocamento entre página do leitor e página física do PDF |
+| `--min-largura` / `--min-altura` | `int` | `150` / `150` | Dimensão mínima (px) para ignorar ornamentos/ícones minúsculos |
+| `--max-repeticoes` | `int` | `3` | Ignora imagens repetidas em mais de N páginas (molduras/fundos) |
+| `--prefixo` | `str` | `""` | Prefixo opcional no nome dos arquivos extraídos |
+| `--nao-juntar-duplas` | `flag` | `False` | Desativa a união automática de ilustrações de página dupla |
+| `--sem-indice` | `flag` | `False` | Não gera arquivo de índice JSON das imagens extraídas |
 
 ---
 
@@ -89,6 +124,19 @@ pip install PyMuPDF
 ---
 
 ## Exemplos de Execução
+
+### 0. Navegação e Registro no Manifesto (Etapa 0)
+
+```powershell
+# Listar PDFs locais disponíveis
+python .\Data_Extract\navegador_pdf.py --listar-pdfs
+
+# Mapear TOC, offset e sugerir lotes balanceados cruzando com o compêndio
+python .\Data_Extract\navegador_pdf.py --pdf "Bestiario" --checar-pack ameacas-extras --max-por-lote 65
+
+# Registrar lotes diretamente em pipeline_manifest.json
+python .\Data_Extract\navegador_pdf.py --pdf "Bestiario" --checar-pack ameacas-extras --max-por-lote 65 --registrar-manifesto
+```
 
 ### 1. Extração Bruta (Etapa 1)
 

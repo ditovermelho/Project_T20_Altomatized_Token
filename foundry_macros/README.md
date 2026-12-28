@@ -26,3 +26,11 @@ A macro define o caminho da pasta nesta ordem de prioridade:
 1. `flags["t20-automatized"].pasta_mundo` (suporta hierarquia com `/`, ex.: `Poderes / Tipos de Objetivos`).
 2. `flags["t20-automatized"].pack_sugerido` (fallback para JSONs antigos sem `pasta_mundo`).
 3. Nome do arquivo `.json` (removendo o prefixo `foundry_`).
+
+---
+
+## `atualizar_caminhos_webp.js`
+
+Macro utilitária (GM) para migração pontual de caminhos de imagem `.png` / `.jpg` / `.jpeg` → `.webp` nos documentos do **Mundo** (Atores, Itens, Cenas e Tokens) e nos compêndios desbloqueados do módulo `t20-extras`, verificando previamente se o arquivo `.webp` de destino existe antes de atualizar o caminho.
+
+> **Uso controlado:** Execute apenas quando houver migração explícita de ativos para `.webp` (conferida antes por `node .\qa_assets\rechecagem_imagens.mjs --world teste`).

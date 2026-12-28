@@ -22,7 +22,7 @@ import re
 import sys
 import unicodedata
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 import pymupdf
 
@@ -33,7 +33,24 @@ MANIFEST_PATH = PROJECT_ROOT / "pipeline_manifest.json"
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from LLM_Structurer.compendium_dedup import carregar_nomes_existentes_pack, normalizar_chave_dedup
+from LLM_Structurer.compendium_dedup import (
+    PACKS_SISTEMA_T20_RELEVANTES,
+    carregar_nomes_existentes_pack,
+    detectar_pasta_sistema_t20,
+    normalizar_chave_dedup,
+)
+from qa_assets.status_projeto import detectar_pasta_modulo_t20, ler_nomes_compendio_readonly
+
+PACKS_RELEVANTES_PADRAO: tuple[str, ...] = (
+    "ameacas-extras",
+    "raca-extras",
+    "Parceiros-Extras",
+    "poderes-extras",
+    "equipamentos-extras",
+    "itens-magicos-extras",
+    "magias-extras",
+    "classe-extras",
+)
 
 RE_STATBLOCK = re.compile(
     r"(?im)(?:^|\n)([^\n]{2,70})\s*\n+\s*ND\s+(?:1/4|1/2|\d+|S\+?)\b.*?\bDefesa\s+\d+",
@@ -156,15 +173,87 @@ def mapear_secoes_pdf(pdf_path: Path, max_nivel_toc: int = 2) -> dict[str, Any]:
     }
 
 
+def carregar_nomes_existentes_packs(
+    checar_pack: str | None = "todos",
+    pasta_modulo: Path | None = None,
+    packs_padrao: tuple[str, ...] = PACKS_RELEVANTES_PADRAO,
+    loader_fn: Callable[[str, Path | None], set[str]] | None = None,
+    incluir_sistema_t20: bool = True,
+    pasta_sistema_t20: Path | None = None,
+    sistema_leitor_fn: Callable[[Path], set[str]] | None = None,
+) -> tuple[set[str], list[str]]:
+    """
+    Carrega e unifica (somente-leitura) os nomes já existentes nos compêndios do módulo `t20-extras`
+    e, quando `incluir_sistema_t20=True`, também nos packs do sistema base `systems/tormenta20/packs/*`.
+    - `checar_pack="todos"` (padrão): carrega todos os packs existentes em `packs_padrao` + sistema `tormenta20`.
+    - `checar_pack="nenhum"`: desativa a checagem contra packs.
+    - `checar_pack="pack1,pack2"` ou nome único: carrega os packs informados (e correspondentes do sistema).
+    Retorna `(nomes_normalizados_unificados, lista_de_packs_carregados)`.
+    """
+    modo = str(checar_pack or "todos").strip()
+    if modo.lower() in ("nenhum", "none", "off"):
+        return set(), []
+
+    modulo_dir = pasta_modulo or detectar_pasta_modulo_t20()
+    packs_dir = (modulo_dir / "packs") if modulo_dir else None
+    loader = loader_fn or (
+        lambda pn, md: carregar_nomes_existentes_pack(
+            pn,
+            pasta_modulo=md,
+            incluir_sistema_t20=(incluir_sistema_t20 and modo.lower() not in ("todos", "all")),
+            pasta_sistema_t20=pasta_sistema_t20,
+            leitor_fn=sistema_leitor_fn,
+        )
+    )
+
+    if modo.lower() in ("todos", "all"):
+        alvos = [p for p in packs_padrao if packs_dir and packs_dir.exists() and (packs_dir / p).exists()]
+    else:
+        alvos = [p.strip() for p in modo.split(",") if p.strip()]
+
+    existentes: set[str] = set()
+    carregados: list[str] = []
+    for pack_nome in alvos:
+        nomes = loader(pack_nome, modulo_dir)
+        if nomes or (packs_dir and (packs_dir / pack_nome).exists()):
+            carregados.append(pack_nome)
+            existentes.update(nomes)
+
+    if incluir_sistema_t20 and modo.lower() in ("todos", "all"):
+        sys_dir = pasta_sistema_t20 or detectar_pasta_sistema_t20(pasta_modulo=pasta_modulo)
+        sys_packs_dir = (sys_dir / "packs") if sys_dir else None
+        if sys_packs_dir and sys_packs_dir.exists():
+            leitor_sys = sistema_leitor_fn or ler_nomes_compendio_readonly
+            for sp in PACKS_SISTEMA_T20_RELEVANTES:
+                sp_dir = sys_packs_dir / sp
+                if sp_dir.exists():
+                    brutos_sys = leitor_sys(sp_dir)
+                    carregados.append(f"tormenta20:{sp}")
+                    existentes.update(normalizar_chave_dedup(n) for n in brutos_sys if n)
+
+    return existentes, carregados
+
+
 def sugerir_lotes_balanceados(
     secoes: list[dict[str, Any]],
     max_por_lote: int = 70,
     nivel_alvo: int = 2,
+    existentes: set[str] | None = None,
 ) -> list[dict[str, Any]]:
-    """Agrupa subseções contíguas em lotes balanceados respeitando `max_por_lote` statblocks."""
-    elegiveis = [s for s in secoes if s["nivel"] == nivel_alvo and s["statblocks_estimados"] > 0]
+    """Agrupa subseções contíguas em lotes balanceados respeitando `max_por_lote` statblocks.
+    Quando `existentes` é informado, ignora seções cujos statblocks já estejam 100% no módulo.
+    """
+    def _contar_novos(sec: dict[str, Any]) -> int:
+        if not existentes:
+            return int(sec.get("statblocks_estimados", 0))
+        todos = sec.get("todos_statblocks")
+        if not todos:
+            return int(sec.get("statblocks_estimados", 0))
+        return sum(1 for n in todos if normalizar_chave_dedup(n) not in existentes)
+
+    elegiveis = [s for s in secoes if s["nivel"] == nivel_alvo and _contar_novos(s) > 0]
     if not elegiveis:
-        elegiveis = [s for s in secoes if s["statblocks_estimados"] > 0]
+        elegiveis = [s for s in secoes if _contar_novos(s) > 0]
     if not elegiveis:
         return []
 
@@ -172,7 +261,7 @@ def sugerir_lotes_balanceados(
     atual: list[dict[str, Any]] = []
     acum = 0
     for sec in elegiveis:
-        qtd = sec["statblocks_estimados"]
+        qtd = _contar_novos(sec)
         if atual and (acum + qtd > max_por_lote):
             lotes.append(_fechar_lote(len(lotes) + 1, atual, acum))
             atual = [sec]
@@ -273,7 +362,12 @@ def main() -> None:
     parser.add_argument("--pdf", type=str, default=None, help="Nome parcial ou caminho do PDF a mapear")
     parser.add_argument("--max-nivel", type=int, default=2, help="Profundidade máxima do sumário (padrão: 2)")
     parser.add_argument("--max-por-lote", type=int, default=70, help="Máximo estimado de statblocks por lote")
-    parser.add_argument("--checar-pack", type=str, default=None, help="Compara statblocks encontrados com um pack de t20-extras")
+    parser.add_argument(
+        "--checar-pack",
+        type=str,
+        default="todos",
+        help="Compara statblocks encontrados com pack(s) de t20-extras ('todos' por padrão, nome do pack ou 'nenhum')",
+    )
     parser.add_argument("--registrar-manifesto", action="store_true", help="Registra os lotes sugeridos em pipeline_manifest.json")
     parser.add_argument("--prefixo", type=str, default=None, help="Prefixo de ID ao registrar no manifesto (ex.: bestiario_cap1)")
     parser.add_argument("--livro", type=str, default=None, help="Nome limpo do livro ao registrar no manifesto")
@@ -295,10 +389,12 @@ def main() -> None:
     print(f"\n=== NAVEGADOR PDF LOCAL: {mapa['pdf']} ===")
     print(f"Páginas: {mapa['total_paginas']} | Offset estimado: {mapa['offset_estimado']}")
 
-    existentes: set[str] = set()
-    if args.checar_pack:
-        existentes = carregar_nomes_existentes_pack(args.checar_pack)
-        print(f"Pack '{args.checar_pack}' carregado (somente-leitura): {len(existentes)} entradas existentes.")
+    existentes, packs_carregados = carregar_nomes_existentes_packs(args.checar_pack)
+    if packs_carregados:
+        print(
+            f"Packs carregados (somente-leitura, modo '{args.checar_pack}'): "
+            f"{len(packs_carregados)} pack(s) [{', '.join(packs_carregados)}] -> {len(existentes)} entradas existentes."
+        )
 
     print("\nSeções do Sumário:")
     for s in mapa["secoes"]:
@@ -306,13 +402,13 @@ def main() -> None:
         extra = ""
         if existentes and s["todos_statblocks"]:
             ja = sum(1 for n in s["todos_statblocks"] if normalizar_chave_dedup(n) in existentes)
-            extra = f" | já no pack: {ja}/{s['statblocks_estimados']}"
+            extra = f" | já no módulo: {ja}/{s['statblocks_estimados']}"
         print(
             f"{indent}- {s['titulo']} | p.{s['leitor_inicio']}-{s['leitor_fim']} "
             f"(PDF {s['pdf_inicio']}-{s['pdf_fim']}, {s['total_paginas']}p) | ~{s['statblocks_estimados']} statblocks{extra}"
         )
 
-    lotes = sugerir_lotes_balanceados(mapa["secoes"], max_por_lote=args.max_por_lote)
+    lotes = sugerir_lotes_balanceados(mapa["secoes"], max_por_lote=args.max_por_lote, existentes=existentes or None)
     if lotes:
         print(f"\nLotes sugeridos (máx ~{args.max_por_lote} statblocks/lote):")
         for lt in lotes:

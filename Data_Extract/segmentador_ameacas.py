@@ -6,8 +6,10 @@ Módulo extraído de `Data_Extract/segmentador.py`.
 
 from __future__ import annotations
 
+import json
 import re
 import unicodedata
+from pathlib import Path
 from typing import Any
 
 _RX_CABECALHO_AMEACA = re.compile(
@@ -197,3 +199,88 @@ def segmentar_ameacas(
         )
 
     return blocos_saida
+
+
+def extrair_destaques_ameacas(
+    paginas_brutas: list[dict[str, Any]],
+    categoria_padrao: str,
+    livro: str = "",
+) -> list[dict[str, Any]]:
+    """
+    Percorre todas as páginas do .jsonl bruto e extrai os registros de `destaques`
+    (materiais especiais, itens, consumíveis, bênçãos, regras e variantes),
+    deshifenizando o texto, ignorando ruído curto (< 30 chars) e deduplicando por `(nome_norm, pagina)`.
+    """
+    saida: list[dict[str, Any]] = []
+    vistos: set[tuple[str, int]] = set()
+
+    for reg in paginas_brutas:
+        pag_reg = int(reg.get("pagina") or 0)
+        src_reg = str(reg.get("source_sugerido") or "").strip()
+        for dst in reg.get("destaques") or []:
+            if isinstance(dst, dict):
+                nome_raw = str(dst.get("nome") or "").strip()
+                txt_raw = str(dst.get("texto_limpo") or dst.get("texto") or "").strip()
+                pag = int(dst.get("pagina") or pag_reg or 0)
+                cat = str(dst.get("categoria") or categoria_padrao or "").strip() or categoria_padrao
+                src = str(dst.get("source_sugerido") or src_reg or "").strip()
+                tabs = dst.get("tabelas") if isinstance(dst.get("tabelas"), list) else []
+            else:
+                linhas = [ln.strip() for ln in str(dst or "").splitlines() if ln.strip()]
+                if len(linhas) < 2:
+                    continue
+                nome_raw = linhas[0]
+                txt_raw = "\n\n".join(linhas[1:])
+                pag = pag_reg
+                cat = categoria_padrao
+                src = src_reg
+                tabs = []
+
+            nome = re.sub(r"\s+", " ", nome_raw).strip(" \t.:—-")
+            txt_limpo = re.sub(r"([A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç])-\s+([a-záéíóúâêôãõç])", r"\1\2", txt_raw).strip()
+            if not nome or len(txt_limpo) < 30:
+                continue
+
+            chave = (_norm_titulo_ameaca(nome), pag)
+            if chave in vistos:
+                continue
+            vistos.add(chave)
+
+            if not src:
+                src = f"{livro}, p. {pag}" if (livro and pag) else livro
+
+            saida.append(
+                {
+                    "nome": nome,
+                    "categoria": cat,
+                    "pagina": pag,
+                    "source_sugerido": src,
+                    "texto_limpo": txt_limpo,
+                    "tabelas": tabs,
+                }
+            )
+
+    return saida
+
+
+def exportar_destaques_ameacas(
+    paginas_brutas: list[dict[str, Any]],
+    out_path: Path,
+    categoria_padrao: str,
+    livro: str = "",
+) -> tuple[Path | None, list[dict[str, Any]]]:
+    """
+    Extrai e grava as caixas de destaque no arquivo irmão `*_destaques.jsonl`.
+    Não cria arquivo vazio quando não houver destaques.
+    """
+    destaques = extrair_destaques_ameacas(paginas_brutas, categoria_padrao, livro)
+    if not destaques:
+        return None, []
+    nome_arq = out_path.name
+    dest_name = (nome_arq[:-6] + "_destaques.jsonl") if nome_arq.endswith(".jsonl") else (out_path.stem + "_destaques.jsonl")
+    dest_path = out_path.with_name(dest_name)
+    dest_path.parent.mkdir(parents=True, exist_ok=True)
+    with dest_path.open("w", encoding="utf-8") as f:
+        for item in destaques:
+            f.write(json.dumps(item, ensure_ascii=False) + "\n")
+    return dest_path, destaques

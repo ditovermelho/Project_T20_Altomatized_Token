@@ -143,7 +143,7 @@ def gerar_memoria_t20_rules(livros: list[dict[str, Any]], catalogos: dict[str, A
     escopos = {
         "Ameacas-de-Arton-v1.0-17-11-2023.pdf": "Ameaças, regras de criação/adaptação de criaturas, recompensas por vários inimigos (p.378), novos equipamentos, itens superiores (p.401) e mágicos (p.404)",
         "Atlas-de-Arton-v1.0-17-11-2023.pdf": "Geografia, reinos, linha do tempo e Origens Regionais (p.470–479)",
-        "DB-233-20261124-U4B1N444-1-001.pdf": "Ancestral Ubani: origens regionais (p.20–21), classe Místico (p.24–25) e Supremo Tribunal Regreiro (p.44)",
+        "Dragao-Brasil-233.pdf": "Ancestral Ubani: origens regionais (p.20–21), classe Místico (p.24–25) e Supremo Tribunal Regreiro (p.44)",
         "jamboeditora-t20-guia-de-npcs-1.1.pdf": "Fichas prontas de NPCs e aliados/ameaças urbanas",
         "T20-Basico29092026-v1.3.pdf": "Core T20 Jogo do Ano: Criação (Atributos, Raças, Classes, Origens, Divindades), Perícias, Poderes, Equipamentos/Superiores, Magias, Combate, Recompensas & Tesouros (p.330–355)",
         "T20-Bestiario-de-Arton-v1.1.pdf": "Regras de Criaturas (p.11–22) e fichas de monstros/ameaças (p.23–194)",

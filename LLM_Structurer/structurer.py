@@ -302,18 +302,20 @@ def processar_lote(
                     str(reg.get("texto_limpo", "")),
                 )
                 tipo_vis = m_tipo_vis.group(1).strip() if m_tipo_vis else "criatura de fantasia medieval"
-                desc_vis_reg = str(reg.get("descricao_visual_sugerida") or "").strip()
+                desc_vis_reg = re.sub(r"([A-Za-zÀ-ÿ])-\s+([a-zà-ÿ])", r"\1\2", str(reg.get("descricao_visual_sugerida") or "").strip())
                 # Monta descrição visual genérica limpa (sem regras/tesouros nem nomes de marcas/cenários)
                 if desc_vis_reg:
                     desc_final_vis = f"Retrato de fantasia medieval de {nome} ({tipo_vis}): {desc_vis_reg}"
                 else:
                     desc_final_vis = f"Retrato de fantasia medieval de {nome}, {tipo_vis}, pintura digital detalhada"
+                if len(desc_final_vis) > 220:
+                    desc_final_vis = desc_final_vis[:220].rsplit(" ", 1)[0].rstrip(" ,;:-")
                 resposta_ia = {
                     "tipo_foundry": tipo_padrao,
                     "pack_sugerido": pack_padrao,
                     "resumo_mecanico": "",
                     "efeitos_sugeridos": [],
-                    "descricao_visual": desc_final_vis[:220],
+                    "descricao_visual": desc_final_vis,
                 }
 
             pasta_doc = resolver_pasta_por_subsecao(pasta_mundo, reg.get("pagina"), subsecoes)
@@ -341,10 +343,10 @@ def processar_lote(
 
             if token_existente:
                 doc_foundry["img"] = token_existente
-                if isinstance(doc_foundry.get("prototypeToken"), dict):
-                    doc_foundry["prototypeToken"].setdefault("texture", {})["src"] = token_existente
             elif eh_avatar_deus and tipo_doc_lower == "npc":
                 doc_foundry.setdefault("flags", {}).setdefault("t20-extras", {})["origemImagem"] = "extrair_pdf_deuses"
+            if isinstance(doc_foundry.get("prototypeToken"), dict) and doc_foundry.get("img"):
+                doc_foundry["prototypeToken"].setdefault("texture", {})["src"] = doc_foundry["img"]
 
             itens_foundry.append(doc_foundry)
             if tipo_doc_lower != "journalentry" and not token_existente and not (eh_avatar_deus and tipo_doc_lower == "npc"):

@@ -167,6 +167,9 @@ def auto_configurar_efeitos_documento(doc: dict[str, Any]) -> bool:
         for m in re.finditer(r"([+-]\d+)\s+(?:na|em)\s+defesa\b", norm):
             add_ch("system.attributes.defesa.bonus", m.group(1))
         for m in re.finditer(r"\+(\d+)\s+(?:pv|pontos?\s+de\s+vida)\b(?!\s+tempor)", norm):
+            ctx_pv = norm[max(0, m.start() - 32):m.start()]
+            if re.search(r"(?:d\d+\s*$|\bcur[ae]\w*|\brecuper\w*|\bperde\w*|\bcausa\w*)", ctx_pv):
+                continue
             add_ch("system.attributes.pv.bonus.total", m.group(1))
         for m in re.finditer(r"(?<!gastar\s)(?<!pagar\s)(?<!custa\s)(?<!custo\s)\+(\d+)\s+(?:pm|pontos?\s+de\s+mana)\b(?!\s+tempor)(?!\s*:)", norm):
             ctx = norm[max(0, m.start() - 28):m.start()]
@@ -176,6 +179,9 @@ def auto_configurar_efeitos_documento(doc: dict[str, Any]) -> bool:
             if val_pm > 0:
                 add_ch("system.attributes.pm.bonus.total", str(val_pm))
         for m in re.finditer(r"\+(\d+)\s+na\s+cd\b", norm):
+            ctx_cd = norm[max(0, m.start() - 40):m.start()]
+            if any(w in ctx_cd for w in ("gnoll", "aliados", "criaturas na area", "nessa area")):
+                continue
             add_ch("system.attributes.cd", m.group(1))
         for m in re.finditer(r"\+(\d+)m\s+(?:de\s+|no\s+)?deslocamento\b", norm):
             add_ch("system.attributes.movement.walk", m.group(1))

@@ -286,6 +286,22 @@ def validar_documento(
         if desc_chat.startswith("{") or desc_chat.startswith("["):
             erros.append(f"{ref} 'system.description.chat' parece conter JSON bruto.")
 
+        if tipo_low == "npc":
+            pt = doc.get("prototypeToken") if isinstance(doc.get("prototypeToken"), dict) else {}
+            if str(pt.get("name", "")).strip().lower() == "aucharai" and "aucharai" not in nome.lower():
+                erros.append(f"{ref} prototypeToken.name vazou 'aucharai' do template.")
+            pt_src = str((pt.get("texture") or {}).get("src", "")).strip()
+            if "aucharai" in pt_src.lower() and "aucharai" not in img.lower():
+                erros.append(f"{ref} prototypeToken.texture.src vazou Aucharai ('{pt_src}') divergente de doc.img.")
+            atrs_npc = system.get("atributos") if isinstance(system.get("atributos"), dict) else {}
+            if atrs_npc:
+                for sg in ("for", "des", "con", "int", "sab", "car"):
+                    a = atrs_npc.get(sg)
+                    if isinstance(a, dict) and "base" in a and a.get("racial", 0) == 0 and a.get("bonus", 0) == 0 and a.get("base") != a.get("value"):
+                        erros.append(f"{ref} system.atributos.{sg}.base ({a.get('base')}) != value ({a.get('value')}).")
+                if all((atrs_npc.get(sg) or {}).get("value", 0) == 0 for sg in ("for", "des", "con", "int", "sab", "car")):
+                    avisos.append(f"{ref} NPC com todos os 6 atributos zerados (0/0/0/0/0/0).")
+
         if tipo_low in {"arma", "equipamento"}:
             faltando_up = verificar_upgrades_ausentes(doc)
             if faltando_up:

@@ -99,6 +99,8 @@ python .\LLM_Structurer\structurer.py --entrada .\database\extraido\extraido_mag
 | `--pasta-mundo` | Não | `""` | Pasta de categoria no Mundo do Foundry gravada em `flags.t20-automatized.pasta_mundo` para a macro de importação. |
 | `--chaves` | Não | `None` | Lista separada por vírgula de caminhos a preencher via IA no documento (ex.: `system.tipo,system.espacos,system.preco`). |
 | `--pasta-icones` | Não | `modules/t20-extras/img/Icones` | Prefixo de diretório referenciado no campo `img` dos itens/atores gerados. |
+| `--pasta-tokens` | Não | `None` | Pasta local de tokens oficiais (`t20-extras/img/Tokens`) para reaproveitamento automático antes de enfileirar novos ícones. |
+| `--deduplicar-compendio` | Não | `False` | Ignora registros cujo nome normalizado já existe no compêndio alvo em `t20-extras/packs/*` (somente-leitura). |
 | `--pasta-templates` | Não | `templates_e_regras/templates` | Diretório raiz onde ficam os templates JSON de referência. |
 | `--pasta-regras` | Não | `templates_e_regras/regras` | Diretório raiz onde ficam os arquivos `.md` de regras por caso. |
 | `--inicio` | Não | `0` | Índice inicial (base 0) para processamento fatiado. |

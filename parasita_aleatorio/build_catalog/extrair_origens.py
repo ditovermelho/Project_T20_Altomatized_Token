@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import unicodedata
 from pathlib import Path
@@ -432,7 +433,7 @@ def gerar_catalogo_origens() -> dict[str, Any]:
         size_max=17.5,
     )
     ubani = _extrair_origens_unicas(
-        pdf_name="DB-233-20261124-U4B1N444-1-001.pdf",
+        pdf_name=os.environ.get("T20_DB233_PDF", "Dragao-Brasil-233.pdf"),
         pag_ini=20,
         pag_fim=21,
         offset=0,
@@ -454,7 +455,7 @@ def gerar_catalogo_origens() -> dict[str, Any]:
             "T20-Basico29092026-v1.3.pdf (p. 85-95: Acólito..Trabalhador)",
             "T20-Herois-de-Arton-v1-1.pdf (p. 46-53: Bacharel..Suporte de Tropas)",
             "Atlas-de-Arton-v1.0-17-11-2023.pdf (p. 470-479: Agricultor Sambur..Um com os Kami)",
-            "DB-233-20261124-U4B1N444-1-001.pdf (p. 20-21: Ajudante Nato..Verdugo da Morte)",
+            "Dragao-Brasil-233.pdf (p. 20-21: Ajudante Nato..Verdugo da Morte)",
         ],
         "totais_por_fonte": {
             "Tormenta20 Básico": len(basicas),

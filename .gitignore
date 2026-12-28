@@ -30,4 +30,9 @@ parasita_aleatorio/tests/*
 Data_Extract/data/*
 assets/img/*
 
+# ParasitaAleatório — catálogos com conteúdo de livros e molduras de terceiros (mantidos apenas localmente)
+parasita_aleatorio/data/*.json
+parasita_aleatorio/assets/landing/moldura/*
+
+
 

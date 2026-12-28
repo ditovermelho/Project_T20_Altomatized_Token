@@ -52,11 +52,19 @@ def _parece_frase_narrativa(titulo: str) -> bool:
 
 def obter_areas_destaque(page: pymupdf.Page) -> list[pymupdf.Rect]:
     areas: list[pymupdf.Rect] = []
+    page_rect = page.rect
+    page_area = max(page_rect.width * page_rect.height, 1.0)
     for desenho in page.get_drawings():
         if desenho.get("fill") is not None:
             rect = desenho.get("rect")
             if rect and rect.width > 45 and rect.height > 45:
-                areas.append(pymupdf.Rect(rect))
+                r = pymupdf.Rect(rect)
+                inter = r & page_rect
+                if inter.is_empty:
+                    continue
+                if (inter.width * inter.height) / page_area >= 0.70:
+                    continue
+                areas.append(r)
     return areas
 
 
@@ -101,6 +109,7 @@ def _extrair_subblocos_por_estilo(page: pymupdf.Page) -> list[tuple[float, float
     """
     subblocos: list[tuple[float, float, float, float, str]] = []
     dados = page.get_text("dict")
+    mid_x = page.rect.width * 0.50
 
     for block in dados.get("blocks", []):
         if block.get("type") != 0:
@@ -138,7 +147,16 @@ def _extrair_subblocos_por_estilo(page: pymupdf.Page) -> list[tuple[float, float
             tam_linha = max(float(s.get("size", 0.0)) for s in spans)
             lb = line.get("bbox", block.get("bbox", (0.0, 0.0, 0.0, 0.0)))
 
-            if tam_ref is not None and abs(tam_linha - tam_ref) >= 2.5:
+            cross_col = False
+            if grupo_bbox is not None:
+                prev_left = grupo_bbox[2] <= mid_x + 15
+                prev_right = grupo_bbox[0] >= mid_x - 15
+                curr_left = float(lb[2]) <= mid_x + 15
+                curr_right = float(lb[0]) >= mid_x - 15
+                if (prev_left and curr_right) or (prev_right and curr_left):
+                    cross_col = True
+
+            if (tam_ref is not None and abs(tam_linha - tam_ref) >= 2.5) or cross_col:
                 _descarregar()
 
             grupo_linhas.append(texto_linha)

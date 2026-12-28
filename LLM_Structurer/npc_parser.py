@@ -34,10 +34,93 @@ def _carregar_tipos_criaturas() -> dict[str, Any]:
         return {}
 
 
+MAPA_TIPOS_DANO_T20: dict[str, str] = {
+    "acido": "acido",
+    "corte": "corte",
+    "eletricidade": "eletricidade",
+    "essencia": "essencia",
+    "fogo": "fogo",
+    "frio": "frio",
+    "impacto": "impacto",
+    "luz": "luz",
+    "psiquico": "psiquico",
+    "perfuracao": "perfuracao",
+    "trevas": "trevas",
+}
+
+TAMANHO_TOKEN_T20: dict[str, int] = {
+    "min": 1,
+    "peq": 1,
+    "med": 1,
+    "gra": 2,
+    "eno": 3,
+    "col": 4,
+}
+
+_ATR_VAL = r"(?:[+\-\u2013\u2014\u2212]?\d+|[\-\u2013\u2014\u2212])"
+_HAB_STARTERS = (
+    r"O|A|Os|As|Um|Uma|Quando|Sempre|Enquanto|Se|Cada|Todas?|No|Na|Com|Para|Você|"
+    r"Criaturas|Aliados|Inimigos|Ao|Como|Mordida|Garra|Pancada|Testes|Dano|"
+    r"Contra|Qualquer|Quaisquer|Até|Caso|Durante|Após|Em|Por|Além|Seu|Sua|Seus|Suas|Este|Esta|Peçonha"
+)
+
+
 def _parse_int_t20(txt: str) -> int:
-    limpo = str(txt or "").replace(".", "").replace("–", "-").replace("—", "-").replace("+", "").strip()
+    limpo = (
+        str(txt or "")
+        .replace(".", "")
+        .replace("–", "-")
+        .replace("—", "-")
+        .replace("−", "-")
+        .replace("+", "")
+        .strip()
+    )
     m = re.search(r"-?\d+", limpo)
     return int(m.group(0)) if m else 0
+
+
+def _limpar_texto_statblock(texto: str) -> str:
+    """Remove legendas duplicadas de arte e deshifeniza quebras de linha do PDF."""
+    limpo = re.sub(
+        r"\b([A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-zà-ÿ]+)\s+\1\s+(de|da|do|das|dos)\s+([A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-zà-ÿ]+)\s+\2\s+\3\b",
+        "",
+        texto,
+    )
+    limpo = re.sub(
+        r"(?m)^\s*([A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç'’\- ]{2,40}?)\s+\1\s*$",
+        "",
+        limpo,
+    )
+    limpo = re.sub(r"([A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç])-\s+([a-záéíóúâêôãõç])", r"\1\2", limpo)
+    return limpo
+
+
+def _extrair_rd_cabecalho(texto_limpo: str, tracos: dict[str, Any]) -> None:
+    """Extrai RD geral e RD por tipo de dano exclusivamente do cabeçalho (Defesa ... Pontos de Vida)."""
+    m_cab = re.search(r"Defesa\s+\d+.*?(?=Pontos\s+de\s+Vida\b)", texto_limpo, re.IGNORECASE | re.DOTALL)
+    if not m_cab:
+        return
+    cab = re.sub(r"[•·]+", " ", m_cab.group(0))
+    cab = re.sub(r"\s+", " ", cab).strip()
+    res_map = tracos.get("resistencias")
+    if not isinstance(res_map, dict):
+        return
+
+    m_rd = re.search(r"redu[çc][ãa]o\s+de\s+dano\s+(\d+)\b(?!/)", cab, re.IGNORECASE)
+    if m_rd and isinstance(res_map.get("dano"), dict):
+        res_map["dano"]["base"] = int(m_rd.group(1))
+
+    for m_elem in re.finditer(
+        r"redu[çc][ãa]o\s+de\s+(?:dano\s+de\s+)?([a-zà-ÿ,\s]+?)\s+(\d+)\b",
+        cab,
+        re.IGNORECASE,
+    ):
+        tipos_raw = unicodedata.normalize("NFKD", m_elem.group(1)).encode("ascii", "ignore").decode("ascii").lower()
+        valor = int(m_elem.group(2))
+        for tok in re.split(r"\s*(?:,|\be\b)\s*", tipos_raw):
+            chave = MAPA_TIPOS_DANO_T20.get(tok.strip())
+            if chave and isinstance(res_map.get(chave), dict):
+                res_map[chave]["base"] = valor
 
 
 def preencher_statblock_npc_cpu(doc_foundry: dict[str, Any], texto_limpo: str) -> None:
@@ -91,7 +174,11 @@ def preencher_statblock_npc_cpu(doc_foundry: dict[str, Any], texto_limpo: str) -
             res_obj["bonus"] = []
 
     for sigla in ("for", "des", "con", "int", "sab", "car"):
-        atrs.setdefault(sigla, {})["value"] = 0
+        atr_obj = atrs.setdefault(sigla, {})
+        atr_obj["value"] = 0
+        atr_obj["base"] = 0
+        atr_obj["racial"] = 0
+        atr_obj["bonus"] = 0
 
     for p_obj in pers.values():
         if isinstance(p_obj, dict):
@@ -119,8 +206,7 @@ def preencher_statblock_npc_cpu(doc_foundry: dict[str, Any], texto_limpo: str) -
         attrs["pm"]["max"] = pm
 
     m_def = re.search(r"Defesa\s+(\d+)", texto_limpo)
-    if m_def:
-        attrs["defesa"]["base"] = int(m_def.group(1))
+    defesa_pdf = int(m_def.group(1)) if m_def else None
 
     m_cd = re.search(r"\bCD\s+(\d+)\b", texto_limpo)
     if m_cd:
@@ -154,25 +240,34 @@ def preencher_statblock_npc_cpu(doc_foundry: dict[str, Any], texto_limpo: str) -
             sent.append("cegas")
         attrs["sentidos"]["value"] = sent
 
-    # Redução de dano geral
-    m_rd = re.search(r"redu[çc][ãa]o\s+de\s+dano\s+(\d+)\b(?!/)", texto_limpo, re.IGNORECASE)
-    if m_rd and isinstance(tracos.get("resistencias", {}).get("dano"), dict):
-        tracos["resistencias"]["dano"]["base"] = int(m_rd.group(1))
+    # Redução de dano geral e por tipo (restrita ao cabeçalho Defesa ... Pontos de Vida)
+    _extrair_rd_cabecalho(texto_limpo, tracos)
 
     # Salvaguardas e Iniciativa/Percepção
     for rotulo, chave in [("Iniciativa", "inic"), ("Percepção", "perc"), ("Fort", "fort"), ("Ref", "refl"), ("Von", "vont")]:
-        m_p = re.search(rf"\b{rotulo}\s+([+-–—]?\d+)", texto_limpo)
+        m_p = re.search(rf"\b{rotulo}\s+([+\-\u2013\u2014\u2212]?\d+)", texto_limpo)
         if m_p:
             pers.setdefault(chave, {})["outros"] = _parse_int_t20(m_p.group(1))
 
-    # Atributos (aceita '—' / '–' como 0)
+    # Atributos (suporta sinal menos Unicode U+2212 '−' e traço isolado como 0)
     m_atr = re.search(
-        r"For\s+([+-–—\d]+),\s*Des\s+([+-–—\d]+),\s*Con\s+([+-–—\d]+),\s*Int\s+([+-–—\d]+),\s*Sab\s+([+-–—\d]+),\s*Car\s+([+-–—\d]+)",
+        rf"For\s+({_ATR_VAL}),\s*Des\s+({_ATR_VAL}),\s*Con\s+({_ATR_VAL}),\s*Int\s+({_ATR_VAL}),\s*Sab\s+({_ATR_VAL}),\s*Car\s+({_ATR_VAL})",
         texto_limpo,
     )
     if m_atr:
         for idx_a, sigla in enumerate(["for", "des", "con", "int", "sab", "car"], start=1):
-            atrs.setdefault(sigla, {})["value"] = _parse_int_t20(m_atr.group(idx_a))
+            val_atr = _parse_int_t20(m_atr.group(idx_a))
+            atr_obj = atrs.setdefault(sigla, {})
+            atr_obj["value"] = val_atr
+            atr_obj["base"] = val_atr
+            atr_obj["racial"] = 0
+            atr_obj["bonus"] = 0
+
+    # Defesa no tormenta20 v1.6.7 soma defesa.base + des.value
+    if defesa_pdf is not None:
+        des_val = atrs.get("des", {}).get("value", 0)
+        attrs["defesa"]["base"] = defesa_pdf - des_val
+        attrs["defesa"]["value"] = defesa_pdf
 
     # Perícias extras da linha "Perícias ..."
     mapa_per = {
@@ -187,7 +282,7 @@ def preencher_statblock_npc_cpu(doc_foundry: dict[str, Any], texto_limpo: str) -
     if m_pers:
         p_norm = unicodedata.normalize("NFKD", m_pers.group(1)).encode("ascii", "ignore").decode("ascii").lower()
         for nm_p, cod_p in mapa_per.items():
-            mp = re.search(rf"\b{nm_p}\s+([+-]?\d+)", p_norm)
+            mp = re.search(rf"\b{nm_p}\s+([+\-\u2013\u2014\u2212]?\d+)", p_norm)
             if mp and cod_p in pers:
                 pers[cod_p]["outros"] = _parse_int_t20(mp.group(1))
                 pers[cod_p]["treinado"] = True
@@ -209,8 +304,18 @@ def preencher_statblock_npc_cpu(doc_foundry: dict[str, Any], texto_limpo: str) -
         tam_norm = unicodedata.normalize("NFKD", m_tam.group(3)).encode("ascii", "ignore").decode("ascii").lower()
         tracos["tamanho"] = mapa_tam.get(tam_norm, "med")
 
-    # Desfaz quebras de linha artificiais do PDF no meio de frases/parênteses antes de parsear tesouro/ataques/habilidades
-    texto_unwrapped = re.sub(r"([,(a-zà-ÿ0-9;])\n+(?=[a-zà-ÿ0-9(T])", r"\1 ", texto_limpo)
+    # Sincroniza prototypeToken (nome e dimensões conforme tamanho) para evitar vazamento do template Aucharai
+    if isinstance(doc_foundry.get("prototypeToken"), dict):
+        pt = doc_foundry["prototypeToken"]
+        if doc_foundry.get("name"):
+            pt["name"] = doc_foundry["name"]
+        dim_tok = TAMANHO_TOKEN_T20.get(str(tracos.get("tamanho", "med")), 1)
+        pt["width"] = dim_tok
+        pt["height"] = dim_tok
+
+    # Deshifeniza, remove legendas repetidas e desfaz quebras de linha artificiais do PDF
+    texto_sanitizado = _limpar_texto_statblock(texto_limpo)
+    texto_unwrapped = re.sub(r"([,(a-zà-ÿ0-9;])\n+(?=[a-zà-ÿ0-9(T])", r"\1 ", texto_sanitizado)
     texto_unwrapped = re.sub(r"\s{2,}", " ", texto_unwrapped)
 
     # Equipamento e Tesouro completo (usa texto_unwrapped para não cortar tesouros multi-linha; para antes de Parceiro/Familiar/Montaria)
@@ -223,10 +328,11 @@ def preencher_statblock_npc_cpu(doc_foundry: dict[str, Any], texto_limpo: str) -
         tes_val = re.split(r"\b(?:Parceiro|Familiar|Montaria)\b", m_tes.group(1))[0].strip()
         det["tesouro"] = tes_val or "Nenhum."
 
-    # Limpa quebras indevidas de <p> na biografia
+    # Limpa quebras indevidas de <p> e hífens partidos na biografia
     bio_val = str(det.get("biography", {}).get("value", "") or "")
     if bio_val:
         bio_limpa = re.sub(r"([a-zà-ÿ,])\s*</p>\s*<p>\s*([a-zà-ÿ])", r"\1 \2", bio_val)
+        bio_limpa = re.sub(r"([A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç])-\s+([a-záéíóúâêôãõç])", r"\1\2", bio_limpa)
         det.setdefault("biography", {})["value"] = bio_limpa
 
     items = doc_foundry["items"]
@@ -272,13 +378,13 @@ def preencher_statblock_npc_cpu(doc_foundry: dict[str, Any], texto_limpo: str) -
     else:
         m_desl_end = re.search(r"Deslocamento\s+[^\n]+", texto_unwrapped)
         pos_ini_hab = m_desl_end.end() if m_desl_end else 0
-    m_for = re.search(r"\bFor\s+[+-–—\d]+,\s*Des\s+", texto_unwrapped)
+    m_for = re.search(rf"\bFor\s+{_ATR_VAL},\s*Des\s+", texto_unwrapped)
     pos_fim_hab = m_for.start() if m_for else len(texto_unwrapped)
     if pos_ini_hab < pos_fim_hab:
         bloco_habs = texto_unwrapped[pos_ini_hab:pos_fim_hab].strip()
         bloco_habs = re.sub(r"\.\s+e\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])", ".\n", bloco_habs)
         bloco_habs = re.sub(
-            r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç'’\- ]{1,36}(?:\s*\((?:Padrão|Movimento|Livre|Completa|Reação)[^)]*\)|\s+(?:O|A|Os|As|Um|Uma|Quando|Sempre|Enquanto|Se|Cada|Todas?|No|Na|Com|Para|Você|Criaturas|Aliados|Inimigos|Ao|Como|Mordida|Garra|Pancada|Testes|Dano)\b))",
+            rf"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç'’\- ]{{1,36}}(?:\s*\((?:Padrão|Movimento|Livre|Completa|Reação)[^)]*\)|\s+(?:{_HAB_STARTERS})\b))",
             "\n",
             bloco_habs,
         )
@@ -287,7 +393,7 @@ def preencher_statblock_npc_cpu(doc_foundry: dict[str, Any], texto_limpo: str) -
             if len(parag) < 10 or parag.startswith(("Pontos de", "Defesa ", "Iniciativa ", "Corpo a Corpo", "À Distância", "ND ", "Deslocamento")):
                 continue
             m_h = re.match(
-                r"^(?P<hname>[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç'’\- ]{1,38}?)(?:\s*\((?P<exec>Padrão|Movimento|Livre|Completa|Reação)[^)]*\))?\s+(?P<desc>(?:O|A|Os|As|Um|Uma|Quando|Sempre|Enquanto|Se|Cada|Todas?|No|Na|Com|Para|Você|Criaturas|Aliados|Inimigos|Ao|Como|Mordida|Garra|Pancada|Testes|Dano)\b.+)$",
+                rf"^(?P<hname>[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç'’\- ]{{1,38}}?)(?:\s*\((?P<exec>Padrão|Movimento|Livre|Completa|Reação)[^)]*\))?\s+(?P<desc>(?:{_HAB_STARTERS})\b.+)$",
                 parag,
             )
             if not m_h:
@@ -322,25 +428,38 @@ def injetar_habilidades_tipo_criatura(doc_foundry: dict[str, Any], texto_limpo: 
         return
 
     detalhes = doc_foundry.get("system", {}).get("detalhes", {}) if isinstance(doc_foundry.get("system"), dict) else {}
-    tipo_raw = str(detalhes.get("tipo", "") or "")
-    raca_raw = str(detalhes.get("raca", "") or "")
-    busca_norm = slugify(f"{tipo_raw} {raca_raw} {texto_limpo[:600]}")
+    tipo_raw = str(detalhes.get("tipo", "") or "").strip().lower()
+    raca_raw = str(detalhes.get("raca", "") or "").strip()
+
+    # Restringe a busca ao cabeçalho antes de 'Iniciativa' (evita falsos positivos no corpo de habilidades)
+    m_ini = re.search(r"\bIniciativa\b", texto_limpo or "")
+    cabecalho_tipo = (texto_limpo[: m_ini.start()] if m_ini else (texto_limpo or "")[:200]).strip()
+    m_pv = re.search(r"\bPontos\s+de\s+Vida\b", texto_limpo or "")
+    cabecalho_defesa = (texto_limpo[: m_pv.start()] if m_pv else cabecalho_tipo).strip()
+
+    cab_tipo_norm = slugify(cabecalho_tipo)
+    subtipo_norm = slugify(f"{raca_raw} {cabecalho_tipo}")
+    defesa_norm = slugify(f"{raca_raw} {cabecalho_defesa}")
 
     chaves_detectadas: list[str] = []
-    mapa_padroes = {
-        "construto": ["construto"],
-        "morto-vivo": ["morto_vivo", "morto_vivos", "mortos_vivos"],
+    if tipo_raw == "con" or re.search(r"(^|_)construto(_|$)", cab_tipo_norm):
+        chaves_detectadas.append("construto")
+    if tipo_raw == "mor" or re.search(r"(^|_)morto_vivos?(_|$)", cab_tipo_norm):
+        chaves_detectadas.append("morto-vivo")
+
+    mapa_subtipos = {
         "lefeu": ["lefeu"],
         "genio": ["genio", "genios"],
         "dragao": ["dragao", "dragoes"],
         "elemental": ["elemental", "elementais"],
-        "incorporeo": ["incorporeo", "incorporea"],
         "bando": ["bando"],
         "enxame": ["enxame"],
     }
-    for chave, termos in mapa_padroes.items():
-        if any(re.search(rf"(^|_){t}(_|$)", busca_norm) for t in termos):
+    for chave, termos in mapa_subtipos.items():
+        if any(re.search(rf"(^|_){t}(_|$)", subtipo_norm) for t in termos):
             chaves_detectadas.append(chave)
+    if re.search(r"(^|_)incorpore[oa](_|$)", defesa_norm):
+        chaves_detectadas.append("incorporeo")
 
     if not chaves_detectadas:
         return

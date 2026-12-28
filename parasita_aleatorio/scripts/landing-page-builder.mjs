@@ -870,6 +870,7 @@ export function gerarSpecRotulosCartasNoMapa(
     offsetY = 0,
     indiceInicial = 0,
     cartaEstilo = "baralho_t20",
+    configPorAtor = {},
     actorIdsFiltro = null,
   } = {}
 ) {
@@ -949,6 +950,9 @@ export function gerarSpecRotulosCartasNoMapa(
     });
 
     // Rodapé da carta: Numeral romano real correspondente à posição no baralho (I, II, III, IV, V...)
+    const cfgAtor = resolverConfigCartaAtor(pj, { cartaEstilo }, configPorAtor);
+    const modeloAtor = MODELOS_CARTAS_LANDING_T20.find((m) => m.id === cfgAtor.cartaEstilo) || modelo;
+    const corRomanoAtor = modeloAtor.corRomano || corRomano;
     const rw = Math.round(cw * 0.50);
     const rh = Math.round(ch * 0.08);
     drawings.push({
@@ -962,7 +966,7 @@ export function gerarSpecRotulosCartasNoMapa(
       text: converterParaRomano(idx + 1),
       fontFamily: "Georgia",
       fontSize: Math.max(11, Math.round(cw * 0.065)),
-      textColor: corRomano,
+      textColor: corRomanoAtor,
       textAlpha: 0.95,
       locked: true,
       flags: {
@@ -977,73 +981,227 @@ export function gerarSpecRotulosCartasNoMapa(
   return drawings;
 }
 
-async function _girarCarrosselNoMapa(scene, delta = 1) {
-  if (!scene) return;
+const _carrosselEmRotacao = new Set();
+
+/**
+ * Calcula de forma pura e atômica todas as operações de sincronização (updates, criações e remoções
+ * de Tiles de fundo/retrato/moldura e Drawings de nome/romano) para rotacionar o carrossel da
+ * Landing Page por `delta` posições, preservando o acoplamento total de cada personagem
+ * (`actorId`, `nome`, `imagem`, `moldura`, `estilo`, `maskShape`, `numeroRomano`) ao trocar de slot.
+ *
+ * @param {any} scene - Cena ativa da Landing Page.
+ * @param {Array<any>} actors - Lista de atores do mundo.
+ * @param {number} [delta=1] - Deslocamento circular (`+1` avança, `-1` volta).
+ * @param {Record<string, any> | null} [configSalva=null] - Configuração da Landing Page (opcional para testes).
+ * @returns {{
+ *   novoOffset: number,
+ *   tileUpdates: Array<Record<string, any>>,
+ *   tilesParaCriar: Array<Record<string, any>>,
+ *   tilesParaDeletar: string[],
+ *   drawingUpdates: Array<Record<string, any>>,
+ *   drawingsParaCriar: Array<Record<string, any>>,
+ *   drawingsParaDeletar: string[],
+ * } | null}
+ */
+export function calcularRotacaoCarrosselNoMapa(scene, actors = [], delta = 1, configSalva = null) {
+  if (!scene) return null;
   const filtroIds = scene.flags?.[MODULE_ID]?.carouselActorIds;
   const filtroSet = Array.isArray(filtroIds) && filtroIds.length ? new Set(filtroIds) : null;
-  const pjs = (globalThis.game?.actors?.contents || [])
+  const pjs = (Array.isArray(actors) ? actors : (actors?.contents || []))
     .filter((a) => a && a.type === "character" && a.img && !String(a.img).startsWith("data:"))
-    .filter((a) => !filtroSet || filtroSet.has(a.id));
-  if (!pjs.length) return;
+    .filter((a) => !filtroSet || filtroSet.has(a.id || a._id));
+  if (!pjs.length) return null;
+
+  const tilesExistentes = scene.tiles?.contents || (Array.isArray(scene.tiles) ? scene.tiles : []);
+  const drawingsExistentes = scene.drawings?.contents || (Array.isArray(scene.drawings) ? scene.drawings : []);
+
+  const existentesFrame = new Map();
+  const existentesCard = new Map();
+  const existentesOverlay = new Map();
+  for (const t of tilesExistentes) {
+    const fl = t?.flags?.[MODULE_ID];
+    if (!fl) continue;
+    if (Number.isInteger(fl.landingPageCardFrameSlot)) existentesFrame.set(fl.landingPageCardFrameSlot, t);
+    if (Number.isInteger(fl.landingPageCardSlot)) existentesCard.set(fl.landingPageCardSlot, t);
+    if (Number.isInteger(fl.landingPageCardOverlaySlot)) existentesOverlay.set(fl.landingPageCardOverlaySlot, t);
+  }
+  if (!existentesFrame.size && !existentesCard.size && !existentesOverlay.size) return null;
+
+  const existentesLabel = new Map();
+  const existentesRoman = new Map();
+  for (const d of drawingsExistentes) {
+    const fl = d?.flags?.[MODULE_ID];
+    if (!fl) continue;
+    if (Number.isInteger(fl.landingPageCardLabelSlot)) existentesLabel.set(fl.landingPageCardLabelSlot, d);
+    if (Number.isInteger(fl.landingPageCardRomanSlot)) existentesRoman.set(fl.landingPageCardRomanSlot, d);
+  }
+
   const atual = Number(scene.flags?.[MODULE_ID]?.carouselOffset || 0);
-  const novoOffset = ((atual + delta) % pjs.length + pjs.length) % pjs.length;
-  const cardTiles = (scene.tiles?.contents || [])
-    .filter((t) => Number.isInteger(t.flags?.[MODULE_ID]?.landingPageCardSlot))
-    .sort((a, b) => a.flags[MODULE_ID].landingPageCardSlot - b.flags[MODULE_ID].landingPageCardSlot);
-  const frameTiles = (scene.tiles?.contents || [])
-    .filter((t) => Number.isInteger(t.flags?.[MODULE_ID]?.landingPageCardFrameSlot))
-    .sort((a, b) => a.flags[MODULE_ID].landingPageCardFrameSlot - b.flags[MODULE_ID].landingPageCardFrameSlot);
-  const labelDrawings = (scene.drawings?.contents || [])
-    .filter((d) => Number.isInteger(d.flags?.[MODULE_ID]?.landingPageCardLabelSlot))
-    .sort((a, b) => a.flags[MODULE_ID].landingPageCardLabelSlot - b.flags[MODULE_ID].landingPageCardLabelSlot);
-  const romanDrawings = (scene.drawings?.contents || [])
-    .filter((d) => Number.isInteger(d.flags?.[MODULE_ID]?.landingPageCardRomanSlot))
-    .sort((a, b) => a.flags[MODULE_ID].landingPageCardRomanSlot - b.flags[MODULE_ID].landingPageCardRomanSlot);
-  if (!cardTiles.length) return;
+  const novoOffset = ((atual + Number(delta || 1)) % pjs.length + pjs.length) % pjs.length;
+  const area = obterAreaVisivelCena(scene, scene.width || 1920, scene.height || 1080);
+  const cfg = configSalva || lerConfigLandingPage();
 
-  const updates = [];
-  cardTiles.forEach((tile, slot) => {
-    const pj = pjs[(novoOffset + slot) % pjs.length];
-    updates.push({
-      _id: tile.id,
-      "texture.src": String(pj.img).replace(/^\//, ""),
-      [`flags.${MODULE_ID}.landingPageCardActorId`]: pj.id,
-      [`flags.${MODULE_ID}.label`]: pj.name,
-    });
+  const specsTiles = gerarSpecTilesCartasNoMapa(pjs, {
+    ...area,
+    indiceInicial: novoOffset,
+    formatoCarta: cfg.formatoCartaGlobal,
+    cartaEstilo: cfg.cartaEstiloMapa,
+    cartaImgCustom: cfg.cartaImgCustom,
+    molduraOverlay: cfg.molduraOverlayCarta,
+    ocultarToken: cfg.ocultarTokenCarta,
+    ajusteRetrato: cfg.ajusteRetratoCarta,
+    configPorAtor: cfg.configCartasPorAtor || {},
   });
-  frameTiles.forEach((tile, slot) => {
-    const pj = pjs[(novoOffset + slot) % pjs.length];
-    updates.push({
-      _id: tile.id,
-      [`flags.${MODULE_ID}.landingPageCardActorId`]: pj.id,
-      [`flags.${MODULE_ID}.label`]: pj.name,
-    });
+
+  const specsDrawings = gerarSpecRotulosCartasNoMapa(pjs, {
+    ...area,
+    indiceInicial: novoOffset,
+    cartaEstilo: cfg.cartaEstiloMapa,
+    configPorAtor: cfg.configCartasPorAtor || {},
   });
+
+  const novosFrame = new Map();
+  const novosCard = new Map();
+  const novosOverlay = new Map();
+  for (const spec of specsTiles) {
+    const fl = spec?.flags?.[MODULE_ID];
+    if (!fl) continue;
+    if (Number.isInteger(fl.landingPageCardFrameSlot)) novosFrame.set(fl.landingPageCardFrameSlot, spec);
+    else if (Number.isInteger(fl.landingPageCardSlot)) novosCard.set(fl.landingPageCardSlot, spec);
+    else if (Number.isInteger(fl.landingPageCardOverlaySlot)) novosOverlay.set(fl.landingPageCardOverlaySlot, spec);
+  }
+
+  const novosLabel = new Map();
+  const novosRoman = new Map();
+  for (const spec of specsDrawings) {
+    const fl = spec?.flags?.[MODULE_ID];
+    if (!fl) continue;
+    if (Number.isInteger(fl.landingPageCardLabelSlot)) novosLabel.set(fl.landingPageCardLabelSlot, spec);
+    else if (Number.isInteger(fl.landingPageCardRomanSlot)) novosRoman.set(fl.landingPageCardRomanSlot, spec);
+  }
+
+  const tileUpdates = [];
+  const tilesParaCriar = [];
+  const tilesParaDeletar = [];
+
+  const sincronizarCamadaTile = (mapaExistentes, mapaNovos) => {
+    const todosSlots = new Set([...mapaExistentes.keys(), ...mapaNovos.keys()]);
+    for (const slot of Array.from(todosSlots).sort((a, b) => a - b)) {
+      const antigo = mapaExistentes.get(slot);
+      const novo = mapaNovos.get(slot);
+      if (novo && antigo) {
+        const flNovo = novo.flags?.[MODULE_ID] || {};
+        const upd = {
+          _id: antigo.id || antigo._id,
+          "texture.src": novo.texture?.src || "",
+          x: novo.x,
+          y: novo.y,
+          width: novo.width,
+          height: novo.height,
+          sort: novo.sort,
+          alpha: novo.alpha,
+          [`flags.${MODULE_ID}.landingPageCardActorId`]: flNovo.landingPageCardActorId || "",
+          [`flags.${MODULE_ID}.label`]: flNovo.label || "",
+        };
+        if (novo.texture?.fit !== undefined) {
+          upd["texture.fit"] = novo.texture.fit;
+        }
+        if (flNovo.landingPageMaskShape) {
+          upd[`flags.${MODULE_ID}.landingPageMaskShape`] = flNovo.landingPageMaskShape;
+        } else if (antigo.flags?.[MODULE_ID]?.landingPageMaskShape) {
+          upd[`flags.${MODULE_ID}.-=landingPageMaskShape`] = null;
+        }
+        tileUpdates.push(upd);
+      } else if (novo && !antigo) {
+        tilesParaCriar.push(novo);
+      } else if (!novo && antigo) {
+        const aid = antigo.id || antigo._id;
+        if (aid) tilesParaDeletar.push(aid);
+      }
+    }
+  };
+
+  sincronizarCamadaTile(existentesFrame, novosFrame);
+  sincronizarCamadaTile(existentesCard, novosCard);
+  sincronizarCamadaTile(existentesOverlay, novosOverlay);
+
   const drawingUpdates = [];
-  labelDrawings.forEach((drw, slot) => {
-    const pj = pjs[(novoOffset + slot) % pjs.length];
-    drawingUpdates.push({
-      _id: drw.id,
-      text: _resumoBannerAtor(pj),
-      [`flags.${MODULE_ID}.landingPageCardActorId`]: pj.id,
-    });
-  });
-  romanDrawings.forEach((drw, slot) => {
-    const realIdx = (novoOffset + slot) % pjs.length;
-    const pj = pjs[realIdx];
-    drawingUpdates.push({
-      _id: drw.id,
-      text: converterParaRomano(realIdx + 1),
-      [`flags.${MODULE_ID}.landingPageCardActorId`]: pj.id,
-    });
-  });
+  const drawingsParaCriar = [];
+  const drawingsParaDeletar = [];
 
-  if (globalThis.game?.user?.isGM) {
-    await scene.setFlag?.(MODULE_ID, "carouselOffset", novoOffset).catch(() => {});
-    await scene.updateEmbeddedDocuments("Tile", updates);
-    if (drawingUpdates.length) await scene.updateEmbeddedDocuments("Drawing", drawingUpdates).catch(() => {});
-  } else {
+  const sincronizarCamadaDrawing = (mapaExistentes, mapaNovos) => {
+    const todosSlots = new Set([...mapaExistentes.keys(), ...mapaNovos.keys()]);
+    for (const slot of Array.from(todosSlots).sort((a, b) => a - b)) {
+      const antigo = mapaExistentes.get(slot);
+      const novo = mapaNovos.get(slot);
+      if (novo && antigo) {
+        const flNovo = novo.flags?.[MODULE_ID] || {};
+        drawingUpdates.push({
+          _id: antigo.id || antigo._id,
+          text: novo.text,
+          textColor: novo.textColor,
+          [`flags.${MODULE_ID}.landingPageCardActorId`]: flNovo.landingPageCardActorId || "",
+        });
+      } else if (novo && !antigo) {
+        drawingsParaCriar.push(novo);
+      } else if (!novo && antigo) {
+        const did = antigo.id || antigo._id;
+        if (did) drawingsParaDeletar.push(did);
+      }
+    }
+  };
+
+  sincronizarCamadaDrawing(existentesLabel, novosLabel);
+  sincronizarCamadaDrawing(existentesRoman, novosRoman);
+
+  return {
+    novoOffset,
+    tileUpdates,
+    tilesParaCriar,
+    tilesParaDeletar,
+    drawingUpdates,
+    drawingsParaCriar,
+    drawingsParaDeletar,
+  };
+}
+
+export async function _girarCarrosselNoMapa(scene, delta = 1) {
+  if (!scene) return;
+  if (!globalThis.game?.user?.isGM) {
     await emitirAcaoParasitaSocket("girarCarrosselMapa", { sceneId: scene.id, delta });
+    return;
+  }
+
+  const lockKey = scene.id || "_ativa";
+  if (_carrosselEmRotacao.has(lockKey)) return;
+  _carrosselEmRotacao.add(lockKey);
+
+  try {
+    const plano = calcularRotacaoCarrosselNoMapa(scene, globalThis.game?.actors?.contents || [], delta);
+    if (!plano) return;
+
+    await scene.setFlag?.(MODULE_ID, "carouselOffset", plano.novoOffset).catch(() => {});
+    if (plano.tilesParaDeletar.length) {
+      await scene.deleteEmbeddedDocuments("Tile", plano.tilesParaDeletar);
+    }
+    if (plano.tileUpdates.length) {
+      await scene.updateEmbeddedDocuments("Tile", plano.tileUpdates);
+    }
+    if (plano.tilesParaCriar.length) {
+      await scene.createEmbeddedDocuments("Tile", plano.tilesParaCriar);
+    }
+    if (plano.drawingsParaDeletar.length) {
+      await scene.deleteEmbeddedDocuments("Drawing", plano.drawingsParaDeletar).catch(() => {});
+    }
+    if (plano.drawingUpdates.length) {
+      await scene.updateEmbeddedDocuments("Drawing", plano.drawingUpdates).catch(() => {});
+    }
+    if (plano.drawingsParaCriar.length) {
+      await scene.createEmbeddedDocuments("Drawing", plano.drawingsParaCriar).catch(() => {});
+    }
+    _reaplicarMascarasTilesLandingCena();
+  } finally {
+    _carrosselEmRotacao.delete(lockKey);
   }
 }
 
@@ -1181,7 +1339,10 @@ export function limparMascaraTileLanding(tile) {
 
 export function aplicarMascaraTileLanding(tile) {
   const shape = tile?.document?.flags?.[MODULE_ID]?.landingPageMaskShape;
-  if (!shape) return false;
+  if (!shape) {
+    limparMascaraTileLanding(tile);
+    return false;
+  }
   const alvo = tile.mesh || tile;
   const PIXI = globalThis.PIXI;
   if (!alvo || !PIXI?.Graphics) return false;
@@ -1878,6 +2039,7 @@ export class ParasitaLandingPageApp extends _BaseApp {
               ...area,
               formatoCarta: this.formatoCartaGlobal,
               cartaEstilo: this.cartaEstiloMapa,
+              configPorAtor: this.configCartasPorAtor,
               actorIdsFiltro: filtroPjs,
             })
           : [];
@@ -1927,6 +2089,7 @@ export class ParasitaLandingPageApp extends _BaseApp {
             ...area,
             formatoCarta: this.formatoCartaGlobal,
             cartaEstilo: this.cartaEstiloMapa,
+            configPorAtor: this.configCartasPorAtor,
             actorIdsFiltro: filtroPjs,
           })
         : [];

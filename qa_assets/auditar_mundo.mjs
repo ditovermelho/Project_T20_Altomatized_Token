@@ -47,6 +47,65 @@ function norm(s) {
     .trim();
 }
 
+const REGEX_CRIATURA_ABISSAL_LEGITIMA =
+  /\b(abissal|abissais|demonio|demonios|demoniaco|demoniaca|diabo|diabos|diabolico|diabolica|diabrete|infernal|infernais|inferno|sucubo|incubo|aucharai|bhargaal|carvarel|rhayrivel|jhumariel|margharon|carniceiro acorrentado|cao do inferno|submundo|abismo)\b/;
+
+/**
+ * Detecta vazamento real do template `Aucharai` / `abissal` em um ator do Foundry.
+ *
+ * Regras:
+ * - `prototypeToken.name === "aucharai"` em ator cujo nome não é `Aucharai` é sempre vazamento.
+ * - `raca` contendo `"abissal"` ou `system.tracos.idiomas` contendo `"abissal"` é legítimo em
+ *   criaturas do tipo Espírito (`esp`) ou em criaturas com contexto demoníaco/abissal/infernal
+ *   (nome, pasta ou descrição/biografia do statblock); fora disso (inclusive Lefeu/Tormenta,
+ *   que em T20 não falam Abissal), dispara vazamento.
+ *
+ * @param {Record<string, any>} actor - Documento de ator do Foundry.
+ * @param {string} [folderPath=""] - Caminho de pasta do ator no mundo.
+ * @returns {{ name: string, folder: string, tipo: string, raca: string, motivos: string[] } | null}
+ */
+export function detectarVazamentoAbissal(actor, folderPath = "") {
+  if (!actor || typeof actor !== "object") return null;
+
+  const nome = String(actor.name || "");
+  const nomeNorm = norm(nome);
+  const tipo = norm(actor.system?.detalhes?.tipo || "");
+  const raca = String(actor.system?.detalhes?.raca || "");
+  const racaNorm = norm(raca);
+  const protoNameNorm = norm(actor.prototypeToken?.name || "");
+
+  const idiomasRaw = actor.system?.tracos?.idiomas;
+  const idiomasLista = Array.isArray(idiomasRaw?.value) ? idiomasRaw.value : [];
+  const idiomasCustom = String(idiomasRaw?.custom || "");
+  const idiomaAbissal =
+    idiomasLista.some((id) => norm(id).includes("abissal")) || norm(idiomasCustom).includes("abissal");
+  const racaAbissal = racaNorm.includes("abissal");
+
+  /** @type {string[]} */
+  const motivos = [];
+
+  if (protoNameNorm === "aucharai" && nomeNorm !== "aucharai") {
+    motivos.push("prototypeToken.name='aucharai'");
+  }
+
+  if (racaAbissal || idiomaAbissal) {
+    const ehEspirito = tipo === "esp" || tipo.startsWith("espirito");
+    const bioHtml = String(
+      actor.system?.detalhes?.biografia?.value || actor.system?.detalhes?.descricao?.value || ""
+    ).replace(/<[^>]+>/g, " ");
+    const contextoNorm = norm(`${nome} ${folderPath} ${bioHtml}`);
+    const ehCriaturaAbissalLegitima = ehEspirito || REGEX_CRIATURA_ABISSAL_LEGITIMA.test(contextoNorm);
+
+    if (!ehCriaturaAbissalLegitima) {
+      if (racaAbissal) motivos.push(`raca='${raca}' (tipo='${tipo || "?"}')`);
+      if (idiomaAbissal) motivos.push(`idiomas contém 'abissal' (tipo='${tipo || "?"}')`);
+    }
+  }
+
+  if (!motivos.length) return null;
+  return { name: nome, folder: folderPath, tipo, raca, motivos };
+}
+
 async function lerColecaoReadOnly(srcDir, prefix, tmpBase) {
   if (!fs.existsSync(srcDir)) return [];
   const dst = path.join(tmpBase, `${path.basename(srcDir)}_${Math.random().toString(36).slice(2, 7)}`);
@@ -139,8 +198,9 @@ async function main() {
       if (String(a.name || "").trim().length <= 2 || n === "e" || /^nd\s/i.test(String(a.name || ""))) {
         fantasmas.push({ name: a.name, folder: fpath });
       }
-      if (raca.toLowerCase().includes("abissal") && !n.includes("abissal") && !fpath.toLowerCase().includes("abissal")) {
-        abissalLeaks.push({ name: a.name, folder: fpath, raca });
+      const vazamentoAbissal = detectarVazamentoAbissal(a, fpath);
+      if (vazamentoAbissal) {
+        abissalLeaks.push(vazamentoAbissal);
       }
       if (tesouro.includes("(") && !tesouro.includes(")")) {
         tesourosTruncados.push({ name: a.name, folder: fpath, tesouro });
@@ -185,6 +245,7 @@ async function main() {
       console.log(`Divergências contra foundrymodule/: ${diffs.length}`);
     }
     for (const f of fantasmas) console.log(`  [FANTASMA] '${f.name}' em '${f.folder}'`);
+    for (const l of abissalLeaks.slice(0, 10)) console.log(`  [VAZAMENTO ABISSAL] ${l.name} (${l.motivos.join("; ")})`);
     for (const t of tesourosTruncados.slice(0, 10)) console.log(`  [TESOURO TRUNCADO] ${t.name}: ${t.tesouro}`);
     for (const r of tokensRepetidos.slice(0, 10)) console.log(`  [TOKEN REPETIDO ${r.count}x] ${r.img} -> ${r.actors.join(", ")}`);
   } finally {

@@ -151,17 +151,219 @@ export function detectarConfigTesouroDoAtor(actor) {
   };
 }
 
+const NUMERALS_PT_PARA_NUM = {
+  um: "1",
+  uma: "1",
+  dois: "2",
+  duas: "2",
+  tres: "3",
+  quatro: "4",
+  cinco: "5",
+  seis: "6",
+};
+
 /**
- * Monta pools completos unindo Tabelas do Livro Básico + Catálogo Completo (`tesouros.json` / `chaves_efeitos_t20.json`)
- * + todos os itens reais dos Compêndios configurados + Itens do Mundo (se habilitado).
+ * Extrai automaticamente quaisquer recursos/drops extraíveis declarados no campo
+ * `system.detalhes.tesouro` de uma ameaça no formato `... (CD <N> para extrair...)`.
+ *
+ * Função pura: suporta múltiplos drops na mesma linha, fórmulas de dados (`1d6`, `1d4+1`, `2d6`),
+ * numerais por extenso (`Duas peças de...`), parênteses no nome (`éter elemental (fogo)`) e notas de preço/uso.
+ *
+ * @param {string} textoTesouro - Texto bruto de `actor.system.detalhes.tesouro`.
+ * @returns {Array<Record<string, any>>}
  */
-export function construirPoolsCompletosTesouro(catalogo, indicesCompendios = null) {
+export function extrairDropsDoTextoTesouro(textoTesouro) {
+  const texto = String(textoTesouro || "").trim();
+  if (!texto || !/cd\s*\d+\s*para\s*extrair/i.test(texto)) return [];
+
+  const rx = /\(\s*CD\s*(\d+)\s*para\s*extrair([^)]*)(?:\)|$)/gi;
+  const drops = [];
+  const vistos = new Set();
+  let ultimoFim = 0;
+
+  for (const m of texto.matchAll(rx)) {
+    const cd = Number(m[1]);
+    const notaExtra = String(m[2] || "").replace(/^[,;.\s-]+/, "").trim();
+    let trecho = texto.slice(ultimoFim, m.index).trim();
+    ultimoFim = m.index + m[0].length;
+
+    // Remove pontuação, prefixos de tesouro padrão e conectores no início do trecho
+    let anterior = "";
+    while (trecho && trecho !== anterior) {
+      anterior = trecho;
+      trecho = trecho
+        .replace(/^[,;.\s]+/, "")
+        .replace(/^(?:padr[ãa]o|metade|dobro|nenhum)\s*(?:[,;]?\s*(?:e|mais)\s+|[,;]\s*)/i, "")
+        .replace(/^(?:e|mais)\s+/i, "")
+        .trim();
+    }
+    if (!trecho) continue;
+
+    // Extrai quantidade/fórmula e nome do item/recurso
+    let quantidadeFormula = "1";
+    let nomeLimpo = trecho;
+
+    const mQtdNum = trecho.match(
+      /^(\d+d\d+(?:[+-]\d+)?|\d+)\s+(?:(?:doses?|pe[çc]as?|unidades?|frascos?|por[çc][õo]es?)\s+de\s+)?(.+)$/i
+    );
+    if (mQtdNum) {
+      quantidadeFormula = mQtdNum[1].trim();
+      nomeLimpo = mQtdNum[2].trim();
+    } else {
+      const mQtdExt = trecho.match(
+        /^(uma?|duas|dois|tr[êe]s|quatro|cinco|seis)\s+(?:(?:doses?|pe[çc]as?|unidades?|frascos?|por[çc][õo]es?)\s+de\s+)?(.+)$/i
+      );
+      if (mQtdExt) {
+        quantidadeFormula = NUMERALS_PT_PARA_NUM[normalizarTexto(mQtdExt[1])] || "1";
+        nomeLimpo = mQtdExt[2].trim();
+      }
+    }
+
+    nomeLimpo = nomeLimpo.replace(/[,;.\s]+$/, "").trim();
+    if (!nomeLimpo) continue;
+
+    const nomeCapitalizado = nomeLimpo.charAt(0).toUpperCase() + nomeLimpo.slice(1);
+    const chaveNorm = normalizarTexto(nomeCapitalizado);
+    if (vistos.has(chaveNorm)) continue;
+    vistos.add(chaveNorm);
+
+    const mPreco = notaExtra.match(/T\$\s*([\d.]+)/i);
+    const preco = mPreco ? Number(mPreco[1].replace(/\./g, "")) || 0 : 0;
+    const regraExtracao = `CD ${cd} para extrair${notaExtra ? ` (${notaExtra})` : ""}`;
+    const qtdSufixo = quantidadeFormula !== "1" ? ` · Qtd: ${quantidadeFormula}` : "";
+
+    drops.push({
+      nome: nomeCapitalizado,
+      nomeBase: nomeCapitalizado,
+      nomeExibicao: quantidadeFormula !== "1" ? `${quantidadeFormula}× ${nomeCapitalizado}` : nomeCapitalizado,
+      quantidadeFormula,
+      cdExtracao: cd,
+      preco,
+      regraExtracao,
+      categoria: "exclusivo",
+      subcategoria: "diverso",
+      exclusivo: true,
+      melhorias: [],
+      encantos: [],
+      detalhe: `Drop Exclusivo (CD ${cd} para extrair${qtdSufixo}${notaExtra ? ` — ${notaExtra}` : ""})`,
+    });
+  }
+
+  return drops;
+}
+
+/**
+ * Retorna a lista de drops exclusivos / extraíveis vinculados a uma criatura específica,
+ * combinando o catálogo estático (`drops_exclusivos_criaturas` em `tesouros.json`) e o
+ * parser dinâmico de `actor.system.detalhes.tesouro` (`CD X para extrair`), sem duplicar.
+ *
+ * Função pura: nunca inclui itens exclusivos de outras criaturas e retorna `[]` para criaturas comuns.
+ *
+ * @param {string | { name?: string, system?: any, tesouro?: string } | null | undefined} actorOuNome - Ator do Foundry ou nome da criatura.
+ * @param {{ drops_exclusivos_criaturas?: Array<any> } | null | undefined} catalogo - Catálogo de tesouros.
+ * @returns {Array<Record<string, any>>}
+ */
+export function obterDropsExclusivosCriatura(actorOuNome, catalogo) {
+  const nomeBruto = typeof actorOuNome === "string" ? actorOuNome : actorOuNome?.name || "";
+  const nomeNorm = normalizarTexto(nomeBruto);
+  const textoTesouro =
+    typeof actorOuNome === "object" && actorOuNome
+      ? String(actorOuNome.system?.detalhes?.tesouro ?? actorOuNome.tesouro ?? "")
+      : "";
+
+  const escapeRx = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const resultado = [];
+  const porNorm = new Map();
+
+  if (nomeNorm && Array.isArray(catalogo?.drops_exclusivos_criaturas)) {
+    for (const entry of catalogo.drops_exclusivos_criaturas) {
+      const padroes = Array.isArray(entry?.padroes_nome) ? entry.padroes_nome : [];
+      const bateu = padroes.some((p) => {
+        const pNorm = normalizarTexto(p);
+        if (!pNorm) return false;
+        const rx = new RegExp(`(?:^|[^a-z0-9])${escapeRx(pNorm)}(?:$|[^a-z0-9])`);
+        return rx.test(nomeNorm);
+      });
+      if (!bateu) continue;
+
+      for (const item of entry.itens || []) {
+        const itemNorm = normalizarTexto(item?.nome);
+        if (!itemNorm || porNorm.has(itemNorm)) continue;
+        const detalheRegra = item.regra_extracao ? ` — ${item.regra_extracao}` : "";
+        const obj = {
+          nome: item.nome,
+          nomeBase: item.nome,
+          nomeExibicao: item.nome,
+          categoria: "exclusivo",
+          subcategoria: item.subcategoria || "diverso",
+          preco: Number(item.preco || 0),
+          criaturaOrigem: entry.criatura || nomeBruto,
+          fonte: entry.fonte || "",
+          regraExtracao: item.regra_extracao || "",
+          exclusivo: true,
+          melhorias: [],
+          encantos: [],
+          detalhe: `Drop Exclusivo (${entry.criatura || nomeBruto})${detalheRegra}`,
+        };
+        porNorm.set(itemNorm, obj);
+        resultado.push(obj);
+      }
+    }
+  }
+
+  // Mescla drops extraíveis detectados dinamicamente no texto de tesouro da ficha (sem duplicar)
+  if (textoTesouro) {
+    const dinamicos = extrairDropsDoTextoTesouro(textoTesouro);
+    for (const din of dinamicos) {
+      const dinNorm = normalizarTexto(din.nome);
+      if (!dinNorm) continue;
+      const existente = porNorm.get(dinNorm);
+      if (existente) {
+        if (!existente.cdExtracao && din.cdExtracao) {
+          existente.cdExtracao = din.cdExtracao;
+          existente.quantidadeFormula = din.quantidadeFormula;
+          existente.detalhe = `Drop Exclusivo (${existente.criaturaOrigem} · CD ${din.cdExtracao} para extrair)${existente.regraExtracao ? ` — ${existente.regraExtracao}` : ""}`;
+        }
+        continue;
+      }
+      const obj = {
+        ...din,
+        criaturaOrigem: nomeBruto || "Criatura",
+      };
+      porNorm.set(dinNorm, obj);
+      resultado.push(obj);
+    }
+  }
+
+  return resultado;
+}
+
+/**
+ * Monta pools completos unindo Tabelas do Livro Básico + Expansão de Suplementos (`expansao_suplementos`)
+ * + Catálogo Completo (`tesouros.json` / `chaves_efeitos_t20.json`) + todos os itens reais dos Compêndios configurados
+ * + Itens do Mundo (se habilitado).
+ * Exclui automaticamente itens exclusivos de criaturas (`drops_exclusivos_criaturas`) das tabelas aleatórias gerais.
+ */
+export function construirPoolsCompletosTesouro(
+  catalogo,
+  indicesCompendios = null,
+  { incluirSuplementos = true } = {}
+) {
+  const nomesExclusivos = new Set();
+  for (const entry of catalogo?.drops_exclusivos_criaturas || []) {
+    for (const item of entry?.itens || []) {
+      const n = normalizarTexto(item?.nome);
+      if (n) nomesExclusivos.add(n);
+    }
+  }
+
   const dedup = (lista) => {
     const mapa = new Map();
     for (const item of lista) {
       const nome = String(item.nome || item.name || "").trim();
       if (!nome) continue;
       const chave = normalizarTexto(nome);
+      if (nomesExclusivos.has(chave)) continue;
       if (!mapa.has(chave)) {
         mapa.set(chave, {
           nome,
@@ -204,28 +406,37 @@ export function construirPoolsCompletosTesouro(catalogo, indicesCompendios = nul
     (e) => e.type === "consumivel" || e.type === "equipamento" || e.type === "tesouro"
   );
 
+  const exp = incluirSuplementos !== false ? (catalogo?.expansao_suplementos || {}) : {};
+  const mapExp = (arr, origemPadrao) =>
+    (arr || []).map((x) => ({ ...x, origem: x.fonte || origemPadrao }));
+
   const armas = dedup([
     ...(catalogo?.tabela_8_4_equipamentos?.arma || []),
+    ...mapExp(exp.armas, "Suplemento"),
     ...armasComp,
   ]);
 
   const armaduras = dedup([
     ...(catalogo?.tabela_8_4_equipamentos?.armadura || []),
+    ...mapExp(exp.armaduras, "Suplemento"),
     ...armadurasComp,
   ]);
 
   const esotericos = dedup([
     ...(catalogo?.tabela_8_4_equipamentos?.esoterico || []),
+    ...mapExp(exp.esotericos, "Suplemento"),
     ...esotericosComp,
   ]);
 
   const diversos = dedup([
     ...(catalogo?.tabela_8_3_diversos || []),
+    ...mapExp(exp.diversos, "Suplemento"),
     ...diversosComp,
   ]);
 
   const pocoes = dedup([
     ...(catalogo?.pocoes || []),
+    ...mapExp(exp.pocoes, "Suplemento"),
     ...pocoesIdx,
   ]);
 
@@ -244,6 +455,11 @@ export function construirPoolsCompletosTesouro(catalogo, indicesCompendios = nul
     ...(catalogo?.acessorios_maiores || []).map((a) => ({ ...a, origem: "Maior" })),
     ...(catalogo?.armas_especificas || []).map((a) => ({ ...a, origem: "Arma Específica" })),
     ...(catalogo?.armaduras_especificas || []).map((a) => ({ ...a, origem: "Armadura Específica" })),
+    ...mapExp(exp.acessorios_menores, "Suplemento (Menor)"),
+    ...mapExp(exp.acessorios_medios, "Suplemento (Médio)"),
+    ...mapExp(exp.acessorios_maiores, "Suplemento (Maior)"),
+    ...mapExp(exp.armas_especificas, "Suplemento (Arma Específica)"),
+    ...mapExp(exp.armaduras_especificas, "Suplemento (Armadura Específica)"),
     ...(catalogo?.catalogo_completo?.acessorios_especificos_extras || []),
     ...magicosIdx,
   ]);
@@ -744,6 +960,8 @@ export function rolarTesouroPorND({
   catalogo,
   usarPoolCompleto = false,
   pools = null,
+  actorOrigem = null,
+  nomeCriatura = "",
   rng = Math.random,
 }) {
   if (!catalogo?.tabela_8_1_nd) {
@@ -766,32 +984,76 @@ export function rolarTesouroPorND({
     moedas: { tc: 0, tp: 0, to: 0 },
     riquezas: [],
     itens: [],
+    dropsExclusivos: [],
     log: [],
   };
 
   if (tipoNorm === "nenhum") {
     resultado.log.push("Tipo de tesouro: Nenhum (sem rolagem na Tabela 8-1).");
-    return resultado;
+  } else {
+    const vezesPorCriatura = tipoNorm === "dobro" ? 2 : 1;
+    const totalRolagens = qtdCriaturas * vezesPorCriatura;
+
+    for (let i = 0; i < totalRolagens; i++) {
+      const rDin = rolarDado(100, rng);
+      const hitDin = buscarNaTabelaD100(faixaND.dinheiro, rDin);
+      if (hitDin) {
+        processarResultadoDinheiro({ ...hitDin, _roll: rDin }, tipoNorm, catalogo, rng, resultado);
+      }
+
+      const rIt = rolarDado(100, rng);
+      const hitIt = buscarNaTabelaD100(faixaND.itens, rIt);
+      if (hitIt) {
+        processarResultadoItem({ ...hitIt, _roll: rIt }, catalogo, rng, resultado, usarPoolCompleto, pools);
+      }
+    }
   }
 
-  const vezesPorCriatura = tipoNorm === "dobro" ? 2 : 1;
-  const totalRolagens = qtdCriaturas * vezesPorCriatura;
-
-  for (let i = 0; i < totalRolagens; i++) {
-    const rDin = rolarDado(100, rng);
-    const hitDin = buscarNaTabelaD100(faixaND.dinheiro, rDin);
-    if (hitDin) {
-      processarResultadoDinheiro({ ...hitDin, _roll: rDin }, tipoNorm, catalogo, rng, resultado);
-    }
-
-    const rIt = rolarDado(100, rng);
-    const hitIt = buscarNaTabelaD100(faixaND.itens, rIt);
-    if (hitIt) {
-      processarResultadoItem({ ...hitIt, _roll: rIt }, catalogo, rng, resultado, usarPoolCompleto, pools);
+  // Drops exclusivos / extraíveis vinculados especificamente à criatura de origem
+  const alvoCriatura = actorOrigem || nomeCriatura;
+  if (alvoCriatura) {
+    const exclusivos = obterDropsExclusivosCriatura(alvoCriatura, catalogo);
+    for (const ex of exclusivos) {
+      const itemEx = atualizarNomeExibicaoItem({
+        ...ex,
+        id: `it_ex_${resultado.itens.length + 1}_${Math.floor(rng() * 100000)}`,
+      });
+      resultado.itens.push(itemEx);
+      resultado.dropsExclusivos.push(itemEx);
+      resultado.log.push(`Drop Exclusivo (${ex.criaturaOrigem}): ${ex.nome}${ex.regraExtracao ? ` — ${ex.regraExtracao}` : ""}`);
     }
   }
 
   return resultado;
+}
+
+/**
+ * Rola o tesouro completo de uma ameaça específica (detectando ND, tipo de tesouro na ficha
+ * e anexando automaticamente eventuais drops exclusivos/extraíveis da criatura).
+ *
+ * @param {any} actor - Ficha da ameaça.
+ * @param {Object} opcoes
+ * @param {any} opcoes.catalogo - Catálogo de tesouros carregado.
+ * @param {number} [opcoes.quantidade=1]
+ * @param {boolean} [opcoes.usarPoolCompleto=false]
+ * @param {any} [opcoes.pools=null]
+ * @param {() => number} [opcoes.rng=Math.random]
+ */
+export function rolarTesouroDeAmeaca(
+  actor,
+  { catalogo, quantidade = 1, usarPoolCompleto = false, pools = null, rng = Math.random } = {}
+) {
+  const cfg = detectarConfigTesouroDoAtor(actor);
+  return rolarTesouroPorND({
+    nd: cfg.nd,
+    tipoTesouro: cfg.tipoTesouro,
+    quantidade,
+    catalogo,
+    usarPoolCompleto,
+    pools,
+    actorOrigem: actor,
+    rng,
+  });
 }
 
 export function formatarCardChatTesouro(resultado, { nomeOrigem = "", uuidsPorNome = {} } = {}) {
@@ -819,8 +1081,9 @@ export function formatarCardChatTesouro(resultado, { nomeOrigem = "", uuidsPorNo
         .map((it) => {
           const uuid = uuidsPorNome[normalizarTexto(it.nomeBase)];
           const nomeEsc = escapeHtml(it.nomeExibicao);
+          const badgeEx = it.exclusivo ? `<strong>[Drop Exclusivo]</strong> ` : "";
           const ref = uuid ? `@UUID[${uuid}]{${nomeEsc}}` : `<strong>${nomeEsc}</strong>`;
-          return `<li>${ref} <small>(${escapeHtml(it.detalhe)})</small></li>`;
+          return `<li>${badgeEx}${ref} <small>(${escapeHtml(it.detalhe)})</small></li>`;
         })
         .join("")}</ul>`
     : `<p><strong>Itens:</strong> Nenhum</p>`;

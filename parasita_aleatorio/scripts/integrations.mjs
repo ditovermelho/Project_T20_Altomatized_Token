@@ -902,10 +902,6 @@ export function rolarTesouroConsolidadoCombate(combat, catalogo, opcoes = {}) {
   };
 
   for (const ameaca of ameacas) {
-    if (ameaca.tipoTesouro === "nenhum") {
-      consolidado.log.push(`${ameaca.nome} (ND ${ameaca.nd}): Sem tesouro.`);
-      continue;
-    }
     const res = rolarTesouroPorND({
       catalogo,
       nd: ameaca.nd,
@@ -913,7 +909,12 @@ export function rolarTesouroConsolidadoCombate(combat, catalogo, opcoes = {}) {
       rng: opcoes.rng,
       pools: opcoes.pools,
       usarPoolCompleto: opcoes.usarPoolCompleto !== false,
+      actorOrigem: ameaca.nome,
     });
+    if (ameaca.tipoTesouro === "nenhum" && !(res.itens || []).length) {
+      consolidado.log.push(`${ameaca.nome} (ND ${ameaca.nd}): Sem tesouro.`);
+      continue;
+    }
     consolidado.moedas.tc += Number(res.moedas?.tc || 0);
     consolidado.moedas.tp += Number(res.moedas?.tp || 0);
     consolidado.moedas.to += Number(res.moedas?.to || 0);

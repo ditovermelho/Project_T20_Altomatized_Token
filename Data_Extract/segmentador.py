@@ -22,7 +22,7 @@ from slicing import (
     _limpar_simbolo_adaga,
     _mesclar_fragmentos_mesmo_item,
 )
-from segmentador_ameacas import _norm_titulo_ameaca, segmentar_ameacas
+from segmentador_ameacas import _norm_titulo_ameaca, exportar_destaques_ameacas, segmentar_ameacas
 from text_cleaning import REGEX_ENTRADA_PONTO, eh_titulo_secao_valido, sanitizar_categoria_arquivo
 
 SUBROTULOS_PADRAO = {
@@ -670,6 +670,11 @@ def main() -> None:
     if total_tabelas_anexadas:
         print(f"Tabelas anexadas: {total_tabelas_anexadas}")
     print(f"Arquivo gerado: {out_path}")
+
+    if args.modo == "ameacas":
+        destaques_path, destaques_exp = exportar_destaques_ameacas(registros_brutos, out_path, categoria, args.livro)
+        if destaques_path is not None:
+            print(f"Caixas de destaque exportadas: {len(destaques_exp)} -> {destaques_path}")
 
     if args.separar_regras and regras_segmentadas:
         regras_path = resolver_saida_regras(args.saida_regras, args.bruto, categoria)

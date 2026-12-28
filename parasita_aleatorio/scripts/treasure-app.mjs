@@ -147,10 +147,15 @@ export class ParasitaTreasureApp extends BaseAppV2 {
     const itensView = (this.estado.ultimoResultado?.itens || []).map((it, idx) => {
       atualizarNomeExibicaoItem(it);
       const sub = it.subcategoria || "arma";
-      const opcoesBase =
+      const opcoesBaseRaw =
         sub === "pocao_fabricada"
           ? this._pools.magias || []
           : this._pools[sub] || this._pools.diverso || [];
+      const jaTemNomeBase = opcoesBaseRaw.some((o) => normalizarTexto(o.nome) === normalizarTexto(it.nomeBase));
+      const opcoesBase =
+        !jaTemNomeBase && it.nomeBase
+          ? [{ nome: it.nomeBase, origem: it.exclusivo ? "Drop Exclusivo" : "Específico" }, ...opcoesBaseRaw]
+          : opcoesBaseRaw;
       const opcoesMelhorias = filtrarOpcoesPorTipo(this._pools.melhorias || [], sub);
       const opcoesEncantos = filtrarOpcoesPorTipo(this._pools.encantos || [], sub);
       const permiteMods = ["arma", "armadura", "esoterico", "acessorio"].includes(sub);
@@ -274,6 +279,7 @@ export class ParasitaTreasureApp extends BaseAppV2 {
       catalogo: this._catalogo,
       usarPoolCompleto: this.estado.usarPoolCompleto,
       pools: this._pools,
+      actorOrigem: this.actorOrigem,
     });
     this.render();
   }
