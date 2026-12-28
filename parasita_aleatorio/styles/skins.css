@@ -126,9 +126,10 @@
 }
 
 [data-t20-skin-kind="custom"][data-t20-skin-tone="dark"].sheet.actor .window-content,
-[data-t20-skin-kind="custom"][data-t20-skin-tone="dark"].application .window-content {
+[data-t20-skin-kind="custom"][data-t20-skin-tone="dark"].application .window-content,
+[data-t20-skin-kind="custom"][data-t20-skin-tone="dark"].parasita-actor-sheet .window-content {
   background-image:
-    linear-gradient(180deg, color-mix(in srgb, var(--t20-skin-bg) 72%, transparent), color-mix(in srgb, var(--t20-skin-bg) 88%, transparent)),
+    linear-gradient(180deg, color-mix(in srgb, var(--t20-skin-bg) 46%, transparent), color-mix(in srgb, var(--t20-skin-bg) 70%, transparent)),
     var(--t20-skin-bg-image) !important;
   background-size: cover !important;
   background-position: center top !important;
@@ -136,9 +137,10 @@
 }
 
 [data-t20-skin-kind="custom"][data-t20-skin-tone="light"].sheet.actor .window-content,
-[data-t20-skin-kind="custom"][data-t20-skin-tone="light"].application .window-content {
+[data-t20-skin-kind="custom"][data-t20-skin-tone="light"].application .window-content,
+[data-t20-skin-kind="custom"][data-t20-skin-tone="light"].parasita-actor-sheet .window-content {
   background-image:
-    linear-gradient(180deg, color-mix(in srgb, var(--t20-skin-bg) 78%, transparent), color-mix(in srgb, var(--t20-skin-bg) 90%, transparent)),
+    linear-gradient(180deg, color-mix(in srgb, var(--t20-skin-bg) 56%, transparent), color-mix(in srgb, var(--t20-skin-bg) 78%, transparent)),
     var(--t20-skin-bg-image) !important;
   background-size: cover !important;
   background-position: center top !important;
@@ -487,8 +489,7 @@
     var(--t20-skin-surface, rgba(28, 22, 34, 0.96)),
     var(--t20-skin-bg, rgba(14, 11, 18, 0.98))
   );
-  border: 14px solid transparent;
-  border-image: var(--t20-card-frame-url, url('/modules/t20-extras/parasita_aleatorio/assets/moldura_carta_t20.svg')) 30 round;
+  border: 2px solid var(--t20-skin-border, #a89068);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
   text-align: center;
   color: var(--t20-skin-text, #f3ebe2);
@@ -500,7 +501,10 @@
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.78), 0 0 16px color-mix(in srgb, var(--t20-skin-accent, #d4a64a) 45%, transparent);
 }
 
-/* Camada dedicada de Moldura SVG 9-slice (stretch nos trilhos retos = zero repetição quebrada!) */
+/* Camada dedicada de Moldura Unificada (assets/landing/moldura/frame_overlay_*.svg)
+ * Na Ficha (paisagem/redimensionável): usa CSS 9-Slice (border-image) para preservar cantos 1:1
+ * sem distorção horizontal e confinar as bordas estritamente à margem externa (ZERO invasão sobre
+ * retrato, atributos, botões ou perícias). Nas Cartas verticais (.p-deck-card): usa background 100% 100%. */
 .p-frame-overlay {
   display: none;
   position: absolute;
@@ -508,94 +512,72 @@
   pointer-events: none;
   z-index: 7;
   box-sizing: border-box;
-  border: 24px solid transparent;
-  border-image-source: var(--t20-card-frame-url);
-  border-image-slice: 32;
-  border-image-width: 24px;
-  border-image-repeat: stretch;
-  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.38));
-}
-
-/* Emblema único ancorado no topo central (Coroa Vitoriana, Crânio de Corvo, Brasão Imperial) */
-.p-frame-crest {
-  display: none;
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 120px;
-  height: 36px;
-  pointer-events: none;
-  z-index: 9;
-  background: var(--t20-crest-svg-url) no-repeat center / contain;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.52));
-}
-
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="baralho_t20"] > .p-frame-crest,
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="coroa_vitoriana"] > .p-frame-crest,
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="corvo_galhos"] > .p-frame-crest,
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="hollow_knight"] > .p-frame-crest,
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="heraldico_imperial"] > .p-frame-crest,
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="taro_astral"] > .p-frame-crest,
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="gotico_catedral"] > .p-frame-crest,
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="runico_arcano"] > .p-frame-crest,
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="floral_art_nouveau"] > .p-frame-crest,
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="arabesco_simetrico"] > .p-frame-crest,
-.p-deck-card[data-t20-moldura] > .p-frame-crest {
-  display: block;
-}
-
-/* Marcadores laterais esculpidos (pontas triangulares estilo Baralho de Personagens T20) */
-.p-frame-side {
-  display: none;
-  position: absolute;
-  top: 50%;
-  width: 14px;
-  height: 44px;
-  transform: translateY(-50%);
-  pointer-events: none;
-  z-index: 8;
-  background: linear-gradient(180deg, var(--t20-skin-border, #a89068), var(--t20-skin-accent, #8c1d18), var(--t20-skin-border, #a89068));
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.52));
-}
-
-.p-fs-l {
-  left: 4px;
-  clip-path: polygon(0% 0%, 100% 50%, 0% 100%, 24% 50%);
-}
-
-.p-fs-r {
-  right: 4px;
-  clip-path: polygon(100% 0%, 0% 50%, 100% 100%, 76% 50%);
-}
-
-.p-hayd-shell.p-com-moldura-carta > .p-frame-side {
-  display: block;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.48));
 }
 
 .p-hayd-shell.p-com-moldura-carta {
   position: relative;
-  padding: 30px 30px !important;
+  padding: 46px 46px !important;
   box-shadow:
     inset 0 0 0 22px color-mix(in srgb, var(--t20-skin-bg, #f3ede0) 32%, transparent),
     inset 0 0 28px rgba(0, 0, 0, 0.28),
     inset 0 0 18px color-mix(in srgb, var(--t20-skin-accent, #8c1d18) 18%, transparent);
 }
 
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura-tipo="svg"] > .p-frame-overlay,
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura-tipo="svg_corners"] > .p-frame-overlay,
-.p-hayd-shell.p-com-moldura-carta:not([data-t20-moldura-tipo]) > .p-frame-overlay {
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura-tipo="overlay"] > .p-frame-overlay {
   display: block;
+  background: none;
+  border-style: solid;
+  border-color: transparent;
+  border-width: var(--t20-frame-bw, 44px);
+  border-image-source: var(--t20-sheet-overlay-url);
+  border-image-slice: var(--t20-frame-slice, 108 78 108 78);
+  border-image-width: var(--t20-frame-bw, 44px);
+  border-image-outset: var(--t20-frame-outset, 0px);
+  border-image-repeat: stretch;
 }
 
-/* Ficha Padrão T20 também recebe a moldura SVG 9-slice no contorno da janela */
-.sheet.actor:not(.parasita-actor-sheet)[data-t20-moldura-tipo="svg"] .window-content {
+.p-deck-card[data-t20-moldura-tipo="overlay"] > .p-frame-overlay {
+  display: block;
+  background: var(--t20-sheet-overlay-url) no-repeat center / 100% 100%;
+}
+
+/* Ajuste fino 9-slice para molduras com ornamentos mais amplos nos cantos/topo */
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="pergaminho_rosas_vintage"],
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="coroa_rosas_turquesa"] {
+  --t20-frame-slice: 122 86 122 86;
+  --t20-frame-bw: 48px;
+  padding: 50px 50px !important;
+}
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="taro_morte"],
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="gotico_catedral"] {
+  --t20-frame-slice: 124 76 96 76;
+  --t20-frame-bw: 48px 44px 40px 44px;
+  padding: 50px 46px 42px !important;
+}
+
+.p-deck-card[data-t20-moldura-tipo="overlay"] {
+  border: none !important;
+  padding: 24px 20px 20px !important;
+}
+
+.sheet.actor:not(.parasita-actor-sheet)[data-t20-moldura-tipo="overlay"] .window-content {
+  position: relative;
+  padding: 38px 40px !important;
+}
+
+.sheet.actor:not(.parasita-actor-sheet)[data-t20-moldura-tipo="overlay"] .window-content::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
   box-sizing: border-box;
-  border: 16px solid transparent !important;
-  border-image-source: var(--t20-card-frame-url) !important;
-  border-image-slice: 30 !important;
-  border-image-width: 16px !important;
-  border-image-repeat: round !important;
+  border: 36px solid transparent;
+  border-image-source: var(--t20-sheet-overlay-url);
+  border-image-slice: 108 78 108 78;
+  border-image-width: 36px;
+  border-image-repeat: stretch;
 }
 
 /* Sub-painéis internos recebem filete duplo limpo + brilho interno sutil */
@@ -612,75 +594,6 @@
 .p-hayd-shell.p-com-moldura-carta .p-deck-frame::before {
   display: none !important;
 }
-
-/* Molduras Ornamentais (Cantos Ancorados 58×58px na margem perimetral — ZERO sobreposição sobre retrato/botões/perícias!) */
-.p-frame-corner {
-  display: none;
-  position: absolute;
-  width: 58px;
-  height: 58px;
-  pointer-events: none;
-  z-index: 8;
-  background: linear-gradient(135deg, var(--t20-skin-accent, #d4a64a) 0%, var(--t20-skin-border, #8a6220) 65%, var(--t20-skin-accent, #d4a64a) 100%);
-  -webkit-mask-image: var(--t20-corner-mask-url);
-  mask-image: var(--t20-corner-mask-url);
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.54));
-  opacity: 0.96;
-}
-
-.p-deck-card > .p-frame-corner {
-  width: 48px;
-  height: 48px;
-}
-
-.p-fc-tl { top: 2px; left: 2px; }
-.p-fc-tr { top: 2px; right: 2px; transform: scaleX(-1); }
-.p-fc-bl { bottom: 2px; left: 2px; transform: scaleY(-1); }
-.p-fc-br { bottom: 2px; right: 2px; transform: scale(-1, -1); }
-
-.p-deck-card[data-t20-moldura-tipo="mask"],
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura-tipo="mask"] {
-  position: relative;
-  border: 3px solid var(--t20-skin-accent, #c99b42) !important;
-  border-image: none !important;
-  box-shadow:
-    inset 0 0 0 4px color-mix(in srgb, var(--t20-skin-bg, #141016) 82%, transparent),
-    inset 0 0 0 7px var(--t20-skin-border, #c99b42),
-    inset 0 0 0 10px color-mix(in srgb, var(--t20-skin-bg, #141016) 72%, transparent),
-    inset 0 0 24px color-mix(in srgb, var(--t20-skin-accent, #d4a64a) 22%, transparent) !important;
-  padding: 32px 32px !important;
-}
-
-.p-deck-card[data-t20-moldura-tipo="mask"] > .p-frame-corner,
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura-tipo="mask"] > .p-frame-corner {
-  display: block;
-}
-
-/* Barra trançada extraída do original da Barroca Real aplicada no contorno superior/inferior */
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="barroca_real"]::before,
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="barroca_real"]::after {
-  content: "";
-  position: absolute;
-  left: 56px;
-  right: 56px;
-  height: 14px;
-  pointer-events: none;
-  z-index: 7;
-  background: linear-gradient(90deg, var(--t20-skin-border, #8a6220), var(--t20-skin-accent, #d4a64a), var(--t20-skin-border, #8a6220));
-  -webkit-mask-image: url('/modules/t20-extras/parasita_aleatorio/assets/molduras/barra_barroca_real.webp');
-  mask-image: url('/modules/t20-extras/parasita_aleatorio/assets/molduras/barra_barroca_real.webp');
-  -webkit-mask-repeat: repeat-x;
-  mask-repeat: repeat-x;
-  -webkit-mask-size: auto 100%;
-  mask-size: auto 100%;
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
-}
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="barroca_real"]::before { top: 4px; }
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="barroca_real"]::after { bottom: 4px; transform: scaleY(-1); }
 
 /* Seletor Visual de Skins (Abas + Busca + Grid de Miniaturas) */
 .p-skin-tabs {
@@ -768,47 +681,51 @@
   text-overflow: ellipsis;
 }
 
-/* Molduras Vetoriais com Cantos Ilustrados Multi-Tom (enquadrados na margem de 30px sem invadir botões/retrato) */
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura-tipo="svg_corners"] > .p-frame-corner,
-.p-deck-card[data-t20-moldura-tipo="svg_corners"] > .p-frame-corner {
+/* Seletor Visual de Molduras com Pré-visualização em Grade */
+.p-moldura-grid {
+  display: grid;
+  width: 100%;
+  box-sizing: border-box;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid rgba(180, 150, 90, 0.35);
+  border-radius: 6px;
+  background: rgba(10, 10, 16, 0.34);
+}
+.p-moldura-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  height: auto !important;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(160, 140, 100, 0.35);
+  background: rgba(20, 18, 28, 0.8);
+  color: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+.p-moldura-card:hover { border-color: #d4a64a; }
+.p-moldura-card.is-selected {
+  border-color: #f0c243;
+  box-shadow: 0 0 0 2px rgba(240, 194, 67, 0.5);
+  background: rgba(46, 36, 22, 0.85);
+}
+.p-moldura-thumb {
   display: block;
-  width: 68px;
-  height: 68px;
-  background: var(--t20-corner-svg-url) no-repeat center / contain !important;
-  -webkit-mask-image: none !important;
-  mask-image: none !important;
-  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.48));
-  opacity: 0.98;
-  z-index: 8;
+  width: 100%;
+  aspect-ratio: 320 / 460;
+  border-radius: 4px;
+  background-color: #14121b;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
 }
-
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura-tipo="svg_corners"] > .p-fc-bl,
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura-tipo="svg_corners"] > .p-fc-br {
-  width: 62px;
-  height: 62px;
-  background: var(--t20-corner-bottom-svg-url, var(--t20-corner-svg-url)) no-repeat center / contain !important;
-}
-
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="corvo_galhos"] > .p-fc-tl,
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="corvo_galhos"] > .p-fc-tr {
-  width: 82px;
-  height: 64px;
-}
-
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="runico_arcano"] > .p-frame-corner {
-  width: 60px;
-  height: 60px;
-}
-
-.p-deck-card[data-t20-moldura-tipo="svg_corners"] > .p-frame-corner {
-  width: 52px;
-  height: 52px;
-}
-
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura-tipo="svg_corners"] > .p-fc-tl { top: 0; left: 0; }
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura-tipo="svg_corners"] > .p-fc-tr { top: 0; right: 0; transform: scaleX(-1); }
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura-tipo="svg_corners"] > .p-fc-bl { bottom: 0; left: 0; transform: scaleY(-1); }
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura-tipo="svg_corners"] > .p-fc-br { bottom: 0; right: 0; transform: scale(-1, -1); }
 
 /* Faixa de título escura chanfrada fiel ao Baralho Oficial T20 (HUMANO / TRABALHO DE AVENTUREIRO) */
 .p-hayd-shell.p-com-moldura-carta[data-t20-moldura="baralho_t20"] .p-hero-name {
@@ -823,7 +740,8 @@
 }
 
 /* Cartela chanfrada + selo circular quebrado quando usando Corvos & Vinhas (Ravenswatch) */
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="corvo_galhos"] .p-hero-name {
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="corvos_vinhas"] .p-hero-name,
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="corvos_vinhas_2"] .p-hero-name {
   padding: 2px 14px;
   border: 1.5px solid var(--t20-skin-border, #a89068);
   background: color-mix(in srgb, var(--t20-skin-surface, #fbf7ee) 88%, transparent);
@@ -832,7 +750,8 @@
 }
 
 .p-deck-card[data-t20-moldura="corvo_galhos"] .p-deck-card-portrait,
-.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="corvo_galhos"] .p-sheet-avatar {
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="corvos_vinhas"] .p-sheet-avatar,
+.p-hayd-shell.p-com-moldura-carta[data-t20-moldura="corvos_vinhas_2"] .p-sheet-avatar {
   border-radius: 50%;
   border: 2px solid var(--t20-skin-border, #a89068);
   outline: 2px dashed var(--t20-skin-accent, #8c1d18);
@@ -1026,7 +945,7 @@
 }
 
 .parasita-actor-sheet .window-content {
-  background: var(--t20-skin-bg);
+  background-color: var(--t20-skin-bg);
   color: var(--t20-skin-text);
   padding: 0 !important;
 }

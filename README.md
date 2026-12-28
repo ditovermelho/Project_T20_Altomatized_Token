@@ -41,22 +41,41 @@ O fluxo é dividido em estágios desacoplados para evitar reprocessamento desnec
 - `foundrymodule/`: Documentos JSON consolidados prontos para validação e importação no Foundry VTT.
 - `image_queue/`: Manifestos `fila_imagens_*.json` em português para geração e pós-processamento de ícones `.webp` (`670×670px`).
 - `run_pipeline.py`: Orquestrador de 1 comando que executa os 5 estágios oficiais (`extrator_bruto` → `segmentador` → `structurer` com `--deduplicar-compendio` → `validar_foundry` → `auditar_lote`) para qualquer `--secao` de `pipeline_manifest.json` (use `--listar-secoes` para consultar os IDs).
-- `qa_assets/`: Validador de schema/HTML/packs/ícones (`validar_foundry.py`), auto-configuração de `ActiveEffects`/ativação PM (`effect_autofix.py`), aplicador determinístico de materiais/melhorias/encantos (`upgrades_t20.py`), auditor local Estágio 5 (`auditar_lote.py`), painel de saúde/checagem/limpeza (`status_projeto.py`), pós-processador de ícones `.webp` estilo Squoosh (`processar_icones.py`) e suíte de regressão (`qa_assets/tests/`).
+- `qa_assets/`: Validador de schema/HTML/packs/ícones (`validar_foundry.py`), auto-configuração de `ActiveEffects`/ativação PM (`effect_autofix.py`), aplicador determinístico de materiais/melhorias/encantos (`upgrades_t20.py`), auditor local Estágio 5 (`auditar_lote.py`), painel de saúde/checagem/limpeza (`status_projeto.py`), pós-processador de ícones `.webp` estilo Squoosh (`processar_icones.py`), conversor em lote por regra de categoria (`converter_ativos_por_regra.py`), rechecagem de links em compêndios/mundo (`rechecagem_imagens.mjs`), vetorizador de molduras (`vetorizar_molduras_svg.py`) e suíte de regressão (`qa_assets/tests/` — **15 testes Python**).
 - `foundry_macros/`: Macro JS para Foundry VTT v12/v13/v14 (`importar_t20_mundo.js`) que importa `foundry_*.json` no Mundo em pastas por categoria, sem alterar compêndios.
-- `parasita_aleatorio/`: Suíte completa para Foundry VTT v14 (`ApplicationV2`, 11 janelas responsivas) acoplada ao módulo `t20-extras` ([`parasita_aleatorio/README.md`](parasita_aleatorio/README.md)) — Assistente de Criação/Evolução (com validação e persistência de atributos rolados), Regras Opcionais da Campanha (checkboxes individuais + trava de visibilidade), Inspetor Universal (Active Effects, Superiores, Encantos & **32 Maldições**, Texto/`@UUID`, Imagens, Script T20 e Nomes), **Erratas Oficiais T20** (193 erratas + alerta `!`), **Utilitários de Mesa**, **Assistente de Base & Domínio** (`base-dominio-app.mjs` — 80 Construções, Turno de Domínio & Guerra em Massa), **Motor de Regras Core T20** (`core-rules-engine.mjs`), **Drop Rápido no Mapa** (`quick-drop.mjs` — pastas de tokens em lote & efeitos/armadilhas/luzes no clique), **Aprimoramentos Dinâmicos de Magias** (`spell-enhancements.mjs`), **Menus Especiais** (`special-menus.mjs` — Ingredientes Monstruosos, Mutagenista/Biochoque, Ritual do Lich c/ checklist, Status Divino & Desafios Divinos), **Peregrinos e Peregrinações DB 234** (60 Sítios + Mapa Numerado), **Dock Flutuante + Hooks Nativos v14**, **Keybindings**, **Socket multiplayer**, **i18n `pt-BR`**, Assistente de Mapas/Cenas (**FXMaster** + **Scene Regions v14**), **Tesouros & Baú no Mapa**, **Calendário de Arton**, **Montaria Leve**, **Campanha & Manutenção QA**, **17 catálogos JSON**, deploy (`deploy_foundry.ps1`) e suíte de testes (`npm test` — 77 testes).
+- `parasita_aleatorio/`: Suíte completa para Foundry VTT v14 (`ApplicationV2`, janelas responsivas com `scrollable: [".parasita-scroll"]`) acoplada ao módulo `t20-extras` ([`parasita_aleatorio/README.md`](parasita_aleatorio/README.md)) — Assistente de Criação/Evolução (incluindo importador **Fichas de Nimb** integrado em *Nova Ficha*), **Ficha Dedicada Parasita T20** + **Sistema de Skins & Molduras Unificadas** (**70 Skins** + Skin Customizada Teoria das Cores + **30 Molduras SVG Unificadas** com CSS 9-Slice e Seletor Visual em Grade), **Landing Page, Carrossel de Cartas & Base Interativa** (com `FA Nexus` / `FA Battlemaps` / `Baileywiki`, persistência `landingPageConfig` e máscaras PixiJS v8), **Calculadora de ND RT20** (ajuste por nº de jogadores e perfil da mesa), **Loja / Baú / Trocas (`item-piles-t20`)**, Regras Opcionais da Campanha, Inspetor Universal, **Erratas Oficiais T20** (193 erratas), **Utilitários de Mesa**, **Assistente de Base & Domínio**, **Motor de Regras Core T20**, **Drop Rápido no Mapa**, **Aprimoramentos Dinâmicos de Magias**, **Menus Especiais**, **Peregrinos DB 234**, **Dock Flutuante Dinâmico + Hooks Nativos v14**, **Keybindings**, **Socket multiplayer**, **i18n `pt-BR`**, Assistente de Mapas/Cenas (**FXMaster** + **Scene Regions v14**), **Tesouros & Baú no Mapa**, **Calendário de Arton**, **Montaria Leve**, **17 catálogos JSON**, deploy (`deploy_foundry.ps1`) e suíte de testes (`npm test` — **89 testes JS**).
 - `requirements.txt`: Dependências Python pinadas do pipeline (`PyMuPDF`, `Pillow`).
 - `pipeline_manifest.json`: Manifesto central por seção registrando parâmetros e status de cada etapa do pipeline.
 
 ---
 
-## Modo de Operação e Guardrails
+## Regras do Projeto e Guardrails
 
-- **Você no controle (Diretor / Aprovador):** Os agentes atuam como apoio técnico, avaliadores de alinhamento e executores guiados — sem terceirização cega.
+- **Você no controle (Diretor / Aprovador):** Os agentes atuam como apoio técnico, avaliadores de alinhamento e executores guiados — sem terceirização cega e **sem criar Macros ou artefatos no mundo Foundry sem autorização**.
+- **Delegação obrigatória por especialidade (Agentes):**
+  - Códigos `.py` → **Engenheiro Python Sênior** (`python-senior-engineer`).
+  - Códigos `.js` / `.mjs` → **Engenheiro JS/TS Sênior** (`js-senior-engineer`).
+  - Estética, UI/UX, CSS, skins e molduras → **Design Engineer Sênior** (`design-engineer-senior`).
+  - Regras T20 / Foundry v14 / Pipeline → agentes especializados (`t20-rules-architect`, `t20-foundry-rules-architect`, `pdf-navigator`, `pipeline-operator`, `pipeline-inspector`, `parasita-qa-tester`).
+  - **Novo agente sob demanda:** se uma tarefa exigir especialidade não coberta, pesquisar e criar o agente adequado antes de executar.
+- **Auditoria periódica e saúde contínua:**
+  - Sempre após grandes mudanças ou após um período sem revisão, realizar auditoria completa para **validar o andamento**, **checar e remover legados/órfãos** e **detectar erros causados por alterações ou remoções**.
+  - O projeto deve permanecer sempre saudável (`npm test`, `qa_assets/tests` e `validar_foundry.py` verdes) — problemas não podem perdurar.
 - **Gates de aprovação obrigatórios:**
   1. Antes de alterar schemas de dados, contratos entre estágios ou regras centrais em `templates_e_regras/`.
   2. Antes de rodar comandos pesados ou em lote (varreduras amplas de PDF, lotes grandes no modelo local ou geração em massa de imagens).
   3. Antes de adicionar ou alterar regras de domínio em `templates_e_regras/regras/` sem validação prévia.
-- **Execução enxuta:** Validar lógica em amostras pequenas e rodar fases pesadas de forma sequencial, evitando sobrecarga de memória ou retrabalho.
+- **Regras de Imagens por Categoria (`qa_assets/converter_ativos_por_regra.py` & `validar_foundry.py`):**
+  - **Ícones (`img/Icones/`):** máx. `670×670px`, `.webp` (`q=75`, `method=6`), **sem espaços** no nome (`slug.webp`), preserva RGBA se houver transparência real. Usados em Itens, Poderes, Magias, Equipamentos e Parceiros.
+  - **Tokens (`img/Tokens/`):** resolução original, RGBA (fundo transparente), `.webp` (`q=75`). Exclusivos para Atores/Criaturas/Ameaças.
+  - **Mapas & Wallpapers (`img/colecao-arton-mapas/`, `img/estilos/`):** resolução original (sem resize), RGB, `.webp` (`q=75`).
+  - **Móveis / Tiles de Cenário:** máx. `1024px`, RGBA, `.webp` (`q=80`).
+  - **Molduras Unificadas (`parasita_aleatorio/assets/landing/moldura/`):** `.svg` com `preserveAspectRatio="none"` e centro 100% transparente.
+- **Regras de Engenharia & QA:**
+  - **Falhas viram teste:** toda regressão corrigida ganha teste unitário em `parasita_aleatorio/tests/` (**89 testes JS**) ou `qa_assets/tests/` (**15 testes Python**).
+  - **Congelamento de Monólitos (`test_pipeline_npc.py`):** arquivos centrais não crescem sem extração modular; manter separação de responsabilidades (ex.: `skins-catalog.mjs`, `npc_parser.py`).
+  - **Foundry VTT v14:** não modificar o sistema `tormenta20` nem escrever direto nos compêndios; toda janela `ApplicationV2` declara `scrollable: [".parasita-scroll"]` e preserva acordeões (`<details>`).
+  - **Isolamento de extração:** sempre validar `validar_foundry.py --todos` com **0 erros** antes de importar no Foundry.
 
 ---
 
@@ -116,6 +135,12 @@ python .\qa_assets\processar_icones.py --origem .\assets\img\"para processar" --
 
 # (Opcional) Remover fundo sólido sem perda de qualidade e manter resolução original em .webp
 python .\qa_assets\processar_icones.py --origem .\assets\img\"para processar" --destino .\assets\img\icones_webp --remover-fundo --lossless --manter-resolucao
+
+# Converter ativos em lote por categoria (mapas, wallpaper, tokens, icones ou moveis/tiles)
+python .\qa_assets\converter_ativos_por_regra.py --preset tudo --dry-run
+
+# Rechecar links de imagens em todos os compêndios + mundo Foundry
+node .\qa_assets\rechecagem_imagens.mjs --world teste
 ```
 
 Por fim, execute a macro [foundry_macros/importar_t20_mundo.js](foundry_macros/importar_t20_mundo.js) no Foundry VTT para importar os arquivos de `foundrymodule/` diretamente em **pastas por categoria no Mundo** (sem alterar compêndios).

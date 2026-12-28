@@ -59,6 +59,7 @@ const _BaseApp =
       )
     : class {};
 
+import { ESTADO_DPR_PADRAO, prepararContextoDpr, vincularInputsDpr } from "./t20-combat-automations.mjs";
 import {
   REGRAS_T20_ESCUDO,
   calcularExtracaoRecurso,
@@ -144,6 +145,7 @@ export class ParasitaCampanhaApp extends _BaseApp {
   static PARTS = {
     body: {
       template: `modules/${MODULE_ID}/parasita_aleatorio/templates/campaign-tools.hbs`,
+      scrollable: [".parasita-scroll"],
     },
   };
 
@@ -179,6 +181,7 @@ export class ParasitaCampanhaApp extends _BaseApp {
       viagemTerreno: "estrada",
       viagemDias: 1,
       viagemViajantes: 4,
+      ...ESTADO_DPR_PADRAO,
       templateSel: "ameacador",
       chefeAcoesExtras: 2,
       ultimoCriticoTexto: "",
@@ -255,6 +258,7 @@ export class ParasitaCampanhaApp extends _BaseApp {
     return {
       ehGM: Boolean(game.user?.isGM),
       estado: this.estado,
+      ...prepararContextoDpr(this.estado),
       regrasOp,
       regraMasmorrasAtiva: Boolean(regrasOp.exploracaoMasmorras),
       regraDominiosAtiva: Boolean(regrasOp.dominios),
@@ -405,6 +409,7 @@ export class ParasitaCampanhaApp extends _BaseApp {
     bind('[name="viagemTerreno"]', "viagemTerreno");
     bind('[name="viagemDias"]', "viagemDias", (v) => Number(v || 1));
     bind('[name="viagemViajantes"]', "viagemViajantes", (v) => Number(v || 4));
+    vincularInputsDpr(bind);
     bind('[name="templateSel"]', "templateSel", (v) => v, false);
     bind('[name="chefeAcoesExtras"]', "chefeAcoesExtras", (v) => Number(v || 2), false);
     bind('[name="divindadeOrSel"]', "divindadeOrSel");

@@ -64,12 +64,18 @@ Todas degradam de forma segura caso algum módulo esteja desativado:
 - **Monk's Active Tiles (`monks-active-tiles`):** registra ação customizada **`ParasitaAleatório: Rolar Tesouro T20`** (`parasita-rolar-tesouro`) em `setupTileActions`.
 - **Quick Insert (`quick-insert`):** injeta busca em páginas e subtítulos de **Journals** (`quick-insert-journals.mjs`).
 
-### 8. UI Responsiva & Preservação de Acordeões (`parasita.css` / `ui-helpers.mjs`)
-- Todas as **11 janelas `ApplicationV2`** usam `@container parasita`, contenção `max-height: 90vh`, `min-height: 0`, contraste WCAG (temas Escuro e Claro), ícone `parasita_icon_sm.webp` exclusivo na `.window-header` e `preservarEstadoAcordeoes(app)` para manter cada `<details>` exatamente aberto ou fechado entre re-renders.
+### 8. Skins, Molduras Unificadas, Ficha Parasita & Landing Page (`t20-skins.mjs`, `skins-catalog.mjs`, `parasita-actor-sheet.mjs`, `landing-page-builder.mjs`)
+- **70 Skins T20 + Skin Customizada (22 Paletas Teoria das Cores):** Padrão do Sistema, Carta Oficial T20, Temas Clássicos (*Rubi da Tormenta*, *Obsidiana & Ouro*, *Pergaminho de Arton*, *Palácio de Prata Líquida*, *Lorde dos Mistérios*), **19 Papéis de Parede & Jogos** (*Ravenswatch*, *Hollow Knight*, *Astrolábio Carmesim*, *Filtro dos Sonhos Lunar*, etc.), **19 Cartas de Classes & Caminhos** (incluindo Bruxo, Feiticeiro e Mago), **4 Fichas Estilizadas** e **20 Deuses Maiores** (com Símbolo Sagrado `.webp` transparente no fundo). Suporta upload de imagem local salva no mundo ou seleção via FilePicker.
+- **30 Molduras SVG Unificadas (`assets/landing/moldura/frame_overlay_*.svg`):** compartilhadas 1-para-1 entre **Fichas** e **Cartas da Landing Page**, com **Seletor Visual em Grade** (busca + miniaturas reais) e aplicação via **CSS 9-Slice (`border-image`)** nas fichas para manter os 4 cantos proporcionais sem distorção nem sobreposição sobre atributos/botões/perícias.
+- **Landing Page, Carrossel de Cartas & Base Interativa (`landing-page-builder.mjs`):** cria cena widescreen (*FundoDeTela-Tormenta-Desktop*) com até **5 cartas clicáveis** no mapa (template único `card_template_t20_side.svg` + máscaras PixiJS v8 + rotação e edição global ou por carta), persistência automática em `t20-extras.landingPageConfig`, construtor interativo de cômodos (Tile + Paredes com Porta + Luz, com rotação 0°/90°/180°/270° e pré-visualização no canvas) e integração com **FA Nexus**, **FA Battlemaps** e **Baileywiki**.
+- **Loja, Baú & Trocas (`item-piles-t20.mjs`) e Calculadora de ND RT20 (`encounter-roller.mjs`):** compra/venda realista com troco em `to/tp/tc`, baú do grupo e ajuste dinâmico de ND por número de jogadores (1–12) e perfil da mesa com sugestões estilo *Revista Tormenta20*.
+
+### 9. UI Responsiva & Preservação de Acordeões (`parasita.css` / `skins.css` / `ui-helpers.mjs`)
+- Todas as janelas `ApplicationV2` declaram `scrollable: [".parasita-scroll"]`, usam `@container parasita`, contenção `max-height: 90vh`, `min-height: 0`, contraste WCAG (temas Escuro e Claro), ícone `parasita_icon_sm.webp` exclusivo na `.window-header` e `preservarEstadoAcordeoes(app)` para manter cada `<details>` aberto ou fechado entre re-renders.
 
 ---
 
-## Catálogos JSON (`data/` — 16 arquivos)
+## Catálogos JSON (`data/` — 17 arquivos)
 | Arquivo | Conteúdo |
 | :--- | :--- |
 | `divindades.json` | 20 divindades maiores (*Básico* + *Deuses de Arton*) + seções separadas para Deuses Menores e Deuses Antigos/Mortos. |
@@ -118,17 +124,18 @@ Todas degradam de forma segura caso algum módulo esteja desativado:
    .\parasita_aleatorio\deploy_foundry.ps1
    ```
    *(Usa `$env:LOCALAPPDATA` por padrão ou `-Destino "<caminho>"`, copiando apenas os arquivos de runtime para `Data/modules/t20-extras/parasita_aleatorio/`.)*
-2. No `module.json` do `t20-extras`, mantenha apenas `esmodules` e `styles`:
+2. No `module.json` do `t20-extras`, mantenha `esmodules` e `styles`:
    ```json
    "esmodules": [
      "parasita_aleatorio/scripts/main.mjs"
    ],
    "styles": [
-     "parasita_aleatorio/styles/parasita.css"
+     "parasita_aleatorio/styles/parasita.css",
+     "parasita_aleatorio/styles/skins.css"
    ]
    ```
-3. Recarregue o mundo no Foundry VTT v14 (`F5`).
-4. **Suíte automatizada de testes (Node.js — 77 testes):**
+3. Recarregue o mundo no Foundry VTT v14 (`Ctrl + F5`).
+4. **Suíte automatizada de testes (Node.js — 89 testes):**
    ```powershell
    npm test
    ```

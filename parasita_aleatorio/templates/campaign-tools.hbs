@@ -612,6 +612,59 @@
     {{/if}}
 
     {{#if abaCore}}
+    <details class="parasita-accordion" data-accordion-key="dpr-calc" open>
+      <summary>
+        <span class="parasita-accordion-title"><i class="fa-solid fa-crosshairs"></i> Calculadora de Dano Esperado (DPR &amp; RD — T20)</span>
+        <span class="parasita-badge">DPR {{dprCalc.dpr}} · Acerto {{dprCalc.chanceAcertoPct}}%</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        <div class="parasita-grid-3">
+          <label>Dados Base (multiplicam no crítico)
+            <input type="text" name="dprFormulaBase" value="{{estado.dprFormulaBase}}" placeholder="ex.: 1d8, 2d6" />
+          </label>
+          <label>Bônus Fixo
+            <input type="number" name="dprBonusFixo" value="{{estado.dprBonusFixo}}" />
+          </label>
+          <label>Dados Extras (não multiplicam)
+            <input type="text" name="dprDadosExtras" value="{{estado.dprDadosExtras}}" placeholder="ex.: 1d6, 2d8" />
+          </label>
+          <label>Margem de Ameaça (2–20)
+            <input type="number" name="dprMargemAmeaca" min="2" max="20" value="{{estado.dprMargemAmeaca}}" />
+          </label>
+          <label>Multiplicador Crítico
+            <input type="number" name="dprMultCrit" min="2" max="6" value="{{estado.dprMultCrit}}" />
+          </label>
+          <label>Bônus de Ataque
+            <input type="number" name="dprBonusAtaque" value="{{estado.dprBonusAtaque}}" />
+          </label>
+          <label>Defesa do Alvo
+            <input type="number" name="dprDefesaAlvo" value="{{estado.dprDefesaAlvo}}" />
+          </label>
+          <label>RD do Alvo
+            <input type="number" name="dprRd" min="0" value="{{estado.dprRd}}" />
+          </label>
+          <div style="display:flex; flex-direction:column; justify-content:center; gap:0.25rem; padding-top:0.5rem;">
+            <label class="parasita-check"><input type="checkbox" name="dprVulneravel" {{#if estado.dprVulneravel}}checked{{/if}} /> Vulnerável (+50%)</label>
+            <label class="parasita-check"><input type="checkbox" name="dprImune" {{#if estado.dprImune}}checked{{/if}} /> Imune (0 dano)</label>
+          </div>
+        </div>
+        <div class="parasita-stat-grid" style="margin:0.65rem 0;">
+          <div class="parasita-stat-chip"><small>Acerto</small><strong>{{dprCalc.chanceAcertoPct}}%</strong></div>
+          <div class="parasita-stat-chip"><small>Normal</small><strong>{{dprCalc.danoNormal}}</strong></div>
+          <div class="parasita-stat-chip"><small>Crítico</small><strong>{{dprCalc.danoCritico}}</strong></div>
+          <div class="parasita-stat-chip"><small>DPR Esperado</small><strong>{{dprCalc.dpr}}</strong></div>
+          <div class="parasita-stat-chip"><small>Pós-RD (Normal)</small><strong>{{dprResNormal.danoFinal}}</strong></div>
+          <div class="parasita-stat-chip"><small>Pós-RD (Crítico)</small><strong>{{dprResCritico.danoFinal}}</strong></div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+          <small class="parasita-muted">Normal: {{dprResNormal.detalhe}} · Crítico: {{dprResCritico.detalhe}}</small>
+          <button type="button" class="parasita-btn" data-action="enviarEscudoChat" data-titulo="Calculadora DPR T20" data-texto="{{dprResumoChat}}">
+            <i class="fa-solid fa-comment"></i> Enviar Cálculo ao Chat
+          </button>
+        </div>
+      </div>
+    </details>
+
     <details class="parasita-accordion" open>
       <summary><span class="parasita-accordion-title"><i class="fa-solid fa-tasks"></i> Testes Estendidos (T20 p. 222)</span><span class="parasita-badge">{{estado.estendido.sucessos}}/{{estado.estendido.metaSucessos}} · Falhas {{estado.estendido.falhas}}/3</span></summary>
       <div class="parasita-accordion-body">

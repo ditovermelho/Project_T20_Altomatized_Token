@@ -334,8 +334,8 @@ class TestPipelineRegressoes(unittest.TestCase):
             )
 
     def test_auditores_permanentes_mjs_sem_caminhos_hardcoded(self) -> None:
-        """Garante que os 3 auditores permanentes em qa_assets/ não contenham caminhos locais de disco."""
-        for nome in ("auditar_imagens_modulo.mjs", "auditar_mundo.mjs", "auditar_efeitos_packs.mjs"):
+        """Garante que os 4 auditores permanentes em qa_assets/ não contenham caminhos locais de disco."""
+        for nome in ("auditar_imagens_modulo.mjs", "auditar_mundo.mjs", "auditar_efeitos_packs.mjs", "rechecagem_imagens.mjs"):
             arq = PROJECT_ROOT / "qa_assets" / nome
             self.assertTrue(arq.exists(), f"Auditor permanente ausente: {nome}")
             txt = arq.read_text(encoding="utf-8")
@@ -343,6 +343,16 @@ class TestPipelineRegressoes(unittest.TestCase):
             self.assertNotIn("C:/Users/", txt, f"Caminho hardcoded em {nome}")
             self.assertNotIn("D:\\Documents\\", txt, f"Caminho hardcoded em {nome}")
             self.assertNotIn("d:/Documents/", txt, f"Caminho hardcoded em {nome}")
+
+    def test_status_projeto_utf8_e_normalizacao_acentos(self) -> None:
+        """Regressão: status_projeto.py deve ler stdout do Node em UTF-8 e normalizar acentos/traços ao checar packs."""
+        from qa_assets.status_projeto import normalizar_nome_compendio
+
+        self.assertEqual(normalizar_nome_compendio("Dragão Celestial Venerável"), "dragao celestial veneravel")
+        self.assertEqual(normalizar_nome_compendio("Kobold-Mãe"), "kobold-mae")
+        self.assertEqual(normalizar_nome_compendio("Aquin’ne – Chefe"), "aquin'ne - chefe")
+        src = (PROJECT_ROOT / "qa_assets" / "status_projeto.py").read_text(encoding="utf-8")
+        self.assertIn('encoding="utf-8"', src)
 
 
 if __name__ == "__main__":

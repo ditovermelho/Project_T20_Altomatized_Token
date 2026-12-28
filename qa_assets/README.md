@@ -31,14 +31,33 @@ python .\qa_assets\validar_foundry.py --todos
 - `auditar_imagens_modulo.mjs`: Auditor somente-leitura de todas as imagens do `t20-extras` (`Tokens/`, `Icones/`, `Extraidas dos Livros/`, `Simbolos deuses/`) cruzadas contra os compêndios (usadas, órfãs, referências quebradas e repetições). Acionável também via `status_projeto.py --auditar-imagens`.
 - `auditar_mundo.mjs`: Inspetor somente-leitura da raiz do mundo Foundry (`--mundo teste --comparar-foundry`) para detectar fantasmas, vazamentos `abissal`, tesouros truncados e tokens repetidos antes de subir aos compêndios. Acionável via `status_projeto.py --auditar-mundo`.
 - `auditar_efeitos_packs.mjs`: Valida todos os `ActiveEffects` reais dentro de `t20-extras/packs/*` contra `effect-validator.mjs` e `chaves_efeitos_t20.json` (Foundry v14). Acionável via `status_projeto.py --auditar-efeitos`.
+- `rechecagem_imagens.mjs`: Rechecagem completa de referências `modules/t20-extras/img/...` nos LevelDBs de **todos os compêndios + mundo Foundry**, separando links válidos, `.png/.jpg` aguardando migração para `.webp` e links realmente quebrados (com dono/pack).
 
-### 3. `status_projeto.py`
+### 4. `converter_ativos_por_regra.py` & `vetorizar_molduras_svg.py`
+Conversão em lote de ativos gráficos para `.webp` respeitando as regras específicas de cada categoria (`--preset tudo|mapas|wallpaper|tokens|icones|moveis`, `--dry-run`, `--remover-originais`, `--relatorio`):
+- `mapas` / `wallpaper`: resolução 100% original, RGB, WebP `q=75` (`method=6`).
+- `tokens`: resolução original, preserva transparência RGBA, WebP `q=75`.
+- `icones`: apenas PNG/JPG ainda não convertidos, máx `670×670px`, WebP `q=75`.
+- `moveis`: tiles, móveis e portas (ex.: *Forgotten Adventures* / *2-Minute Tabletop*), preserva transparência RGBA, máx `1024px`, WebP `q=80`.
+
+```powershell
+# Simular conversão completa do módulo
+python .\qa_assets\converter_ativos_por_regra.py --preset tudo --dry-run
+
+# Converter pacote de móveis/tiles (ex.: 2-Minute Tabletop) para WebP
+python .\qa_assets\converter_ativos_por_regra.py --preset moveis --origem "C:\...\assets\2mt"
+
+# Rechecar links de imagens em compêndios e mundo
+node .\qa_assets\rechecagem_imagens.mjs --world teste
+```
+
+### 5. `status_projeto.py`
 Ferramenta unificada de **checagem, saúde e atualização de andamento do projeto** (para uso manual ou por agentes):
 - Verifica higiene estrutural (`Data_Extract/` sem pastas indevidas) e arquivos pendentes em `foundrymodule/`, `database/` e `image_queue/`.
 - `--checar-compendios --atualizar-manifesto`: cruza (somente-leitura) os JSONs de `foundrymodule/` com os compêndios reais do `t20-extras` e atualiza `status.importacao` e `status.assets` em `pipeline_manifest.json`.
 - `--limpar-importados`: remove arquivos intermediários/JSONs apenas de seções já marcadas como `importacao: "concluido"`.
 - `--sync-assets --livro "<Livro>"`: copia `.webp` prontos para `Extraidas dos Livros/<Livro>/` e `Icones/` no módulo `t20-extras`.
-- `--testes`: roda `validar_foundry.py --todos` e `npm test` (77 testes).
+- `--testes`: roda `validar_foundry.py --todos`, `qa_assets/tests/` (**15 testes Python**) e `npm test` (**89 testes JS**).
 
 ```powershell
 # Painel completo + testes
@@ -48,7 +67,7 @@ python .\qa_assets\status_projeto.py --testes
 python .\qa_assets\status_projeto.py --checar-compendios --atualizar-manifesto --limpar-importados
 ```
 
-### 4. `processar_icones.py`
+### 6. `processar_icones.py`
 Converte imagens brutas (`.png`, `.jpg`, `.jpeg`, `.webp`, etc.) para **670×670px em `.webp`** em `assets/img/icones_webp/` com perfil de compressão estilo **Squoosh**:
 - Converte automaticamente imagens 100% opacas para **RGB** (economiza 15–30% evitando canal alfa morto) e preserva `icc_profile`.
 - Qualidade padrão **`82`** (`method=6`) + `UnsharpMask` leve pós-downscale `LANCZOS`.

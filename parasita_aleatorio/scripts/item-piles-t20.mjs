@@ -291,6 +291,7 @@ export class ParasitaItemPileApp extends _BaseApp {
   static PARTS = {
     body: {
       template: `modules/${MODULE_ID}/parasita_aleatorio/templates/item-pile-t20.hbs`,
+      scrollable: [".parasita-scroll"],
     },
   };
 

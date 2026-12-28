@@ -957,8 +957,11 @@
 .parasita-dock {
   position: fixed;
   z-index: 65;
-  display: flex;
+  display: inline-flex;
   align-items: stretch;
+  width: fit-content;
+  height: fit-content;
+  max-width: calc(100vw - 24px);
   background: rgba(15, 13, 18, 0.94);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 8px;
@@ -973,19 +976,21 @@
   cursor: grabbing;
 }
 
-.parasita-dock-sidebar {
+.parasita-dock-rail {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  gap: 5px;
-  padding: 6px 4px;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 5px;
   background: rgba(0, 0, 0, 0.35);
   border-right: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 7px 0 0 7px;
+  flex-shrink: 0;
 }
 
-.parasita-dock.all-collapsed .parasita-dock-sidebar {
+.parasita-dock.dock-mode-collapsed .parasita-dock-rail {
+  flex-direction: row;
   border-right: none;
   border-radius: 7px;
 }
@@ -994,9 +999,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 3px;
+  padding: 2px;
   border-radius: 5px;
   cursor: grab;
+  flex-shrink: 0;
 }
 
 .parasita-dock-handle:hover {
@@ -1009,13 +1015,64 @@
   pointer-events: none;
 }
 
-.parasita-dock-panels {
+.parasita-dock-collapsed-bar {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: 4px;
 }
 
-.parasita-dock.all-collapsed .parasita-dock-panels {
+.parasita-dock-collapsed-bar:empty {
   display: none;
+}
+
+/* Quando todos estão recolhidos: grade compacta 2x2 [player | aliados] / [gm | ameacas] */
+.parasita-dock.dock-mode-collapsed .parasita-dock-collapsed-bar {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-areas:
+    "player aliados"
+    "gm ameacas";
+  gap: 4px;
+  padding-left: 4px;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.parasita-dock.dock-mode-collapsed .parasita-dock-unit[data-dock-unit="player"] { grid-area: player; }
+.parasita-dock.dock-mode-collapsed .parasita-dock-unit[data-dock-unit="tokensAliados"] { grid-area: aliados; }
+.parasita-dock.dock-mode-collapsed .parasita-dock-unit[data-dock-unit="gm"] { grid-area: gm; }
+.parasita-dock.dock-mode-collapsed .parasita-dock-unit[data-dock-unit="tokensAmeacas"] { grid-area: ameacas; }
+
+.parasita-dock-open-area {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 5px;
+  width: fit-content;
+  height: fit-content;
+}
+
+.parasita-dock-open-area:empty {
+  display: none;
+}
+
+.parasita-dock-unit {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+}
+
+.parasita-dock-open-area .parasita-dock-unit {
+  width: 100%;
+}
+
+.parasita-dock-open-area .parasita-dock-unit + .parasita-dock-unit {
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .parasita-dock-toggle {
@@ -1037,14 +1094,34 @@
   color: #fff;
 }
 
+/* Padrão (4 abertos): fila horizontal única */
 .parasita-dock-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 34px);
-  gap: 5px;
-  padding: 6px;
-  margin: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Só Player OU só Mestre aberto: formato clássico de 2 colunas */
+.parasita-dock.dock-mode-single-menu .parasita-dock-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 32px);
+  gap: 4px;
+  padding: 4px;
+}
+
+/* Parcial (ex.: Player + NPC, Mestre + Ameaças, ou 2–3 abertos): 2 fileiras de 5 ícones */
+.parasita-dock.dock-mode-partial .parasita-dock-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 30px);
+  gap: 4px;
+  padding: 3px;
 }
 
 .parasita-dock.collapsed .parasita-dock-grid {
@@ -1052,18 +1129,19 @@
 }
 
 .parasita-dock-btn {
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   padding: 0;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 5px;
   background: rgba(255, 255, 255, 0.04);
   color: #efe7df;
-  font-size: 1rem;
+  font-size: 0.92rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  flex: 0 0 auto;
   transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
 }
 
@@ -1086,11 +1164,8 @@
 
 .parasita-dock-group {
   display: flex;
-  flex-direction: column;
-}
-
-.parasita-dock-group + .parasita-dock-group:not(.collapsed) {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  flex-direction: row;
+  align-items: center;
 }
 
 .parasita-dock-group-toggle {
@@ -1098,15 +1173,17 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  width: 26px;
-  padding: 4px 2px;
+  gap: 1px;
+  width: 24px;
+  height: 32px;
+  padding: 2px;
   border: 1px solid transparent;
   border-radius: 5px;
   background: rgba(255, 255, 255, 0.05);
   color: #efe7df;
   cursor: pointer;
-  font-size: 0.74rem;
+  font-size: 0.7rem;
+  flex-shrink: 0;
   transition: background 0.14s ease, border-color 0.14s ease;
 }
 
@@ -1125,40 +1202,20 @@
   display: none;
 }
 
-.parasita-dock-row {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 6px;
-}
-
-.parasita-dock-row + .parasita-dock-row {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  padding-top: 5px;
-  margin-top: 5px;
-}
-
-.parasita-dock-subtoggle {
-  display: flex;
-  align-items: center;
-  padding-left: 4px;
-  border-left: 1px solid rgba(255, 255, 255, 0.12);
-}
-
 .parasita-dock-tokens-list {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   max-width: 340px;
   overflow-x: auto;
-  padding: 2px;
+  padding: 1px;
 }
 
 .parasita-dock-token-chip {
   position: relative;
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   padding: 0;
   border-radius: 6px;
   border: 2px solid rgba(255, 255, 255, 0.25);

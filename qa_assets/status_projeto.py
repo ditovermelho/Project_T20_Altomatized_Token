@@ -19,6 +19,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
@@ -30,6 +31,14 @@ IMAGE_QUEUE_DIR = PROJECT_ROOT / "image_queue"
 BRUTO_DIR = PROJECT_ROOT / "database" / "bruto"
 EXTRAIDO_DIR = PROJECT_ROOT / "database" / "extraido"
 DATA_EXTRACT_DIR = PROJECT_ROOT / "Data_Extract"
+
+
+def normalizar_nome_compendio(nome: str) -> str:
+    """Normaliza nome para comparação insensível a acentos, caixa e traços tipográficos."""
+    s = unicodedata.normalize("NFD", str(nome or ""))
+    s = "".join(ch for ch in s if unicodedata.category(ch) != "Mn")
+    s = s.replace("–", "-").replace("—", "-").replace("’", "'").replace("‘", "'")
+    return " ".join(s.strip().lower().split())
 
 
 def detectar_pasta_modulo_t20() -> Path | None:
@@ -102,11 +111,14 @@ console.log(JSON.stringify(nomes));
             cwd=str(PROJECT_ROOT),
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
         )
         if res.returncode != 0:
             return set()
         try:
-            return set(json.loads(res.stdout.strip().splitlines()[-1]))
+            brutos = json.loads((res.stdout or "").strip().splitlines()[-1])
+            return {normalizar_nome_compendio(n) for n in brutos if n}
         except Exception:
             return set()
 
@@ -156,7 +168,7 @@ def checar_compendios_e_manifesto(
                 if pack_sug:
                     if pack_sug not in packs_cache:
                         packs_cache[pack_sug] = ler_nomes_compendio_readonly(modulo_dir / "packs" / pack_sug)
-                    if str(doc["name"]).strip().lower() in packs_cache[pack_sug]:
+                    if normalizar_nome_compendio(str(doc["name"])) in packs_cache[pack_sug]:
                         no_pack += 1
                 img = str(doc.get("img", "")).strip()
                 if img.startswith("modules/t20-extras/"):

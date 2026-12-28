@@ -253,3 +253,49 @@ export function aplicarDanoComResistenciaT20(danoBruto, { rd = 0, vulneravel = f
     detalhe: `${bruto}${vulneravel ? ` ×1,5 (${comVuln})` : ""}${red ? ` − RD ${red}` : ""} = ${danoFinal}`,
   };
 }
+
+export const ESTADO_DPR_PADRAO = Object.freeze({
+  dprFormulaBase: "1d8",
+  dprBonusFixo: 4,
+  dprMargemAmeaca: 19,
+  dprMultCrit: 2,
+  dprDadosExtras: "",
+  dprBonusAtaque: 10,
+  dprDefesaAlvo: 18,
+  dprRd: 0,
+  dprVulneravel: false,
+  dprImune: false,
+});
+
+export function prepararContextoDpr(estado = {}) {
+  const dprCalc = calcularDanoEsperadoT20({
+    formulaBase: estado.dprFormulaBase,
+    bonusFixo: estado.dprBonusFixo,
+    margemAmeaca: estado.dprMargemAmeaca,
+    multiplicadorCritico: estado.dprMultCrit,
+    dadosExtras: estado.dprDadosExtras,
+    bonusAtaque: estado.dprBonusAtaque,
+    defesaAlvo: estado.dprDefesaAlvo,
+  });
+  const optsRes = { rd: estado.dprRd, vulneravel: estado.dprVulneravel, imune: estado.dprImune };
+  const dprResNormal = aplicarDanoComResistenciaT20(dprCalc.danoNormal, optsRes);
+  const dprResCritico = aplicarDanoComResistenciaT20(dprCalc.danoCritico, optsRes);
+  const dprResumoChat =
+    `Fórmula ${estado.dprFormulaBase}${estado.dprBonusFixo ? ` + ${estado.dprBonusFixo}` : ""}` +
+    `${estado.dprDadosExtras ? ` + ${estado.dprDadosExtras}` : ""} (${estado.dprMargemAmeaca}/×${estado.dprMultCrit}) · ` +
+    `Ataque +${estado.dprBonusAtaque} vs Def ${estado.dprDefesaAlvo} → Acerto ${dprCalc.chanceAcertoPct}% | ` +
+    `Normal ${dprCalc.danoNormal} (pós-RD: ${dprResNormal.danoFinal}) | ` +
+    `Crítico ${dprCalc.danoCritico} (pós-RD: ${dprResCritico.danoFinal}) | DPR ${dprCalc.dpr}`;
+  return { dprCalc, dprResNormal, dprResCritico, dprResumoChat };
+}
+
+export function vincularInputsDpr(bindFn) {
+  const campos = [
+    ["dprFormulaBase", (v) => v], ["dprBonusFixo", (v) => Number(v || 0)],
+    ["dprMargemAmeaca", (v) => Number(v || 20)], ["dprMultCrit", (v) => Number(v || 2)],
+    ["dprDadosExtras", (v) => v], ["dprBonusAtaque", (v) => Number(v || 0)],
+    ["dprDefesaAlvo", (v) => Number(v || 10)], ["dprRd", (v) => Number(v || 0)],
+    ["dprVulneravel", (v) => Boolean(v)], ["dprImune", (v) => Boolean(v)],
+  ];
+  for (const [k, parse] of campos) bindFn(`[name="${k}"]`, k, parse);
+}

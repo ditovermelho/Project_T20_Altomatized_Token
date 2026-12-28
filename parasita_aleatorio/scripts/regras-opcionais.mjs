@@ -410,6 +410,7 @@ export class RegrasOpcionaisMenuApp extends BaseAppV2 {
   static PARTS = {
     body: {
       template: "modules/t20-extras/parasita_aleatorio/templates/regras-opcionais.hbs",
+      scrollable: [".parasita-scroll"],
     },
   };
 

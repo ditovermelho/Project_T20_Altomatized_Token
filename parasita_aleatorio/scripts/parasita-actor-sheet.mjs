@@ -12,7 +12,7 @@
 
 import { MODULE_ID } from "./text-utils.mjs";
 import { aplicarIconeParasitaNaJanela } from "./ui-helpers.mjs";
-import { abrirSeletorSkinT20, aplicarSkinEmElemento, gerarUrlCantoInferiorMolduraSvg, gerarUrlCantoMolduraSvg, gerarUrlCrestMolduraSvg, gerarUrlMolduraCartaSkin, obterMolduraDoAtor, obterSkinDoAtor } from "./t20-skins.mjs";
+import { abrirSeletorSkinT20, aplicarSkinEmElemento, obterMolduraDoAtor, obterSkinDoAtor } from "./t20-skins.mjs";
 import { abrirFichaSimplificadaT20, gerarLogAuditoriaFichaT20 } from "./ficha-auditoria.mjs";
 import { sincronizarVisaoTokenT20 } from "./t20-vision.mjs";
 
@@ -175,17 +175,9 @@ export function prepararContextoFichaParasita(actor, abaAtual = "combate", later
   const auditoria = gerarLogAuditoriaFichaT20(actor);
   const molduraFlag = actor.flags?.[MODULE_ID]?.molduraCarta;
   const molduraCarta = molduraFlag === undefined ? true : Boolean(molduraFlag);
-  const cornerSvgUrl = molduraAtual.tipo === "svg_corners" ? gerarUrlCantoMolduraSvg(skinAtual, molduraAtual.id) : "";
-  const cornerBottomSvgUrl = molduraAtual.tipo === "svg_corners" ? gerarUrlCantoInferiorMolduraSvg(skinAtual, molduraAtual.id) : "";
-  const crestSvgUrl = gerarUrlCrestMolduraSvg(skinAtual, molduraAtual.id);
-  const molduraVars = [
-    `--t20-card-frame-url:${gerarUrlMolduraCartaSkin(skinAtual, molduraAtual.id)}`,
-    ...(molduraAtual.cornerUrl ? [`--t20-corner-mask-url:url('${molduraAtual.cornerUrl}')`] : []),
-    ...(molduraAtual.maskUrl ? [`--t20-card-mask-url:url('${molduraAtual.maskUrl}')`] : []),
-    ...(cornerSvgUrl ? [`--t20-corner-svg-url:${cornerSvgUrl}`] : []),
-    ...(cornerBottomSvgUrl ? [`--t20-corner-bottom-svg-url:${cornerBottomSvgUrl}`] : []),
-    ...(crestSvgUrl ? [`--t20-crest-svg-url:${crestSvgUrl}`] : []),
-  ].join(";");
+  const molduraVars = molduraAtual.overlayUrl
+    ? `--t20-sheet-overlay-url:url('${molduraAtual.overlayUrl}')`
+    : "";
 
   const armas = itens.filter((i) => i.type === "arma").map(mapItem);
   const poderes = itens.filter((i) => i.type === "poder").map(mapItem);

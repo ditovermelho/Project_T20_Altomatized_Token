@@ -2435,7 +2435,7 @@
         "estruturacao": "concluido",
         "validacao": "concluido",
         "assets": "pendente",
-        "importacao": "pendente"
+        "importacao": "concluido"
       }
     },
     {
@@ -2502,8 +2502,8 @@
         "segmentacao": "concluido",
         "estruturacao": "concluido",
         "validacao": "concluido",
-        "assets": "pendente",
-        "importacao": "pendente"
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
@@ -2570,8 +2570,8 @@
         "segmentacao": "concluido",
         "estruturacao": "concluido",
         "validacao": "concluido",
-        "assets": "pendente",
-        "importacao": "pendente"
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     }
   ]

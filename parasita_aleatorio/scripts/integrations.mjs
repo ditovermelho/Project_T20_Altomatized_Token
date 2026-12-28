@@ -339,6 +339,7 @@ export class ParasitaBauApp extends _BaseBauApp {
   static PARTS = {
     body: {
       template: `modules/${MODULE_ID}/parasita_aleatorio/templates/loot-chest.hbs`,
+      scrollable: [".parasita-scroll"],
     },
   };
 

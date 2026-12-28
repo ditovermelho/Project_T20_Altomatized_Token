@@ -17,6 +17,7 @@ import {
   rolarNomePersonagem,
 } from "./name-generator.mjs";
 import { aplicarIconeParasitaNaJanela } from "./ui-helpers.mjs";
+import { abrirImportadorFichasDeNimb } from "./fichas-nimb-tools.mjs";
 
 export const SHEET_CLASS_CHARACTER_DEFAULT = "tormenta20.ActorSheetT20Character";
 export const SHEET_CLASS_CHARACTER_TABBED = "tormenta20.ActorSheetT20CharacterTabbed";
@@ -113,6 +114,7 @@ export class ParasitaNewActorApp extends BaseAppV2 {
     actions: {
       rolarNome: ParasitaNewActorApp._onRolarNome,
       criarFicha: ParasitaNewActorApp._onCriarFicha,
+      importarNimb: ParasitaNewActorApp._onImportarNimb,
     },
   };
 
@@ -233,5 +235,9 @@ export class ParasitaNewActorApp extends BaseAppV2 {
       this._onAbrirWizard(ator);
     }
     this.close();
+  }
+
+  static _onImportarNimb() {
+    abrirImportadorFichasDeNimb();
   }
 }

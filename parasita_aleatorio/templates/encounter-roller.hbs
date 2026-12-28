@@ -56,7 +56,7 @@
     {{#if ehCalcND}}
       <details class="parasita-accordion" open>
         <summary>
-          <span class="parasita-accordion-title">Calculadora de ND Combinado (Regras Oficiais T20)</span>
+          <span class="parasita-accordion-title">Calculadora de ND &amp; Ajuste por Nº de Jogadores (T20 / RT20)</span>
         </summary>
         <div class="parasita-accordion-body">
           <div class="parasita-grid-3">
@@ -65,11 +65,30 @@
               <input type="number" name="calcNivelGrupo" min="1" max="20" value="{{estado.calcNivelGrupo}}" />
             </div>
             <div class="form-group">
+              <label>Nº de Jogadores (Padrão: 4)</label>
+              <input type="number" name="calcNumJogadores" min="1" max="12" value="{{estado.calcNumJogadores}}" />
+            </div>
+            <div class="form-group">
+              <label>Perfil / Otimização da Mesa</label>
+              <select name="calcPerfilGrupo">
+                {{#each calcPerfisGrupo}}
+                  <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                {{/each}}
+              </select>
+            </div>
+          </div>
+
+          <div class="parasita-grid-3" style="margin-top:0.45rem;">
+            <div class="form-group">
+              <label>ND Alvo do Grupo</label>
+              <div style="font-size:1.05rem; font-weight:700;">ND {{calcDif.ndAlvoGrupoFmt}} <small class="parasita-muted">({{calcDif.ajuste.deltaFmt}})</small></div>
+            </div>
+            <div class="form-group">
               <label>ND Total Combinado</label>
               <div style="font-size:1.15rem; font-weight:700;">ND {{calcRes.ndTotalFmt}}</div>
             </div>
             <div class="form-group">
-              <label>Dificuldade Estimada</label>
+              <label>Dificuldade Real</label>
               <div style="font-weight:700;">{{calcDif.label}}</div>
             </div>
           </div>
@@ -97,9 +116,14 @@
             <button type="button" data-action="adicionarLinhaND" class="primary">
               <i class="fa-solid fa-plus"></i> Adicionar Criaturas
             </button>
-            <button type="button" data-action="importarCombateND" title="Importar ameaças e nível médio do combate ativo">
+            <button type="button" data-action="importarCombateND" title="Importar ameaças, nível médio e nº de jogadores do combate ativo">
               <i class="fa-solid fa-swords"></i> Importar Combate Ativo
             </button>
+            {{#if calcLinhasView.length}}
+              <button type="button" data-action="rolarTesouroNDTotal" title="Abrir Rolador de Tesouros já no ND {{calcRes.ndTesouro}}">
+                <i class="fa-solid fa-coins"></i> Tesouro (ND {{calcRes.ndTesouro}})
+              </button>
+            {{/if}}
           </div>
 
           {{#if calcLinhasView.length}}
@@ -115,6 +139,17 @@
             </div>
           {{else}}
             <p class="parasita-muted" style="margin-top:0.45rem;">Adicione criaturas acima ou importe direto do Combate Ativo.</p>
+          {{/if}}
+
+          {{#if calcDif.sugestoes.length}}
+            <div class="parasita-subpanel" style="margin-top:0.55rem;">
+              <strong style="display:block; margin-bottom:0.35rem;"><i class="fa-solid fa-wand-magic-sparkles"></i> Sugestões de Ajuste (Estilo RT20 / Ameaças de Arton)</strong>
+              {{#each calcDif.sugestoes}}
+                <div style="margin-bottom:0.35rem; font-size:0.86rem;">
+                  <strong><i class="{{icone}}"></i> {{titulo}}:</strong> {{texto}}
+                </div>
+              {{/each}}
+            </div>
           {{/if}}
         </div>
       </details>

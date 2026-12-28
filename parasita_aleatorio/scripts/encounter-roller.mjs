@@ -84,18 +84,160 @@ export function calcularNDCombinado(linhas = []) {
 }
 
 /**
- * Classifica a dificuldade relativa do encontro comparando o ND Total com o nível médio do grupo.
+ * Calcula o ajuste de ND do grupo conforme o número de jogadores (base padrão T20 = 4 jogadores)
+ * e o perfil de otimização da mesa (estilo boxes de adaptação da Revista Tormenta20 / Ameaças de Arton).
  */
-export function classificarDificuldadeEncontro(ndTotal, nivelMedioGrupo = 4) {
+export function calcularAjusteNDGrupo(numJogadores = 4, perfilGrupo = "padrao") {
+  const n = Math.max(1, Math.min(12, Math.trunc(Number(numJogadores) || 4)));
+  let deltaJogadores = 0;
+  if (n === 1) deltaJogadores = -3;
+  else if (n === 2) deltaJogadores = -2;
+  else if (n === 3) deltaJogadores = -1;
+  else if (n === 4) deltaJogadores = 0;
+  else if (n === 5) deltaJogadores = 1;
+  else if (n === 6) deltaJogadores = 2;
+  else if (n === 7) deltaJogadores = 3;
+  else deltaJogadores = Math.min(5, 3 + Math.floor((n - 7) / 2));
+
+  const mapaPerfil = {
+    iniciante: { delta: -1, label: "Iniciante (-1 ND)" },
+    padrao: { delta: 0, label: "Padrão (0 ND)" },
+    otimizado: { delta: 1, label: "Otimizado / Combeiro (+1 ND)" },
+    epico: { delta: 2, label: "Épico / Combo Extremo (+2 ND)" },
+  };
+  const cfgPerfil = mapaPerfil[perfilGrupo] || mapaPerfil.padrao;
+  const deltaTotal = deltaJogadores + cfgPerfil.delta;
+
+  return {
+    numJogadores: n,
+    perfilGrupo: mapaPerfil[perfilGrupo] ? perfilGrupo : "padrao",
+    perfilLabel: cfgPerfil.label,
+    deltaJogadores,
+    deltaPerfil: cfgPerfil.delta,
+    deltaTotal,
+    deltaFmt: deltaTotal > 0 ? `+${deltaTotal}` : String(deltaTotal),
+  };
+}
+
+/**
+ * Classifica a dificuldade relativa do encontro comparando o ND Total com o ND efetivo do grupo
+ * (ajustado pelo número de jogadores e perfil da mesa; retrocompatível quando chamado sem opções).
+ */
+export function classificarDificuldadeEncontro(ndTotal, nivelMedioGrupo = 4, opcoes = {}) {
   const nd = Number(ndTotal || 0);
   const nv = Math.max(1, Number(nivelMedioGrupo || 1));
-  if (nd <= 0) return { label: "Sem criaturas", classe: "" };
-  const diff = nd - nv;
-  if (diff <= -2) return { label: "Fácil", classe: "ok" };
-  if (diff <= 0) return { label: "Padrão (Equilibrado)", classe: "ok" };
-  if (diff <= 2) return { label: "Desafiador", classe: "warn" };
-  if (diff <= 4) return { label: "Mortal (Chefe)", classe: "danger" };
-  return { label: "Épico / Extremo", classe: "danger" };
+  const ajuste = calcularAjusteNDGrupo(opcoes.numJogadores ?? 4, opcoes.perfilGrupo ?? "padrao");
+  const ndAlvoGrupo = Math.max(0.25, Math.min(22, nv + ajuste.deltaTotal));
+  if (nd <= 0) {
+    return {
+      label: "Sem criaturas",
+      classe: "",
+      ndAlvoGrupo,
+      ndAlvoGrupoFmt: formatarNDNumero(ndAlvoGrupo),
+      diff: 0,
+      ajuste,
+    };
+  }
+  const diff = nd - ndAlvoGrupo;
+  let label = "Épico / Extremo";
+  let classe = "danger";
+  if (diff <= -2) {
+    label = "Fácil";
+    classe = "ok";
+  } else if (diff <= 0) {
+    label = "Padrão (Equilibrado)";
+    classe = "ok";
+  } else if (diff <= 2) {
+    label = "Desafiador";
+    classe = "warn";
+  } else if (diff <= 4) {
+    label = "Mortal (Chefe)";
+    classe = "danger";
+  }
+  return {
+    label,
+    classe,
+    ndAlvoGrupo,
+    ndAlvoGrupoFmt: formatarNDNumero(ndAlvoGrupo),
+    diff: Math.round(diff * 100) / 100,
+    ajuste,
+  };
+}
+
+/**
+ * Gera sugestões concretas de adaptação de encontro no estilo Revista Tormenta20 (RT20)
+ * para mesas fora do padrão de 4 jogadores ou encontros fora da faixa desejada.
+ */
+export function gerarSugestoesAjusteRT20({
+  ndEncontro = 0,
+  nivelMedioGrupo = 4,
+  numJogadores = 4,
+  perfilGrupo = "padrao",
+  linhas = [],
+} = {}) {
+  const dif = classificarDificuldadeEncontro(ndEncontro, nivelMedioGrupo, { numJogadores, perfilGrupo });
+  const n = dif.ajuste.numJogadores;
+  const ndAlvo = dif.ndAlvoGrupo;
+  const totalCriaturas = (linhas || []).reduce((s, l) => s + Math.max(1, Number(l.quantidade) || 1), 0);
+  const ndLacaioSug = formatarNDNumero(Math.max(0.25, Math.floor(ndAlvo) - 3));
+  const sugestoes = [];
+
+  if (n < 4) {
+    const passos = 4 - n;
+    const pctPv = Math.min(60, passos * 20);
+    const penStats = passos * 2;
+    sugestoes.push({
+      icone: "fa-solid fa-user-minus",
+      titulo: `Grupo Reduzido (${n} jogador${n > 1 ? "es" : ""} vs. padrão 4)`,
+      texto: `ND alvo ajustado para ND ${dif.ndAlvoGrupoFmt} (${dif.ajuste.deltaFmt}). Para adaptar um encontro pronto de 4 PJs: reduza os PV das ameaças em ~${pctPv}%, aplique -${penStats} em Ataque/Defesa/CD ou remova ${passos} lacaio(s). ${n <= 2 ? "Considere conceder 1 Parceiro Veterano ao grupo para equilibrar a economia de ações." : ""}`.trim(),
+    });
+  } else if (n > 4) {
+    const extras = n - 4;
+    const pctPv = Math.min(100, extras * 25);
+    sugestoes.push({
+      icone: "fa-solid fa-user-plus",
+      titulo: `Grupo Grande (${n} jogadores vs. padrão 4)`,
+      texto: `ND alvo ajustado para ND ${dif.ndAlvoGrupoFmt} (${dif.ajuste.deltaFmt}). Preferência RT20: adicione +${extras} a +${extras * 2} lacaio(s) de ND ${ndLacaioSug} para equilibrar a economia de ações. Se for chefe solo, aumente os PV em +${pctPv}% e dê +1 ação/reação tática (evite apenas inflar Defesa/CD).`,
+    });
+  } else {
+    sugestoes.push({
+      icone: "fa-solid fa-users",
+      titulo: "Grupo Padrão T20 (4 jogadores)",
+      texto: `Mesa no padrão oficial do livro (ND alvo ${dif.ndAlvoGrupoFmt}${dif.ajuste.deltaPerfil !== 0 ? ` com ajuste ${dif.ajuste.perfilLabel}` : ""}).`,
+    });
+  }
+
+  if (ndEncontro > 0) {
+    if (dif.diff > 2) {
+      const passosAcima = Math.ceil(dif.diff - 1);
+      sugestoes.push({
+        icone: "fa-solid fa-skull",
+        titulo: `Alerta de Letalidade (+${dif.diff} acima do ND alvo)`,
+        texto: `Encontro ${dif.label}. Para trazer de volta para Desafiador/Padrão: remova ${totalCriaturas > 1 ? "1–2 criaturas secundárias" : `~${Math.min(50, passosAcima * 20)}% dos PV e -${Math.min(6, passosAcima * 2)} em Ataque/CD`}, ou divida o combate em 2 ondas.`,
+      });
+    } else if (dif.diff < -1.5) {
+      const qtdAdd = Math.max(1, Math.ceil(Math.abs(dif.diff)));
+      sugestoes.push({
+        icone: "fa-solid fa-angles-up",
+        titulo: `Encontro Abaixo da Curva (${dif.diff} em relação ao ND alvo)`,
+        texto: `Risco de combate trivial. Adicione +${qtdAdd} criatura(s) de ND ${ndLacaioSug}, aplique um Template (Ameaçador / Furioso) ou adicione um Perigo Complexo de ND ${formatarNDNumero(Math.max(1, Math.floor(ndAlvo) - 1))}.`,
+      });
+    } else {
+      sugestoes.push({
+        icone: "fa-solid fa-scale-balanced",
+        titulo: "Curva de Recursos Estimada",
+        texto: dif.diff <= 0
+          ? "Encontro Padrão: espera-se consumo de ~20%–30% dos PV/PM do grupo."
+          : "Encontro Desafiador: espera-se consumo de ~40%–55% dos PV/PM do grupo (ótimo para clímax intermediário).",
+      });
+    }
+  }
+
+  return {
+    ...dif,
+    ndLacaioSug,
+    sugestoes,
+  };
 }
 
 /**
@@ -441,6 +583,8 @@ export class ParasitaEncounterApp extends BaseAppV2 {
       ultimoResultado: null,
       // Calculadora de ND
       calcNivelGrupo: 4,
+      calcNumJogadores: 4,
+      calcPerfilGrupo: "padrao",
       calcNovaCriatura: "",
       calcNovoND: "1",
       calcNovaQtd: 1,
@@ -482,7 +626,14 @@ export class ParasitaEncounterApp extends BaseAppV2 {
     }));
 
     const calcRes = calcularNDCombinado(this.estado.calcLinhas);
-    const calcDif = classificarDificuldadeEncontro(calcRes.ndTotal, this.estado.calcNivelGrupo);
+    const calcAjuste = gerarSugestoesAjusteRT20({
+      ndEncontro: calcRes.ndTotal,
+      nivelMedioGrupo: this.estado.calcNivelGrupo,
+      numJogadores: this.estado.calcNumJogadores,
+      perfilGrupo: this.estado.calcPerfilGrupo,
+      linhas: this.estado.calcLinhas,
+    });
+    const calcDif = calcAjuste;
 
     return {
       estado: this.estado,
@@ -509,6 +660,12 @@ export class ParasitaEncounterApp extends BaseAppV2 {
       composicoes,
       calcRes,
       calcDif,
+      calcPerfisGrupo: [
+        { id: "iniciante", label: "Iniciante (-1 ND)", selected: this.estado.calcPerfilGrupo === "iniciante" },
+        { id: "padrao", label: "Padrão (0 ND)", selected: this.estado.calcPerfilGrupo === "padrao" },
+        { id: "otimizado", label: "Otimizado / Combeiro (+1 ND)", selected: this.estado.calcPerfilGrupo === "otimizado" },
+        { id: "epico", label: "Épico / Combo Extremo (+2 ND)", selected: this.estado.calcPerfilGrupo === "epico" },
+      ],
       calcLinhasView: this.estado.calcLinhas.map((l, idx) => ({
         ...l,
         idx,
@@ -669,9 +826,12 @@ export class ParasitaEncounterApp extends BaseAppV2 {
     }
     if (niveisPC.length) {
       this.estado.calcNivelGrupo = Math.round(niveisPC.reduce((s, x) => s + x, 0) / niveisPC.length);
+      this.estado.calcNumJogadores = Math.max(1, niveisPC.length);
     }
     this.estado.calcLinhas = Array.from(grupos.values());
-    globalThis.ui?.notifications?.info?.(`Importadas ${this.estado.calcLinhas.length} linha(s) do combate ativo.`);
+    globalThis.ui?.notifications?.info?.(
+      `Importadas ${this.estado.calcLinhas.length} linha(s) e ${niveisPC.length || this.estado.calcNumJogadores} jogador(es) do combate ativo.`
+    );
     this.render();
   }
 

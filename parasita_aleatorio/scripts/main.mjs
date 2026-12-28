@@ -165,8 +165,10 @@ import {
   registrarHooksSkinsT20,
 } from "./t20-skins.mjs";
 import {
+  CONFIG_LANDING_PAGE_PADRAO,
   PERFIS_LANDING_PAGE_T20,
   ParasitaLandingPageApp,
+  SETTING_LANDING_PAGE_CONFIG,
   abrirLandingPageT20,
   gerarSpecTilesMATT,
   montarCartasJogadores,
@@ -455,6 +457,14 @@ Hooks.once("init", () => {
     config: false,
     type: Object,
     default: ESTADO_CALENDARIO_PADRAO,
+  });
+
+  game.settings.register(MODULE_ID, SETTING_LANDING_PAGE_CONFIG, {
+    name: "Landing Page & Base Interativa (Configurações Salvas)",
+    scope: "world",
+    config: false,
+    type: Object,
+    default: CONFIG_LANDING_PAGE_PADRAO,
   });
 
   game.settings.register(MODULE_ID, SETTING_AGRUPAR_CONDICOES, {

@@ -293,7 +293,6 @@ export function obterGruposDock({ ehGM = false, recursos = null } = {}) {
         { id: "encontros", label: "Encontros Aleatórios, NPCs, Aliados & Familiares", icon: "fa-solid fa-dragon" },
         { id: "tesouro", label: "Rolador de Tesouros T20", icon: "fa-solid fa-coins" },
         { id: "lojaOuPilha", label: "Loja / Mercador / Baú Interativo T20", icon: "fa-solid fa-store" },
-        { id: "importarNimb", label: "Importar Ficha do Fichas de Nimb (.json)", icon: "fa-solid fa-file-import" },
         { id: "cena", label: "Assistente de Mapa / Cena T20", icon: "fa-solid fa-map" },
         { id: "campanha", label: "Regras & Ferramentas T20 (Ameaças, Masmorra, Culinária, Escudo, Deuses)", icon: "fa-solid fa-book-open" },
       ]
@@ -451,53 +450,91 @@ export function renderizarDockParasita(acoes = {}) {
 
   const temAliados = aliados.length > 0;
   const temAmeacas = ameacas.length > 0;
-  const mostrarLinha2 = ehGM || temAmeacas;
-
-  const todosRecolhidos =
-    recPlayer &&
-    !temAliados &&
-    (!ehGM || recGM) &&
-    !temAmeacas;
 
   const dock = document.createElement("aside");
   dock.id = "parasita-floating-dock";
-  dock.className = `parasita-dock${todosRecolhidos ? " all-collapsed" : ""}`;
+  dock.className = "parasita-dock";
   dock.style.left = `${pos.left}px`;
   dock.style.top = `${pos.top}px`;
 
+  // Ordem canônica: player -> tokensAliados -> tokensAmeacas -> gm
+  // sincronizarLayoutDock() distribui abertos em .parasita-dock-open-area e fechados em .parasita-dock-collapsed-bar:
+  //  - dock-mode-collapsed: 0 abertos (grade 2x2 [player|aliados] / [gm|ameacas])
+  //  - dock-mode-single-menu: só player ou só mestre aberto (grade clássica 2 colunas + fechados na barra)
+  //  - dock-mode-partial: 2–3 abertos (menu em 2 fileiras de 5 ícones + NPCs/Ameaças abaixo + fechados na barra)
+  //  - dock-mode-all4: todos os 4 abertos (4 fileiras horizontais empilhadas: player -> npc -> ameaça -> mestre)
   dock.innerHTML = `
-    <div class="parasita-dock-sidebar">
+    <div class="parasita-dock-rail">
       <div class="parasita-dock-handle" title="Arraste para mover o menu do ParasitaAleatório">
         <img src="${escapeHtml(PARASITA_ICON_SM)}" alt="ParasitaAleatório" width="22" height="22" class="parasita-dock-logo" draggable="false" />
       </div>
-      ${_renderToggleHtml("player", "Opções de Jogador", "fa-solid fa-user", recPlayer)}
-      ${ehGM ? _renderToggleHtml("gm", "Opções do Mestre", "fa-solid fa-crown", recGM) : ""}
+      <div class="parasita-dock-collapsed-bar"></div>
     </div>
-    <div class="parasita-dock-panels">
-      <div class="parasita-dock-row" data-dock-row="player">
+    <div class="parasita-dock-open-area">
+      <div class="parasita-dock-unit" data-dock-unit="player" data-dock-order="1">
+        ${_renderToggleHtml("player", "Opções de Jogador", "fa-solid fa-user", recPlayer)}
         ${_renderGrupoHtml("player", player, recPlayer)}
-        ${
-          temAliados
-            ? `<div class="parasita-dock-subtoggle">${_renderToggleHtml("tokensAliados", "PJs & NPCs Não Hostis", "fa-solid fa-users", recAliados)}</div>
-               ${_renderTokensStripHtml("tokensAliados", aliados, recAliados, false)}`
-            : ""
-        }
       </div>
       ${
-        mostrarLinha2
-          ? `<div class="parasita-dock-row" data-dock-row="gm">
-               ${ehGM ? _renderGrupoHtml("gm", gm, recGM) : ""}
-               ${
-                 temAmeacas
-                   ? `<div class="parasita-dock-subtoggle">${_renderToggleHtml("tokensAmeacas", ehGM ? "Ameaças da Cena" : "Ameaças em Combate", "fa-solid fa-skull", recAmeacas)}</div>
-                      ${_renderTokensStripHtml("tokensAmeacas", ameacas, recAmeacas, true)}`
-                   : ""
-               }
+        temAliados
+          ? `<div class="parasita-dock-unit" data-dock-unit="tokensAliados" data-dock-order="2">
+               ${_renderToggleHtml("tokensAliados", "PJs & NPCs Não Hostis", "fa-solid fa-users", recAliados)}
+               ${_renderTokensStripHtml("tokensAliados", aliados, recAliados, false)}
+             </div>`
+          : ""
+      }
+      ${
+        temAmeacas
+          ? `<div class="parasita-dock-unit" data-dock-unit="tokensAmeacas" data-dock-order="3">
+               ${_renderToggleHtml("tokensAmeacas", ehGM ? "Ameaças da Cena" : "Ameaças em Combate", "fa-solid fa-skull", recAmeacas)}
+               ${_renderTokensStripHtml("tokensAmeacas", ameacas, recAmeacas, true)}
+             </div>`
+          : ""
+      }
+      ${
+        ehGM
+          ? `<div class="parasita-dock-unit" data-dock-unit="gm" data-dock-order="4">
+               ${_renderToggleHtml("gm", "Opções do Mestre", "fa-solid fa-crown", recGM)}
+               ${_renderGrupoHtml("gm", gm, recGM)}
              </div>`
           : ""
       }
     </div>
   `;
+
+  const collapsedBar = dock.querySelector(".parasita-dock-collapsed-bar");
+  const openArea = dock.querySelector(".parasita-dock-open-area");
+  const allUnits = [...dock.querySelectorAll(".parasita-dock-unit")].sort(
+    (a, b) => Number(a.dataset.dockOrder) - Number(b.dataset.dockOrder)
+  );
+
+  const sincronizarLayoutDock = () => {
+    const abertos = [];
+    const fechados = [];
+    for (const unit of allUnits) {
+      const grp = unit.querySelector("[data-dock-group]");
+      if (grp && !grp.classList.contains("collapsed")) abertos.push(unit);
+      else fechados.push(unit);
+    }
+
+    for (const unit of fechados) collapsedBar.appendChild(unit);
+    for (const unit of abertos) openArea.appendChild(unit);
+
+    const isAllCollapsed = abertos.length === 0;
+    const isAllFourOpen = allUnits.length >= 4 && abertos.length === allUnits.length;
+    const isSingleMenu =
+      abertos.length === 1 &&
+      (abertos[0].dataset.dockUnit === "player" || abertos[0].dataset.dockUnit === "gm");
+    const isPartial = !isAllCollapsed && !isAllFourOpen && !isSingleMenu;
+
+    dock.classList.toggle("all-collapsed", isAllCollapsed);
+    dock.classList.toggle("dock-mode-collapsed", isAllCollapsed);
+    dock.classList.toggle("dock-mode-single-menu", isSingleMenu);
+    dock.classList.toggle("dock-mode-partial", isPartial);
+    dock.classList.toggle("dock-mode-all4", isAllFourOpen);
+    dock.classList.toggle("all-four-open", isAllFourOpen);
+  };
+  sincronizarLayoutDock();
 
   const mapaCampos = {
     player: { campo: "recolhidoPlayer", titulo: "Opções de Jogador" },
@@ -506,7 +543,7 @@ export function renderizarDockParasita(acoes = {}) {
     tokensAmeacas: { campo: "recolhidoTokensAmeacas", titulo: ehGM ? "Ameaças da Cena" : "Ameaças em Combate" },
   };
 
-  // Recolher / Expandir cada um dos 4 grupos independentemente
+  // Recolher / Expandir cada um dos 4 grupos independentemente com ajuste dinâmico
   dock.querySelectorAll("[data-dock-toggle]").forEach((btnToggle) => {
     btnToggle.addEventListener("click", async (ev) => {
       ev.stopPropagation();
@@ -516,14 +553,14 @@ export function renderizarDockParasita(acoes = {}) {
       const recolhido = !grpEl.classList.contains("collapsed");
       grpEl.classList.toggle("collapsed", recolhido);
       btnToggle.classList.toggle("is-open", !recolhido);
+      btnToggle.setAttribute("aria-expanded", recolhido ? "false" : "true");
       const meta = mapaCampos[grpKey] || { campo: "recolhidoPlayer", titulo: "Grupo" };
       btnToggle.title = recolhido ? `Expandir ${meta.titulo}` : `Recolher ${meta.titulo}`;
       const caret = btnToggle.querySelector(".parasita-dock-caret");
       if (caret) {
         caret.className = `fa-solid ${recolhido ? "fa-caret-right" : "fa-caret-left"} parasita-dock-caret`;
       }
-      const grupos = [...dock.querySelectorAll("[data-dock-group]")];
-      dock.classList.toggle("all-collapsed", grupos.every((g) => g.classList.contains("collapsed")));
+      sincronizarLayoutDock();
       await _salvarEstadoDock({ [meta.campo]: recolhido });
     });
   });
