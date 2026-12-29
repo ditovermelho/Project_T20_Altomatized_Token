@@ -11,7 +11,7 @@
  */
 
 import { MODULE_ID, escapeHtml } from "./text-utils.mjs";
-import { aplicarIconeParasitaNaJanela } from "./ui-helpers.mjs";
+import { abrirDialogoParasita, aplicarIconeParasitaNaJanela } from "./ui-helpers.mjs";
 import {
   NDS_OFICIAIS,
   TIPOS_TESOURO,
@@ -1119,13 +1119,14 @@ export function registrarHooksIntegracoes({ abrirRoladorTesouros } = {}) {
                   </div>`
               )
               .join("");
-            const DialogV2 = globalThis.foundry?.applications?.api?.DialogV2;
-            if (DialogV2?.prompt) {
-              await DialogV2.prompt({
-                window: { title: "Divisão Proporcional de Moedas (Pesos / Partes)" },
-                content: `<p>Informe o peso ou percentual de cada personagem (ex.: 2, 1, 1 ou 50, 25, 25):</p>${linhas}`,
-                rejectClose: false,
-                ok: {
+            await abrirDialogoParasita({
+              tipo: "prompt",
+              classes: ["parasita-divisao-moedas-dialog"],
+              title: "Divisão Proporcional de Moedas (Pesos / Partes)",
+              width: 520,
+              content: `<p>Informe o peso ou percentual de cada personagem (ex.: 2, 1, 1 ou 50, 25, 25):</p>${linhas}`,
+              rejectClose: false,
+              ok: {
                 label: "Aplicar Divisão",
                 callback: async (event, button) => {
                   const form = button.form;
@@ -1143,7 +1144,6 @@ export function registrarHooksIntegracoes({ abrirRoladorTesouros } = {}) {
                 },
               },
             });
-          }
           return;
         }
 

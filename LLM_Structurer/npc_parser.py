@@ -61,8 +61,38 @@ _ATR_VAL = r"(?:[+\-\u2013\u2014\u2212]?\d+|[\-\u2013\u2014\u2212])"
 _HAB_STARTERS = (
     r"O|A|Os|As|Um|Uma|Quando|Sempre|Enquanto|Se|Cada|Todas?|No|Na|Com|Para|Você|"
     r"Criaturas|Aliados|Inimigos|Ao|Como|Mordida|Garra|Pancada|Testes|Dano|"
-    r"Contra|Qualquer|Quaisquer|Até|Caso|Durante|Após|Em|Por|Além|Seu|Sua|Seus|Suas|Este|Esta|Peçonha"
+    r"Contra|Qualquer|Quaisquer|Até|Caso|Durante|Após|Em|Por|Além|Seu|Sua|Seus|Suas|Este|Esta|Peçonha|Veneno|[+\-]\d+d\d+"
 )
+
+
+def sanitizar_descricao_visual_npc(nome: str, tipo_vis: str, desc_vis_sug: str) -> str:
+    """
+    Limpa `descricao_visual` para fila de imagens de NPCs: deshifeniza, descarta legendas
+    repetidas (ex.: 'Coruja Coruja engenhoca engenhoca') e fragmentos de habilidades de outras
+    criaturas, caindo para um fallback visual limpo e truncado em limite de palavra.
+    """
+    fallback = f"Retrato de fantasia medieval de {nome}, {tipo_vis}, pintura digital detalhada"
+    sug = re.sub(r"([A-Za-zÀ-ÿ])-\s+([a-zà-ÿ])", r"\1\2", str(desc_vis_sug or "").strip())
+    sug = re.sub(r"\s+", " ", sug).strip()
+    if len(sug) < 25:
+        return fallback[:220]
+    # Rejeita legendas duplicadas (palavra repetida adjacente ou frase espelhada)
+    if re.search(r"\b([A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç]{3,})\s+\1\b", sug, re.IGNORECASE):
+        return fallback[:220]
+    # Rejeita fragmentos de habilidades/regras (ex.: "Empatia Selvagem O grifo-rei pode usar Adestramento...")
+    if re.match(
+        r"^[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç'’\-]+(?:\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç'’\-]+){1,3}\s+(?:O|A|Os|As|Quando|Sempre|Se|Enquanto|Cada)\b",
+        sug,
+    ) or re.search(
+        r"\b(?:pode\s+usar|adestramento|teste\s+de|cd\s+\d+|pontos?\s+de\s+vida|pontos?\s+de\s+mana|rodada|a[çc][ãa]o\s+(?:padr[ãa]o|movimento|livre|completa|rea[çc][ãa]o))\b",
+        sug,
+        re.IGNORECASE,
+    ):
+        return fallback[:220]
+    desc_final = f"Retrato de fantasia medieval de {nome} ({tipo_vis}): {sug}"
+    if len(desc_final) > 220:
+        desc_final = desc_final[:220].rsplit(" ", 1)[0].rstrip(" ,;:-")
+    return desc_final
 
 
 def _parse_int_t20(txt: str) -> int:
@@ -193,15 +223,26 @@ def preencher_statblock_npc_cpu(doc_foundry: dict[str, Any], texto_limpo: str) -
         det["nd"] = m_nd.group(1).strip()
         attrs["nd"] = m_nd.group(1).strip()
 
-    m_pv = re.search(r"Pontos\s+de\s+Vida\s+([\d.]+)", texto_limpo)
+    m_pv = re.search(r"Pontos\s+de\s+Vida\s+([\d.]+)", texto_limpo, re.IGNORECASE)
     if m_pv:
         pv = _parse_int_t20(m_pv.group(1))
         attrs["pv"]["value"] = pv
         attrs["pv"]["max"] = pv
 
-    m_pm = re.search(r"Pontos\s+de\s+Mana\s+([\d.]+)", texto_limpo)
+    m_pm = re.search(
+        r"Pontos\s+de\s+Mana\s+(?:(\d+)\s*d\s*(\d+)(?:\s*([+\-\u2013\u2014\u2212])\s*(\d+))?|([\d.]+))",
+        texto_limpo,
+        re.IGNORECASE,
+    )
     if m_pm:
-        pm = _parse_int_t20(m_pm.group(1))
+        if m_pm.group(1) and m_pm.group(2):
+            qtd_d, faces_d = int(m_pm.group(1)), int(m_pm.group(2))
+            pm = int(qtd_d * (faces_d + 1) / 2)
+            if m_pm.group(3) and m_pm.group(4):
+                sinal = -1 if m_pm.group(3) in ("-", "–", "—", "−") else 1
+                pm = max(0, pm + sinal * int(m_pm.group(4)))
+        else:
+            pm = _parse_int_t20(m_pm.group(5))
         attrs["pm"]["value"] = pm
         attrs["pm"]["max"] = pm
 
@@ -372,11 +413,14 @@ def preencher_statblock_npc_cpu(doc_foundry: dict[str, Any], texto_limpo: str) -
                 }
             )
 
-    # Extrai habilidades/poderes (inclusive inline logo após "Corpo a Corpo ...)." até "For ...")
+    # Extrai habilidades/poderes (inclusive inline logo após "Corpo a Corpo ...)." ou "Deslocamento ..." até "For ...")
     if fim_ataques_pos > 0:
         pos_ini_hab = fim_ataques_pos
     else:
-        m_desl_end = re.search(r"Deslocamento\s+[^\n]+", texto_unwrapped)
+        m_desl_end = re.search(
+            r"Deslocamento\s+[^\n]+?(?=\s+(?:Pontos\s+de\s+Mana\b|[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç'’\- ]{1,36}?\s*\((?:Padrão|Movimento|Livre|Completa|Reação))|\n|$)",
+            texto_unwrapped,
+        )
         pos_ini_hab = m_desl_end.end() if m_desl_end else 0
     m_for = re.search(rf"\bFor\s+{_ATR_VAL},\s*Des\s+", texto_unwrapped)
     pos_fim_hab = m_for.start() if m_for else len(texto_unwrapped)
@@ -384,7 +428,7 @@ def preencher_statblock_npc_cpu(doc_foundry: dict[str, Any], texto_limpo: str) -
         bloco_habs = texto_unwrapped[pos_ini_hab:pos_fim_hab].strip()
         bloco_habs = re.sub(r"\.\s+e\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])", ".\n", bloco_habs)
         bloco_habs = re.sub(
-            rf"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç'’\- ]{{1,36}}(?:\s*\((?:Padrão|Movimento|Livre|Completa|Reação)[^)]*\)|\s+(?:{_HAB_STARTERS})\b))",
+            rf"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç'’\- ]{{1,36}}(?:\s*\((?:Padrão|Movimento|Livre|Completa|Reação)[^)]*\)|\s+(?:{_HAB_STARTERS})(?:\b|(?=\s|\.|,))))",
             "\n",
             bloco_habs,
         )
@@ -393,7 +437,7 @@ def preencher_statblock_npc_cpu(doc_foundry: dict[str, Any], texto_limpo: str) -
             if len(parag) < 10 or parag.startswith(("Pontos de", "Defesa ", "Iniciativa ", "Corpo a Corpo", "À Distância", "ND ", "Deslocamento")):
                 continue
             m_h = re.match(
-                rf"^(?P<hname>[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç'’\- ]{{1,38}}?)(?:\s*\((?P<exec>Padrão|Movimento|Livre|Completa|Reação)[^)]*\))?\s+(?P<desc>(?:{_HAB_STARTERS})\b.+)$",
+                rf"^(?P<hname>[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç'’\- ]{{1,38}}?)(?:\s*\((?P<exec>Padrão|Movimento|Livre|Completa|Reação)[^)]*\))?\s+(?P<desc>(?:{_HAB_STARTERS})(?:\b|(?=\s|\.|,)).*)$",
                 parag,
             )
             if not m_h:

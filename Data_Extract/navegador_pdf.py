@@ -35,6 +35,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from LLM_Structurer.compendium_dedup import (
     PACKS_SISTEMA_T20_RELEVANTES,
+    _ler_pack_com_alerta,
     carregar_nomes_existentes_pack,
     detectar_pasta_sistema_t20,
     normalizar_chave_dedup,
@@ -227,7 +228,7 @@ def carregar_nomes_existentes_packs(
             for sp in PACKS_SISTEMA_T20_RELEVANTES:
                 sp_dir = sys_packs_dir / sp
                 if sp_dir.exists():
-                    brutos_sys = leitor_sys(sp_dir)
+                    brutos_sys = _ler_pack_com_alerta(sp_dir, f"tormenta20:{sp}", leitor_sys)
                     carregados.append(f"tormenta20:{sp}")
                     existentes.update(normalizar_chave_dedup(n) for n in brutos_sys if n)
 

@@ -105,10 +105,11 @@ def segmentar_ameacas(
                     if not resto.startswith("("):
                         fim_tes = idx_c + 1
                         break
-            m_nd_pos = re.match(r"\s*\n+ND\s+(?:[0-9/]+|S\+?)\b", trecho[fim_tes:])
+            m_nd_pos = re.match(r"(?:\s*\n+[^\n]{0,80})?\s*\n+ND\s+([0-9/]+|S\+?)\b", trecho[fim_tes:])
             if m_nd_pos:
-                fim_tes += m_nd_pos.end()
-            trecho = trecho[:fim_tes].strip()
+                trecho = trecho[:fim_tes].strip() + f"\nND {m_nd_pos.group(1)}"
+            else:
+                trecho = trecho[:fim_tes].strip()
 
         nome = re.sub(r"\s+", " ", m.group("nome")).strip(" \t.:—-")
         m_nd_nome = re.search(r"\s+(ND\s+(?:[0-9/]+|S\+?))$", nome)
@@ -125,35 +126,57 @@ def segmentar_ameacas(
         lore_limpo = re.sub(r"\s+", " ", lore_antes).strip()
         rx_mecanico_ou_marca = re.compile(
             r"\b(?:iniciante|veterano|mestre|tesouro|parceiro|familiar|montaria|tormenta\s*20?|arton|"
-            r"pv|pm|nd|cd\s+\d+|rd\s+\d+|dano|rodada|alcance|b[ôo]nus|teste\s+de|per[íi]cia|a[çc][ãa]o|extrair|t\$)\b",
+            r"pv|pm|nd|cd\s+\d+|rd\s+\d+|dano|rodada|alcance|b[ôo]nus|teste\s+de|per[íi]cia|a[çc][ãa]o|extrair|t\$|"
+            r"pode\s+usar|adestramento|persuas[ãa]o|atitude|habilidade)\b",
             re.IGNORECASE,
         )
+        rx_habilidade_inline = re.compile(
+            r"^[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç'’\-]+(?:\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç'’\-]+){1,3}\s+(?:O|A|Os|As|Quando|Sempre|Se|Enquanto|Cada)\b"
+        )
+        rx_legenda_dup = re.compile(r"\b([A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç]{3,})\s+\1\b", re.IGNORECASE)
         frases_lore = [
             fr.strip()
             for fr in re.split(r"(?<=[.!?])\s+", lore_limpo)
             if 30 <= len(fr.strip()) <= 200
             and fr.strip()[0].isupper()
             and not rx_mecanico_ou_marca.search(fr)
+            and not rx_habilidade_inline.search(fr.strip())
+            and not rx_legenda_dup.search(fr.strip())
             and not re.match(r"^(?:For|Des|Con|Per[íi]cias|Equipamento|Iniciativa|Defesa|Pontos|Deslocamento|Corpo|À Distância)\b", fr.strip())
         ]
         desc_visual_sug = frases_lore[0][:180].strip() if frases_lore else ""
 
+        _STOPWORDS_TITULO = {
+            "que", "para", "com", "por", "uma", "como", "mais", "mas", "entre", "sobre",
+            "quando", "onde", "pelo", "pela", "dos", "das", "nos", "nas", "aos", "seu", "sua",
+        }
         antes_linhas = [
             ln.strip(" \t.:—-")
             for ln in texto_total[max(0, ini - 120):ini].strip().splitlines()
-            if ln.strip() and len(ln.strip()) <= 50 and not ln.strip().endswith(".") and not ln.strip().startswith(("ND ", "Tesouro ", "For ", "Perícias "))
+            if ln.strip()
+            and ln.strip()[0].isupper()
+            and 3 <= len(ln.strip()) <= 50
+            and not ln.strip().endswith(".")
+            and not ln.strip().startswith(("ND ", "Tesouro ", "For ", "Perícias "))
         ]
         if antes_linhas:
             cand_acima = re.sub(r"\s+", " ", antes_linhas[-1]).strip()
             pal_ac = cand_acima.split()
             if len(pal_ac) >= 2 and len(pal_ac) % 2 == 0 and pal_ac[: len(pal_ac) // 2] == pal_ac[len(pal_ac) // 2 :]:
                 cand_acima = " ".join(pal_ac[: len(pal_ac) // 2])
-            corpo_norm = _norm_titulo_ameaca(trecho[len(m.group(0)) : len(m.group(0)) + 900])
+            corpo_deshif = re.sub(r"([A-Za-zÀ-ÿ])-\s+([a-zà-ÿ])", r"\1\2", trecho[len(m.group(0)) : len(m.group(0)) + 900])
+            corpo_norm = _norm_titulo_ameaca(corpo_deshif)
             n_atual = _norm_titulo_ameaca(nome)
             n_acima = _norm_titulo_ameaca(cand_acima)
-            if n_atual in _CABECALHOS_SECAO_IGNORAR:
+            if n_atual in _CABECALHOS_SECAO_IGNORAR and n_acima not in _STOPWORDS_TITULO:
                 nome = cand_acima
-            elif n_acima and n_acima not in _CABECALHOS_SECAO_IGNORAR and n_acima in corpo_norm and n_atual not in corpo_norm:
+            elif (
+                len(n_acima) >= 4
+                and n_acima not in _STOPWORDS_TITULO
+                and n_acima not in _CABECALHOS_SECAO_IGNORAR
+                and re.search(rf"\b{re.escape(n_acima)}\b", corpo_norm)
+                and not re.search(rf"\b{re.escape(n_atual)}\b", corpo_norm)
+            ):
                 nome = cand_acima
 
         palavras = nome.split()

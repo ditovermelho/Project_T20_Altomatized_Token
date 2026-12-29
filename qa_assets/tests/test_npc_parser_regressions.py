@@ -309,6 +309,141 @@ class TestNpcParserRegressoes(unittest.TestCase):
             )
             self.assertEqual(exist_sem_sys, {"combate montado"})
 
+    def test_pontos_de_vida_case_insensitive_e_pm_rolagem_dados(self) -> None:
+        doc_dragao = _mock_npc_aucharai_completo()
+        doc_dragao["name"] = "Dragão-de-Aço"
+        sb_dragao = (
+            "Dragão-de-Aço\n\nND 20\n\nConstruto Colossal\n"
+            "Iniciativa +20, Percepção +20 Defesa 60, Fort +35, Ref +22, Von +28 "
+            "Pontos de vida 1.050 Deslocamento 15m (10q)\n\n"
+            "For 14, Des 2, Con 12, Int 6, Sab 6, Car 5\nTesouro Triplo."
+        )
+        preencher_statblock_npc_cpu(doc_dragao, sb_dragao)
+        self.assertEqual(doc_dragao["system"]["attributes"]["pv"]["max"], 1050)
+        self.assertEqual(doc_dragao["system"]["attributes"]["pv"]["value"], 1050)
+
+        doc_hipo = _mock_npc_aucharai_completo()
+        doc_hipo["name"] = "Hipogrifo de Nimb"
+        sb_hipo = (
+            "Hipogrifo de Nimb\n\nND 15\n\nEspírito Grande\n"
+            "Iniciativa +20, Percepção +17 Defesa 50, Fort +15, Ref +28, Von +22 "
+            "Pontos de Vida 750 Deslocamento 15m (10q)\n\n"
+            "Pontos de Mana 5d20 Corpo a Corpo Mordida +39 (4d10+25).\n\n"
+            "For 7, Des 6, Con 5, Int 2, Sab 4, Car 6\nTesouro Nenhum."
+        )
+        preencher_statblock_npc_cpu(doc_hipo, sb_hipo)
+        self.assertEqual(doc_hipo["system"]["attributes"]["pm"]["max"], 52)
+        self.assertEqual(doc_hipo["system"]["attributes"]["pm"]["value"], 52)
+
+    def test_drigg_artesao_bomba_ossea_e_drigg_cacador_ataque_furtivo_veneno(self) -> None:
+        doc_art = _mock_npc_aucharai_completo()
+        doc_art["name"] = "Drigg Artesão"
+        sb_art = (
+            "Drigg Artesão\n\nND 1/4\n\nHumanoide (drigg) Pequeno\n"
+            "Iniciativa +4, Percepção +3, faro Defesa 11, Fort –2, Ref +0, Von +3, evasão "
+            "Pontos de Vida 5 Deslocamento 6m (4q), natação 6m (4q), sem redução por\n\n"
+            "terreno difícil natural Bomba Óssea (Padrão) O drigg artesão arremessa uma bomba de veneno ósseo.\n\n"
+            "For –1, Des 2, Con 1, Int 0, Sab 2, Car 1\nTesouro Metade."
+        )
+        preencher_statblock_npc_cpu(doc_art, sb_art)
+        nomes_art = [it["name"] for it in doc_art["items"] if it["type"] == "poder"]
+        self.assertIn("Bomba Óssea", nomes_art)
+
+        doc_cac = _mock_npc_aucharai_completo()
+        doc_cac["name"] = "Drigg Caçador"
+        sb_cac = (
+            "Drigg Caçador\n\nND 1/2\n\nHumanoide (drigg) Pequeno\n"
+            "Iniciativa +5, Percepção +4, faro Defesa 14, Fort +3, Ref +6, Von –1, evasão "
+            "Pontos de Vida 15 Deslocamento 6m (4q)\n\n"
+            "Corpo a Corpo Clava +7 (1d6). À Distância Funda +7 (1d6 mais veneno). "
+            "Ataque Furtivo +2d6. Veneno Veneno ósseo (perde 4d4 pontos de vida e fica sangrando, Fort CD 13 reduz).\n\n"
+            "For –1, Des 3, Con 2, Int 0, Sab 2, Car 0\nTesouro Metade."
+        )
+        preencher_statblock_npc_cpu(doc_cac, sb_cac)
+        nomes_cac = [it["name"] for it in doc_cac["items"] if it["type"] == "poder"]
+        self.assertIn("Ataque Furtivo", nomes_cac)
+        self.assertIn("Veneno", nomes_cac)
+
+    def test_segmentador_rejeita_titulo_minusculo_que_captura_coruja_e_dragotauro_nd12(self) -> None:
+        from Data_Extract.segmentador_ameacas import segmentar_ameacas
+        from LLM_Structurer.npc_parser import sanitizar_descricao_visual_npc
+
+        brutos = [
+            {
+                "pagina": 60,
+                "texto_limpo": (
+                    "Dragotauro\n\nMonstro Enorme\n"
+                    "Iniciativa +12, Percepção +11 Defesa 43, Fort +26, Ref +12, Von +20 Pontos de Vida 620 Deslocamento 12m (8q)\n"
+                    "Corpo a Corpo Mordida +36 (4d10+20, 18).\n"
+                    "For 9, Des 2, Con 7, Int 2, Sab 1, Car 2\n"
+                    "Tesouro Padrão e 2 peças de couro de dragão (CD 27 para extrair).\n\n"
+                    "Dragotauro Dragotauro\n\nND 12"
+                ),
+            },
+            {
+                "pagina": 67,
+                "texto_limpo": (
+                    "Texto anterior que\n\nCoruja Engenhoca\n\nND 1/2\n\nConstruto Minúsculo\n"
+                    "Iniciativa +5, Percepção +4 Defesa 14, Fort –1, Ref +6, Von +3 Pontos de Vida 15 Deslocamento 3m (2q)\n"
+                    "Corpo a Corpo Garras +7 (2d4+5). Mergulho Quando faz uma investida alada, a coruja enge-\nnhoca continua se movendo.\n"
+                    "For –2, Des 4, Con 1, Int –3, Sab 2, Car –3\nTesouro Nenhum."
+                ),
+            },
+        ]
+        segs = segmentar_ameacas(brutos, "Lote 02", "Bestiário de Arton")
+        self.assertEqual([s["nome"] for s in segs], ["Dragotauro", "Coruja Engenhoca"])
+        self.assertIn("ND 12", segs[0]["texto_limpo"])
+
+        # Sanitização de descricao_visual rejeita legenda repetida e habilidade vazada
+        d1 = sanitizar_descricao_visual_npc("Coruja Engenhoca", "Construto Minúsculo", "Coruja Coruja engenhoca engenhoca")
+        self.assertEqual(d1, "Retrato de fantasia medieval de Coruja Engenhoca, Construto Minúsculo, pintura digital detalhada")
+        d2 = sanitizar_descricao_visual_npc(
+            "Elefante-Rei",
+            "Animal Colossal",
+            "Empatia Selvagem O grifo-rei pode usar Adestramento para mudar atitude e persuasão com grifos.",
+        )
+        self.assertEqual(d2, "Retrato de fantasia medieval de Elefante-Rei, Animal Colossal, pintura digital detalhada")
+
+    def test_dedup_emite_aviso_quando_permission_error_ou_ldb_vazio(self) -> None:
+        import contextlib
+        import io
+        import tempfile
+        from LLM_Structurer.compendium_dedup import carregar_nomes_existentes_pack
+
+        with tempfile.TemporaryDirectory() as td:
+            mod_dir = Path(td) / "t20-extras"
+            pack_dir = mod_dir / "packs" / "equipamentos-extras"
+            pack_dir.mkdir(parents=True)
+            (pack_dir / "000005.ldb").write_bytes(b"fake-ldb")
+
+            # Caso 1: leitor lança PermissionError -> deve emitir [AVISO DEDUP] em stderr
+            def leitor_negado(_p: Path) -> set[str]:
+                raise PermissionError("Acesso negado ao .ldb")
+
+            buf1 = io.StringIO()
+            with contextlib.redirect_stderr(buf1):
+                res1 = carregar_nomes_existentes_pack(
+                    "equipamentos-extras",
+                    pasta_modulo=mod_dir,
+                    incluir_sistema_t20=False,
+                    leitor_fn=leitor_negado,
+                )
+            self.assertEqual(res1, set())
+            self.assertIn("[AVISO DEDUP]", buf1.getvalue())
+            self.assertIn("equipamentos-extras", buf1.getvalue())
+
+            # Caso 2: .ldb existe mas leitor retorna set() (ex.: subprocess falhou em sandbox) -> deve emitir [AVISO DEDUP]
+            buf2 = io.StringIO()
+            with contextlib.redirect_stderr(buf2):
+                res2 = carregar_nomes_existentes_pack(
+                    "equipamentos-extras",
+                    pasta_modulo=mod_dir,
+                    incluir_sistema_t20=False,
+                    leitor_fn=lambda _p: set(),
+                )
+            self.assertEqual(res2, set())
+            self.assertIn("[AVISO DEDUP]", buf2.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

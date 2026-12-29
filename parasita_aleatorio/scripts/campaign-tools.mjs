@@ -662,13 +662,29 @@ export class ParasitaCampanhaApp extends _BaseApp {
     await importarUpgradesFaltantesParaFilaQA("QA — Efeitos Corrigidos");
   }
 
+  static _resolverAtorPJ() {
+    const tokAtor = globalThis.canvas?.tokens?.controlled?.[0]?.actor;
+    if (tokAtor && tokAtor.type === "character") return tokAtor;
+    if (globalThis.game?.user?.character) return globalThis.game.user.character;
+    const todos = globalThis.game?.actors?.contents || [];
+    if (globalThis.game?.user?.isGM) {
+      return todos.find((a) => a.type === "character") || tokAtor || null;
+    }
+    return todos.find((a) => a.type === "character" && a.isOwner) || tokAtor || null;
+  }
+
+  static _resolverAtorNPC() {
+    const tokAtor = globalThis.canvas?.tokens?.controlled?.[0]?.actor;
+    if (tokAtor && tokAtor.type === "npc") return tokAtor;
+    const npcCena = (globalThis.canvas?.tokens?.placeables || []).find((t) => t.actor?.type === "npc")?.actor;
+    if (npcCena) return npcCena;
+    return (globalThis.game?.actors?.contents || []).find((a) => a.type === "npc") || null;
+  }
+
   static async onSincronizarDistincoesAtor() {
-    const ator =
-      globalThis.canvas?.tokens?.controlled?.[0]?.actor ||
-      globalThis.game?.user?.character ||
-      null;
+    const ator = ParasitaCampanhaApp._resolverAtorPJ();
     if (!ator) {
-      ui.notifications?.warn("Selecione um token na cena ou vincule um personagem ao usuário para sincronizar Distinções.");
+      ui.notifications?.warn("Nenhum personagem de jogador encontrado no Mundo para sincronizar Distinções.");
       return;
     }
     const res = await sincronizarEfeitosDistincaoDoAtor(ator);
@@ -708,10 +724,9 @@ export class ParasitaCampanhaApp extends _BaseApp {
   }
 
   static async onAplicarTemplateAmeaca() {
-    const tok = canvas?.tokens?.controlled?.[0];
-    const actor = tok?.actor;
+    const actor = ParasitaCampanhaApp._resolverAtorNPC();
     if (!actor || actor.type !== "npc") {
-      ui.notifications?.warn("Selecione o token de uma Ameaça (NPC) na cena para aplicar o Template.");
+      ui.notifications?.warn("Nenhuma ficha de Ameaça (NPC) encontrada no Mundo para aplicar o Template.");
       return;
     }
     const { tpl, patch } = calcularPatchTemplateAmeaca(actor, this.estado.templateSel);
@@ -723,10 +738,9 @@ export class ParasitaCampanhaApp extends _BaseApp {
   }
 
   static async onAtivarChefeFinal() {
-    const tok = canvas?.tokens?.controlled?.[0];
-    const actor = tok?.actor;
+    const actor = ParasitaCampanhaApp._resolverAtorNPC();
     if (!actor || actor.type !== "npc") {
-      ui.notifications?.warn("Selecione o token de uma Ameaça (NPC) na cena para ativar o modo Chefe Final.");
+      ui.notifications?.warn("Nenhuma ficha de Ameaça (NPC) encontrada no Mundo para ativar o modo Chefe Final.");
       return;
     }
     const cfg = montarConfigChefeFinal(actor, this.estado.chefeAcoesExtras);
@@ -793,12 +807,9 @@ export class ParasitaCampanhaApp extends _BaseApp {
     const cat = await carregarCatalogoPeregrinos();
     const sitio = (cat.sitios || []).find((s) => s.numero === num);
     if (!sitio) return;
-    const ator =
-      globalThis.canvas?.tokens?.controlled?.[0]?.actor ||
-      globalThis.game?.user?.character ||
-      null;
+    const ator = ParasitaCampanhaApp._resolverAtorPJ();
     if (!ator) {
-      ui.notifications?.warn?.("Selecione um token na cena ou vincule um personagem para aplicar a Dádiva Divina.");
+      ui.notifications?.warn?.("Nenhum personagem de jogador encontrado no Mundo para aplicar a Dádiva Divina.");
       return;
     }
     await ator.createEmbeddedDocuments("ActiveEffect", [
@@ -828,12 +839,9 @@ export class ParasitaCampanhaApp extends _BaseApp {
   }
 
   static async onSalvarStatusDivinoAtor() {
-    const ator =
-      globalThis.canvas?.tokens?.controlled?.[0]?.actor ||
-      globalThis.game?.user?.character ||
-      null;
+    const ator = ParasitaCampanhaApp._resolverAtorPJ();
     if (!ator) {
-      ui.notifications?.warn?.("Selecione um token na cena ou vincule seu personagem para salvar o Status Divino.");
+      ui.notifications?.warn?.("Nenhum personagem de jogador encontrado no Mundo para salvar o Status Divino.");
       return;
     }
     const status = Math.max(1, Math.min(5, Number(this.estado.statusDivinoSel || 1)));

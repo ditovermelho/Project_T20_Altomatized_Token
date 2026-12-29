@@ -24,6 +24,16 @@ import {
   salvarFormaFavoritaNoAtor,
 } from "./token-transform.mjs";
 import { detectarRecursosDoPersonagem } from "./parasita-dock.mjs";
+import {
+  FLAG_MONTADO_PERFIL,
+  REGRAS_MONTARIA_T20,
+  desmontarAtor,
+  montarComPerfil,
+  obterIdMontaria,
+  obterPerfisMontaria,
+  removerPerfilMontaria,
+  salvarPerfilMontaria,
+} from "./token-mount.mjs";
 
 export const CONDICOES_T20 = [
   { id: "abalado", nome: "Abalado", tipo: "medo", tipoLabel: "Medo", resumo: "–2 em testes de perícia. Se ficar abalado novamente, fica apavorado." },
@@ -739,6 +749,12 @@ export class ParasitaUtilitiesApp extends BaseAppV2 {
       novoPerfilForma: ParasitaUtilitiesApp._onNovoPerfilForma,
       alterarHostilidadeToken: ParasitaUtilitiesApp._onAlterarHostilidadeToken,
       focarConvocacaoToken: ParasitaUtilitiesApp._onFocarConvocacaoToken,
+      montarPerfilUI: ParasitaUtilitiesApp._onMontarPerfilUI,
+      desmontarAtorUI: ParasitaUtilitiesApp._onDesmontarAtorUI,
+      salvarPerfilMontariaUI: ParasitaUtilitiesApp._onSalvarPerfilMontariaUI,
+      editarPerfilMontariaUI: ParasitaUtilitiesApp._onEditarPerfilMontariaUI,
+      removerPerfilMontariaUI: ParasitaUtilitiesApp._onRemoverPerfilMontariaUI,
+      escolherImagemMontaria: ParasitaUtilitiesApp._onEscolherImagemMontaria,
     },
   };
 
@@ -795,6 +811,12 @@ export class ParasitaUtilitiesApp extends BaseAppV2 {
       formaAtorAlvoId: "",
       formaAtorOrigemId: "",
       formaAlterarNome: false,
+      montariaAtorId: "",
+      montariaEditandoId: "",
+      montariaNome: "",
+      montariaImg: "icons/svg/horse.svg",
+      montariaTamanho: "gra",
+      montariaDeslocamento: 12,
     };
   }
 
@@ -939,6 +961,63 @@ export class ParasitaUtilitiesApp extends BaseAppV2 {
       atorUsuarioNome: atorUsuario?.name || "",
       qtdSelecionados: selecionados.length,
       temCombate: Boolean(globalThis.game?.combat),
+      ...this._prepararContextoMontaria(ehGM, atorUsuario),
+    };
+  }
+
+  _obterAtorAlvoMontaria() {
+    if (this.estado.montariaAtorId) {
+      const a = globalThis.game?.actors?.get?.(this.estado.montariaAtorId);
+      if (a) return a;
+    }
+    const tok = globalThis.canvas?.tokens?.controlled?.[0];
+    if (tok?.actor) return tok.actor;
+    if (globalThis.game?.user?.character) return globalThis.game.user.character;
+    const todos = globalThis.game?.actors?.contents || [];
+    return (
+      todos.find((a) => a.type === "character" && (globalThis.game?.user?.isGM || a.isOwner)) ||
+      todos.find((a) => a.type === "character") ||
+      null
+    );
+  }
+
+  _prepararContextoMontaria(ehGM, atorUsuario) {
+    const todos = globalThis.game?.actors?.contents || [];
+    const atorMont = this._obterAtorAlvoMontaria() || atorUsuario;
+    if (atorMont && !this.estado.montariaAtorId) {
+      this.estado.montariaAtorId = atorMont.id;
+    }
+    const atoresMontaria = todos
+      .filter((a) => a.type === "character" && (ehGM || a.isOwner))
+      .map((a) => ({ id: a.id, name: a.name, selected: a.id === atorMont?.id }));
+
+    const perfisMontaria = atorMont
+      ? obterPerfisMontaria(atorMont).map((p) => ({
+          ...p,
+          ehPerfilSalvo: p.origem === "perfil",
+          origemLabel: p.origem === "perfil" ? "Perfil Salvo" : "Ficha",
+        }))
+      : [];
+
+    const flagMontado = atorMont?.flags?.[MODULE_ID]?.[FLAG_MONTADO_PERFIL] || null;
+    const tokAtor = atorMont
+      ? (globalThis.canvas?.tokens?.placeables || []).find((t) => t.actor?.id === atorMont.id) || null
+      : null;
+    const vinculoToken = tokAtor ? obterIdMontaria(tokAtor.document) : null;
+    const montadoAtualmente = Boolean(flagMontado?.ativo || vinculoToken);
+    const montariaAtivaNome = flagMontado?.nome || (vinculoToken ? "Montaria na cena" : "");
+
+    return {
+      atoresMontaria,
+      atorMontariaNome: atorMont?.name || "Nenhum Personagem",
+      perfisMontaria,
+      montadoAtualmente,
+      montariaAtivaNome,
+      regrasMontaria: REGRAS_MONTARIA_T20,
+      tamanhosMontaria: TAMANHOS_TRANSFORMACAO.map((t) => ({
+        ...t,
+        selected: t.id === this.estado.montariaTamanho,
+      })),
     };
   }
 
@@ -1002,6 +1081,10 @@ export class ParasitaUtilitiesApp extends BaseAppV2 {
             }
             this.render();
           }
+        } else if (el.name === "montariaAtorId") {
+          this.estado.montariaAtorId = el.value;
+          this.estado.montariaEditandoId = "";
+          this.render();
         }
       });
     });
@@ -1305,5 +1388,83 @@ export class ParasitaUtilitiesApp extends BaseAppV2 {
     if (!tok) return;
     if (tok.isOwner) tok.control?.({ releaseOthers: true });
     globalThis.canvas?.animatePan?.({ x: tok.x, y: tok.y, duration: 250 });
+  }
+
+  static async _onMontarPerfilUI(_ev, target) {
+    const ator = this._obterAtorAlvoMontaria();
+    if (!ator) {
+      globalThis.ui?.notifications?.warn?.("Selecione um personagem para montar.");
+      return;
+    }
+    const pid = target.dataset.perfilId;
+    const perfil = obterPerfisMontaria(ator).find((p) => p.id === pid);
+    if (!perfil) return;
+    await montarComPerfil(ator, perfil);
+    this.render();
+  }
+
+  static async _onDesmontarAtorUI() {
+    const ator = this._obterAtorAlvoMontaria();
+    if (!ator) return;
+    await desmontarAtor(ator);
+    this.render();
+  }
+
+  static async _onSalvarPerfilMontariaUI() {
+    const ator = this._obterAtorAlvoMontaria();
+    if (!ator) {
+      globalThis.ui?.notifications?.warn?.("Selecione um personagem para salvar o perfil de montaria.");
+      return;
+    }
+    const nome = String(this.estado.montariaNome || "").trim();
+    if (!nome) {
+      globalThis.ui?.notifications?.warn?.("Informe o nome da montaria.");
+      return;
+    }
+    await salvarPerfilMontaria(ator, {
+      id: this.estado.montariaEditandoId || undefined,
+      nome,
+      img: this.estado.montariaImg || "icons/svg/horse.svg",
+      tamanho: this.estado.montariaTamanho || "gra",
+      deslocamento: Number(this.estado.montariaDeslocamento || 12),
+    });
+    this.estado.montariaEditandoId = "";
+    this.estado.montariaNome = "";
+    globalThis.ui?.notifications?.info?.(`Perfil de montaria "${nome}" salvo na ficha de ${ator.name}!`);
+    this.render();
+  }
+
+  static _onEditarPerfilMontariaUI(_ev, target) {
+    const ator = this._obterAtorAlvoMontaria();
+    if (!ator) return;
+    const perfil = obterPerfisMontaria(ator).find((p) => p.id === target.dataset.perfilId);
+    if (!perfil) return;
+    this.estado.montariaEditandoId = perfil.origem === "perfil" ? perfil.id : "";
+    this.estado.montariaNome = perfil.nome || "";
+    this.estado.montariaImg = perfil.img || "icons/svg/horse.svg";
+    this.estado.montariaTamanho = perfil.tamanho || "gra";
+    this.estado.montariaDeslocamento = Number(perfil.deslocamento || 12);
+    this.render();
+  }
+
+  static async _onRemoverPerfilMontariaUI(_ev, target) {
+    const ator = this._obterAtorAlvoMontaria();
+    if (!ator) return;
+    await removerPerfilMontaria(ator, target.dataset.perfilId);
+    this.render();
+  }
+
+  static _onEscolherImagemMontaria() {
+    const FP = globalThis.foundry?.applications?.apps?.FilePicker?.implementation || globalThis.FilePicker;
+    if (!FP) return;
+    const fp = new FP({
+      type: "image",
+      current: this.estado.montariaImg || "icons/svg/horse.svg",
+      callback: (p) => {
+        this.estado.montariaImg = p;
+        this.render();
+      },
+    });
+    fp.render(true);
   }
 }

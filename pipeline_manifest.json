@@ -1126,7 +1126,7 @@
         "estruturacao": "concluido",
         "validacao": "concluido",
         "assets": "pendente",
-        "importacao": "pendente"
+        "importacao": "concluido"
       }
     },
     {
@@ -1162,10 +1162,10 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
         "assets": "pendente",
         "importacao": "pendente"
       }
@@ -2677,6 +2677,57 @@
         "validacao": "concluido",
         "assets": "concluido",
         "importacao": "concluido"
+      }
+    },
+    {
+      "id": "bestiario_lote_02_destaques",
+      "titulo": "Bestiário de Arton — Caixas de Destaque Lote 02 (Itens & Regras, pp. 58–96)",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
+        "livro": "Bestiário de Arton",
+        "inicio": 58,
+        "fim": 96,
+        "offset": 4,
+        "categoria": "Caixas de Destaque Lote 02",
+        "bruto": "database/bruto/bruto_bestiario_criaturas_lote_02.jsonl"
+      },
+      "segmentacao": {
+        "modo": "blocos",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Caixas de Destaque Lote 02",
+        "saida_itens": "database/extraido/extraido_bestiario_criaturas_lote_02_destaques.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_bestiario_criaturas_lote_02_destaques.jsonl",
+          "caso": "equipamentos-extras",
+          "tipo_padrao": "equipamento",
+          "subtipo": "",
+          "pack": "equipamentos-extras",
+          "pasta_mundo": "Bestiário de Arton / Destaques Lote 02 — Itens e Materiais",
+          "saida_foundry": "foundrymodule/foundry_bestiario_lote_02_destaques_itens.json",
+          "fila_imagens": "image_queue/fila_imagens_bestiario_lote_02_destaques_itens.json"
+        },
+        {
+          "entrada": "database/extraido/extraido_bestiario_criaturas_lote_02_destaques.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
+          "subtipo": "",
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Bestiário de Arton / Destaques Lote 02 — Regras",
+          "saida_foundry": "foundrymodule/foundry_bestiario_lote_02_destaques_regras.json",
+          "fila_imagens": null
+        }
+      ],
+      "status": {
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
+        "assets": "pendente",
+        "importacao": "pendente"
       }
     }
   ]

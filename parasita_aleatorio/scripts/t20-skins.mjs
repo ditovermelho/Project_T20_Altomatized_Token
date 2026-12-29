@@ -11,6 +11,7 @@
 
 
 import { MODULE_ID, escapeHtml } from "./text-utils.mjs";
+import { abrirDialogoParasita } from "./ui-helpers.mjs";
 import {
   SETTING_SKIN_GLOBAL_T20,
   FLAG_SKIN_FICHA,
@@ -200,10 +201,9 @@ function _renderGrupoOpcoes(rotulo, skins, atual) {
   return `<optgroup label="${escapeHtml(rotulo)}">${opts}</optgroup>`;
 }
 
-/** Abre um DialogV2 organizado por categorias para escolher a Skin Global ou Individual de um Ator. */
+/** Abre um diálogo padronizado organizado por categorias para escolher a Skin Global ou Individual de um Ator. */
 export async function abrirSeletorSkinT20(actorOpcional = null) {
-  const DialogV2 = globalThis.foundry?.applications?.api?.DialogV2;
-  if (!DialogV2?.prompt) return null;
+  if (!globalThis.foundry?.applications?.api?.DialogV2?.prompt) return null;
 
   const atualRaw = actorOpcional
     ? (actorOpcional.flags?.[MODULE_ID]?.[FLAG_SKIN_FICHA] || "herdar")
@@ -280,8 +280,8 @@ export async function abrirSeletorSkinT20(actorOpcional = null) {
         <input type="text" data-moldura-busca placeholder="Buscar entre ${listaMolduras.length} molduras..." style="width:100%;height:28px;padding:0 8px;margin-bottom:6px;" />
         <div class="p-moldura-grid">${molduraCardsHtml}</div>
       </div>
-      <details ${atual === "custom_player" ? "open" : ""} style="margin-top:8px;padding:8px;border:1px solid rgba(180,150,90,0.45);border-radius:6px;">
-        <summary style="cursor:pointer;font-weight:700;margin-bottom:6px;">Personalizar Skin Customizada (Retrato / Imagem + Teoria das Cores)</summary>
+      <details class="parasita-accordion" ${atual === "custom_player" ? "open" : ""} style="margin-top:8px;padding:8px;border:1px solid rgba(180,150,90,0.45);border-radius:6px;">
+        <summary style="cursor:pointer;font-weight:700;margin-bottom:6px;"><span class="parasita-accordion-title">Personalizar Skin Customizada (Retrato / Imagem + Teoria das Cores)</span></summary>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">
           <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
             <input type="checkbox" name="usarRetrato" ${customSalvo.usarRetrato !== false ? "checked" : ""} />
@@ -351,9 +351,12 @@ export async function abrirSeletorSkinT20(actorOpcional = null) {
     <div class="p-skin-grid">${skinCardsHtml}</div>
   `;
 
-  return DialogV2.prompt({
-    window: { title: titulo },
-    position: { width: 760 },
+  return abrirDialogoParasita({
+    tipo: "prompt",
+    classes: ["parasita-skins-dialog"],
+    title: titulo,
+    width: 780,
+    height: 680,
     content: `<div class="p-skin-dialog-body" style="display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;margin-bottom:8px;">${seletorVisualHtml}${customHtml}</div>`,
     rejectClose: false,
     render: (_ev, dialog) => {

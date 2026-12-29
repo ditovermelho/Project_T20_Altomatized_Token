@@ -20,6 +20,9 @@
       <button type="button" data-action="trocarAba" data-aba="descanso" class="{{#if (eq estado.abaAtiva 'descanso')}}active{{/if}}">
         <i class="fa-solid fa-campground"></i> Descanso
       </button>
+      <button type="button" data-action="trocarAba" data-aba="montaria" class="{{#if (eq estado.abaAtiva 'montaria')}}active{{/if}}">
+        <i class="fa-solid fa-horse"></i> Montaria
+      </button>
       {{#if mostrarAbaTurnos}}
         <button type="button" data-action="trocarAba" data-aba="turnos" class="{{#if (eq estado.abaAtiva 'turnos')}}active{{/if}}">
           <i class="fa-solid fa-droplet"></i> Sangrando &amp; Confuso
@@ -125,6 +128,119 @@
               {{/each}}
             </div>
           {{/if}}
+        </div>
+      </details>
+    {{/if}}
+
+    {{#if (eq estado.abaAtiva 'montaria')}}
+      <details class="parasita-accordion" open>
+        <summary>
+          <span class="parasita-accordion-title"><i class="fa-solid fa-horse"></i> Montarias &amp; Perfis ({{atorMontariaNome}})</span>
+          <span class="parasita-accordion-count">{{perfisMontaria.length}}</span>
+        </summary>
+        <div class="parasita-accordion-body">
+          <div class="form-group" style="margin-bottom:0.5rem;">
+            <label>Personagem</label>
+            <select name="montariaAtorId">
+              {{#each atoresMontaria}}
+                <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+              {{/each}}
+            </select>
+          </div>
+
+          {{#if montadoAtualmente}}
+            <div class="parasita-subpanel" style="margin-bottom:0.5rem; border-color:var(--p-gold, #d9a441); background:var(--p-gold-soft, rgba(217,164,65,0.16));">
+              <div class="parasita-row-between">
+                <span><i class="fa-solid fa-horse"></i> <strong>Montado em:</strong> {{montariaAtivaNome}}</span>
+                <button type="button" data-action="desmontarAtorUI" class="primary">
+                  <i class="fa-solid fa-arrow-down-from-line"></i> Desmontar
+                </button>
+              </div>
+            </div>
+          {{/if}}
+
+          {{#if perfisMontaria.length}}
+            <div class="parasita-subpanel" style="margin-bottom:0.5rem;">
+              <strong>Montarias Disponíveis (1 clique):</strong>
+              {{#each perfisMontaria}}
+                <div class="parasita-aloc-row" style="margin-top:0.35rem;">
+                  <img src="{{img}}" alt="" width="24" height="24" style="border-radius:4px; border:0; object-fit:cover; flex-shrink:0;" />
+                  <span class="parasita-flex-1">
+                    <strong>{{nome}}</strong>
+                    <small class="parasita-muted">[{{origemLabel}} · {{deslocamento}}m · {{tamanho}}]</small>
+                  </span>
+                  <div class="parasita-btn-group">
+                    <button type="button" data-action="montarPerfilUI" data-perfil-id="{{id}}" class="primary">
+                      <i class="fa-solid fa-horse"></i> Montar
+                    </button>
+                    <button type="button" data-action="editarPerfilMontariaUI" data-perfil-id="{{id}}" title="Editar / personalizar perfil">
+                      <i class="fa-solid fa-pen"></i>
+                    </button>
+                    {{#if ehPerfilSalvo}}
+                      <button type="button" data-action="removerPerfilMontariaUI" data-perfil-id="{{id}}" title="Remover perfil salvo">
+                        <i class="fa-solid fa-trash"></i>
+                      </button>
+                    {{/if}}
+                  </div>
+                </div>
+              {{/each}}
+            </div>
+          {{else}}
+            <p class="parasita-muted">Nenhuma montaria detectada automaticamente na ficha de {{atorMontariaNome}}. Crie um perfil abaixo ou adicione uma montaria/parceiro à ficha.</p>
+          {{/if}}
+
+          <details class="parasita-accordion parasita-accordion-nested" data-accordion-key="montaria_novo_perfil">
+            <summary>
+              <span class="parasita-accordion-title"><i class="fa-solid fa-plus"></i> Criar / Editar Perfil de Montaria</span>
+            </summary>
+            <div class="parasita-accordion-body">
+              <div class="parasita-grid-3">
+                <div class="form-group">
+                  <label>Nome da Montaria</label>
+                  <input type="text" name="montariaNome" value="{{estado.montariaNome}}" placeholder="Ex.: Cavalo de Guerra, Grifo..." />
+                </div>
+                <div class="form-group">
+                  <label>Tamanho</label>
+                  <select name="montariaTamanho">
+                    {{#each tamanhosMontaria}}
+                      <option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Deslocamento (m)</label>
+                  <input type="number" name="montariaDeslocamento" value="{{estado.montariaDeslocamento}}" min="3" max="45" step="1.5" />
+                </div>
+              </div>
+              <div class="form-group" style="margin-top:0.35rem;">
+                <label>Imagem da Montaria</label>
+                <div class="parasita-row-gap">
+                  <input type="text" name="montariaImg" value="{{estado.montariaImg}}" class="parasita-flex-1" />
+                  <button type="button" data-action="escolherImagemMontaria">
+                    <i class="fa-solid fa-folder-open"></i> Explorar
+                  </button>
+                </div>
+              </div>
+              <div style="display:flex; justify-content:flex-end; margin-top:0.45rem;">
+                <button type="button" data-action="salvarPerfilMontariaUI" class="primary">
+                  <i class="fa-solid fa-floppy-disk"></i> Salvar Perfil na Ficha
+                </button>
+              </div>
+            </div>
+          </details>
+
+          <details class="parasita-accordion parasita-accordion-nested" data-accordion-key="montaria_regras" style="margin-top:0.45rem;">
+            <summary>
+              <span class="parasita-accordion-title"><i class="fa-solid fa-book-open"></i> Regras Rápidas de Montaria (T20)</span>
+            </summary>
+            <div class="parasita-accordion-body">
+              <ul class="parasita-compact-list">
+                {{#each regrasMontaria}}
+                  <li><strong>{{acao}}:</strong> {{cd}}</li>
+                {{/each}}
+              </ul>
+            </div>
+          </details>
         </div>
       </details>
     {{/if}}

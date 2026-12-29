@@ -12,6 +12,7 @@
  */
 
 import { MODULE_ID, escapeHtml } from "./text-utils.mjs";
+import { abrirDialogoParasita } from "./ui-helpers.mjs";
 
 const ICON_COZINHEIRO = "modules/t20-extras/img/Icones/Mestre%20Cozinheiro.webp";
 const ICON_MUTAGENISTA = "modules/t20-extras/img/Icones/Mutagenista.webp";
@@ -300,25 +301,31 @@ export function montarEfeitoBiochoque(estagio) {
   };
 }
 
+function _resolverPersonagemMenuEspecial(actorOpcional = null) {
+  if (actorOpcional) return actorOpcional;
+  const tokAtor = globalThis.canvas?.tokens?.controlled?.[0]?.actor;
+  if (tokAtor) return tokAtor;
+  if (globalThis.game?.user?.character) return globalThis.game.user.character;
+  const todos = globalThis.game?.actors?.contents || [];
+  if (globalThis.game?.user?.isGM) {
+    return todos.find((a) => a.type === "character") || null;
+  }
+  return todos.find((a) => a.type === "character" && a.isOwner) || null;
+}
+
 export async function abrirMenuMutagenista(actorOpcional = null) {
-  const actor =
-    actorOpcional ||
-    globalThis.canvas?.tokens?.controlled?.[0]?.actor ||
-    globalThis.game?.user?.character ||
-    null;
+  const actor = _resolverPersonagemMenuEspecial(actorOpcional);
   if (!actor) {
-    ui.notifications?.warn?.("Selecione um token ou vincule um personagem para abrir o Menu do Mutagenista.");
+    ui.notifications?.warn?.("Nenhum personagem de jogador encontrado no Mundo para abrir o Menu do Mutagenista.");
     return null;
   }
 
   const estadoDia = actor.getFlag?.(MODULE_ID, "biochoqueHoje") || { testes: 0, falhas: 0 };
   const cdProxima = 10 + Number(estadoDia.testes || 0) * 5;
-  const DialogV2 = globalThis.foundry?.applications?.api?.DialogV2;
-  if (!DialogV2) return null;
+  if (!globalThis.foundry?.applications?.api?.DialogV2?.wait) return null;
 
   const optsAtr = ATRIBUTOS_T20.map((a) => `<option value="${a.id}">${a.label}</option>`).join("");
   const content = `
-    <div class="parasita-container" style="padding:4px;">
       <p style="margin-top:0;">Personagem: <strong>${escapeHtml(actor.name)}</strong> · Biochoque hoje: <strong>${estadoDia.testes} teste(s)</strong>, <strong>${estadoDia.falhas} falha(s)</strong> (próxima CD: <strong>Fort ${cdProxima}</strong>).</p>
       <div class="form-group">
         <label><strong>Tipo de Mutagênico</strong></label>
@@ -336,11 +343,14 @@ export async function abrirMenuMutagenista(actorOpcional = null) {
         <label><strong>Magia (Energizante) ou Habilidade Racial (Despersonalizante)</strong></label>
         <input type="text" name="mutDetalhe" placeholder="Ex.: Armadura Arcana / Visão no Escuro" />
       </div>
-    </div>
   `;
 
-  return DialogV2.wait({
-    window: { title: `Mutagenista — ${actor.name}`, icon: "fa-solid fa-flask-vial" },
+  return abrirDialogoParasita({
+    tipo: "wait",
+    classes: ["parasita-mutagenista-dialog"],
+    title: `Mutagenista — ${actor.name}`,
+    width: 560,
+    window: { icon: "fa-solid fa-flask-vial" },
     content,
     buttons: [
       {
@@ -496,18 +506,13 @@ export function montarPacoteTransformacaoLich() {
 }
 
 export async function abrirMenuRitualLich(actorOpcional = null) {
-  const actor =
-    actorOpcional ||
-    globalThis.canvas?.tokens?.controlled?.[0]?.actor ||
-    globalThis.game?.user?.character ||
-    null;
+  const actor = _resolverPersonagemMenuEspecial(actorOpcional);
   if (!actor) {
-    ui.notifications?.warn?.("Selecione um token ou vincule um personagem para abrir o Ritual do Lich.");
+    ui.notifications?.warn?.("Nenhum personagem de jogador encontrado no Mundo para abrir o Ritual do Lich.");
     return null;
   }
 
-  const DialogV2 = globalThis.foundry?.applications?.api?.DialogV2;
-  if (!DialogV2) return null;
+  if (!globalThis.foundry?.applications?.api?.DialogV2?.wait) return null;
 
   const prog = lerProgressoRitualLich(actor);
   const p1 = prog.etapas.filter((e) => e.passo === 1);
@@ -525,7 +530,6 @@ export async function abrirMenuRitualLich(actorOpcional = null) {
       .join("");
 
   const content = `
-    <div class="parasita-container" style="padding:4px;">
       <p style="margin-top:0;">
         Candidato a Lich: <strong>${escapeHtml(actor.name)}</strong> ·
         Progresso: <strong>${prog.concluidas} / ${prog.total} etapas</strong>
@@ -542,7 +546,6 @@ export async function abrirMenuRitualLich(actorOpcional = null) {
       <p class="parasita-muted" style="font-size:0.86em; margin:4px 0 0;">
         <strong>Passo 3 — O Mago Imortal:</strong> concluir o ritual aplica permanentemente os atributos (+1 Int/Sab/Car, –1 Con), tipo Morto-Vivo, +5 Defesa, RD 10/mágico, imunidades, o poder <em>Toque Gélido</em> e cria o item <em>Filactério</em>.
       </p>
-    </div>
   `;
 
   const coletarChecks = (form) => {
@@ -554,8 +557,13 @@ export async function abrirMenuRitualLich(actorOpcional = null) {
     return salvo;
   };
 
-  return DialogV2.wait({
-    window: { title: `Ritual do Lich — ${actor.name}`, icon: "fa-solid fa-skull" },
+  return abrirDialogoParasita({
+    tipo: "wait",
+    classes: ["parasita-lich-dialog"],
+    title: `Ritual do Lich — ${actor.name}`,
+    width: 600,
+    height: 580,
+    window: { icon: "fa-solid fa-skull" },
     content,
     buttons: [
       {

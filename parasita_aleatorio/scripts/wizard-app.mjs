@@ -53,6 +53,7 @@ import {
   construirContextoSubida,
 } from "./prereq-engine.mjs";
 import {
+  abrirDialogoParasita,
   aplicarIconeParasitaNaJanela,
   vincularAutocompleteSelects,
 } from "./ui-helpers.mjs";
@@ -67,7 +68,6 @@ import {
 
 const _api = globalThis.foundry?.applications?.api || {};
 const ApplicationV2 = _api.ApplicationV2 || class {};
-const DialogV2 = _api.DialogV2 || null;
 const HandlebarsApplicationMixin = _api.HandlebarsApplicationMixin || ((Base) => Base);
 
 const ATRIBUTOS_2D6_DUENDE = ["Força", "Destreza", "Constituição", "Inteligência", "Sabedoria", "Carisma"];
@@ -1698,8 +1698,11 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
       icon: "fa-solid fa-xmark",
     });
 
-    const escolha = await DialogV2.wait({
-      window: { title: `Limpar Ficha — ${this.actor.name}` },
+    const escolha = await abrirDialogoParasita({
+      tipo: "wait",
+      classes: ["parasita-limpar-dialog"],
+      title: `Limpar Ficha — ${this.actor.name}`,
+      width: 540,
       content: `
         <p>Escolha o tipo de limpeza para <strong>${this.actor.name}</strong>:</p>
         <ul>

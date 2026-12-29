@@ -4,6 +4,7 @@
  */
 
 import { MODULE_ID, escapeHtml } from "./text-utils.mjs";
+import { abrirDialogoParasita } from "./ui-helpers.mjs";
 import {
   _efPassivo,
   _efTemporario,
@@ -215,9 +216,13 @@ export function registrarHooksEscolhasItens() {
             )
             .join("");
 
-          await DialogV2.prompt({
-            window: { title: `${cfgSub.distincao} — Escolher Subpoderes` },
-            content: `<p>${escapeHtml(cfgSub.regra)}</p><p><small>Recomendado nesta escolha: <strong>${cfgSub.qtdInicial}</strong> opção(ões).</small></p><div style="max-height:260px;overflow-y:auto;padding:4px 2px;">${checksHtml}</div>`,
+          await abrirDialogoParasita({
+            tipo: "prompt",
+            classes: ["parasita-subpoderes-dialog"],
+            title: `${cfgSub.distincao} — Escolher Subpoderes`,
+            width: 520,
+            height: 460,
+            content: `<p>${escapeHtml(cfgSub.regra)}</p><p><small>Recomendado nesta escolha: <strong>${cfgSub.qtdInicial}</strong> opção(ões).</small></p><div style="padding:4px 2px;">${checksHtml}</div>`,
             rejectClose: false,
             ok: {
               label: "Adicionar Subpoderes à Ficha",
@@ -270,8 +275,11 @@ export function registrarHooksEscolhasItens() {
       html = `<div class="form-group"><label>Caminho</label><select name="esc_0"><option value="soldado">Caminho do Soldado (For/Des/Con)</option><option value="governante">Caminho do Governante (Int/Sab/Car)</option></select></div>`;
     }
 
-    await DialogV2.prompt({
-      window: { title: cfg.titulo || `Configurar: ${item.name}` },
+    await abrirDialogoParasita({
+      tipo: "prompt",
+      classes: ["parasita-escolha-item-dialog"],
+      title: cfg.titulo || `Configurar: ${item.name}`,
+      width: 480,
       content: `<p>Escolha a configuração para <strong>${escapeHtml(item.name)}</strong>:</p>${html}`,
       rejectClose: false,
       ok: {

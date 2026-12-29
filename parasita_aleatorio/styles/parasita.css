@@ -5,7 +5,8 @@
  * Escopado em .parasita-aleatorio para isolamento total no Foundry VTT
  * ============================================================================ */
 
-.parasita-aleatorio {
+.parasita-aleatorio,
+.parasita-app {
   /* Paleta Grimório de Arton / Baralho T20 (WCAG AA) */
   --p-bg-canvas: #141016;
   --p-bg-surface: rgba(29, 23, 32, 0.88);
@@ -223,6 +224,8 @@
 
 .parasita-aleatorio .parasita-scroll {
   flex: 1;
+  min-height: 0;
+  min-width: 0;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -1959,3 +1962,126 @@
   border-color: var(--p-crimson, #c81d25);
   background: rgba(200, 29, 37, 0.12);
 }
+
+/* ============================================================================
+ * DialogV2 & Janelas Padronizadas (.parasita-dialog / .parasita-app)
+ * Garante contenção na viewport, scroll interno e rodapé de ação sempre visível
+ * ============================================================================ */
+
+.parasita-aleatorio.parasita-dialog,
+.parasita-app.parasita-dialog,
+.parasita-app {
+  max-height: 90vh;
+  max-width: 95vw;
+  display: flex;
+  flex-direction: column;
+}
+
+.parasita-aleatorio.parasita-dialog .window-content,
+.parasita-app.parasita-dialog .window-content,
+.parasita-app .window-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--p-text-primary);
+}
+
+.parasita-aleatorio.parasita-dialog .window-content > .dialog-form,
+.parasita-app.parasita-dialog .window-content > .dialog-form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  height: 100%;
+  container-type: inline-size;
+  container-name: parasita;
+}
+
+.parasita-aleatorio.parasita-dialog .dialog-content,
+.parasita-app.parasita-dialog .dialog-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 4px;
+  gap: var(--p-gap-sm);
+}
+
+.parasita-aleatorio.parasita-dialog .form-footer,
+.parasita-app.parasita-dialog .form-footer {
+  flex-shrink: 0;
+  border-top: 1px solid var(--p-border);
+  padding-top: 8px;
+  margin-top: 6px;
+}
+
+.parasita-app .window-header img.parasita-window-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  border: none;
+  border-radius: 3px;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+
+/* ============================================================================
+ * Suporte a Tema Claro do Foundry VTT (WCAG AA)
+ * ============================================================================ */
+
+body.theme-light .parasita-aleatorio,
+.theme-light .parasita-aleatorio,
+body.theme-light .parasita-app,
+.theme-light .parasita-app {
+  --p-bg-canvas: #f7f3ec;
+  --p-bg-surface: rgba(255, 252, 247, 0.94);
+  --p-bg-surface-hover: rgba(242, 234, 222, 0.98);
+  --p-bg-elevated: #efe6d8;
+  --p-bg-inset: rgba(35, 24, 18, 0.055);
+  --p-text-primary: #1f1712;
+  --p-text-secondary: #4a3c32;
+  --p-text-muted: #5e4f43;
+  --p-text-elevated: #1f1712;
+  --p-bg-accent-subtle: rgba(154, 30, 34, 0.12);
+  --p-border: rgba(74, 54, 38, 0.24);
+  --p-border-accent: rgba(154, 30, 34, 0.55);
+  --p-gold: #8c6214;
+  --p-gold-soft: rgba(140, 98, 20, 0.16);
+  --p-accent: #9a1e22;
+  --p-accent-hover: #b42429;
+  --p-accent-deep: #6b1114;
+  --p-accent-contrast: #ffffff;
+  --p-danger-bg: rgba(180, 38, 38, 0.14);
+  --p-danger-border: rgba(180, 38, 38, 0.55);
+  --p-warn-bg: rgba(176, 114, 16, 0.14);
+  --p-warn-border: rgba(156, 98, 12, 0.5);
+  color: var(--p-text-primary);
+}
+
+body.theme-light .parasita-aleatorio .parasita-seal.is-combat,
+.theme-light .parasita-aleatorio .parasita-seal.is-combat { color: #8c1d1d; }
+body.theme-light .parasita-aleatorio .parasita-seal.is-magic,
+.theme-light .parasita-aleatorio .parasita-seal.is-magic { color: #4e2a9e; }
+body.theme-light .parasita-aleatorio .parasita-seal.is-divine,
+body.theme-light .parasita-aleatorio .parasita-seal.is-gold,
+.theme-light .parasita-aleatorio .parasita-seal.is-divine,
+.theme-light .parasita-aleatorio .parasita-seal.is-gold { color: #7a5208; }
+body.theme-light .parasita-aleatorio .parasita-seal.is-nature,
+.theme-light .parasita-aleatorio .parasita-seal.is-nature { color: #166534; }
+body.theme-light .parasita-aleatorio .parasita-seal.is-tormenta,
+.theme-light .parasita-aleatorio .parasita-seal.is-tormenta { color: #9f1239; }
+
+body.theme-light .parasita-aleatorio .parasita-coin-pill.is-to,
+.theme-light .parasita-aleatorio .parasita-coin-pill.is-to { color: #7a5208; }
+body.theme-light .parasita-aleatorio .parasita-coin-pill.is-ts,
+.theme-light .parasita-aleatorio .parasita-coin-pill.is-ts { color: #334155; }
+body.theme-light .parasita-aleatorio .parasita-coin-pill.is-tc,
+.theme-light .parasita-aleatorio .parasita-coin-pill.is-tc { color: #7c3a10; }

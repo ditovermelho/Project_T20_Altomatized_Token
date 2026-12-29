@@ -596,135 +596,249 @@
 }
 
 /* Seletor Visual de Skins (Abas + Busca + Grid de Miniaturas) */
-.p-skin-tabs {
+.p-skin-dialog-body,
+.parasita-aleatorio .p-skin-dialog-body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  color: var(--p-text-primary, #f3ebe2);
+}
+.p-skin-dialog-body input,
+.p-skin-dialog-body select,
+.parasita-aleatorio .p-skin-dialog-body input,
+.parasita-aleatorio .p-skin-dialog-body select {
+  min-width: 0;
+  max-width: 100%;
+}
+.p-skin-tabs,
+.parasita-aleatorio .p-skin-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
   margin-bottom: 6px;
 }
-.p-skin-tabs button {
-  padding: 3px 8px;
-  font-size: 0.76rem;
+.p-skin-tabs button,
+.parasita-aleatorio .p-skin-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: auto;
+  height: auto !important;
+  min-height: 26px;
+  max-height: none;
+  padding: 4px 9px;
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  white-space: nowrap;
   border-radius: 6px;
-  border: 1px solid rgba(180, 150, 90, 0.4);
-  background: rgba(20, 18, 26, 0.55);
-  color: inherit;
+  border: 1px solid var(--p-border, rgba(180, 150, 90, 0.4));
+  background: var(--p-bg-surface, rgba(29, 23, 32, 0.88));
+  color: var(--p-text-primary, #f3ebe2);
   cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease;
 }
-.p-skin-tabs button.is-active {
-  background: rgba(180, 120, 40, 0.35);
-  border-color: #d4a64a;
+.p-skin-tabs button:hover,
+.parasita-aleatorio .p-skin-tabs button:hover {
+  background: var(--p-bg-surface-hover, rgba(42, 33, 46, 0.94));
+  border-color: var(--p-gold, #d9a441);
+}
+.p-skin-tabs button.is-active,
+.parasita-aleatorio .p-skin-tabs button.is-active {
+  background: var(--p-bg-accent-subtle, rgba(168, 36, 40, 0.22));
+  border-color: var(--p-accent, #a82428);
+  color: var(--p-text-primary, #f3ebe2);
   font-weight: 700;
 }
-.p-skin-grid {
+.p-skin-grid,
+.parasita-aleatorio .p-skin-grid {
   display: grid;
   width: 100%;
   box-sizing: border-box;
-  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(136px, 100%), 1fr));
+  grid-auto-rows: max-content;
+  align-content: start;
+  align-items: stretch;
   gap: 8px;
-  max-height: 290px;
+  max-height: min(290px, 36vh);
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 6px;
-  border: 1px solid rgba(180, 150, 90, 0.35);
+  border: 1px solid var(--p-border, rgba(180, 150, 90, 0.35));
   border-radius: 6px;
-  background: rgba(10, 10, 16, 0.28);
+  background: var(--p-bg-inset, rgba(10, 10, 16, 0.28));
 }
-.p-skin-card {
+.p-skin-card,
+.parasita-aleatorio button.p-skin-card {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-start;
+  width: 100%;
   height: auto !important;
-  min-height: 82px;
+  min-height: 0;
+  max-height: none;
+  min-width: 0;
+  margin: 0;
   gap: 5px;
   padding: 5px;
+  overflow: hidden;
+  box-sizing: border-box;
   border-radius: 6px;
-  border: 1.5px solid rgba(160, 140, 100, 0.35);
-  background: rgba(24, 22, 30, 0.72);
-  color: inherit;
+  border: 1.5px solid var(--p-border, rgba(160, 140, 100, 0.35));
+  background: var(--p-bg-surface, rgba(29, 23, 32, 0.88));
+  color: var(--p-text-primary, #f3ebe2);
+  line-height: 1.25;
   cursor: pointer;
   text-align: center;
+  transition: border-color 150ms ease, background 150ms ease;
 }
-.p-skin-card:hover { border-color: #d4a64a; }
-.p-skin-card.is-selected {
-  border-color: #f0c243;
-  box-shadow: 0 0 0 2px rgba(240, 194, 67, 0.45);
+.p-skin-card:hover,
+.parasita-aleatorio button.p-skin-card:hover {
+  border-color: var(--p-gold, #d9a441);
+  background: var(--p-bg-surface-hover, rgba(42, 33, 46, 0.94));
 }
-.p-skin-swatch {
+.p-skin-card.is-selected,
+.parasita-aleatorio button.p-skin-card.is-selected {
+  border-color: var(--p-gold, #f0c243);
+  box-shadow: 0 0 0 2px var(--p-gold-soft, rgba(240, 194, 67, 0.45));
+}
+.p-skin-swatch,
+.p-skin-card-preview,
+.parasita-aleatorio .p-skin-swatch,
+.parasita-aleatorio .p-skin-card-preview {
   position: relative;
   display: block;
   width: 100%;
   height: 52px;
   flex-shrink: 0;
   border-radius: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid var(--p-border, rgba(255, 255, 255, 0.25));
 }
-.p-skin-dots {
+.p-skin-dots,
+.parasita-aleatorio .p-skin-dots {
   position: absolute;
   right: 4px;
   bottom: 4px;
   display: flex;
   gap: 3px;
 }
-.p-skin-dots i {
+.p-skin-dots i,
+.parasita-aleatorio .p-skin-dots i {
   display: inline-block;
   width: 9px;
   height: 9px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.75);
 }
-.p-skin-card-name {
-  font-size: 0.74rem;
+.p-skin-card-name,
+.parasita-aleatorio .p-skin-card-name {
+  display: block;
+  width: 100%;
+  flex-shrink: 0;
+  font-size: 0.76rem;
   line-height: 1.25;
+  color: var(--p-text-primary, #f3ebe2);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 /* Seletor Visual de Molduras com Pré-visualização em Grade */
-.p-moldura-grid {
+.p-moldura-grid,
+.parasita-aleatorio .p-moldura-grid {
   display: grid;
   width: 100%;
   box-sizing: border-box;
-  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(108px, 100%), 1fr));
+  grid-auto-rows: max-content;
+  align-content: start;
+  align-items: stretch;
   gap: 8px;
-  max-height: 220px;
+  max-height: min(220px, 30vh);
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 6px;
-  border: 1px solid rgba(180, 150, 90, 0.35);
+  border: 1px solid var(--p-border, rgba(180, 150, 90, 0.35));
   border-radius: 6px;
-  background: rgba(10, 10, 16, 0.34);
+  background: var(--p-bg-inset, rgba(10, 10, 16, 0.34));
 }
-.p-moldura-card {
+.p-moldura-card,
+.parasita-aleatorio button.p-moldura-card {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-start;
+  width: 100%;
   height: auto !important;
+  min-height: 0;
+  max-height: none;
+  min-width: 0;
+  margin: 0;
   gap: 4px;
   padding: 5px;
+  overflow: hidden;
+  box-sizing: border-box;
   border-radius: 6px;
-  border: 1.5px solid rgba(160, 140, 100, 0.35);
-  background: rgba(20, 18, 28, 0.8);
-  color: inherit;
+  border: 1.5px solid var(--p-border, rgba(160, 140, 100, 0.35));
+  background: var(--p-bg-surface, rgba(29, 23, 32, 0.88));
+  color: var(--p-text-primary, #f3ebe2);
+  line-height: 1.25;
   cursor: pointer;
   text-align: center;
+  transition: border-color 150ms ease, background 150ms ease;
 }
-.p-moldura-card:hover { border-color: #d4a64a; }
-.p-moldura-card.is-selected {
-  border-color: #f0c243;
-  box-shadow: 0 0 0 2px rgba(240, 194, 67, 0.5);
-  background: rgba(46, 36, 22, 0.85);
+.p-moldura-card:hover,
+.parasita-aleatorio button.p-moldura-card:hover {
+  border-color: var(--p-gold, #d9a441);
+  background: var(--p-bg-surface-hover, rgba(42, 33, 46, 0.94));
 }
-.p-moldura-thumb {
+.p-moldura-card.is-selected,
+.parasita-aleatorio button.p-moldura-card.is-selected {
+  border-color: var(--p-gold, #f0c243);
+  box-shadow: 0 0 0 2px var(--p-gold-soft, rgba(240, 194, 67, 0.5));
+  background: var(--p-bg-accent-subtle, rgba(168, 36, 40, 0.2));
+}
+.p-moldura-thumb,
+.parasita-aleatorio .p-moldura-thumb {
   display: block;
   width: 100%;
+  flex-shrink: 0;
   aspect-ratio: 320 / 460;
   border-radius: 4px;
   background-color: #14121b;
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
+}
+
+/* Grids fluidos da personalização de skin */
+.p-skin-custom-colors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+.p-skin-custom-row {
+  display: grid;
+  grid-template-columns: minmax(100px, 140px) minmax(0, 1fr);
+  gap: 8px;
+  align-items: end;
+}
+
+@container parasita (max-width: 520px) {
+  .p-skin-custom-row {
+    grid-template-columns: 1fr;
+  }
+  .p-skin-grid {
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  }
+  .p-moldura-grid {
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  }
 }
 
 /* Faixa de título escura chanfrada fiel ao Baralho Oficial T20 (HUMANO / TRABALHO DE AVENTUREIRO) */

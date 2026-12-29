@@ -253,6 +253,7 @@ export class ParasitaActorSheet extends _BaseSheet {
   static PARTS = {
     body: {
       template: `modules/${MODULE_ID}/parasita_aleatorio/templates/parasita-actor-sheet.hbs`,
+      scrollable: [".parasita-scroll", ".p-hayd-pericias-scroll", ".p-hayd-conteudo"],
     },
   };
 

@@ -46,6 +46,7 @@ from npc_parser import (
     _parse_int_t20,
     injetar_habilidades_tipo_criatura,
     preencher_statblock_npc_cpu,
+    sanitizar_descricao_visual_npc,
 )
 from ollama_client import OllamaClient
 
@@ -302,14 +303,11 @@ def processar_lote(
                     str(reg.get("texto_limpo", "")),
                 )
                 tipo_vis = m_tipo_vis.group(1).strip() if m_tipo_vis else "criatura de fantasia medieval"
-                desc_vis_reg = re.sub(r"([A-Za-zÀ-ÿ])-\s+([a-zà-ÿ])", r"\1\2", str(reg.get("descricao_visual_sugerida") or "").strip())
-                # Monta descrição visual genérica limpa (sem regras/tesouros nem nomes de marcas/cenários)
-                if desc_vis_reg:
-                    desc_final_vis = f"Retrato de fantasia medieval de {nome} ({tipo_vis}): {desc_vis_reg}"
-                else:
-                    desc_final_vis = f"Retrato de fantasia medieval de {nome}, {tipo_vis}, pintura digital detalhada"
-                if len(desc_final_vis) > 220:
-                    desc_final_vis = desc_final_vis[:220].rsplit(" ", 1)[0].rstrip(" ,;:-")
+                desc_final_vis = sanitizar_descricao_visual_npc(
+                    nome,
+                    tipo_vis,
+                    str(reg.get("descricao_visual_sugerida") or ""),
+                )
                 resposta_ia = {
                     "tipo_foundry": tipo_padrao,
                     "pack_sugerido": pack_padrao,

@@ -101,15 +101,44 @@ export async function marcarComoPilhaOuMercador(alvo, modo = "pilha", opcoes = {
   if (!alvo) return null;
   const actor = alvo.documentName === "Token" ? alvo.actor : alvo;
   if (!actor || typeof actor.setFlag !== "function") return null;
+  const anterior = actor.flags?.[MODULE_ID]?.[FLAG_ITEM_PILE] || {};
   const cfg = {
+    ...anterior,
     ativo: true,
     modo: modo === "mercador" ? "mercador" : "pilha",
-    multiplicadorCompra: Number(opcoes.multiplicadorCompra ?? 1.0),
-    multiplicadorVenda: Number(opcoes.multiplicadorVenda ?? 0.5),
-    estoqueInfinito: Boolean(opcoes.estoqueInfinito ?? false),
+    multiplicadorCompra: Number(opcoes.multiplicadorCompra ?? anterior.multiplicadorCompra ?? 1.0),
+    multiplicadorVenda: Number(opcoes.multiplicadorVenda ?? anterior.multiplicadorVenda ?? 0.5),
+    estoqueInfinito: Boolean(opcoes.estoqueInfinito ?? anterior.estoqueInfinito ?? false),
+    permitirDeposito: Boolean(opcoes.permitirDeposito ?? anterior.permitirDeposito ?? true),
+    visivelJogadores: Boolean(opcoes.visivelJogadores ?? anterior.visivelJogadores ?? true),
   };
   await actor.setFlag(MODULE_ID, FLAG_ITEM_PILE, cfg);
   return cfg;
+}
+
+/**
+ * Resolve automaticamente a melhor ficha alvo para `abrirItemPileT20` quando nenhum token
+ * está selecionado no canvas: prioriza token controlado, depois ficha já marcada como Baú/Loja,
+ * depois qualquer ficha `simple`/`npc`/`character` do mundo.
+ */
+export function resolverAtorAlvoItemPile(alvoOpcional = null, actorsLista = null) {
+  if (alvoOpcional) {
+    return alvoOpcional.documentName === "Token" ? alvoOpcional.actor || null : alvoOpcional;
+  }
+  const tokSel = globalThis.canvas?.tokens?.controlled?.[0]?.actor;
+  if (tokSel) return tokSel;
+
+  const todos = Array.isArray(actorsLista)
+    ? actorsLista
+    : (globalThis.game?.actors?.contents || []);
+  const marcado = todos.find((a) => a?.flags?.[MODULE_ID]?.[FLAG_ITEM_PILE]?.ativo);
+  if (marcado) return marcado;
+  return (
+    todos.find((a) => a?.type === "simple") ||
+    todos.find((a) => a?.type === "npc") ||
+    todos.find((a) => a?.type === "character") ||
+    null
+  );
 }
 
 /**
@@ -279,6 +308,11 @@ export class ParasitaItemPileApp extends _BaseApp {
     position: { width: 700, height: 640 },
     actions: {
       alternarModoPilha: ParasitaItemPileApp._onAlternarModoPilha,
+      ativarModoPilha: ParasitaItemPileApp._onAtivarModoPilha,
+      ativarModoMercador: ParasitaItemPileApp._onAtivarModoMercador,
+      salvarConfigPilha: ParasitaItemPileApp._onSalvarConfigPilha,
+      salvarConfigLoja: ParasitaItemPileApp._onSalvarConfigLoja,
+      criarFichaPilhaOuLoja: ParasitaItemPileApp._onCriarFichaPilhaOuLoja,
       saquearItem: ParasitaItemPileApp._onSaquearItem,
       depositarItem: ParasitaItemPileApp._onDepositarItem,
       comprarItem: ParasitaItemPileApp._onComprarItem,
@@ -295,46 +329,95 @@ export class ParasitaItemPileApp extends _BaseApp {
     },
   };
 
-  constructor(alvoActor, compradorActor = null, options = {}) {
+  constructor(alvoActor = null, compradorActor = null, options = {}) {
     super(options);
-    this.alvoActor = alvoActor;
-    this.compradorActor = compradorActor || globalThis.game?.user?.character || null;
+    this.alvoActor = resolverAtorAlvoItemPile(alvoActor);
+    const todos = globalThis.game?.actors?.contents || [];
+    this.compradorActor =
+      compradorActor ||
+      globalThis.game?.user?.character ||
+      todos.find((a) => a.type === "character" && a.isOwner) ||
+      todos.find((a) => a.type === "character") ||
+      null;
     this._acordeoes = {};
   }
 
   async _prepareContext() {
-    const cfg = this.alvoActor?.flags?.[MODULE_ID]?.[FLAG_ITEM_PILE] || { modo: "pilha", multiplicadorCompra: 1, multiplicadorVenda: 0.5 };
+    const todosAtores = globalThis.game?.actors?.contents || [];
+    if (this.alvoActor?.id && globalThis.game?.actors?.get) {
+      this.alvoActor = globalThis.game.actors.get(this.alvoActor.id) || this.alvoActor;
+    }
+    if (this.compradorActor?.id && globalThis.game?.actors?.get) {
+      this.compradorActor = globalThis.game.actors.get(this.compradorActor.id) || this.compradorActor;
+    }
+
+    const cfgRaw = this.alvoActor?.flags?.[MODULE_ID]?.[FLAG_ITEM_PILE] || {};
+    const cfg = {
+      ativo: Boolean(cfgRaw.ativo),
+      modo: cfgRaw.modo === "mercador" ? "mercador" : "pilha",
+      multiplicadorCompra: Number(cfgRaw.multiplicadorCompra ?? 1.0),
+      multiplicadorVenda: Number(cfgRaw.multiplicadorVenda ?? 0.5),
+      estoqueInfinito: Boolean(cfgRaw.estoqueInfinito ?? false),
+      permitirDeposito: Boolean(cfgRaw.permitirDeposito ?? true),
+      visivelJogadores: Boolean(cfgRaw.visivelJogadores ?? true),
+    };
     const ehMercador = cfg.modo === "mercador";
-    const itensAlvo = (this.alvoActor?.items?.contents || [])
-      .filter((it) => TIPOS_ITENS_NEGOCIAVEIS_T20.has(it.type))
-      .map((it) => ({
-        id: it.id,
-        name: it.name,
-        img: it.img,
-        qtd: Number(it.system?.qtd ?? 1),
-        preco: calcularPrecoLojaT20(it.system?.preco || 0, { operacao: "comprar", multiplicador: cfg.multiplicadorCompra ?? 1 }),
+
+    const fichasCompat = todosAtores
+      .filter((a) => ["simple", "npc", "character"].includes(a.type))
+      .map((a) => {
+        const f = a.flags?.[MODULE_ID]?.[FLAG_ITEM_PILE];
+        const tag = f?.ativo ? (f.modo === "mercador" ? " [Loja]" : " [Baú]") : ` [${a.type}]`;
+        return {
+          id: a.id,
+          name: `${a.name}${tag}`,
+          selected: a.id === this.alvoActor?.id,
+        };
+      })
+      .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+
+    const pjsCompradores = todosAtores
+      .filter((a) => a.type === "character" && (globalThis.game?.user?.isGM || a.isOwner))
+      .map((a) => ({
+        id: a.id,
+        name: a.name,
+        selected: a.id === this.compradorActor?.id,
       }));
-    const itensJogador = (this.compradorActor?.items?.contents || [])
+
+    const itensAlvo = (this.alvoActor?.items?.contents || (Array.isArray(this.alvoActor?.items) ? this.alvoActor.items : []))
       .filter((it) => TIPOS_ITENS_NEGOCIAVEIS_T20.has(it.type))
       .map((it) => ({
         id: it.id,
         name: it.name,
         img: it.img,
         qtd: Number(it.system?.qtd ?? 1),
-        precoVenda: calcularPrecoLojaT20(it.system?.preco || 0, { operacao: "vender", multiplicador: cfg.multiplicadorVenda ?? 0.5 }),
+        preco: calcularPrecoLojaT20(it.system?.preco || 0, { operacao: "comprar", multiplicador: cfg.multiplicadorCompra }),
+      }));
+    const itensJogador = (this.compradorActor?.items?.contents || (Array.isArray(this.compradorActor?.items) ? this.compradorActor.items : []))
+      .filter((it) => TIPOS_ITENS_NEGOCIAVEIS_T20.has(it.type))
+      .map((it) => ({
+        id: it.id,
+        name: it.name,
+        img: it.img,
+        qtd: Number(it.system?.qtd ?? 1),
+        precoVenda: calcularPrecoLojaT20(it.system?.preco || 0, { operacao: "vender", multiplicador: cfg.multiplicadorVenda }),
       }));
     const carteira = _lerCarteiraAtor(this.compradorActor);
     const carteiraAlvo = _lerCarteiraAtor(this.alvoActor);
     const temMoedasAlvo = converterParaTC(carteiraAlvo) > 0;
-    const outrosPJs = (globalThis.game?.actors?.contents || [])
+    const outrosPJs = todosAtores
       .filter((a) => a.type === "character" && a.id !== this.compradorActor?.id)
       .map((a) => ({ id: a.id, name: a.name }));
 
     return {
-      alvoNome: this.alvoActor?.name || "Pilha de Loot",
+      alvoNome: this.alvoActor?.name || "Nenhuma Ficha Selecionada",
+      temAlvo: Boolean(this.alvoActor),
       compradorNome: this.compradorActor?.name || "Selecione um Personagem",
       ehGM: Boolean(globalThis.game?.user?.isGM),
       ehMercador,
+      cfg,
+      fichasCompat,
+      pjsCompradores,
       itensAlvo,
       itensJogador,
       carteira,
@@ -347,6 +430,81 @@ export class ParasitaItemPileApp extends _BaseApp {
   _onRender(context, options) {
     super._onRender?.(context, options);
     aplicarIconeParasitaNaJanela(this);
+    const root = this.element;
+    if (!root) return;
+    root.querySelector('select[name="alvoActorId"]')?.addEventListener("change", (ev) => {
+      const id = ev.currentTarget.value;
+      this.alvoActor = globalThis.game?.actors?.get?.(id) || null;
+      this.render();
+    });
+    root.querySelector('select[name="compradorActorId"]')?.addEventListener("change", (ev) => {
+      const id = ev.currentTarget.value;
+      this.compradorActor = globalThis.game?.actors?.get?.(id) || null;
+      this.render();
+    });
+  }
+
+  static async _onCriarFichaPilhaOuLoja() {
+    if (!globalThis.game?.user?.isGM || !globalThis.Actor?.create) return;
+    let criada = null;
+    try {
+      criada = await globalThis.Actor.create({
+        name: "Baú / Mercador T20",
+        type: "simple",
+        img: "icons/containers/chest/chest-reinforced-steel-oak.webp",
+      });
+    } catch {
+      criada = await globalThis.Actor.create({
+        name: "Baú / Mercador T20",
+        type: "npc",
+        img: "icons/containers/chest/chest-reinforced-steel-oak.webp",
+      });
+    }
+    if (criada) {
+      await marcarComoPilhaOuMercador(criada, "pilha");
+      this.alvoActor = criada;
+      globalThis.ui?.notifications?.info?.(`Ficha "${criada.name}" criada e selecionada!`);
+      this.render();
+    }
+  }
+
+  static async _onAtivarModoPilha() {
+    if (!this.alvoActor || !globalThis.game?.user?.isGM) return;
+    await marcarComoPilhaOuMercador(this.alvoActor, "pilha");
+    globalThis.ui?.notifications?.info?.(`'${this.alvoActor.name}' ativado como Pilha de Loot / Baú.`);
+    this.render();
+  }
+
+  static async _onAtivarModoMercador() {
+    if (!this.alvoActor || !globalThis.game?.user?.isGM) return;
+    await marcarComoPilhaOuMercador(this.alvoActor, "mercador");
+    globalThis.ui?.notifications?.info?.(`'${this.alvoActor.name}' ativado como Mercador / Loja.`);
+    this.render();
+  }
+
+  static async _onSalvarConfigPilha() {
+    if (!this.alvoActor || !globalThis.game?.user?.isGM) return;
+    const el = this.element;
+    const permitirDeposito = Boolean(el?.querySelector?.('[name="cfgPermitirDeposito"]')?.checked ?? true);
+    const visivelJogadores = Boolean(el?.querySelector?.('[name="cfgVisivelJogadores"]')?.checked ?? true);
+    await marcarComoPilhaOuMercador(this.alvoActor, "pilha", { permitirDeposito, visivelJogadores });
+    globalThis.ui?.notifications?.info?.(`Configurações de Baú salvas na ficha "${this.alvoActor.name}".`);
+    this.render();
+  }
+
+  static async _onSalvarConfigLoja() {
+    if (!this.alvoActor || !globalThis.game?.user?.isGM) return;
+    const el = this.element;
+    const multiplicadorCompra = Math.max(0.1, Number(el?.querySelector?.('[name="cfgMultCompra"]')?.value || 1.0));
+    const multiplicadorVenda = Math.max(0, Number(el?.querySelector?.('[name="cfgMultVenda"]')?.value ?? 0.5));
+    const estoqueInfinito = Boolean(el?.querySelector?.('[name="cfgEstoqueInfinito"]')?.checked);
+    await marcarComoPilhaOuMercador(this.alvoActor, "mercador", {
+      multiplicadorCompra,
+      multiplicadorVenda,
+      estoqueInfinito,
+    });
+    globalThis.ui?.notifications?.info?.(`Configurações de Loja salvas na ficha "${this.alvoActor.name}".`);
+    this.render();
   }
 
   static async _onAlternarModoPilha() {
@@ -464,12 +622,9 @@ export class ParasitaItemPileApp extends _BaseApp {
   }
 }
 
-export function abrirItemPileT20(alvoActor, compradorActor = null) {
-  if (!alvoActor) {
-    globalThis.ui?.notifications?.warn?.("Selecione um token de Baú, Pilha de Loot ou Mercador.");
-    return null;
-  }
-  const app = new ParasitaItemPileApp(alvoActor, compradorActor);
-  app.render({ force: true });
+export function abrirItemPileT20(alvoActor = null, compradorActor = null) {
+  const resolvido = resolverAtorAlvoItemPile(alvoActor);
+  const app = new ParasitaItemPileApp(resolvido, compradorActor);
+  app.render?.({ force: true });
   return app;
 }

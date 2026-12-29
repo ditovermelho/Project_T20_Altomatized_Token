@@ -10,6 +10,7 @@
  */
 
 import { MODULE_ID, escapeHtml, normalizarNome } from "./text-utils.mjs";
+import { abrirDialogoParasita } from "./ui-helpers.mjs";
 
 let _cacheErratas = null;
 let _indiceErratas = null;
@@ -203,13 +204,18 @@ export async function abrirDialogoErrataItem(doc) {
         },
       });
     }
-    await DialogV2.wait({
-      window: { title: `Errata Oficial T20 — ${doc.name}`, icon: "fa-solid fa-exclamation" },
-      content: `<div style="max-height:60vh; overflow-y:auto;">${blocos}${
+    await abrirDialogoParasita({
+      tipo: "wait",
+      classes: ["parasita-errata-dialog"],
+      title: `Errata Oficial T20 — ${doc.name}`,
+      width: 620,
+      height: 540,
+      window: { icon: "fa-solid fa-exclamation" },
+      content: `${blocos}${
         !podeEditar
           ? `<p style="font-size:0.85em; opacity:0.8;"><em>Item de compêndio somente-leitura (sistema base). Ao importar para uma ficha, clique em "Aplicar Errata".</em></p>`
           : ""
-      }</div>`,
+      }`,
       buttons,
       rejectClose: false,
     });

@@ -28,7 +28,7 @@ function _normalizarPadrao(texto) {
  * entre re-renders do ApplicationV2 (evita que caixas fechadas pelo usuário se reabram ao clicar em botões).
  */
 export function preservarEstadoAcordeoes(app) {
-  const el = app?.element;
+  const el = app?.element?.[0] || app?.element;
   if (!el || typeof el.querySelectorAll !== "function") return;
   if (!(app._parasitaAcordeoesEstado instanceof Map)) {
     app._parasitaAcordeoesEstado = new Map();
@@ -60,8 +60,8 @@ export function preservarEstadoAcordeoes(app) {
  */
 export function aplicarIconeParasitaNaJanela(app) {
   preservarEstadoAcordeoes(app);
-  const el = app?.element;
-  if (!el) return;
+  const el = app?.element?.[0] || app?.element;
+  if (!el || typeof el.querySelector !== "function") return;
   const header = el.querySelector(".window-header");
   if (!header) return;
   if (header.querySelector("img.parasita-window-icon")) return;
@@ -80,6 +80,75 @@ export function aplicarIconeParasitaNaJanela(app) {
     const title = header.querySelector(".window-title");
     if (title) header.insertBefore(img, title);
   }
+}
+
+/**
+ * Abre um `DialogV2` (`prompt`, `wait` ou `confirm`) padronizado com todas as regras das telas do Parasita:
+ * - `classes: ["parasita-aleatorio", "parasita-dialog", ...classes]`
+ * - `window.resizable = true`
+ * - `position` com `width` e `height` opcional (contido em `max-height: 90vh`)
+ * - conteúdo envolvido em `.parasita-container > .parasita-scroll` (evita cortar rodapé)
+ * - injeção automática do ícone `parasita_icon_sm.webp` no header + `preservarEstadoAcordeoes`
+ *
+ * @param {Object} opcoes
+ * @param {"prompt"|"wait"|"confirm"} [opcoes.tipo="prompt"]
+ * @param {string[]} [opcoes.classes=[]]
+ * @param {string} [opcoes.title="ParasitaAleatório"]
+ * @param {number} [opcoes.width=560]
+ * @param {number | null} [opcoes.height=null]
+ * @param {string} [opcoes.content=""]
+ * @returns {Promise<any>}
+ */
+export async function abrirDialogoParasita({
+  tipo = "prompt",
+  classes = [],
+  title = "ParasitaAleatório",
+  width = 560,
+  height = null,
+  content = "",
+  ...opcoes
+} = {}) {
+  const DialogV2 = globalThis.foundry?.applications?.api?.DialogV2;
+  const metodo = DialogV2?.[tipo];
+  if (typeof metodo !== "function") return null;
+
+  const classesFinais = Array.from(
+    new Set([
+      "parasita-aleatorio",
+      "parasita-dialog",
+      ...(Array.isArray(classes) ? classes : []),
+      ...(Array.isArray(opcoes.classes) ? opcoes.classes : []),
+    ])
+  );
+
+  const htmlBruto = String(content ?? "");
+  const contentFinal = /parasita-scroll/.test(htmlBruto)
+    ? htmlBruto
+    : `<div class="parasita-container"><div class="parasita-scroll">${htmlBruto}</div></div>`;
+
+  const userRender = opcoes.render;
+  const { window: winExtra, position: posExtra, classes: _ignClasses, render: _ignRender, ...resto } = opcoes;
+
+  return metodo.call(DialogV2, {
+    rejectClose: false,
+    ...resto,
+    classes: classesFinais,
+    window: {
+      title,
+      resizable: true,
+      ...(winExtra || {}),
+    },
+    position: {
+      width,
+      ...(height ? { height } : {}),
+      ...(posExtra || {}),
+    },
+    content: contentFinal,
+    render: (ev, dialog) => {
+      aplicarIconeParasitaNaJanela(dialog || ev?.target);
+      userRender?.(ev, dialog);
+    },
+  });
 }
 
 /**

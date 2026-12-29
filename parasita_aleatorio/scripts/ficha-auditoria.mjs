@@ -8,6 +8,7 @@
  */
 
 import { escapeHtml } from "./text-utils.mjs";
+import { abrirDialogoParasita } from "./ui-helpers.mjs";
 
 /**
  * Gera o Log de Auditoria ("Passo-a-passo da criação") explicando de onde vem cada bônus da ficha.
@@ -125,21 +126,24 @@ export function gerarStatblockSimplificadoHTML(actor) {
     ${poderes.length ? `<p style="margin:0 0 6px 0;"><strong>Poderes (${poderes.length}):</strong> ${poderes.map((p) => escapeHtml(p.name)).join(", ")}.</p>` : ""}
     ${magias.length ? `<p style="margin:0 0 6px 0;"><strong>Magias (${magias.length}):</strong> ${magias.map((m) => `${escapeHtml(m.name)} (${m.system?.circulo ?? 1}º)`).join(", ")}.</p>` : ""}
     ${equipamentos.length ? `<p style="margin:0 0 6px 0;"><strong>Equipamento:</strong> ${equipamentos.map((e) => escapeHtml(e.name)).join(", ")}.</p>` : ""}
-    <details style="margin-top:10px;border-top:1px solid #b59b6d;padding-top:6px;">
-      <summary style="cursor:pointer;font-weight:700;color:#8c1d18;">Passo-a-passo & Auditoria da Ficha</summary>
+    <details class="parasita-accordion" style="margin-top:10px;border-top:1px solid #b59b6d;padding-top:6px;">
+      <summary style="cursor:pointer;font-weight:700;color:#8c1d18;"><span class="parasita-accordion-title">Passo-a-passo &amp; Auditoria da Ficha</span></summary>
       ${auditoria.html}
     </details>
   </article>`;
 }
 
-/** Abre a Ficha Simplificada (Statblock + Auditoria) em um DialogV2 com botão Imprimir / Salvar PDF. */
+/** Abre a Ficha Simplificada (Statblock + Auditoria) em um diálogo padronizado com botão Imprimir / Salvar PDF. */
 export async function abrirFichaSimplificadaT20(actor) {
-  const DialogV2 = globalThis.foundry?.applications?.api?.DialogV2;
-  if (!actor || !DialogV2?.prompt) return null;
+  if (!actor || !globalThis.foundry?.applications?.api?.DialogV2?.prompt) return null;
   const html = gerarStatblockSimplificadoHTML(actor);
-  return DialogV2.prompt({
-    window: { title: `Ficha Simplificada — ${actor.name}` },
-    content: `<div style="max-height:70vh;overflow-y:auto;">${html}</div>`,
+  return abrirDialogoParasita({
+    tipo: "prompt",
+    classes: ["parasita-ficha-simplificada-dialog"],
+    title: `Ficha Simplificada — ${actor.name}`,
+    width: 680,
+    height: 640,
+    content: html,
     rejectClose: false,
     ok: {
       label: "Imprimir / Salvar PDF",

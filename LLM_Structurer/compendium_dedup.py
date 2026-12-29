@@ -84,6 +84,39 @@ def normalizar_chave_dedup(nome: str) -> str:
     return txt
 
 
+def _ler_pack_com_alerta(
+    pack_dir: Path,
+    pack_label: str,
+    leitor: Callable[[Path], set[str]],
+) -> set[str]:
+    """Lê um pack LevelDB em modo somente-leitura e emite `[AVISO DEDUP]` em stderr se houver erro ou leitura vazia com `.ldb` presente."""
+    tem_ldb = False
+    try:
+        tem_ldb = any(p.suffix.lower() in (".ldb", ".log") for p in pack_dir.iterdir() if p.is_file())
+    except (PermissionError, OSError) as exc:
+        print(
+            f"[AVISO DEDUP] Permissão negada / falha ao ler pack '{pack_label}' ({exc}) — deduplicação NÃO pôde ser garantida!",
+            file=sys.stderr,
+        )
+        return set()
+
+    try:
+        brutos = leitor(pack_dir)
+    except (PermissionError, OSError) as exc:
+        print(
+            f"[AVISO DEDUP] Permissão negada / falha ao ler pack '{pack_label}' ({exc}) — deduplicação NÃO pôde ser garantida!",
+            file=sys.stderr,
+        )
+        return set()
+
+    if not brutos and tem_ldb:
+        print(
+            f"[AVISO DEDUP] Permissão negada / falha ao ler pack '{pack_label}' (0 entradas apesar de arquivos .ldb/.log presentes) — deduplicação NÃO pôde ser garantida!",
+            file=sys.stderr,
+        )
+    return brutos or set()
+
+
 def carregar_nomes_existentes_pack(
     pack_name: str,
     pasta_modulo: Path | None = None,
@@ -94,7 +127,8 @@ def carregar_nomes_existentes_pack(
     """
     Lê (somente-leitura) os nomes normalizados já presentes em `t20-extras/packs/<pack_name>`
     e, quando `incluir_sistema_t20=True`, também nos packs correspondentes do sistema base
-    `systems/tormenta20/packs/*`. Degrada silenciosamente se o diretório não existir.
+    `systems/tormenta20/packs/*`. Degrada silenciosamente se o diretório não existir, mas
+    emite `[AVISO DEDUP]` em `stderr` se o pack existir e a leitura falhar.
     """
     pack_limpo = str(pack_name or "").strip()
     if not pack_limpo or pack_limpo.lower() == "auto":
@@ -107,7 +141,7 @@ def carregar_nomes_existentes_pack(
     if modulo_dir:
         pack_dir = modulo_dir / "packs" / pack_limpo
         if pack_dir.exists():
-            brutos = leitor(pack_dir)
+            brutos = _ler_pack_com_alerta(pack_dir, pack_limpo, leitor)
             nomes_unificados.update(normalizar_chave_dedup(n) for n in brutos if n)
 
     if incluir_sistema_t20:
@@ -118,7 +152,7 @@ def carregar_nomes_existentes_pack(
                 for sys_pack in MAPA_PACKS_SISTEMA_T20.get(pack_limpo.lower(), ()):
                     sp_dir = packs_sys_dir / sys_pack
                     if sp_dir.exists():
-                        brutos_sys = leitor(sp_dir)
+                        brutos_sys = _ler_pack_com_alerta(sp_dir, f"tormenta20:{sys_pack}", leitor)
                         nomes_unificados.update(normalizar_chave_dedup(n) for n in brutos_sys if n)
 
     return nomes_unificados

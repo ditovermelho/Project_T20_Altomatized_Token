@@ -103,7 +103,7 @@
 
     <div class="parasita-scroll p-hayd-conteudo">
       {{#if ehCombate}}
-      <details class="p-panel p-deck-frame" open>
+      <details class="p-panel p-deck-frame parasita-accordion" open>
         <summary>Armas & Ataques ({{armas.length}}) — clique no ícone para rolar</summary>
         {{#each armas}}
         <div class="p-hayd-item">
@@ -121,7 +121,7 @@
       {{/if}}
 
       {{#if ehPoderes}}
-      <details class="p-panel p-deck-frame" open>
+      <details class="p-panel p-deck-frame parasita-accordion" open>
         <summary>Poderes & Habilidades ({{poderes.length}}) — clique no ícone para usar</summary>
         {{#each poderes}}
         <div class="p-hayd-item">
@@ -139,7 +139,7 @@
       {{/if}}
 
       {{#if ehMagias}}
-      <details class="p-panel p-deck-frame" open>
+      <details class="p-panel p-deck-frame parasita-accordion" open>
         <summary>Magias ({{magias.length}}) — clique no ícone para lançar</summary>
         {{#each magias}}
         <div class="p-hayd-item">
@@ -157,7 +157,7 @@
       {{/if}}
 
       {{#if ehInventario}}
-      <details class="p-panel p-deck-frame" open>
+      <details class="p-panel p-deck-frame parasita-accordion" open>
         <summary>Equipamentos & Consumíveis ({{equipamentos.length}}) · {{dinheiro.to}} TO · {{dinheiro.ts}} T$ · {{dinheiro.tc}} TC</summary>
         {{#each equipamentos}}
         <div class="p-hayd-item">
@@ -175,7 +175,7 @@
       {{/if}}
 
       {{#if ehAuditoria}}
-      <details class="p-panel p-deck-frame" open>
+      <details class="p-panel p-deck-frame parasita-accordion" open>
         <summary>Active Effects ({{efeitos.length}})</summary>
         {{#each efeitos}}
         <div class="p-sheet-list-row">
@@ -184,7 +184,7 @@
         </div>
         {{else}}<p class="parasita-muted">Nenhum efeito ativo.</p>{{/each}}
       </details>
-      <details class="p-panel p-deck-frame" open>
+      <details class="p-panel p-deck-frame parasita-accordion" open>
         <summary>Passo-a-passo & Auditoria da Ficha</summary>
         <ul style="margin:6px 0;padding-left:18px;">
           {{#each auditoria.passos}}

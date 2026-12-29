@@ -7,6 +7,7 @@
  */
 
 import { MODULE_ID, escapeHtml } from "./text-utils.mjs";
+import { abrirDialogoParasita } from "./ui-helpers.mjs";
 import {
   abrirFichaSimplificadaT20,
   gerarLogAuditoriaFichaT20,
@@ -134,12 +135,14 @@ export function importarFichaNimbParaDadosAtor(jsonBruto) {
   };
 }
 
-/** Abre um DialogV2 para colar/carregar um JSON do Fichas de Nimb e criar o Ator direto no Foundry. */
+/** Abre um diálogo padronizado para colar/carregar um JSON do Fichas de Nimb e criar o Ator direto no Foundry. */
 export async function abrirImportadorFichasDeNimb() {
-  const DialogV2 = globalThis.foundry?.applications?.api?.DialogV2;
-  if (!DialogV2?.prompt) return null;
-  return DialogV2.prompt({
-    window: { title: "Importar Ficha do Fichas de Nimb (.json)" },
+  if (!globalThis.foundry?.applications?.api?.DialogV2?.prompt) return null;
+  return abrirDialogoParasita({
+    tipo: "prompt",
+    classes: ["parasita-nimb-dialog"],
+    title: "Importar Ficha do Fichas de Nimb (.json)",
+    width: 600,
     content: `<p>Cole abaixo o conteúdo do arquivo <code>.json</code> exportado de <strong>fichasdenimb.com.br</strong>:</p><textarea name="jsonNimb" rows="10" style="width:100%;font-family:monospace;"></textarea>`,
     rejectClose: false,
     ok: {
