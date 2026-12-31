@@ -444,6 +444,212 @@ class TestNpcParserRegressoes(unittest.TestCase):
             self.assertEqual(res2, set())
             self.assertIn("[AVISO DEDUP]", buf2.getvalue())
 
+    def test_asset_resolver_tokens_com_parenteses_e_sem_fallback_generico(self) -> None:
+        import tempfile
+        from LLM_Structurer.asset_resolver import indexar_tokens_existentes, resolver_token_existente
+
+        nomes_arquivos = [
+            "Token - Engenhômatos (Aranha).webp",
+            "Token - Engenhômatos (Coruja).webp",
+            "Token - Engenhômatos (Cão).webp",
+            "Token - Ensandecido (Caprino).webp",
+            "Token - Ensandecido (Suíno).webp",
+            "Token - Esqueleto (Amálgama).webp",
+            "Token - Feiticeiro Rubro (Iniciado).webp",
+            "Token - Fera-Real (Grifo-Rei).webp",
+            "Token - Elfo-do-Gelo.webp",
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            pasta_tokens = Path(td) / "Tokens"
+            pasta_tokens.mkdir(parents=True)
+            for arq in nomes_arquivos:
+                (pasta_tokens / arq).write_bytes(b"webp")
+
+            indice = indexar_tokens_existentes(pasta_tokens)
+            esperados = {
+                "Aranha Engenhoca": "Engenh%C3%B4matos%20%28Aranha%29.webp",
+                "Coruja Engenhoca": "Engenh%C3%B4matos%20%28Coruja%29.webp",
+                "Cão Engenhoca": "Engenh%C3%B4matos%20%28C%C3%A3o%29.webp",
+                "Caprino Ensandecido": "Ensandecido%20%28Caprino%29.webp",
+                "Suíno Ensandecido": "Ensandecido%20%28Su%C3%ADno%29.webp",
+                "Amálgama Esqueleto": "Esqueleto%20%28Am%C3%A1lgama%29.webp",
+                "Iniciado Rubro": "Feiticeiro%20Rubro%20%28Iniciado%29.webp",
+                "Grifo-Rei": "Fera-Real%20%28Grifo-Rei%29.webp",
+            }
+            for criatura, sufixo in esperados.items():
+                res = resolver_token_existente(criatura, indice)
+                self.assertIsNotNone(res, f"Não resolveu token para {criatura}")
+                assert res is not None
+                self.assertTrue(res.endswith(sufixo), f"{criatura} -> {res}")
+
+            # Variante sem token próprio NÃO pode receber o token genérico da família
+            self.assertIsNone(resolver_token_existente("Elfo-do-Gelo Caçador", indice))
+
+    def test_effect_autofix_npc_items_gera_efeito_transfer_false_e_atualiza_pm(self) -> None:
+        from qa_assets.effect_autofix import auto_configurar_efeitos_documento
+
+        npc = _mock_npc_aucharai_completo()
+        npc["name"] = "Caprino Ensandecido"
+        npc["items"] = [
+            {
+                "name": "Frenesi Ensandecido",
+                "type": "poder",
+                "img": "icons/svg/aura.svg",
+                "system": {
+                    "description": {
+                        "value": "<p>Frenesi Ensandecido (Reação, 2 PM) Até o fim da cena, recebe +2 em testes de ataque, +2 na Defesa e +2 em testes de resistência.</p>",
+                    },
+                    "ativacao": {"execucao": "passivo", "custo": 0},
+                },
+                "effects": [],
+            }
+        ]
+        alterou = auto_configurar_efeitos_documento(npc)
+        self.assertTrue(alterou)
+        pod = npc["items"][0]
+        self.assertEqual(pod["system"]["ativacao"]["execucao"], "reação")
+        self.assertEqual(pod["system"]["ativacao"]["custo"], 2)
+        self.assertEqual(len(pod["effects"]), 1)
+        ef = pod["effects"][0]
+        self.assertEqual(ef["type"], "base")
+        self.assertFalse(ef["transfer"])  # CRÍTICO: nunca transfer=True em poderes de NPC!
+        self.assertEqual(ef["img"], pod["img"])
+        chaves = {c["key"] for c in ef["system"]["changes"]}
+        self.assertIn("ataque", chaves)
+        self.assertIn("system.attributes.defesa.bonus", chaves)
+        self.assertIn("system.pericias.fort.bonus", chaves)
+        self.assertIn("system.pericias.refl.bonus", chaves)
+        self.assertIn("system.pericias.vont.bonus", chaves)
+
+    def test_sombra_tipografica_multipalavra_subbullets_lobisomem_e_titulos_kerning_romanos(self) -> None:
+        from Data_Extract.segmentador_ameacas import segmentar_ameacas
+        from LLM_Structurer.npc_parser import sanitizar_descricao_visual_npc
+
+        # 1. Sombra tipográfica multi-palavra em poderes e descricao_visual
+        doc_pileus = _mock_npc_aucharai_completo()
+        doc_pileus["name"] = "Pileus Colosso"
+        sb_pileus = (
+            "Pileus Colosso\n\nND 20\n\nMorto-vivo Grande\n"
+            "Iniciativa +22, Percepção +19 Defesa 60, Fort +33, Ref +21, Von +28 Pontos de Vida 360 Deslocamento 12m (8q)\n\n"
+            "Corpo a Corpo Duas pancadas +56 (2d100+25, 18/x4). "
+            "Pileus Pileus colosso colosso Varrer (Livre) Quando acerta um ataque, pode fazer outro ataque.\n\n"
+            "For 14, Des 2, Con 10, Int 6, Sab 6, Car 5\nTesouro Nenhum."
+        )
+        preencher_statblock_npc_cpu(doc_pileus, sb_pileus)
+        nomes_p = [it["name"] for it in doc_pileus["items"] if it["type"] == "poder"]
+        self.assertIn("Varrer", nomes_p)
+        self.assertFalse(any("colosso" in n.lower() for n in nomes_p), nomes_p)
+
+        doc_pir = _mock_npc_aucharai_completo()
+        doc_pir["name"] = "Veleiro de Piratas Condenados"
+        sb_pir = (
+            "Veleiro de Piratas Condenados\n\nND 15\n\nMorto-vivo Colossal\n"
+            "Iniciativa +15, Percepção +19 Defesa 48, Fort +22, Ref +15, Von +28 Pontos de Vida 500 Deslocamento natação 15m\n\n"
+            "À Distância Canhão +41 (4d12+15 trevas). "
+            "Atropelamento Etéreo (Completa) Cada criatura afetada sofre 8d6 pontos de dano. "
+            "Desprezo pela Prosperidade Piratas Piratas condenados condenados Por cada T$ 100, o dano aumenta.\n\n"
+            "For 10, Des 2, Con 8, Int 4, Sab 4, Car 4\nTesouro Nenhum."
+        )
+        preencher_statblock_npc_cpu(doc_pir, sb_pir)
+        nomes_pir = [it["name"] for it in doc_pir["items"] if it["type"] == "poder"]
+        self.assertIn("Atropelamento Etéreo", nomes_pir)
+        self.assertIn("Desprezo pela Prosperidade", nomes_pir)
+
+        dv = sanitizar_descricao_visual_npc(
+            "Pileus Colosso",
+            "Morto-vivo Grande",
+            "Falsa vidente Falsa vidente Em todas as formas, pileus são astutos e inteligentes.",
+        )
+        self.assertEqual(dv, "Retrato de fantasia medieval de Pileus Colosso, Morto-vivo Grande, pintura digital detalhada")
+
+        # 2. Sub-bullets de ataques por forma (Lobisomem Bárbaro)
+        doc_lob = _mock_npc_aucharai_completo()
+        doc_lob["name"] = "Lobisomem Bárbaro"
+        sb_lob = (
+            "Lobisomem Bárbaro\n\nND 5\n\nHumanoide (humano) Médio\n"
+            "Iniciativa +5, Percepção +7 Defesa 25, Fort +17, Ref +11, Von +5 Pontos de Vida 240 Deslocamento 12m (8q)\n\n"
+            "Corpo a Corpo Conforme sua forma (veja Mudança de Forma). "
+            "• Humanoide. Machado de batalha +18 (2d12+12, x3). "
+            "• Híbrida. Machado de batalha +20 (2d12+14, x3), garra +20 (2d6+8) e mordida +20 (2d6+8) ou duas garras +20 (2d6+8) e mordida +20 (2d6+8). "
+            "• Lobo. Mordida +18 (2d6+6). "
+            "Empatia com Lobos O lobisomem pode se comunicar com lobos.\n\n"
+            "For 6, Des 3, Con 5, Int 0, Sab 2, Car 0\nTesouro Padrão."
+        )
+        preencher_statblock_npc_cpu(doc_lob, sb_lob)
+        armas_lob = [it["name"] for it in doc_lob["items"] if it["type"] == "arma"]
+        self.assertIn("Machado de batalha (Humanoide)", armas_lob)
+        self.assertIn("Machado de batalha (Híbrida)", armas_lob)
+        self.assertIn("Garra (Híbrida)", armas_lob)
+        self.assertIn("Mordida (Lobo)", armas_lob)
+        self.assertIn("Empatia com Lobos", [it["name"] for it in doc_lob["items"] if it["type"] == "poder"])
+
+        # 3. Kerning quebrado ('M ago' -> 'Mago') e numerais romanos ('XIII') em títulos
+        brutos = [
+            {
+                "pagina": 107,
+                "texto_limpo": (
+                    "Saedius Caecilianus, Legado da XIII\n\nND 16\n\nMorto-vivo Médio\n"
+                    "Iniciativa +16, Percepção +16 Defesa 54, Fort +30, Ref +17, Von +23 Pontos de Vida 1.200 Deslocamento 6m\n"
+                    "For 8, Des 2, Con 8, Int 4, Sab 4, Car 4\nTesouro Dobro."
+                ),
+            },
+            {
+                "pagina": 132,
+                "texto_limpo": (
+                    "Pileus M ago (Estágio Três)\n\nND 20\n\nMorto-vivo Médio\n"
+                    "Iniciativa +26, Percepção +21 Defesa 60, Fort +21, Ref +28, Von +33 Pontos de Vida 840 Deslocamento voo 18m\n"
+                    "For 4, Des 6, Con 6, Int 10, Sab 6, Car 6\nTesouro Nenhum."
+                ),
+            },
+        ]
+        segs = segmentar_ameacas(brutos, "Lote 03", "Bestiário de Arton")
+        self.assertEqual([s["nome"] for s in segs], ["Saedius Caecilianus, Legado da XIII", "Pileus Mago (Estágio Três)"])
+
+    def test_salamandra_subtipo_apos_tamanho_pericias_multilinha_e_equipamento_deshifenizado(self) -> None:
+        from Data_Extract.segmentador_ameacas import segmentar_ameacas
+
+        brutos = [
+            {
+                "pagina": 152,
+                "texto_limpo": (
+                    "Salamandra Nobre\n\nND 8\n\nEspírito Médio (salamandra)\n"
+                    "Iniciativa +10, Percepção +12 Defesa 32, Fort +18, Ref +14, Von +16 Pontos de Vida 320 Deslocamento 9m\n"
+                    "Corpo a Corpo Lança +24 (2d8+12).\n"
+                    "For 4, Des 4, Con 5, Int 2, Sab 3, Car 4\nTesouro Padrão."
+                ),
+            }
+        ]
+        segs = segmentar_ameacas(brutos, "Lote 04", "Bestiário de Arton")
+        self.assertEqual([s["nome"] for s in segs], ["Salamandra Nobre"])
+
+        doc_sal = _mock_npc_aucharai_completo()
+        doc_sal["name"] = "Salamandra Nobre"
+        preencher_statblock_npc_cpu(doc_sal, segs[0]["texto_limpo"])
+        self.assertEqual(doc_sal["system"]["detalhes"]["tipo"], "esp")
+        self.assertEqual(doc_sal["system"]["tracos"]["tamanho"], "med")
+        self.assertEqual(doc_sal["system"]["detalhes"]["raca"], "salamandra")
+
+        doc_pc = _mock_npc_aucharai_completo()
+        doc_pc["name"] = "Príncipe Centauro"
+        for pk in ("ades", "atle", "inti", "reli", "sobr"):
+            doc_pc["system"]["pericias"][pk] = {"outros": 0, "treinado": False}
+        sb_pc = (
+            "Príncipe Centauro\n\nND 12\n\nHumanoide Grande\n"
+            "Iniciativa +10, Percepção +12 Defesa 38, Fort +20, Ref +14, Von +18 Pontos de Vida 500 Deslocamento 15m\n"
+            "For 6, Des 2, Con 5,\n\nInt 0, Sab 6, Car 1\n\n"
+            "Perícias Adestramento +20,\n\nAtletismo +20, Intimidação +15, Religião +20, Sobrevivência +22. "
+            "Equipamento Gadanho\n\nmaciço, símbolo sagrado de Allihan-na. Tesouro Nenhum."
+        )
+        preencher_statblock_npc_cpu(doc_pc, sb_pc)
+        pers = doc_pc["system"]["pericias"]
+        self.assertEqual(pers["ades"]["outros"], 20)
+        self.assertEqual(pers["atle"]["outros"], 20)
+        self.assertEqual(pers["inti"]["outros"], 15)
+        self.assertEqual(pers["reli"]["outros"], 20)
+        self.assertEqual(pers["sobr"]["outros"], 22)
+        self.assertIn("Allihanna", doc_pc["system"]["detalhes"]["equipamento"])
+        self.assertNotIn("Allihan-na", doc_pc["system"]["detalhes"]["equipamento"])
+
 
 if __name__ == "__main__":
     unittest.main()

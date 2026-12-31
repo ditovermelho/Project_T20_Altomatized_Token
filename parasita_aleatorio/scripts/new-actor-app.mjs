@@ -19,7 +19,8 @@ import {
 import { aplicarIconeParasitaNaJanela } from "./ui-helpers.mjs";
 import { abrirImportadorFichasDeNimb } from "./fichas-nimb-tools.mjs";
 
-export const SHEET_CLASS_CHARACTER_DEFAULT = "tormenta20.ActorSheetT20Character";
+export const SHEET_CLASS_PARASITA = `${MODULE_ID}.ParasitaActorSheet`;
+export const SHEET_CLASS_CHARACTER_DEFAULT = SHEET_CLASS_PARASITA;
 export const SHEET_CLASS_CHARACTER_TABBED = "tormenta20.ActorSheetT20CharacterTabbed";
 
 export const TIPOS_ATOR_T20 = Object.freeze([

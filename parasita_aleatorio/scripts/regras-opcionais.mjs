@@ -2,8 +2,9 @@
  * ParasitaAleatório — Menu de Regras Opcionais da Campanha (Heróis de Arton, p. 280–328)
  *
  * - Registra um ApplicationV2 em Game Settings (`t20-extras.regrasOpcionaisMenu`) exclusivo do Mestre.
- * - Sincroniza automaticamente as 4 regras que o sistema `tormenta20` v1.6.7 já possui nativamente:
- *   `openRaces`, `lightFinesseWeapons`, `progressiveDefense` e `lancinatingVersion`.
+ * - Sincroniza automaticamente as 9 regras/configurações nativas do sistema `tormenta20` v1.6.7:
+ *   `openRaces`, `lightFinesseWeapons`, `progressiveDefense`, `lancinatingVersion`,
+ *   `carryWeight`, `currencyWeight`, `equipmentSlots`, `automaticManaSpend` e `showFoeDc`.
  * - Controla quais regras opcionais aparecem dinamicamente no Assistente T20+ (`ParasitaWizardApp`).
  */
 
@@ -133,6 +134,12 @@ export const REGRAS_OPCIONAIS_PADRAO = {
   culinariaAvancada: false,
   exploracaoMasmorras: false,
   dominios: false,
+  // Configurações nativas adicionais do sistema tormenta20 v1.6.7
+  regraCarga: true, // Sincronizado com tormenta20.carryWeight
+  pesoMoedas: true, // Sincronizado com tormenta20.currencyWeight
+  limiteItensVestidos: true, // Sincronizado com tormenta20.equipmentSlots
+  gastoAutomaticoPM: false, // Sincronizado com tormenta20.automaticManaSpend
+  mostrarCdAmeacas: false, // Sincronizado com tormenta20.showFoeDc
 };
 
 export const PRESETS_ESTILO_JOGO = {
@@ -214,6 +221,29 @@ export function lerRegrasOpcionais() {
   const lightFinesse = Boolean(_lerSettingSegura("tormenta20", "lightFinesseWeapons", salvo.armasLevesAgeis || false));
   const progressiveDef = Boolean(_lerSettingSegura("tormenta20", "progressiveDefense", salvo.defesaEpica || false));
   const lancVersion = _lerSettingSegura("tormenta20", "lancinatingVersion", "default");
+  const carryWeight = Boolean(
+    _lerSettingSegura("tormenta20", "carryWeight", salvo.regraCarga ?? REGRAS_OPCIONAIS_PADRAO.regraCarga)
+  );
+  const currencyWeight = Boolean(
+    _lerSettingSegura("tormenta20", "currencyWeight", salvo.pesoMoedas ?? REGRAS_OPCIONAIS_PADRAO.pesoMoedas)
+  );
+  const equipmentSlots = Boolean(
+    _lerSettingSegura(
+      "tormenta20",
+      "equipmentSlots",
+      salvo.limiteItensVestidos ?? REGRAS_OPCIONAIS_PADRAO.limiteItensVestidos
+    )
+  );
+  const automaticManaSpend = Boolean(
+    _lerSettingSegura(
+      "tormenta20",
+      "automaticManaSpend",
+      salvo.gastoAutomaticoPM ?? REGRAS_OPCIONAIS_PADRAO.gastoAutomaticoPM
+    )
+  );
+  const showFoeDc = Boolean(
+    _lerSettingSegura("tormenta20", "showFoeDc", salvo.mostrarCdAmeacas ?? REGRAS_OPCIONAIS_PADRAO.mostrarCdAmeacas)
+  );
 
   return {
     ...REGRAS_OPCIONAIS_PADRAO,
@@ -222,6 +252,11 @@ export function lerRegrasOpcionais() {
     armasLevesAgeis: lightFinesse,
     defesaEpica: progressiveDef,
     lancinanteRevisado: lancVersion !== "default",
+    regraCarga: carryWeight,
+    pesoMoedas: currencyWeight,
+    limiteItensVestidos: equipmentSlots,
+    gastoAutomaticoPM: automaticManaSpend,
+    mostrarCdAmeacas: showFoeDc,
   };
 }
 
@@ -362,7 +397,7 @@ export async function salvarRegrasOpcionais(novasRegras) {
   const mesclado = { ...REGRAS_OPCIONAIS_PADRAO, ...novasRegras };
   await game.settings.set(MODULE_ID, SETTING_REGRAS_OPCIONAIS, mesclado);
 
-  // Sincroniza as 4 settings nativas do sistema tormenta20 quando disponíveis
+  // Sincroniza as 9 settings nativas do sistema tormenta20 quando disponíveis
   const sincronizarNativa = async (key, valor) => {
     try {
       if (game.settings.settings.has(`tormenta20.${key}`)) {
@@ -377,6 +412,11 @@ export async function salvarRegrasOpcionais(novasRegras) {
   await sincronizarNativa("lightFinesseWeapons", Boolean(mesclado.armasLevesAgeis));
   await sincronizarNativa("progressiveDefense", Boolean(mesclado.defesaEpica));
   await sincronizarNativa("lancinatingVersion", mesclado.lancinanteRevisado ? "revised" : "default");
+  await sincronizarNativa("carryWeight", Boolean(mesclado.regraCarga));
+  await sincronizarNativa("currencyWeight", Boolean(mesclado.pesoMoedas));
+  await sincronizarNativa("equipmentSlots", Boolean(mesclado.limiteItensVestidos));
+  await sincronizarNativa("automaticManaSpend", Boolean(mesclado.gastoAutomaticoPM));
+  await sincronizarNativa("showFoeDc", Boolean(mesclado.mostrarCdAmeacas));
 
   return mesclado;
 }

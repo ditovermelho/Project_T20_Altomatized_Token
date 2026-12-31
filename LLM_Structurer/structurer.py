@@ -258,13 +258,14 @@ def processar_lote(
     else:
         out_fila_img = IMAGE_QUEUE_DIR / f"fila_imagens_{stem_limpo}{sufixo_fatia}.json"
 
-    usar_ollama = tipo_padrao.strip().lower() not in {"journalentry", "npc"}
+    usar_ollama = tipo_padrao.strip().lower() not in {"journalentry", "npc"} and caso.strip().lower() != "parceiros-extras"
     cliente = OllamaClient(base_url=base_url, model=model) if usar_ollama else None
     tokens_existentes = indexar_tokens_existentes(
         pasta_tokens or (Path(os.environ["T20_TOKENS_DIR"]) if os.environ.get("T20_TOKENS_DIR") else None)
     )
     itens_foundry: list[dict[str, Any]] = []
     fila_imagens: list[dict[str, Any]] = []
+    arquivos_fila_vistos: set[str] = set()
 
     total = len(registros)
     try:
@@ -273,7 +274,7 @@ def processar_lote(
             nome = normalizar_nome_registro(reg["nome"])
             categoria = reg.get("categoria", stem_limpo)
             slug_item = slugify(nome)
-            nome_arquivo_webp = f"{slug_item}.webp"
+            nome_arquivo_webp = str(reg.get("icone_sugerido") or f"{slug_item}.webp").strip()
             caminho_icone_foundry = f"{pasta_icones_foundry}/{nome_arquivo_webp}"
 
             if usar_ollama and cliente is not None:
@@ -317,6 +318,7 @@ def processar_lote(
                 }
 
             pasta_doc = resolver_pasta_por_subsecao(pasta_mundo, reg.get("pagina"), subsecoes)
+            subtipo_efetivo = str(reg.get("subtipo") or subtipo_caso or "").strip()
             doc_foundry = montar_documento_foundry(
                 entrada=reg,
                 ia=resposta_ia,
@@ -324,7 +326,7 @@ def processar_lote(
                 indice_templates=indice_templates,
                 tipo_padrao=tipo_padrao,
                 pack_padrao=pack_padrao,
-                subtipo_caso=subtipo_caso,
+                subtipo_caso=subtipo_efetivo,
                 chaves_cli=chaves_cli,
                 packs_validos=packs_validos,
                 pasta_mundo=pasta_doc,
@@ -337,7 +339,11 @@ def processar_lote(
 
             tipo_doc_lower = str(doc_foundry.get("type", "")).lower()
             eh_avatar_deus = "avatar_de_" in slug_item or "avatar" in slugify(str(categoria))
-            token_existente = resolver_token_existente(nome, tokens_existentes) if tipo_doc_lower in ("npc", "hazard") else None
+            token_existente = (
+                resolver_token_existente(nome, tokens_existentes)
+                if (tipo_doc_lower in ("npc", "hazard") or caso.strip().lower() == "parceiros-extras")
+                else None
+            )
 
             if token_existente:
                 doc_foundry["img"] = token_existente
@@ -348,16 +354,19 @@ def processar_lote(
 
             itens_foundry.append(doc_foundry)
             if tipo_doc_lower != "journalentry" and not token_existente and not (eh_avatar_deus and tipo_doc_lower == "npc"):
-                descricao_visual = str(
-                    resposta_ia.get("descricao_visual", slug_item.replace("_", " "))
-                ).strip()
-                fila_imagens.append(
-                    {
-                        "nome": nome,
-                        "descricao_visual": descricao_visual,
-                        "arquivo_saida": nome_arquivo_webp,
-                    }
-                )
+                if nome_arquivo_webp not in arquivos_fila_vistos:
+                    arquivos_fila_vistos.add(nome_arquivo_webp)
+                    descricao_visual = str(
+                        reg.get("descricao_visual_sugerida")
+                        or resposta_ia.get("descricao_visual", slug_item.replace("_", " "))
+                    ).strip()
+                    fila_imagens.append(
+                        {
+                            "nome": str(reg.get("icone_nome_fila") or nome).strip(),
+                            "descricao_visual": descricao_visual,
+                            "arquivo_saida": nome_arquivo_webp,
+                        }
+                    )
             if usar_ollama:
                 salvar_saidas(out_foundry, out_fila_img, itens_foundry, fila_imagens)
     finally:

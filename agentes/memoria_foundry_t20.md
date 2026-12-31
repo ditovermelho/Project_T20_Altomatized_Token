@@ -12,7 +12,7 @@
 - **Item:** `arma`, `equipamento`, `classe`, `comodo`, `consumivel`, `magia`, `mobilia`, `poder`, `race`, `tesouro`
 
 ## 3. Schema Foundry VTT v14 — Active Effects, Ameaças/Tesouros, Tokens e Cenas
-- **ActiveEffect (v14):** `type: "base"`, mudanças em `system.changes[]` com `{ key, value, type: "add"|"override"|"custom", phase: "initial", priority }`. Efeito de uso em `system.onuse: true` + `system.abilityUse: { description, automatic, aumenta, custo, names, types: ["self"] }`.
+- **ActiveEffect (v14):** `type: "base"`, mudanças em `system.changes[]` com `{ key, value, type: "add"|"override"|"custom", phase: "initial", priority }`. Flags em `flags.tormenta20.onuse`.
 - **Ameaças (`npc`) & Tesouros:**
   - ND da criatura: `actor.system.attributes.nd` (`"1/4"`, `"1/2"`, `"1"`..`"20"`)
   - Tipo de tesouro: `actor.system.detalhes.tesouro` (`"Nenhum"`, `"Metade"`, `"Padrão"`, `"Dobro"`, etc.)
@@ -31,6 +31,6 @@
 
 ## 6. Referências de Chaves & Templates no Repositório
 - **Chaves oficiais mapeadas:** `parasita_aleatorio/data/chaves_efeitos_t20.json` (0 chaves + 72 Melhorias/Materiais + 92 Encantos)
-- **Templates inspecionados:** `templates_e_regras/resumo_templates.json` (207 arquivos)
+- **Templates inspecionados:** `templates_e_regras/resumo_templates.json` (208 arquivos)
 - **Base para `qwen2.5:3b`:** `templates_e_regras/regras/_base.md`
 - **Documentação in-game:** `templates_e_regras/templates/regras-efeitos-extras/fvtt-JournalEntry-sobre-o-sistema-no-foundry-E7v45YlQYn6BAxvI.json`

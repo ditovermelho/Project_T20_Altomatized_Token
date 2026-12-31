@@ -4,7 +4,17 @@
       <strong style="font-family:var(--p-font-display); font-size:1.05em;">
         {{#if ehMercador}}Mercador / Loja T20{{else}}Pilha de Loot / Baú{{/if}}: {{alvoNome}}
       </strong>
-      <span class="parasita-badge">{{compradorNome}} — {{carteira.to}} TO · {{carteira.ts}} T$ · {{carteira.tc}} TC</span>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        {{#if ehGM}}
+          <button type="button" data-action="alternarLojaCampanha" class="{{#if lojaAtiva}}primary{{/if}}" title="Ativar ou desativar a Loja para os jogadores">
+            <i class="fa-solid {{#if lojaAtiva}}fa-store{{else}}fa-store-slash{{/if}}"></i>
+            Loja: {{#if lojaAtiva}}Ativa{{else}}Desativada{{/if}}
+          </button>
+        {{else}}
+          <span class="parasita-badge">Loja: {{#if lojaAtiva}}Ativa{{else}}Fechada{{/if}}</span>
+        {{/if}}
+        <span class="parasita-badge">{{compradorNome}} — {{carteira.to}} TO · {{carteira.ts}} T$ · {{carteira.tc}} TC</span>
+      </div>
     </div>
 
     <div class="parasita-grid-2">
@@ -38,10 +48,185 @@
   </header>
 
   <div class="parasita-scroll">
-    {{!-- 1. Pilha de Loot / Baú (inicialmente CONTRAÍDO) --}}
-    <details class="parasita-accordion" data-accordion-key="pilha_bau">
+    {{!-- Cartão do Vendedor (.p-shop-vendor-card) --}}
+    {{#if ehMercador}}
+    <section class="p-shop-vendor-card">
+      {{#if alvoImg}}
+      <div class="p-shop-vendor-img-box">
+        <img src="{{alvoImg}}" alt="{{alvoNome}}" />
+      </div>
+      {{/if}}
+      <div class="p-shop-vendor-info">
+        <div class="parasita-row-between" style="gap:6px;flex-wrap:wrap;">
+          <strong class="p-shop-vendor-name">{{alvoNome}}</strong>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            <span class="parasita-badge">{{comunidadeAtual.nome}}</span>
+            {{#if cfg.ehPadrao}}
+              <span class="parasita-badge"><i class="fa-solid fa-star"></i> Lojista Padrão</span>
+            {{/if}}
+          </div>
+        </div>
+        <div class="p-shop-vendor-balance">
+          <i class="fa-solid fa-coins"></i>
+          {{#if mostrarSaldoVendedor}}
+            {{#if caixaIlimitadoVendedor}}
+              <span>Caixa Ilimitado (Metrópole)</span>
+            {{else}}
+              <span>{{carteiraAlvo.to}} TO · {{carteiraAlvo.ts}} T$ · {{carteiraAlvo.tc}} TC</span>
+            {{/if}}
+          {{else}}
+            <span class="parasita-muted">Saldo oculto pelo Mestre</span>
+          {{/if}}
+        </div>
+        <div class="p-shop-rules-box">
+          <strong>Regras de Venda ({{comunidadeAtual.nome}}):</strong>
+          Venda por <strong>{{pctVenda}}%</strong> do preço padrão · {{comunidadeAtual.resumo}}
+        </div>
+      </div>
+    </section>
+    {{/if}}
+
+    {{!-- Configurações do GM para a Loja --}}
+    {{#if ehGM}}
+    <div class="parasita-subpanel p-shop-gm-panel" style="margin-bottom:8px;">
+      <div class="parasita-row-between" style="margin-bottom:6px;gap:6px;flex-wrap:wrap;">
+        <strong>Configuração de Mercador ({{alvoNome}})</strong>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" data-action="ativarModoMercador" {{#unless temAlvo}}disabled{{/unless}}>
+            <i class="fa-solid fa-store"></i> Ativar Modo Loja
+          </button>
+          <button type="button" data-action="alternarAtivoMercador" {{#unless temAlvo}}disabled{{/unless}}>
+            <i class="fa-solid {{#if mercadorAtivo}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i>
+            {{#if mercadorAtivo}}Desativar Mercador{{else}}Ativar Mercador{{/if}}
+          </button>
+        </div>
+      </div>
+      <div class="parasita-grid-3">
+        <div class="form-group">
+          <label>Comunidade / Região (T20 p. 271)</label>
+          <select name="cfgComunidade">
+            {{#each comunidadesOpcoes}}
+              <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.nome}}</option>
+            {{/each}}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Multiplicador Compra</label>
+          <input type="number" name="cfgMultCompra" value="{{cfg.multiplicadorCompra}}" min="0.1" step="0.1" />
+        </div>
+        <div class="form-group">
+          <label>Multiplicador Venda</label>
+          <input type="number" name="cfgMultVenda" value="{{cfg.multiplicadorVenda}}" min="0" step="0.1" />
+        </div>
+      </div>
+      <div class="parasita-grid-2" style="margin-top:6px;">
+        <label class="parasita-check">
+          <input type="checkbox" name="cfgMercadorAtivo" {{#if cfg.ativo}}checked{{/if}} />
+          <span>Mercador ativo</span>
+        </label>
+        <label class="parasita-check">
+          <input type="checkbox" name="cfgEhPadrao" {{#if cfg.ehPadrao}}checked{{/if}} />
+          <span>Lojista Padrão</span>
+        </label>
+        <label class="parasita-check">
+          <input type="checkbox" name="cfgRevelarSaldo" {{#if cfg.revelarSaldo}}checked{{/if}} />
+          <span>Revelar Saldo aos Players</span>
+        </label>
+        <label class="parasita-check">
+          <input type="checkbox" name="cfgEstoqueInfinito" {{#if cfg.estoqueInfinito}}checked{{/if}} />
+          <span>Estoque infinito</span>
+        </label>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:6px; flex-wrap:wrap; margin-top:6px;">
+        <button type="button" data-action="aplicarRegrasComunidadeLoja" {{#unless temAlvo}}disabled{{/unless}}>
+          <i class="fa-solid fa-dice"></i> Aplicar Regras &amp; Rolar Caixa da Região
+        </button>
+        <button type="button" data-action="salvarConfigLoja" class="primary" {{#unless temAlvo}}disabled{{/unless}}>
+          <i class="fa-solid fa-floppy-disk"></i> Salvar Config. Loja
+        </button>
+      </div>
+    </div>
+    {{/if}}
+
+    {{!-- 1. Caixa Contraível: Estoque da Loja & Venda (inicialmente CONTRAÍDO) --}}
+    <details class="parasita-accordion" data-accordion-key="loja_estoque">
       <summary>
-        <span class="parasita-accordion-title"><i class="fa-solid fa-box-open"></i> Pilha de Loot / Baú</span>
+        <span class="parasita-accordion-title"><i class="fa-solid fa-store"></i> Estoque da Loja &amp; Negociação</span>
+        <span class="parasita-accordion-count">{{#if lojaAtiva}}{{itensAlvo.length}} item(ns){{else}}Fechada{{/if}}</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        {{#if podeInteragirLoja}}
+          <div class="p-shop-cat-filters">
+            {{#each categoriasLoja}}
+              <button type="button" class="p-shop-cat-btn {{#if this.ativa}}is-active{{/if}}" data-action="filtrarCategoriaLoja" data-categoria="{{this.id}}">
+                {{this.label}} <small>({{this.count}})</small>
+              </button>
+            {{/each}}
+            <input type="search" name="buscaLoja" value="{{buscaLoja}}" placeholder="Buscar item..." class="p-shop-search" />
+          </div>
+
+          <p style="margin:6px 0 4px;"><strong>Estoque à Venda ({{itensLojaFiltrados.length}})</strong></p>
+          <div class="parasita-list p-shop-items-list">
+            {{#each itensLojaFiltrados}}
+              <div class="p-shop-item-row">
+                <div class="p-shop-item-main">
+                  <img src="{{this.img}}" width="28" height="28" alt="{{this.name}}" />
+                  <div class="p-shop-item-meta">
+                    <strong>{{this.name}}</strong>
+                    <small class="parasita-muted">{{this.categoriaLabel}} · ×{{this.qtd}}</small>
+                  </div>
+                </div>
+                <div class="p-shop-item-actions">
+                  <span class="p-shop-price">{{this.precoCompraLabel}}</span>
+                  <button type="button" data-action="comprarItem" data-item-id="{{this.id}}" class="primary">Comprar</button>
+                  {{#if ../mostrarSecaoRoubo}}
+                    <button type="button" data-action="furtarItem" data-item-id="{{this.id}}" title="Tentar furtar este item usando Ladinagem">
+                      <i class="fa-solid fa-mask"></i> Furtar
+                    </button>
+                  {{/if}}
+                </div>
+              </div>
+            {{else}}
+              <p class="parasita-muted">Nenhum item encontrado nesta categoria/busca.</p>
+            {{/each}}
+          </div>
+
+          <p style="margin:10px 0 4px;"><strong>Vender do Inventário de {{compradorNome}} ({{itensJogador.length}})</strong></p>
+          <div class="parasita-list p-shop-items-list">
+            {{#each itensJogador}}
+              <div class="p-shop-item-row">
+                <div class="p-shop-item-main">
+                  <img src="{{this.img}}" width="28" height="28" alt="{{this.name}}" />
+                  <div class="p-shop-item-meta">
+                    <span>{{this.name}}</span>
+                    <small class="parasita-muted">×{{this.qtd}}</small>
+                  </div>
+                </div>
+                <div class="p-shop-item-actions">
+                  <button type="button" data-action="venderItem" data-item-id="{{this.id}}">Vender (+T$ {{this.precoVenda}})</button>
+                </div>
+              </div>
+            {{else}}
+              <p class="parasita-muted">Nenhum item negociável no inventário.</p>
+            {{/each}}
+          </div>
+        {{else}}
+          <p class="parasita-muted">
+            {{#unless lojaAtiva}}
+              A loja está desativada pelo Mestre no momento.
+            {{else}}
+              Selecione um mercador ativo (diferente do seu personagem) para comprar ou vender itens.
+            {{/unless}}
+          </p>
+        {{/if}}
+      </div>
+    </details>
+
+    {{!-- 2. Pilha de Loot / Baú (inicialmente CONTRAÍDO) --}}
+    {{#if temBauGrupo}}
+    <details class="parasita-accordion" data-accordion-key="pilha_bau" style="margin-top:8px;">
+      <summary>
+        <span class="parasita-accordion-title"><i class="fa-solid fa-box-open"></i> Baú do Grupo / Pilha de Loot</span>
         <span class="parasita-accordion-count">{{itensAlvo.length}} item(ns)</span>
       </summary>
       <div class="parasita-accordion-body">
@@ -109,75 +294,7 @@
         </div>
       </div>
     </details>
-
-    {{!-- 2. Mercador / Loja (inicialmente CONTRAÍDO) --}}
-    <details class="parasita-accordion" data-accordion-key="mercador_loja" style="margin-top:8px;">
-      <summary>
-        <span class="parasita-accordion-title"><i class="fa-solid fa-store"></i> Mercador / Loja</span>
-        <span class="parasita-accordion-count">{{#if ehMercador}}Ativo{{else}}Inativo{{/if}}</span>
-      </summary>
-      <div class="parasita-accordion-body">
-        {{#if ehGM}}
-          <div class="parasita-subpanel" style="margin-bottom:8px;">
-            <div class="parasita-row-between" style="margin-bottom:6px;">
-              <strong>Configuração de Mercador na Ficha ({{alvoNome}})</strong>
-              <button type="button" data-action="ativarModoMercador" {{#unless temAlvo}}disabled{{/unless}}>
-                <i class="fa-solid fa-store"></i> Ativar Modo Loja
-              </button>
-            </div>
-            <div class="parasita-grid-3">
-              <div class="form-group">
-                <label>Multiplicador Compra</label>
-                <input type="number" name="cfgMultCompra" value="{{cfg.multiplicadorCompra}}" min="0.1" step="0.1" />
-              </div>
-              <div class="form-group">
-                <label>Multiplicador Venda</label>
-                <input type="number" name="cfgMultVenda" value="{{cfg.multiplicadorVenda}}" min="0" step="0.1" />
-              </div>
-              <label class="parasita-check" style="align-self:end;">
-                <input type="checkbox" name="cfgEstoqueInfinito" {{#if cfg.estoqueInfinito}}checked{{/if}} />
-                <span>Estoque infinito</span>
-              </label>
-            </div>
-            <div style="display:flex; justify-content:flex-end; margin-top:6px;">
-              <button type="button" data-action="salvarConfigLoja" class="primary" {{#unless temAlvo}}disabled{{/unless}}>
-                <i class="fa-solid fa-floppy-disk"></i> Salvar Config. Loja na Ficha
-              </button>
-            </div>
-          </div>
-        {{/if}}
-
-        <p style="margin:4px 0;"><strong>Estoque à Venda ({{itensAlvo.length}})</strong></p>
-        <div class="parasita-list">
-          {{#each itensAlvo}}
-            <div class="parasita-row" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px;">
-              <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 160px;">
-                <img src="{{this.img}}" width="28" height="28" style="border-radius:4px;flex-shrink:0;object-fit:cover;" />
-                <strong>{{this.name}}</strong> <small>(×{{this.qtd}})</small>
-              </div>
-              <button type="button" data-action="comprarItem" data-item-id="{{this.id}}" class="primary">Comprar (T$ {{this.preco}})</button>
-            </div>
-          {{else}}
-            <p class="parasita-muted">Nenhum item à venda na ficha selecionada.</p>
-          {{/each}}
-        </div>
-
-        <p style="margin:8px 0 4px;"><strong>Vender do Inventário de {{compradorNome}} ({{itensJogador.length}})</strong></p>
-        <div class="parasita-list">
-          {{#each itensJogador}}
-            <div class="parasita-row" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px;">
-              <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 160px;">
-                <img src="{{this.img}}" width="28" height="28" style="border-radius:4px;flex-shrink:0;object-fit:cover;" />
-                <span>{{this.name}} (×{{this.qtd}})</span>
-              </div>
-              <button type="button" data-action="venderItem" data-item-id="{{this.id}}">Vender (+T$ {{this.precoVenda}})</button>
-            </div>
-          {{else}}
-            <p class="parasita-muted">Nenhum item negociável no inventário.</p>
-          {{/each}}
-        </div>
-      </div>
-    </details>
+    {{/if}}
 
     {{!-- 3. Troca / Inventário do Grupo (inicialmente CONTRAÍDO) --}}
     <details class="parasita-accordion" data-accordion-key="troca_grupo" style="margin-top:8px;">
@@ -188,12 +305,12 @@
       <div class="parasita-accordion-body">
         <div class="parasita-grid-2" style="padding:4px 0;">
           <label class="form-group" style="font-size:0.84rem;">
-            Destinatário (PJ):
+            Destinatário (PJ na Cena Atual):
             <select name="trocaDestinoId">
               {{#each outrosPJs}}
                 <option value="{{this.id}}">{{this.name}}</option>
               {{else}}
-                <option value="">Nenhum outro PJ no mundo</option>
+                <option value="">Nenhum outro PJ ativo na cena atual</option>
               {{/each}}
             </select>
           </label>

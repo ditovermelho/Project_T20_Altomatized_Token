@@ -1,0 +1,88 @@
+<div class="parasita-container">
+  <header class="parasita-header">
+    <div class="parasita-row-between">
+      <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
+        <strong style="font-family:var(--p-font-display); font-size:1.06em; letter-spacing:0.03em;">
+          <i class="fa-solid fa-eye"></i> Observador Ao Vivo do Assistente
+        </strong>
+        <div class="parasita-muted">
+          <strong>{{totalAtivas}}</strong> jogador(es) no Assistente
+          {{#if ultimaAtualizacao}} · Atualizado: {{ultimaAtualizacao}}{{/if}}
+        </div>
+      </div>
+
+      <button type="button" class="parasita-btn" data-action="limparEncerradas" title="Remover sessões encerradas da lista" style="flex-shrink:0; white-space:nowrap;">
+        <i class="fa-solid fa-broom"></i> Limpar Encerradas
+      </button>
+    </div>
+  </header>
+
+  <div class="parasita-scroll">
+    {{#each sessoes}}
+      <details class="parasita-accordion" data-accordion-key="wmon-{{userId}}" {{#if aberto}}open{{/if}}>
+        <summary>
+          <span class="parasita-accordion-title">
+            <strong>{{userName}}</strong> — {{actorName}}
+            <small class="parasita-muted" style="font-weight:400; margin-left:6px;">
+              {{modoLabel}} · {{passoLabel}}{{#if atualizadoEm}} · {{atualizadoEm}}{{/if}}
+            </small>
+          </span>
+          <span class="parasita-accordion-count">{{statusBadge}}</span>
+        </summary>
+        <div class="parasita-accordion-body">
+          <div class="parasita-grid-2">
+            <div class="parasita-subpanel">
+              <div class="parasita-note"><strong>Raça:</strong> {{#if raca}}{{raca}}{{else}}—{{/if}}</div>
+              <div class="parasita-note"><strong>Origem:</strong> {{#if origem}}{{origem}}{{else}}—{{/if}}</div>
+            </div>
+            <div class="parasita-subpanel">
+              <div class="parasita-note"><strong>Classe:</strong> {{#if classe}}{{classe}}{{else}}—{{/if}}</div>
+              <div class="parasita-note"><strong>Divindade:</strong> {{#if divindade}}{{divindade}}{{else}}—{{/if}}</div>
+            </div>
+          </div>
+
+          <div class="parasita-subpanel">
+            <div class="parasita-note">
+              <strong>Atributos:</strong> {{#if atributosResumo}}{{atributosResumo}}{{else}}—{{/if}}
+            </div>
+            <div class="parasita-note">
+              <strong>Perícias:</strong>
+              {{#if pericias.length}}
+                {{#each pericias}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+              {{else}}
+                —
+              {{/if}}
+            </div>
+            <div class="parasita-note">
+              <strong>Poderes:</strong>
+              {{#if poderes.length}}
+                {{#each poderes}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+              {{else}}
+                —
+              {{/if}}
+            </div>
+            <div class="parasita-note">
+              <strong>Magias:</strong>
+              {{#if magias.length}}
+                {{#each magias}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}
+              {{else}}
+                —
+              {{/if}}
+            </div>
+            <div class="parasita-note">
+              <strong>Equipamento:</strong> {{#if equipamentoResumo}}{{equipamentoResumo}}{{else}}—{{/if}}
+            </div>
+          </div>
+        </div>
+      </details>
+    {{else}}
+      <div class="parasita-empty-state">
+        <i class="fa-solid fa-eye"></i>
+        <strong>Nenhum jogador no Assistente no momento</strong>
+        <p class="parasita-muted" style="margin:0;">
+          Assim que um jogador abrir o Assistente Parasita (Criação ou Subida de Nível), o progresso aparecerá aqui em tempo real.
+        </p>
+      </div>
+    {{/each}}
+  </div>
+</div>

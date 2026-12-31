@@ -20,7 +20,7 @@
 | :--- | ---: | ---: | ---: | :--- |
 | `Ameacas-de-Arton-v1.0-17-11-2023.pdf` | 436 | 413 | 17 | Ameaças, regras de criação/adaptação de criaturas, recompensas por vários inimigos (p.378), novos equipamentos, itens superiores (p.401) e mágicos (p.404) |
 | `Atlas-de-Arton-v1.0-17-11-2023.pdf` | 484 | 70 | 0 | Geografia, reinos, linha do tempo e Origens Regionais (p.470–479) |
-| `Dragao-Brasil-233.pdf` | 97 | 15 | 0 | Ancestral Ubani: origens regionais (p.20–21), classe Místico (p.24–25) e Supremo Tribunal Regreiro (p.44) |
+| `jamboeditora-t20-escudo-jmlwtu_5fd3c79359b99.pdf` | 2 | 2 | 0 | Suplemento oficial T20 |
 | `jamboeditora-t20-guia-de-npcs-1.1.pdf` | 25 | 25 | 0 | Fichas prontas de NPCs e aliados/ameaças urbanas |
 | `T20-Basico29092026-v1.3.pdf` | 407 | 278 | 67 | Core T20 Jogo do Ano: Criação (Atributos, Raças, Classes, Origens, Divindades), Perícias, Poderes, Equipamentos/Superiores, Magias, Combate, Recompensas & Tesouros (p.330–355) |
 | `T20-Bestiario-de-Arton-v1.1.pdf` | 194 | 146 | 6 | Regras de Criaturas (p.11–22) e fichas de monstros/ameaças (p.23–194) |
@@ -62,22 +62,9 @@
 - **p.472**: Apêndice: Origens Regionais
 - **p.484**: 4ª Capa
 
-### `Dragao-Brasil-233.pdf` (97 pgs)
-- **p.1**: Capa
-- **p.2**: Editorial
-- **p.3**: Sumário
-- **p.4**: Dicas de Mestre
-- **p.10**: Tormenta20
-  - **p.10**: Ancestral Ubani
-  - **p.44**: Supremo Tribunal Regreiro
-  - **p.50**: Breves Jornadas
-  - **p.60**: Gazeta do Reinado
-- **p.62**: 3DeT Victory
-- **p.76**: Daggerheart Compatible
-- **p.86**: Fabula Ultima MOD
-- **p.96**: Mural dos Conselheiros
-- **p.1**: DB 233-p32.pdf
-- **p.1**: DB 233_p24-25.pdf
+### `jamboeditora-t20-escudo-jmlwtu_5fd3c79359b99.pdf` (2 pgs)
+- **p.1**: carlos daniel ferreira 105821 carlosdanielferreira246@gmail.com
+- **p.2**: Nomes Aleatórios
 
 ### `jamboeditora-t20-guia-de-npcs-1.1.pdf` (25 pgs)
 - **p.1**: Mais de 40 fichas prontas para o maior RPG do Brasil

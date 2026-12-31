@@ -10,14 +10,20 @@
  */
 
 import {
+  FAMILIARES_ARCANISTA,
   FLAG_ALMA_LIVRE,
   FLAG_ESCOLAS_MAGIA,
   FLAG_HISTORICO,
+  LABEL_TAMANHO_T20,
   aplicarCriacaoNivel1,
   aplicarSubidaDeNivel,
+  detectarAtributosLivresRaca,
   limparAlteracoesParasita,
+  resolverTamanhoRaca,
   zerarFichaCompleta,
 } from "./actor-applier.mjs";
+
+export { detectarAtributosLivresRaca };
 import {
   MAPA_SIGLA_PARA_NOME,
   MODULE_ID,
@@ -57,6 +63,8 @@ import {
   aplicarIconeParasitaNaJanela,
   vincularAutocompleteSelects,
 } from "./ui-helpers.mjs";
+import { emitirAcaoParasitaSocket } from "./parasita-socket.mjs";
+import { montarSnapshotAssistente } from "./wizard-monitor.mjs";
 import {
   ATRIBUTOS_CHAVES,
   FAIXAS_ETARIAS,
@@ -93,16 +101,419 @@ function _filtrarArmasPorProficiencia(equipamentosIdx, profsPermitidas) {
   });
 }
 
-function _detectarArmasOrigem(itensTexto) {
-  const low = normalizarNome(itensTexto);
+function _textoNormSimples(txt) {
+  return String(txt || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+/**
+ * Detecta se uma Origem concede escolha de item/arma/equipamento e retorna os metadados de filtro.
+ * Função pura exportada para cobertura de testes unitários.
+ */
+export function detectarEscolhaItemOrigem(origemRaw) {
+  if (!origemRaw) return null;
+  const texto = typeof origemRaw === "string" ? origemRaw : String(origemRaw.itens_texto || "");
+  const nomeOrig = typeof origemRaw === "object" ? _textoNormSimples(origemRaw.nome || "") : "";
+  const low = _textoNormSimples(texto);
+  if (!low && !nomeOrig) return null;
+
+  const matchPreco = low.match(/t\$\s*(\d+(?:[.,]\d+)?)/i);
+  const precoMax = matchPreco ? Number(matchPreco[1].replace(",", ".")) : null;
+
+  // 1. Lenhador de Tollon: "Item superior de madeira Tollon"
+  if (low.includes("madeira tollon") || nomeOrig.includes("lenhador de tollon")) {
+    return {
+      tipo: "madeira_tollon",
+      label: "Item Superior de Madeira Tollon (Origem)",
+      placeholder: "Pesquisar arma, escudo ou esotérico de Madeira Tollon...",
+      materialEspecial: "madeira_tollon",
+      precoMax: null,
+      proficiencias: [],
+    };
+  }
+
+  // 2. Esotérico à escolha (ex.: Bori Enredado)
+  if (low.includes("esoterico") && (low.includes("escolha") || low.includes("ate t$"))) {
+    return {
+      tipo: "esoterico",
+      label: precoMax ? `Esotérico à Escolha (até T$ ${precoMax} — Origem)` : "Esotérico à Escolha (Origem)",
+      placeholder: "Pesquisar esotérico da origem...",
+      materialEspecial: null,
+      precoMax,
+      incluirNomes: low.includes("zipana") ? ["zipana"] : [],
+      proficiencias: [],
+    };
+  }
+
+  // 3. Instrumento musical à escolha (ex.: Menestrel, Artista)
+  if (low.includes("instrumento musical")) {
+    return {
+      tipo: "instrumento_musical",
+      label: precoMax
+        ? `Instrumento Musical (até T$ ${precoMax} — Origem)`
+        : "Instrumento Musical à Escolha (Origem)",
+      placeholder: "Pesquisar instrumento musical...",
+      materialEspecial: null,
+      precoMax,
+      proficiencias: [],
+    };
+  }
+
+  // 4. Arma de fogo (ex.: Contrabandista)
+  if (low.includes("arma de fogo")) {
+    return {
+      tipo: "arma_fogo",
+      label: precoMax ? `Arma de Fogo (até T$ ${precoMax} — Origem)` : "Arma de Fogo (Origem)",
+      placeholder: "Pesquisar arma de fogo...",
+      materialEspecial: null,
+      precoMax,
+      proficiencias: ["fogo"],
+    };
+  }
+
+  // 5. Arma de corte (ex.: Carpinteiro de Guilda)
+  if (low.includes("arma de corte")) {
+    return {
+      tipo: "arma_corte",
+      label: "Arma de Corte à Escolha (Origem)",
+      placeholder: "Pesquisar arma de corte...",
+      materialEspecial: null,
+      precoMax,
+      proficiencias: [],
+    };
+  }
+
+  // 6. Arma, armadura, ferramenta ou vestuário até T$ X (ex.: Citadino Abastado)
+  if (low.includes("arma, armadura") || (low.includes("armadura") && low.includes("vestuario") && precoMax)) {
+    return {
+      tipo: "equipamento_variado",
+      label: `Equipamento à Escolha (até T$ ${precoMax || 500} — Origem)`,
+      placeholder: "Pesquisar arma, armadura, ferramenta ou vestuário...",
+      materialEspecial: null,
+      precoMax: precoMax || 500,
+      proficiencias: [],
+    };
+  }
+
+  // 7. Arma simples ou ferramenta até T$ X (ex.: Insciente)
+  if (low.includes("arma simples ou ferramenta")) {
+    return {
+      tipo: "arma_ou_ferramenta",
+      label: `Arma Simples ou Ferramenta (até T$ ${precoMax || 100} — Origem)`,
+      placeholder: "Pesquisar arma simples ou ferramenta...",
+      materialEspecial: null,
+      precoMax: precoMax || 100,
+      proficiencias: ["simples"],
+    };
+  }
+
+  // 8. Arma por proficiência (simples, marcial, exótica — ex.: Soldado, Gladiador)
   const profs = [];
   if (low.includes("arma simples") || low.includes("simples ou marcial")) profs.push("simples");
   if (low.includes("arma marcial") || low.includes("simples ou marcial")) profs.push("marcial");
   if (low.includes("arma exotica") || low.includes("marcial ou exotica")) profs.push("exotica");
-  return profs;
+  if (profs.length) {
+    return {
+      tipo: "arma_proficiencia",
+      label: precoMax ? `Arma fornecida pela Origem (até T$ ${precoMax})` : "Arma fornecida pela Origem",
+      placeholder: "Pesquisar arma da origem...",
+      materialEspecial: null,
+      precoMax,
+      proficiencias: profs,
+    };
+  }
+
+  // 9. Arma até T$ X (ex.: Carcereiro)
+  if (/uma arma\b[^.]*ate\s*t\$\s*\d+/i.test(low)) {
+    return {
+      tipo: "arma_preco",
+      label: `Arma à Escolha (até T$ ${precoMax || 500} — Origem)`,
+      placeholder: "Pesquisar arma da origem...",
+      materialEspecial: null,
+      precoMax: precoMax || 500,
+      proficiencias: [],
+    };
+  }
+
+  // 10. Equipamentos de aventura até T$ X (ex.: Catador da Catástrofe)
+  if (low.includes("equipamentos de aventura") || low.includes("equipamento de aventura")) {
+    return {
+      tipo: "equipamento_aventura",
+      label: `Equipamento de Aventura (até T$ ${precoMax || 150} — Origem)`,
+      placeholder: "Pesquisar equipamento de aventura...",
+      materialEspecial: null,
+      precoMax: precoMax || 150,
+      proficiencias: [],
+    };
+  }
+
+  // 11. Item genérico até T$ X (ex.: Refugiado, Seguidor, De Outro Mundo, Artesão)
+  if (/um item\b[^.]*ate\s*t\$\s*\d+/i.test(low)) {
+    return {
+      tipo: "item_preco",
+      label: `Item à Escolha (até T$ ${precoMax || 100} — Origem)`,
+      placeholder: "Pesquisar item da origem...",
+      materialEspecial: null,
+      precoMax: precoMax || 100,
+      proficiencias: [],
+    };
+  }
+
+  return null;
+}
+
+const TERMOS_MUSICAIS = [
+  "instrumento",
+  "alaude",
+  "flauta",
+  "lira",
+  "tambor",
+  "gaita",
+  "harpa",
+  "trombeta",
+  "violino",
+  "bandolim",
+  "citara",
+  "pandeiro",
+  "corneta",
+  "musical",
+];
+
+const TERMOS_CORTE = [
+  "espada",
+  "machado",
+  "cimitarra",
+  "katana",
+  "foice",
+  "adaga",
+  "faca",
+  "alfange",
+  "montante",
+  "sabre",
+  "gladio",
+  "cutelo",
+  "alabarda",
+  "gadanho",
+  "machadinha",
+  "serra",
+  "chakram",
+  "shuriken",
+];
+
+function _filtrarItensEscolhaOrigem(equipamentosIdx, escolha) {
+  if (!escolha || !Array.isArray(equipamentosIdx)) return [];
+  const dentroPreco = (e) => !escolha.precoMax || Number(e.preco || 0) <= escolha.precoMax;
+
+  if (escolha.tipo === "arma_proficiencia") {
+    return _filtrarArmasPorProficiencia(equipamentosIdx, escolha.proficiencias).filter(dentroPreco);
+  }
+  if (escolha.tipo === "arma_fogo") {
+    const porFogo = equipamentosIdx.filter(
+      (e) =>
+        e.type === "arma" &&
+        dentroPreco(e) &&
+        ((e.proficiencia || "").includes("fogo") ||
+          /pistola|mosquete|arcabuz|bacamarte|garrucha|espingarda|rifle|revolver|canhao/.test(e.norm || ""))
+    );
+    return porFogo.length ? porFogo : equipamentosIdx.filter((e) => e.type === "arma" && dentroPreco(e));
+  }
+  if (escolha.tipo === "arma_corte") {
+    const porCorte = equipamentosIdx.filter(
+      (e) =>
+        e.type === "arma" &&
+        dentroPreco(e) &&
+        (e.tipoDano === "corte" || TERMOS_CORTE.some((t) => (e.norm || "").includes(t)))
+    );
+    return porCorte.length ? porCorte : equipamentosIdx.filter((e) => e.type === "arma" && dentroPreco(e));
+  }
+  if (escolha.tipo === "arma_preco") {
+    return equipamentosIdx.filter((e) => e.type === "arma" && dentroPreco(e));
+  }
+  if (escolha.tipo === "madeira_tollon") {
+    const compativeis = equipamentosIdx.filter((e) => {
+      if (e.type === "arma") return true;
+      if (e.type !== "equipamento") return false;
+      const sub = `${e.subtipo || ""} ${(e.folderPath || []).join(" ")} ${e.norm || ""}`;
+      return /escudo|esoteric|cajado|varinha|cetro|orbe|tomo|simbolo|madeira/.test(sub);
+    });
+    return compativeis.length ? compativeis : equipamentosIdx.filter((e) => ["arma", "equipamento"].includes(e.type));
+  }
+  if (escolha.tipo === "esoterico") {
+    const extras = new Set((escolha.incluirNomes || []).map((n) => normalizarNome(n)));
+    const esot = equipamentosIdx.filter((e) => {
+      if (extras.has(e.norm)) return true;
+      if (e.type !== "equipamento" || !dentroPreco(e)) return false;
+      const ctx = `${e.subtipo || ""} ${(e.folderPath || []).join(" ")} ${e.norm || ""}`;
+      return /esoteric|cajado|varinha|cetro|orbe|medalhao|luva de ferro|tomo|costela|dedo/.test(ctx);
+    });
+    return esot.length ? esot : equipamentosIdx.filter((e) => e.type === "equipamento" && dentroPreco(e));
+  }
+  if (escolha.tipo === "instrumento_musical") {
+    const mus = equipamentosIdx.filter((e) => {
+      if (!dentroPreco(e)) return false;
+      const ctx = `${e.subtipo || ""} ${(e.folderPath || []).join(" ")} ${e.norm || ""}`;
+      return TERMOS_MUSICAIS.some((t) => ctx.includes(t));
+    });
+    return mus.length ? mus : equipamentosIdx.filter((e) => e.type === "equipamento" && dentroPreco(e));
+  }
+  if (escolha.tipo === "arma_ou_ferramenta") {
+    const armasSim = _filtrarArmasPorProficiencia(equipamentosIdx, ["simples"]).filter(dentroPreco);
+    const ferr = equipamentosIdx.filter((e) => e.type === "equipamento" && dentroPreco(e));
+    return [...armasSim, ...ferr];
+  }
+  if (escolha.tipo === "equipamento_variado") {
+    return equipamentosIdx.filter((e) => ["arma", "equipamento"].includes(e.type) && dentroPreco(e));
+  }
+  return equipamentosIdx.filter((e) => ["arma", "equipamento", "consumivel"].includes(e.type) && dentroPreco(e));
 }
 
 export const FLAG_ATRIBUTOS_ROLADOS = "atributosRolados";
+
+/**
+ * Filtra os poderes raciais pertencentes a uma raça anterior escolhida em "Resquícios da Outra Vida" (Vampiro).
+ * Inclui poderes declarados em `docRacaAnterior.system.grants`, poderes na pasta/subtipo da raça
+ * e (quando aplicável, ex.: Kobolds) garante a presença de "Talentos do Bando".
+ */
+export function filtrarHabilidadesRacaAnterior(
+  racaNome,
+  poderesCompendio = [],
+  docRacaAnterior = null,
+  catalogos = null
+) {
+  const normRaca = normalizarNome(racaNome);
+  if (!normRaca) return [];
+
+  const variantesRaca = new Set([normRaca]);
+  if (normRaca.endsWith("s") && normRaca.length > 3) {
+    variantesRaca.add(normRaca.slice(0, -1));
+  } else {
+    variantesRaca.add(`${normRaca}s`);
+  }
+
+  const grantUuids = new Set();
+  for (const grant of docRacaAnterior?.system?.grants || []) {
+    for (const ch of grant?.choices || []) {
+      if (ch?.uuid) grantUuids.add(ch.uuid);
+    }
+  }
+
+  const racaEspAnt = catalogos ? buscarRacaEspecial(catalogos, racaNome) : null;
+  const subOpcoesExcluidas = new Set();
+  if (racaEspAnt?.grupos_escolha) {
+    for (const g of racaEspAnt.grupos_escolha) {
+      for (const op of g.opcoes_fallback || []) {
+        subOpcoesExcluidas.add(normalizarNome(op));
+      }
+    }
+  }
+
+  const candidatos = [];
+  const vistosNorm = new Set();
+  const adicionar = (entry) => {
+    const n = entry.norm || normalizarNome(entry.name);
+    if (!n || vistosNorm.has(n)) return;
+    vistosNorm.add(n);
+    candidatos.push(entry);
+  };
+
+  for (const p of poderesCompendio || []) {
+    if (p.type !== "poder" || p.ehMarcaDistincao || p.ehPrincipalDistincao) continue;
+    const pNorm = p.norm || normalizarNome(p.name);
+    const ehDoGrant = grantUuids.has(p.uuid);
+    const pastaPath = p.folderPath || [];
+    const matchPasta =
+      pastaPath.some((f) => variantesRaca.has(f)) ||
+      variantesRaca.has(normalizarNome(p.folderName || ""));
+    const matchSubtipo = variantesRaca.has(p.subtipoPoder || "");
+
+    if (ehDoGrant) {
+      adicionar(p);
+      continue;
+    }
+    if ((matchPasta || matchSubtipo) && !subOpcoesExcluidas.has(pNorm)) {
+      adicionar(p);
+    }
+  }
+
+  // Garante poderes-lista de raças especiais (ex.: Kobolds -> "Talentos do Bando")
+  if (racaEspAnt?.grupos_escolha) {
+    for (const g of racaEspAnt.grupos_escolha) {
+      if (!g.poder_lista) continue;
+      const listaNorm = normalizarNome(g.poder_lista);
+      if (vistosNorm.has(listaNorm)) continue;
+      const real = (poderesCompendio || []).find(
+        (p) => p.type === "poder" && (p.norm || normalizarNome(p.name)) === listaNorm
+      );
+      if (real) {
+        adicionar(real);
+      } else if (g.id === "talentos_bando") {
+        adicionar({
+          uuid: "virtual:talentos_bando",
+          name: g.poder_lista,
+          norm: listaNorm,
+          origem: "Regra T20",
+        });
+      }
+    }
+  }
+
+  candidatos.sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+  return candidatos;
+}
+
+/**
+ * Detecta se a cadeia "Talentos do Bando" está ativa (seja em Kobolds ou em Vampiro via Resquícios da Outra Vida)
+ * e identifica se "Diferentão" e/ou "Ex-Familiar" estão selecionados.
+ */
+export function detectarTalentosBandoAtivos(estado, poderesCompendio = [], racaEspecialRaw = null) {
+  const temGrupoKobold = Boolean(
+    racaEspecialRaw?.grupos_escolha?.some((g) => g.id === "talentos_bando")
+  );
+  let vampiroPegouTalentosBando = false;
+  if (
+    racaEspecialRaw?.resquicios_outra_vida &&
+    estado?.vampiroResquiciosOrigem === "outra_raca" &&
+    estado?.vampiroHabilidadeAnteriorUuid
+  ) {
+    if (estado.vampiroHabilidadeAnteriorUuid === "virtual:talentos_bando") {
+      vampiroPegouTalentosBando = true;
+    } else {
+      const habSel = (poderesCompendio || []).find(
+        (p) => p.uuid === estado.vampiroHabilidadeAnteriorUuid
+      );
+      if (habSel && normalizarNome(habSel.name) === "talentos do bando") {
+        vampiroPegouTalentosBando = true;
+      }
+    }
+  }
+
+  const ativo = temGrupoKobold || vampiroPegouTalentosBando;
+  const selecionadosUuids = Array.isArray(estado?.racaEspecialEscolhas?.talentos_bando)
+    ? estado.racaEspecialEscolhas.talentos_bando
+    : [];
+
+  let selecionouDiferentao = false;
+  let selecionouExFamiliar = false;
+  if (ativo) {
+    for (const u of selecionadosUuids) {
+      const p = (poderesCompendio || []).find((x) => x.uuid === u);
+      const n = normalizarNome(p?.name || "");
+      if (n === "diferentao") selecionouDiferentao = true;
+      if (n === "ex-familiar" || n === "ex familiar") selecionouExFamiliar = true;
+    }
+  }
+
+  return {
+    ativo,
+    vampiroPegouTalentosBando,
+    selecionouDiferentao,
+    selecionouExFamiliar,
+    selecionadosUuids,
+  };
+}
 
 /**
  * Calcula a soma dos 6 valores rolados e retorna o selo de validação oficial T20 (soma mínima 6).
@@ -166,6 +577,9 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
   constructor(actor, options = {}) {
     super(options);
     this.actor = actor;
+    this._monitorAbertoEnviado = false;
+    this._monitorSyncTimer = null;
+    this._monitorAplicado = false;
     const classesAtuais = actor.items.filter((i) => i.type === "classe");
     const regrasAtivas = lerRegrasOpcionais();
 
@@ -189,12 +603,14 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
       ultimosRoladosTexto: (temRoladosSalvos && roladosSalvos.texto) || "",
       // Regras opcionais de personagem
       faixaEtariaId: "jovem",
+      poderExtraIdadeUuid: "",
       complicacaoUuid: "",
       poderExtraComplicacaoUuid: "",
       objetivoHeroicoUuid: "",
       papelGrupoUuid: "",
       // Criação Nível 1
       racaUuid: "",
+      racaAtributosEscolhidos: [],
       racaEspecialEscolhas: {},
       racaPericiasLivres: [],
       racaTrocarPericiaPorPoder: false,
@@ -206,6 +622,14 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
       magiasRaciaisUuids: [],
       donsDuendeRolagem: "",
       poderPropositoCriacaoUuid: "",
+      // Vampiro — Resquícios da Outra Vida
+      vampiroResquiciosOrigem: "humano",
+      vampiroRacaAnteriorUuid: "",
+      vampiroRacaAnteriorNome: "",
+      vampiroHabilidadeAnteriorUuid: "",
+      // Cadeia Talentos do Bando (Kobolds ou Vampiro via Resquícios da Outra Vida)
+      talentosBandoDiferentaoPoderUuid: "",
+      talentosBandoExFamiliarId: "",
       origemNome: actor.system?.detalhes?.origem || "",
       periciasOrigem: [],
       poderesOrigem: [],
@@ -245,7 +669,7 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
       armaSimplesInicialUuid: "",
       armaMarcialInicialUuid: "",
       armaduraInicialNome: "Armadura de couro",
-      incluirEscudoInicial: true,
+      incluirEscudoInicial: false,
       rolarDinheiroInicial: true,
       // Subida de Nível
       modoSubida: "evoluir",
@@ -268,6 +692,7 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
       carregarIndicesCompendios(),
       carregarCatalogoNomes().catch(() => null),
     ]);
+    this._indices = indices;
     this._catalogoNomes = catalogoNomes;
     const regras = lerRegrasOpcionais();
 
@@ -367,24 +792,56 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
       return ["geral", "combate", "destino", "magia", "tormenta"].includes(p.tipoPoder);
     });
 
-    // Raça selecionada -> Raça Especial + Escolhas Raciais (Versátil, Ambição Herdada, Deformidade, Memória Póstuma, etc.)
+    // Raça selecionada -> Raça Especial + Atributos Livres + Escolhas Raciais
     const racaSelecionadaEntry = racas.find((r) => r.uuid === this.estado.racaUuid) || null;
     const nomeRacaAtiva = racaSelecionadaEntry?.name || this.actor.system?.detalhes?.raca || "";
+    this._racaNomeAtiva = nomeRacaAtiva;
     let racaEspecialRaw = buscarRacaEspecial(catalogos, nomeRacaAtiva);
+
+    let docRacaLive = null;
+    if (this.estado.racaUuid) {
+      try {
+        docRacaLive = await fromUuid(this.estado.racaUuid);
+      } catch {
+        docRacaLive = null;
+      }
+    }
+
+    // Atributos raciais livres integrados na Etapa 2 (Humano, Lefou, Osteon, Meio-Elfo, Kallyanach, Vampiro, etc.)
+    const atributosLivresCfg = detectarAtributosLivresRaca(nomeRacaAtiva, docRacaLive);
+    let atributosLivresRaca = null;
+    if (atributosLivresCfg) {
+      const exclSet = new Set(atributosLivresCfg.excluidos || []);
+      const validos = (this.estado.racaAtributosEscolhidos || [])
+        .filter((k) => !exclSet.has(k))
+        .slice(0, atributosLivresCfg.qtd);
+      this.estado.racaAtributosEscolhidos = validos;
+      atributosLivresRaca = {
+        ...atributosLivresCfg,
+        qtdSel: validos.length,
+        opcoes: ATRIBUTOS_CHAVES.map((a) => {
+          const excluido = exclSet.has(a.key);
+          const checked = !excluido && validos.includes(a.key);
+          return {
+            ...a,
+            excluido,
+            checked,
+            disabled: excluido || (!checked && validos.length >= atributosLivresCfg.qtd),
+          };
+        }),
+      };
+    } else if (this.estado.racaAtributosEscolhidos?.length) {
+      this.estado.racaAtributosEscolhidos = [];
+    }
 
     // Fallback dinâmico para raças novas/customizadas não listadas em racas_especiais.json
     let escolhasRaciaisCfg = racaEspecialRaw?.escolhas_raciais || null;
-    if (!escolhasRaciaisCfg && this.estado.racaUuid) {
-      try {
-        const docRacaLive = await fromUuid(this.estado.racaUuid);
-        const textoRaca = [
-          docRacaLive?.system?.description?.value || "",
-          JSON.stringify(docRacaLive?.system?.grants || {}),
-        ].join(" ");
-        escolhasRaciaisCfg = detectarEscolhasRaciaisDinamicas(textoRaca);
-      } catch {
-        // Ignora erro de leitura
-      }
+    if (!escolhasRaciaisCfg && docRacaLive) {
+      const textoRaca = [
+        docRacaLive?.system?.description?.value || "",
+        JSON.stringify(docRacaLive?.system?.grants || {}),
+      ].join(" ");
+      escolhasRaciaisCfg = detectarEscolhasRaciaisDinamicas(textoRaca);
     }
 
     let racaEspecialInfo = null;
@@ -458,9 +915,90 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
           ? racaEspecialRaw.regras_chassi[chassiSelEntry.norm] || null
           : null;
 
-      const grupos = ehBaseSemExtras
-        ? []
-        : (racaEspecialRaw.grupos_escolha || []).map((g) => {
+      const gruposBase = ehBaseSemExtras ? [] : [...(racaEspecialRaw.grupos_escolha || [])];
+
+      // Vampiro — Resquícios da Outra Vida (Humano padrão OU Outra Raça + 1 habilidade + tamanho ≠ Médio)
+      let vampiroResquiciosInfo = null;
+      if (racaEspecialRaw.resquicios_outra_vida) {
+        const origemResq = this.estado.vampiroResquiciosOrigem || "humano";
+        const ehOutraRaca = origemResq === "outra_raca";
+        const racasAnteriores = racas
+          .filter((r) => !["humano", "vampiro"].includes(r.norm))
+          .map((r) => ({
+            ...r,
+            selected: r.uuid === this.estado.vampiroRacaAnteriorUuid,
+          }));
+
+        let racaAnteriorEntry = null;
+        let habilidadesRacaAnterior = [];
+        let tamanhoAnteriorCodigo = "med";
+        let tamanhoAnteriorLabel = LABEL_TAMANHO_T20.med;
+        let tamanhoDiferenteMedio = false;
+
+        if (ehOutraRaca && this.estado.vampiroRacaAnteriorUuid) {
+          racaAnteriorEntry =
+            racas.find((r) => r.uuid === this.estado.vampiroRacaAnteriorUuid) || null;
+          this.estado.vampiroRacaAnteriorNome = racaAnteriorEntry?.name || "";
+          let docRacaAnt = null;
+          if (racaAnteriorEntry?.uuid) {
+            try {
+              docRacaAnt = await fromUuid(racaAnteriorEntry.uuid);
+            } catch {
+              docRacaAnt = null;
+            }
+          }
+          tamanhoAnteriorCodigo = resolverTamanhoRaca(docRacaAnt, racaAnteriorEntry?.name || "");
+          tamanhoAnteriorLabel = LABEL_TAMANHO_T20[tamanhoAnteriorCodigo] || tamanhoAnteriorCodigo;
+          tamanhoDiferenteMedio = tamanhoAnteriorCodigo !== "med";
+
+          habilidadesRacaAnterior = filtrarHabilidadesRacaAnterior(
+            racaAnteriorEntry?.name || "",
+            poderesCompendio,
+            docRacaAnt,
+            catalogos
+          ).map((h) => ({
+            ...h,
+            selected: h.uuid === this.estado.vampiroHabilidadeAnteriorUuid,
+          }));
+        } else {
+          this.estado.vampiroRacaAnteriorNome = "";
+        }
+
+        vampiroResquiciosInfo = {
+          habilidade: racaEspecialRaw.resquicios_outra_vida.habilidade,
+          nota: racaEspecialRaw.resquicios_outra_vida.nota,
+          origem: origemResq,
+          ehOutraRaca,
+          racasAnteriores,
+          racaAnteriorNome: racaAnteriorEntry?.name || "",
+          habilidadesRacaAnterior,
+          tamanhoAnteriorCodigo,
+          tamanhoAnteriorLabel,
+          tamanhoDiferenteMedio,
+        };
+      }
+
+      // Se o Vampiro escolheu "Talentos do Bando" em Resquícios da Outra Vida, injeta o grupo talentos_bando (2 escolhas)
+      const talentosBandoPre = detectarTalentosBandoAtivos(
+        this.estado,
+        poderesCompendio,
+        racaEspecialRaw
+      );
+      if (
+        talentosBandoPre.vampiroPegouTalentosBando &&
+        !gruposBase.some((g) => g.id === "talentos_bando")
+      ) {
+        const koboldsCat = buscarRacaEspecial(catalogos, "Kobolds");
+        const grupoTalentos = koboldsCat?.grupos_escolha?.find((g) => g.id === "talentos_bando");
+        if (grupoTalentos) {
+          gruposBase.push({
+            ...grupoTalentos,
+            label: "Talentos do Bando — Resquícios da Outra Vida (escolha 2)",
+          });
+        }
+      }
+
+      const grupos = gruposBase.map((g) => {
             const opcoesRaw = resolverOpcoesGrupoRaca(g, poderesCompendio);
             let selAtual = this.estado.racaEspecialEscolhas[g.id];
             const ehSelect = Number(g.qtd || 1) === 1;
@@ -563,10 +1101,62 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
           })
         : [];
 
+      // Cadeia Talentos do Bando -> Diferentão (1 Poder de Classe) e Ex-Familiar (1 Familiar de Arcanista)
+      const talentosBandoEstado = detectarTalentosBandoAtivos(
+        this.estado,
+        poderesCompendio,
+        racaEspecialRaw
+      );
+      if (!talentosBandoEstado.selecionouDiferentao) {
+        this.estado.talentosBandoDiferentaoPoderUuid = "";
+      }
+      if (!talentosBandoEstado.selecionouExFamiliar) {
+        this.estado.talentosBandoExFamiliarId = "";
+      }
+      let talentosBandoInfo = null;
+      if (
+        talentosBandoEstado.ativo &&
+        (talentosBandoEstado.selecionouDiferentao || talentosBandoEstado.selecionouExFamiliar)
+      ) {
+        const opcoesDiferentao = talentosBandoEstado.selecionouDiferentao
+          ? poderesCompendio
+              .filter(
+                (p) =>
+                  p.type === "poder" &&
+                  p.tipoPoder === "classe" &&
+                  !p.ehMarcaDistincao &&
+                  !p.ehPrincipalDistincao
+              )
+              .map((p) => ({
+                ...p,
+                selected: p.uuid === this.estado.talentosBandoDiferentaoPoderUuid,
+              }))
+          : [];
+
+        const opcoesExFamiliar = talentosBandoEstado.selecionouExFamiliar
+          ? FAMILIARES_ARCANISTA.map((f) => ({
+              ...f,
+              selected: f.id === this.estado.talentosBandoExFamiliarId,
+            }))
+          : [];
+        const familiarSelecionado =
+          opcoesExFamiliar.find((f) => f.id === this.estado.talentosBandoExFamiliarId) || null;
+
+        talentosBandoInfo = {
+          selecionouDiferentao: talentosBandoEstado.selecionouDiferentao,
+          selecionouExFamiliar: talentosBandoEstado.selecionouExFamiliar,
+          opcoesDiferentao,
+          opcoesExFamiliar,
+          familiarSelecionado,
+        };
+      }
+
       racaEspecialInfo = {
         ...racaEspecialRaw,
         ehBaseSemExtras,
         escolhasRaciaisInfo,
+        vampiroResquiciosInfo,
+        talentosBandoInfo,
         grupos,
         mashinInfo,
         poderesAuto,
@@ -625,9 +1215,9 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
           })
         : [];
 
-      const profsArmaOrigem = _detectarArmasOrigem(origemRaw.itens_texto || "");
-      const opcoesArmaOrigem = profsArmaOrigem.length
-        ? _filtrarArmasPorProficiencia(equipamentosIdx, profsArmaOrigem)
+      const escolhaItemOrigem = detectarEscolhaItemOrigem(origemRaw);
+      const opcoesArmaOrigem = escolhaItemOrigem
+        ? _filtrarItensEscolhaOrigem(equipamentosIdx, escolhaItemOrigem)
         : [];
 
       // Duplo Feérico: permite escolher 1 habilidade obrigatória de 1º nível de outra classe
@@ -687,6 +1277,9 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
         labelPoderLivre,
         opcoesPoderLivre,
         temArmaOrigem: opcoesArmaOrigem.length > 0,
+        labelItemOrigem: escolhaItemOrigem?.label || "Item fornecido pela Origem",
+        placeholderItemOrigem: escolhaItemOrigem?.placeholder || "Pesquisar item da origem...",
+        materialItemOrigem: escolhaItemOrigem?.materialEspecial || null,
         opcoesArmaOrigem,
       };
     }
@@ -696,6 +1289,8 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
     let profArmasClasse = [];
     let profArmadClasse = [];
     let ehArcanista = false;
+    this._classeNomeAtiva = "";
+    this._periciasObrigatoriasClasse = [];
 
     if (this.estado.classeUuid) {
       const docClasse = await fromUuid(this.estado.classeUuid);
@@ -704,6 +1299,8 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
           docClasse.system?.pericias?.inatas,
           docClasse.system?.pericias?.numero
         );
+        this._classeNomeAtiva = docClasse.name || "";
+        this._periciasObrigatoriasClasse = Array.isArray(perInfo.obrigatorias) ? [...perInfo.obrigatorias] : [];
         const catClasse = buscarClasseNoCatalogo(catalogos, docClasse.name);
         profArmasClasse = catClasse?.proficiencias?.armas || [];
         profArmadClasse = catClasse?.proficiencias?.armaduras || [];
@@ -899,11 +1496,23 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
         racaEspecialInfo.escolhasRaciaisInfo.opcoesPoderRacial
       );
     }
+    if (racaEspecialInfo?.talentosBandoInfo?.opcoesDiferentao?.length) {
+      racaEspecialInfo.talentosBandoInfo.opcoesDiferentao = aplicarPrereqsCriacao(
+        racaEspecialInfo.talentosBandoInfo.opcoesDiferentao
+      );
+    }
 
     // Equipamento inicial (Passo 5)
     const proficienteMarciais = profArmasClasse.includes("marciais");
     const proficientePesadas = profArmadClasse.includes("pesadas");
     const proficienteEscudos = profArmadClasse.includes("escudos");
+    this._proficienteEscudos = proficienteEscudos;
+    if (!proficienteEscudos) {
+      this.estado.incluirEscudoInicial = false;
+    } else if (this._classeEscudoAutoSync !== this.estado.classeUuid) {
+      this.estado.incluirEscudoInicial = true;
+      this._classeEscudoAutoSync = this.estado.classeUuid;
+    }
 
     const armadurasIniciais = ehArcanista
       ? []
@@ -1133,10 +1742,12 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
         selected: f.id === this.estado.faixaEtariaId,
       })),
       faixaEtariaSel,
+      mostrarPoderExtraIdade: ["adulto", "maduro", "velho", "anciao"].includes(this.estado.faixaEtariaId),
       complicacoesOpcoes,
       objetivosHeroicosOpcoes,
       papeisGrupoOpcoes,
       racas,
+      atributosLivresRaca,
       racaEspecialInfo,
       escolasMagiaCatalogo: catalogos.escolasMagia || [],
       poderesGerais: poderesGeraisFiltrados,
@@ -1238,6 +1849,10 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
     });
     vincularAutocompleteSelects(root, normalizarNome);
     aplicarIconeParasitaNaJanela(this);
+    this._agendarSyncMonitor(this._monitorAbertoEnviado ? "editando" : "aberto", {
+      imediato: !this._monitorAbertoEnviado,
+    });
+    this._monitorAbertoEnviado = true;
     root.querySelectorAll("select.parasita-filter-escola, select.parasita-filter-circulo, select.parasita-filter-categoria").forEach((selEl) => {
       selEl.addEventListener("change", () => {
         if (selEl.dataset.filterTarget) aplicarFiltrosLista(selEl.dataset.filterTarget);
@@ -1268,6 +1883,12 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
             const grupoId = name.slice("racaGrupo_".length);
             this.estado.racaEspecialEscolhas[grupoId] = Array.from(
               root.querySelectorAll(`input[name="${name}"]:checked`)
+            ).map((i) => i.value);
+            this.render();
+            return;
+          } else if (name === "racaAtributosEscolhidos") {
+            this.estado.racaAtributosEscolhidos = Array.from(
+              root.querySelectorAll('input[name="racaAtributosEscolhidos"]:checked')
             ).map((i) => i.value);
             this.render();
             return;
@@ -1414,6 +2035,7 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
         } else {
           this.estado[name] = target.value;
           if (name === "racaUuid") {
+            this.estado.racaAtributosEscolhidos = [];
             this.estado.racaEspecialEscolhas = {};
             this.estado.racaPericiasLivres = [];
             this.estado.racaTrocarPericiaPorPoder = false;
@@ -1425,6 +2047,34 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
             this.estado.magiasRaciaisUuids = [];
             this.estado.donsDuendeRolagem = "";
             this.estado.poderPropositoCriacaoUuid = "";
+            this.estado.vampiroResquiciosOrigem = "humano";
+            this.estado.vampiroRacaAnteriorUuid = "";
+            this.estado.vampiroRacaAnteriorNome = "";
+            this.estado.vampiroHabilidadeAnteriorUuid = "";
+            this.estado.talentosBandoDiferentaoPoderUuid = "";
+            this.estado.talentosBandoExFamiliarId = "";
+          } else if (name === "vampiroResquiciosOrigem") {
+            if (target.value !== "outra_raca") {
+              this.estado.vampiroRacaAnteriorUuid = "";
+              this.estado.vampiroRacaAnteriorNome = "";
+              this.estado.vampiroHabilidadeAnteriorUuid = "";
+              delete this.estado.racaEspecialEscolhas.talentos_bando;
+              this.estado.talentosBandoDiferentaoPoderUuid = "";
+              this.estado.talentosBandoExFamiliarId = "";
+            }
+          } else if (name === "vampiroRacaAnteriorUuid") {
+            this.estado.vampiroHabilidadeAnteriorUuid = "";
+            delete this.estado.racaEspecialEscolhas.talentos_bando;
+            this.estado.talentosBandoDiferentaoPoderUuid = "";
+            this.estado.talentosBandoExFamiliarId = "";
+          } else if (name === "vampiroHabilidadeAnteriorUuid") {
+            delete this.estado.racaEspecialEscolhas.talentos_bando;
+            this.estado.talentosBandoDiferentaoPoderUuid = "";
+            this.estado.talentosBandoExFamiliarId = "";
+          } else if (name === "faixaEtariaId") {
+            if (!["adulto", "maduro", "velho", "anciao"].includes(target.value)) {
+              this.estado.poderExtraIdadeUuid = "";
+            }
           } else if (name === "origemNome") {
             this.estado.periciasOrigem = [];
             this.estado.poderesOrigem = [];
@@ -1441,6 +2091,8 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
             this.estado.escolasMagia = [];
             this.estado.magiasClasseCriacaoUuids = [];
             this.estado.armaMarcialInicialUuid = "";
+            this.estado.incluirEscudoInicial = false;
+            this._classeEscudoAutoSync = "";
           } else if (name === "metodoAtributos") {
             this.estado.valoresRolados = [];
             this.estado.alocacaoRolados = ["", "", "", "", "", ""];
@@ -1472,10 +2124,16 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
           "distincaoUuid",
           "almaLivreClasse",
           "racaUuid",
+          "vampiroResquiciosOrigem",
+          "vampiroRacaAnteriorUuid",
+          "vampiroHabilidadeAnteriorUuid",
+          "talentosBandoExFamiliarId",
           "incluirEquipamentoInicial",
         ]);
         if (camposDinamicos.has(name)) {
           this.render();
+        } else {
+          this._agendarSyncMonitor("editando");
         }
       });
     });
@@ -1813,6 +2471,41 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
     ui.notifications.info("Traços rolados inseridos na biografia da ficha!");
   }
 
+  _agendarSyncMonitor(status = "editando", { imediato = false } = {}) {
+    if (globalThis.game?.user?.isGM) return;
+    if (this._monitorSyncTimer) {
+      clearTimeout(this._monitorSyncTimer);
+      this._monitorSyncTimer = null;
+    }
+    const enviar = () => {
+      try {
+        const snap = montarSnapshotAssistente(this, { status });
+        emitirAcaoParasitaSocket("wizardLiveSync", snap);
+      } catch {
+        // não bloqueia fluxo do jogador se socket indisponível
+      }
+    };
+    if (imediato) {
+      enviar();
+    } else {
+      this._monitorSyncTimer = setTimeout(() => {
+        this._monitorSyncTimer = null;
+        enviar();
+      }, 250);
+    }
+  }
+
+  async close(options = {}) {
+    if (this._monitorSyncTimer) {
+      clearTimeout(this._monitorSyncTimer);
+      this._monitorSyncTimer = null;
+    }
+    if (!this._monitorAplicado && this._monitorAbertoEnviado) {
+      this._agendarSyncMonitor("fechado", { imediato: true });
+    }
+    return super.close?.(options);
+  }
+
   static async _onAplicarCriacao() {
     if (this._processando) return;
     this._processando = true;
@@ -1822,6 +2515,8 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
         await this.actor.update({ name: novoNome, "prototypeToken.name": novoNome });
       }
       await aplicarCriacaoNivel1(this.actor, this.estado);
+      this._monitorAplicado = true;
+      this._agendarSyncMonitor("aplicado", { imediato: true });
       this.close();
     } catch (err) {
       console.error("ParasitaAleatório: erro ao aplicar criação:", err);
@@ -1846,6 +2541,8 @@ export class ParasitaWizardApp extends HandlebarsApplicationMixin(ApplicationV2)
         magiasSubidaUuids: this.estado.magiasSubidaUuids,
         poderesEscolhidosUuids: this.estado.poderesEscolhidosUuids,
       });
+      this._monitorAplicado = true;
+      this._agendarSyncMonitor("aplicado", { imediato: true });
       this.close();
     } catch (err) {
       console.error("ParasitaAleatório: erro ao aplicar subida de nível:", err);

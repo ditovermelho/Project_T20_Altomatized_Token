@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -106,7 +107,7 @@ await fs.cp(src, dst, { recursive: true, filter: (p) => path.basename(p) !== "LO
 const db = new ClassicLevel(dst, { valueEncoding: "json" });
 const nomes = [];
 for await (const [k, v] of db.iterator()) {
-  if ((k.startsWith("!items!") || k.startsWith("!actors!") || k.startsWith("!journal!") || k.startsWith("!effects!")) && v?.name) {
+  if ((k.startsWith("!items!") || k.startsWith("!actors!") || k.startsWith("!journal!") || k.startsWith("!journal.pages!") || k.startsWith("!effects!")) && v?.name) {
     nomes.push(String(v.name).trim().toLowerCase());
   }
 }
@@ -133,6 +134,32 @@ console.log(JSON.stringify(nomes));
             return {normalizar_nome_compendio(n) for n in brutos if n}
         except Exception:
             return set()
+
+
+def _doc_presente_no_compendio(
+    doc: dict[str, Any],
+    pack_sug: str,
+    packs_cache: dict[str, set[str]],
+    modulo_dir: Path,
+    leitor_fn=ler_nomes_compendio_readonly,
+) -> bool:
+    """Verifica se `doc` existe em `pack_sug`, com fallback `<Raça>: Habilidades de Raça` -> `raca-extras`."""
+    if not pack_sug:
+        return False
+    if pack_sug not in packs_cache:
+        packs_cache[pack_sug] = leitor_fn(modulo_dir / "packs" / pack_sug)
+    nome_norm = normalizar_nome_compendio(str(doc.get("name", "")))
+    if nome_norm in packs_cache[pack_sug]:
+        return True
+    if str(doc.get("type", "")).strip().lower() == "journalentry":
+        m_raca = re.match(r"^([^:]{2,50}):\s*habilidades\s+de\s+raca\b", nome_norm)
+        if m_raca:
+            raca_norm = m_raca.group(1).strip()
+            if "raca-extras" not in packs_cache:
+                packs_cache["raca-extras"] = leitor_fn(modulo_dir / "packs" / "raca-extras")
+            if raca_norm in packs_cache["raca-extras"]:
+                return True
+    return False
 
 
 def checar_compendios_e_manifesto(
@@ -177,11 +204,8 @@ def checar_compendios_e_manifesto(
                 pack_sug = str(
                     doc.get("flags", {}).get("t20-automatized", {}).get("pack_sugerido", "")
                 ).strip()
-                if pack_sug:
-                    if pack_sug not in packs_cache:
-                        packs_cache[pack_sug] = ler_nomes_compendio_readonly(modulo_dir / "packs" / pack_sug)
-                    if normalizar_nome_compendio(str(doc["name"])) in packs_cache[pack_sug]:
-                        no_pack += 1
+                if pack_sug and _doc_presente_no_compendio(doc, pack_sug, packs_cache, modulo_dir):
+                    no_pack += 1
                 img = str(doc.get("img", "")).strip()
                 if img.startswith("modules/t20-extras/"):
                     from urllib.parse import unquote

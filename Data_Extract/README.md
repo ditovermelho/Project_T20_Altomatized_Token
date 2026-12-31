@@ -32,8 +32,10 @@ O fluxo foi dividido em etapas independentes para mapear livros com precisão e 
 | `navegador_pdf.py` | Navegador local de PDFs (versão CLI sem LLM do `pdf-navigator`): lista PDFs, extrai TOC/offset automático, estima statblocks, cruza com `t20-extras/packs/*` e registra lotes balanceados em `pipeline_manifest.json`. | Ativo |
 | `extrator_bruto.py` | CLI da **Etapa 1**: extrai páginas, destaques e tabelas do PDF para `database/bruto/` (`--engine pymupdf\|docling`) com auditoria QA automática pós-extração. | Ativo |
 | `docling_extractor.py` | Motor opcional de alta precisão baseado em **IBM Docling + TableFormer** (`--engine docling`, 100% offline em CPU), recortando apenas o intervalo solicitado. | Ativo |
-| `segmentador.py` | CLI da **Etapa 2**: segmenta o `.jsonl` bruto em `itens`, `titulos`, `blocos` (+ regras) ou `ameacas` (delegando a `segmentador_ameacas.py`). | Ativo |
+| `segmentador.py` | CLI da **Etapa 2**: segmenta o `.jsonl` bruto em `itens`, `titulos`, `blocos` (+ regras), `ameacas` (`segmentador_ameacas.py`), `parceiros` (`segmentador_parceiros.py`) ou `deuses_menores` (`segmentador_deuses_menores.py`). | Ativo |
 | `segmentador_ameacas.py` | Módulo isolado de segmentação de fichas de Ameaças T20 (statblocks, destaques de chefes, tesouros multi-linha, 2 colunas e limpeza de glifos `e`). | Ativo |
+| `segmentador_parceiros.py` | Módulo isolado de segmentação de Parceiros & Familiares T20 (`modo: "parceiros"`), descartando statblocks de criaturas e preservando 100% do texto verbatim (`Iniciante`, `Veterano`, `Mestre`, `Familiar`). | Ativo |
+| `segmentador_deuses_menores.py` | Módulo isolado de segmentação do *Guia de Deuses Menores* (`modo: "deuses_menores"`): separa perfis de Deuses Menores (Journal) e Poderes Concedidos, vinculando cada poder ao `Símbolo Sagrado.` oficial da divindade (`icone_sugerido`, `icone_nome_fila`, `descricao_visual_sugerida`). | Ativo |
 | `slicing.py` | Núcleo de leitura em `PyMuPDF` (sub-blocos por estilo, colunas, destaques, preservação de sobrescritos via `converter_sobrescritos_linha()`) e utilitários de marcadores/mesclagem. | Ativo |
 | `text_cleaning.py` | Normalização Unicode **`NFC`** (preservando sobrescritos `¹ ² ³ º ª °`), preservação de hifenização PT-BR (prefixos/compostos/pronomes), limpeza de ruído, regexes de entrada e sanitização de slugs. | Ativo |
 | `table_parser.py` | Extração e higienização de tabelas (`cabecalhos`, `linhas`, `titulo`, `html`) com captura da última linha branca de zebra-striping (`_capturar_ultima_linha_zebrada`), vínculo automático do título `Tabela X-Y:` e auditoria QA (`auditar_qualidade_extracao`). | Ativo |
@@ -81,7 +83,7 @@ O fluxo foi dividido em etapas independentes para mapear livros com precisão e 
 | `--secao` | `str` | `None` | ID de seção em `pipeline_manifest.json` (carrega parâmetros e atualiza `status.segmentacao`) |
 | `--manifesto` | `Path` | `pipeline_manifest.json` | Caminho alternativo para o manifesto central |
 | `--bruto` | `Path` | Condicional* | Caminho para o arquivo `.jsonl` em `database/bruto/` (*obrigatório sem `--secao`) |
-| `--modo` | `itens` \| `titulos` \| `blocos` \| `ameacas` | Condicional* | Estratégia genérica de segmentação aplicada ao bruto (`ameacas` isola statblocks NPC T20 limpando glifos `e`) (*obrigatório sem `--secao`) |
+| `--modo` | `itens` \| `titulos` \| `blocos` \| `ameacas` \| `parceiros` \| `deuses_menores` | Condicional* | Estratégia genérica de segmentação aplicada ao bruto (`ameacas` isola statblocks NPC T20 limpando glifos `e`; `parceiros` isola blocos de Parceiros e Familiares; `deuses_menores` separa perfis de Deuses Menores e Poderes Concedidos com metadados do `Símbolo Sagrado`) (*obrigatório sem `--secao`) |
 | `--separar-regras` | `flag` | `False` | No modo `blocos`, separa introdução/regras iniciais e quadros de destaque em `*_regras.jsonl` |
 | `--inicio-itens` | `str` | `None` | No modo `blocos` com `--separar-regras`, marca o primeiro título de item estruturado (tudo antes vai para regras) |
 | `--primeiro` | `str` | `None` | Primeiro título do intervalo a manter na saída |

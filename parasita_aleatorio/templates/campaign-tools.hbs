@@ -116,6 +116,117 @@
     {{/if}}
 
     {{#if abaCampanha}}
+    {{#if ehGM}}
+    <details class="parasita-accordion" data-accordion-key="grupos-e-loja-gm" open>
+      <summary>
+        <span class="parasita-accordion-title"><i class="fa-solid fa-users"></i> Grupos de Jogadores &amp; Loja da Campanha (GM)</span>
+        <span class="parasita-badge">Loja: {{#if lojaAtivaCampanha}}Ativa{{else}}Desativada{{/if}} · {{gruposJogadores.length}} grupo(s)</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        <div class="parasita-row-between parasita-subpanel" style="margin-bottom:0.65rem;">
+          <div>
+            <strong><i class="fa-solid fa-store"></i> Estado Global da Loja:</strong>
+            <span class="parasita-badge">{{#if lojaAtivaCampanha}}Ativa (Compra/Venda liberadas){{else}}Desativada (Fechada para Players){{/if}}</span>
+          </div>
+          <button type="button" class="parasita-btn {{#if lojaAtivaCampanha}}parasita-btn-primary{{/if}}" data-action="alternarLojaCampanha">
+            <i class="fa-solid {{#if lojaAtivaCampanha}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i>
+            {{#if lojaAtivaCampanha}}Desativar Loja{{else}}Ativar Loja{{/if}}
+          </button>
+        </div>
+
+        <div class="parasita-subpanel" style="margin-bottom:0.65rem;">
+          <strong style="display:block;margin-bottom:0.4rem;">
+            {{#if editandoGrupo}}Editar Grupo: {{grupoForm.nome}}{{else}}Novo Grupo de Players{{/if}}
+          </strong>
+          <div class="parasita-grid-2">
+            <label class="parasita-span-2">Nome do Grupo
+              <input type="text" name="grupoNome" value="{{grupoForm.nome}}" placeholder="Ex.: Heróis de Valkaria" />
+            </label>
+
+            <div class="parasita-span-2">
+              <strong style="font-size:0.85rem;">Personagens do Grupo (PJs)</strong>
+              <div style="display:flex;flex-wrap:wrap;gap:0.55rem;margin-top:0.3rem;">
+                {{#each pjsGrupoOpcoes}}
+                  <label class="parasita-check">
+                    <input type="checkbox" name="grupoMembroId" value="{{this.id}}" {{#if this.checked}}checked{{/if}} />
+                    <span>{{this.name}}</span>
+                  </label>
+                {{else}}
+                  <span class="parasita-muted">Nenhum personagem (character) criado no mundo.</span>
+                {{/each}}
+              </div>
+            </div>
+
+            <label class="parasita-check">
+              <input type="checkbox" name="grupoBauAtivo" {{#if grupoForm.bauAtivo}}checked{{/if}} />
+              <span>Grupo possui Baú do Grupo</span>
+            </label>
+            <label>Ficha de Baú (tipo <code>simple</code>)
+              <select name="grupoBauActorId">
+                <option value="">— Nenhum Baú —</option>
+                {{#each bausGrupoOpcoes}}
+                  <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.name}}</option>
+                {{/each}}
+              </select>
+            </label>
+
+            <label class="parasita-check">
+              <input type="checkbox" name="grupoBaseAtiva" {{#if grupoForm.baseAtiva}}checked{{/if}} />
+              <span>Grupo possui Base / Domínio</span>
+            </label>
+            <label>Ficha de Base (tipo <code>bases</code>)
+              <select name="grupoBaseActorId">
+                <option value="">— Nenhuma Base —</option>
+                {{#each basesGrupoOpcoes}}
+                  <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.name}}</option>
+                {{/each}}
+              </select>
+            </label>
+          </div>
+
+          <div style="display:flex;gap:0.45rem;justify-content:flex-end;margin-top:0.55rem;">
+            {{#if editandoGrupo}}
+              <button type="button" class="parasita-btn" data-action="cancelarEdicaoGrupo">Cancelar</button>
+            {{/if}}
+            <button type="button" class="parasita-btn parasita-btn-primary" data-action="salvarGrupoJogadores">
+              <i class="fa-solid fa-floppy-disk"></i> {{#if editandoGrupo}}Salvar Alterações{{else}}Criar Grupo{{/if}}
+            </button>
+          </div>
+        </div>
+
+        {{#if gruposJogadores.length}}
+        <table class="parasita-table">
+          <thead>
+            <tr>
+              <th>Grupo</th>
+              <th>Membros</th>
+              <th>Baú</th>
+              <th>Base</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each gruposJogadores}}
+              <tr>
+                <td><strong>{{this.nome}}</strong></td>
+                <td>{{this.membrosNomes}}</td>
+                <td>{{this.bauNome}}</td>
+                <td>{{this.baseNome}}</td>
+                <td style="white-space:nowrap;">
+                  <button type="button" class="parasita-btn" data-action="editarGrupoJogadores" data-grupo-id="{{this.id}}" title="Editar Grupo"><i class="fa-solid fa-pen"></i></button>
+                  <button type="button" class="parasita-btn" data-action="excluirGrupoJogadores" data-grupo-id="{{this.id}}" title="Excluir Grupo"><i class="fa-solid fa-trash"></i></button>
+                </td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+        {{else}}
+          <p class="parasita-hint">Nenhum grupo de jogadores cadastrado ainda.</p>
+        {{/if}}
+      </div>
+    </details>
+    {{/if}}
+
     <details class="parasita-accordion" {{#if regraMasmorrasAtiva}}open{{/if}}>
       <summary><span class="parasita-accordion-title"><i class="fa-solid fa-torch"></i> Exploração de Masmorras (Turnos de 10 min &amp; Tochas)</span></summary>
       <div class="parasita-accordion-body">

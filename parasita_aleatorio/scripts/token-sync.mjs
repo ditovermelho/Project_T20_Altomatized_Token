@@ -10,6 +10,8 @@
 
 import { MODULE_ID, normalizarNome } from "./catalog-loader.mjs";
 import { obterTransformacaoAtiva } from "./token-transform.mjs";
+import { resolverValorDeslocamentoT20 } from "./parasita-sheet-helpers.mjs";
+import { calcularNivelEfetivoBriga, sincronizarAtaqueDesarmadoBriga } from "./t20-combat-automations.mjs";
 
 const IMG_PLACEHOLDER = "icons/svg/mystery-man.svg";
 
@@ -68,8 +70,8 @@ export function calcularDadosTokenSincronizado(actor) {
 
   // 2. Movimento padrão (Foundry v14): garante deslocamento terrestre ("walk") para o token se mover
   const mov = actor.system?.attributes?.movement || {};
-  const walk = Number(mov.walk ?? 9);
-  const fly = Number(mov.fly ?? 0);
+  const walk = resolverValorDeslocamentoT20(mov.walk, 9);
+  const fly = resolverValorDeslocamentoT20(mov.fly, 0);
   const acaoDesejada = walk > 0 || fly <= 0 ? "walk" : "fly";
   if (proto.movementAction !== acaoDesejada) {
     updates["prototypeToken.movementAction"] = acaoDesejada;
@@ -135,16 +137,39 @@ export function calcularDadosTokenSincronizado(actor) {
   return updates;
 }
 
+const CHAVES_EFEITO_TOKEN_RE = /(?:^|\.)(?:tracos\.tamanho|attributes\.movement|attributes\.sentidos|tracos\.sentidos)(?:\.|$)/i;
+const CHAVE_EFEITO_TAMANHO_RE = /(?:^|\.)tracos\.tamanho(?:\.|$)/i;
+
+function _obterChangesEfeito(effect) {
+  if (!effect) return [];
+  if (Array.isArray(effect.system?.changes) && effect.system.changes.length) {
+    return effect.system.changes;
+  }
+  return Array.isArray(effect.changes) ? effect.changes : [];
+}
+
+/**
+ * Verifica se um ActiveEffect altera tamanho, movimento ou sentidos do ator.
+ */
+export function efeitoAlteraTamanhoOuMovimento(effect) {
+  return _obterChangesEfeito(effect).some((c) => CHAVES_EFEITO_TOKEN_RE.test(String(c?.key || "")));
+}
+
+function _efeitoAlteraTamanho(effect) {
+  return _obterChangesEfeito(effect).some((c) => CHAVE_EFEITO_TAMANHO_RE.test(String(c?.key || "")));
+}
+
 /**
  * Aplica a sincronização no Prototype Token do ator e nos tokens vinculados ativos na cena atual.
  */
-export async function sincronizarTokenDoAtor(actor, { notificar = false } = {}) {
+export async function sincronizarTokenDoAtor(actor, { notificar = false, silencioso = false } = {}) {
+  const deveNotificar = Boolean(notificar && !silencioso);
   if (!actor || !["character", "npc"].includes(actor.type)) return false;
   if (_emSincronizacao.has(actor.id)) return false;
 
   const updates = calcularDadosTokenSincronizado(actor);
   if (!Object.keys(updates).length) {
-    if (notificar) ui.notifications.info(`ParasitaAleatório: token de ${actor.name} já está sincronizado.`);
+    if (deveNotificar) ui.notifications.info(`ParasitaAleatório: token de ${actor.name} já está sincronizado.`);
     return false;
   }
 
@@ -177,7 +202,7 @@ export async function sincronizarTokenDoAtor(actor, { notificar = false } = {}) 
       }
     }
 
-    if (notificar) {
+    if (deveNotificar) {
       ui.notifications.info(`ParasitaAleatório: token de ${actor.name} sincronizado (nome, imagem, visão, tamanho e movimento).`);
     }
     return true;
@@ -221,6 +246,30 @@ export function registrarHooksSincronizacaoTokens() {
   Hooks.on("createItem", _aoMudarItemSentido);
   Hooks.on("deleteItem", _aoMudarItemSentido);
 
+  const _aoMudarEfeitoAtor = (effect, _arg2, _arg3, _arg4) => {
+    const userId = typeof _arg3 === "string" ? _arg3 : typeof _arg4 === "string" ? _arg4 : null;
+    if (!effect || !efeitoAlteraTamanhoOuMovimento(effect)) return;
+    const parent = effect.parent;
+    const actor =
+      parent?.documentName === "Actor"
+        ? parent
+        : parent?.documentName === "Item" && parent?.parent?.documentName === "Actor"
+          ? parent.parent
+          : null;
+    if (!actor || !ehUsuarioAutorizado(actor, userId)) return;
+
+    if (estaSyncTokensAtivo()) {
+      sincronizarTokenDoAtor(actor, { silencioso: true });
+    }
+    if (_efeitoAlteraTamanho(effect) && calcularNivelEfetivoBriga(actor) > 0) {
+      sincronizarAtaqueDesarmadoBriga(actor).catch(() => {});
+    }
+  };
+
+  Hooks.on("createActiveEffect", _aoMudarEfeitoAtor);
+  Hooks.on("updateActiveEffect", _aoMudarEfeitoAtor);
+  Hooks.on("deleteActiveEffect", _aoMudarEfeitoAtor);
+
   Hooks.on("preCreateToken", (tokenDoc) => {
     if (!estaSyncTokensAtivo()) return;
     const actor = tokenDoc?.actor;
@@ -228,7 +277,9 @@ export function registrarHooksSincronizacaoTokens() {
     const patch = {};
     if (!tokenDoc.movementAction) {
       const mov = actor.system?.attributes?.movement || {};
-      patch.movementAction = Number(mov.walk ?? 9) > 0 ? "walk" : "fly";
+      const walk = resolverValorDeslocamentoT20(mov.walk, 9);
+      const fly = resolverValorDeslocamentoT20(mov.fly, 0);
+      patch.movementAction = walk > 0 || fly <= 0 ? "walk" : "fly";
     }
     if (actor.name && tokenDoc.name !== actor.name) {
       patch.name = actor.name;

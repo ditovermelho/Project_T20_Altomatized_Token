@@ -187,6 +187,38 @@
         </div>
       </div>
     </details>
+
+    <details class="parasita-accordion">
+      <summary>
+        <span class="parasita-accordion-title">Sistema Tormenta20 (Sincronização Direta)</span>
+        <span class="parasita-accordion-count">5 opções</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        <p class="parasita-muted">Sincronizadas bidirecionalmente com as configurações nativas do sistema <code>tormenta20</code>.</p>
+        <div class="parasita-grid-2">
+          <label class="parasita-check">
+            <input type="checkbox" name="regraCarga" {{#if regras.regraCarga}}checked{{/if}} />
+            <span><strong>Capacidade de Carga / Espaços</strong> <small class="parasita-muted">(carryWeight)</small></span>
+          </label>
+          <label class="parasita-check">
+            <input type="checkbox" name="pesoMoedas" {{#if regras.pesoMoedas}}checked{{/if}} />
+            <span><strong>Peso das Moedas</strong> <small class="parasita-muted">(currencyWeight)</small></span>
+          </label>
+          <label class="parasita-check">
+            <input type="checkbox" name="limiteItensVestidos" {{#if regras.limiteItensVestidos}}checked{{/if}} />
+            <span><strong>Limite de Itens Vestidos</strong> <small class="parasita-muted">(equipmentSlots)</small></span>
+          </label>
+          <label class="parasita-check">
+            <input type="checkbox" name="gastoAutomaticoPM" {{#if regras.gastoAutomaticoPM}}checked{{/if}} />
+            <span><strong>Gasto Automático de PM</strong> <small class="parasita-muted">(automaticManaSpend)</small></span>
+          </label>
+          <label class="parasita-check">
+            <input type="checkbox" name="mostrarCdAmeacas" {{#if regras.mostrarCdAmeacas}}checked{{/if}} />
+            <span><strong>Exibir CD das Ameaças</strong> <small class="parasita-muted">(showFoeDc)</small></span>
+          </label>
+        </div>
+      </div>
+    </details>
   </div>
 
   <footer class="parasita-footer">

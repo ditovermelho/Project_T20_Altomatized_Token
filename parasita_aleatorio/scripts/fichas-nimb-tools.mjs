@@ -48,6 +48,14 @@ export function importarFichaNimbParaDadosAtor(jsonBruto) {
     copia.type = copia.type || "character";
     copia.flags = {
       ...(copia.flags || {}),
+      ...(copia.type === "character"
+        ? {
+            core: {
+              ...(copia.flags?.core || {}),
+              sheetClass: `${MODULE_ID}.ParasitaActorSheet`,
+            },
+          }
+        : {}),
       [MODULE_ID]: {
         ...(copia.flags?.[MODULE_ID] || {}),
         importadoDe: "fichas-de-nimb",
@@ -127,6 +135,9 @@ export function importarFichaNimbParaDadosAtor(jsonBruto) {
     },
     items: itens,
     flags: {
+      core: {
+        sheetClass: `${MODULE_ID}.ParasitaActorSheet`,
+      },
       [MODULE_ID]: {
         importadoDe: "fichas-de-nimb",
         importadoEm: new Date().toISOString(),

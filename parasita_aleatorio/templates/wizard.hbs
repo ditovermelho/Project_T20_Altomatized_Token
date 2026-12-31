@@ -232,6 +232,23 @@
             </select>
           </div>
 
+          {{#if atributosLivresRaca}}
+            <div class="parasita-ou-box">
+              <p class="parasita-badge">
+                <strong>Atributos da Raça (+{{atributosLivresRaca.bonus}} em {{atributosLivresRaca.qtd}} — selecionados: {{atributosLivresRaca.qtdSel}} / {{atributosLivresRaca.qtd}}):</strong>
+                {{atributosLivresRaca.nota}}
+              </p>
+              <div class="parasita-skills-grid">
+                {{#each atributosLivresRaca.opcoes}}
+                  <label class="parasita-check {{#if excluido}}parasita-muted{{/if}}">
+                    <input type="checkbox" name="racaAtributosEscolhidos" value="{{key}}" {{#if checked}}checked{{/if}} {{#if disabled}}disabled{{/if}} />
+                    {{sigla}} ({{label}}){{#if excluido}} <em>(não permitido)</em>{{/if}}
+                  </label>
+                {{/each}}
+              </div>
+            </div>
+          {{/if}}
+
           {{#if racaEspecialInfo}}
             <details class="parasita-accordion" open>
               <summary>
@@ -310,6 +327,53 @@
                   </div>
                 {{/if}}
 
+                {{#if racaEspecialInfo.vampiroResquiciosInfo}}
+                  <div class="parasita-ou-box">
+                    <p class="parasita-badge">
+                      <strong>{{racaEspecialInfo.vampiroResquiciosInfo.habilidade}}:</strong> {{racaEspecialInfo.vampiroResquiciosInfo.nota}}
+                    </p>
+                    <div class="form-group">
+                      <label><strong>Origem em Vida:</strong></label>
+                      <select name="vampiroResquiciosOrigem">
+                        <option value="humano" {{#unless racaEspecialInfo.vampiroResquiciosInfo.ehOutraRaca}}selected{{/unless}}>Humano (padrão)</option>
+                        <option value="outra_raca" {{#if racaEspecialInfo.vampiroResquiciosInfo.ehOutraRaca}}selected{{/if}}>Outra Raça (Humanoide ou Monstro)</option>
+                      </select>
+                    </div>
+
+                    {{#if racaEspecialInfo.vampiroResquiciosInfo.ehOutraRaca}}
+                      <div class="form-group">
+                        <label><strong>Raça Anterior (exceto Humano e Vampiro):</strong></label>
+                        <input type="search" class="parasita-search" data-filter-target='select[name="vampiroRacaAnteriorUuid"]' placeholder="Pesquisar raça anterior..." />
+                        <select name="vampiroRacaAnteriorUuid">
+                          <option value="">(Selecione a raça anterior...)</option>
+                          {{#each racaEspecialInfo.vampiroResquiciosInfo.racasAnteriores}}
+                            <option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}} [{{origem}}]</option>
+                          {{/each}}
+                        </select>
+                      </div>
+
+                      {{#if racaEspecialInfo.vampiroResquiciosInfo.tamanhoDiferenteMedio}}
+                        <p class="parasita-badge">
+                          <strong>Categoria de Tamanho herdada:</strong> {{racaEspecialInfo.vampiroResquiciosInfo.tamanhoAnteriorLabel}} (aplicada automaticamente por {{racaEspecialInfo.vampiroResquiciosInfo.racaAnteriorNome}}).
+                        </p>
+                      {{/if}}
+
+                      {{#if racaEspecialInfo.vampiroResquiciosInfo.habilidadesRacaAnterior.length}}
+                        <div class="form-group">
+                          <label><strong>1 Habilidade Racial de {{racaEspecialInfo.vampiroResquiciosInfo.racaAnteriorNome}}:</strong></label>
+                          <input type="search" class="parasita-search" data-filter-target='select[name="vampiroHabilidadeAnteriorUuid"]' placeholder="Pesquisar habilidade racial..." />
+                          <select name="vampiroHabilidadeAnteriorUuid">
+                            <option value="">(Selecione 1 habilidade racial...)</option>
+                            {{#each racaEspecialInfo.vampiroResquiciosInfo.habilidadesRacaAnterior}}
+                              <option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}} [{{origem}}]</option>
+                            {{/each}}
+                          </select>
+                        </div>
+                      {{/if}}
+                    {{/if}}
+                  </div>
+                {{/if}}
+
                 {{#each racaEspecialInfo.grupos}}
                   {{#if opcoes.length}}
                     <div class="parasita-skills-box">
@@ -343,6 +407,40 @@
                     </div>
                   {{/if}}
                 {{/each}}
+
+                {{#if racaEspecialInfo.talentosBandoInfo}}
+                  <div class="parasita-ou-box">
+                    {{#if racaEspecialInfo.talentosBandoInfo.selecionouDiferentao}}
+                      <div class="form-group">
+                        <label><strong>Diferentão — 1 Poder de Classe (pré-requisitos atendidos):</strong></label>
+                        <input type="search" class="parasita-search" data-filter-target='select[name="talentosBandoDiferentaoPoderUuid"]' placeholder="Pesquisar poder de classe..." />
+                        <select name="talentosBandoDiferentaoPoderUuid">
+                          <option value="">(Selecione 1 Poder de Classe...)</option>
+                          {{#each racaEspecialInfo.talentosBandoInfo.opcoesDiferentao}}
+                            <option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}} [{{origem}}{{#unless prereqElegivel}} · Requer: {{prereqFaltando}}{{/unless}}]</option>
+                          {{/each}}
+                        </select>
+                      </div>
+                    {{/if}}
+
+                    {{#if racaEspecialInfo.talentosBandoInfo.selecionouExFamiliar}}
+                      <div class="form-group">
+                        <label><strong>Ex-Familiar — 1 Familiar Básico de Arcanista (T20 p. 38):</strong></label>
+                        <select name="talentosBandoExFamiliarId">
+                          <option value="">(Selecione 1 Familiar...)</option>
+                          {{#each racaEspecialInfo.talentosBandoInfo.opcoesExFamiliar}}
+                            <option value="{{id}}" {{#if selected}}selected{{/if}}>{{nome}} — {{resumo}}</option>
+                          {{/each}}
+                        </select>
+                        {{#if racaEspecialInfo.talentosBandoInfo.familiarSelecionado}}
+                          <p class="parasita-note">
+                            <strong>{{racaEspecialInfo.talentosBandoInfo.familiarSelecionado.nome}}:</strong> {{racaEspecialInfo.talentosBandoInfo.familiarSelecionado.descricao}}
+                          </p>
+                        {{/if}}
+                      </div>
+                    {{/if}}
+                  </div>
+                {{/if}}
 
                 {{#if racaEspecialInfo.mashinInfo}}
                   <div class="parasita-ou-box">
@@ -440,6 +538,18 @@
                   </select>
                 </div>
                 <p class="parasita-note"><strong>Efeitos:</strong> {{faixaEtariaSel.resumo}}</p>
+                {{#if mostrarPoderExtraIdade}}
+                  <div class="form-group">
+                    <label>Poder Geral Extra da Idade (Opcional)</label>
+                    <input type="search" class="parasita-search" data-filter-target='select[name="poderExtraIdadeUuid"]' placeholder="Pesquisar poder geral..." />
+                    <select name="poderExtraIdadeUuid">
+                      <option value="">(Nenhum / Escolher depois)</option>
+                      {{#each poderesGerais}}
+                        <option value="{{uuid}}" {{#if (eq uuid ../estado.poderExtraIdadeUuid)}}selected{{/if}}>{{name}} [{{origem}}{{#if subtipo}} · {{subtipo}}{{/if}}]</option>
+                      {{/each}}
+                    </select>
+                  </div>
+                {{/if}}
                 {{#if regras.mortePorVelhice}}
                   <p class="parasita-muted"><em>Regra ativa: Morte por Velhice.</em></p>
                 {{/if}}
@@ -567,10 +677,10 @@
 
                   {{#if origemSel.temArmaOrigem}}
                     <div class="form-group">
-                      <label><strong>Arma fornecida pela Origem:</strong></label>
-                      <input type="search" class="parasita-search" data-filter-target='select[name="armaOrigemUuid"]' placeholder="Pesquisar arma da origem..." />
+                      <label><strong>{{origemSel.labelItemOrigem}}:</strong></label>
+                      <input type="search" class="parasita-search" data-filter-target='select[name="armaOrigemUuid"]' placeholder="{{origemSel.placeholderItemOrigem}}" />
                       <select name="armaOrigemUuid">
-                        <option value="">(Escolher arma da origem)</option>
+                        <option value="">(Escolher item da origem)</option>
                         {{#each origemSel.opcoesArmaOrigem}}
                           <option value="{{uuid}}" {{#if (eq uuid ../../estado.armaOrigemUuid)}}selected{{/if}}>{{name}} [{{origem}}]</option>
                         {{/each}}

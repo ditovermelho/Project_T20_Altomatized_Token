@@ -354,6 +354,26 @@ class TestPipelineRegressoes(unittest.TestCase):
         self.assertEqual(normalizar_nome_compendio("Aquin’ne – Chefe"), "aquin'ne - chefe")
         src = (PROJECT_ROOT / "qa_assets" / "status_projeto.py").read_text(encoding="utf-8")
         self.assertIn('encoding="utf-8"', src)
+        self.assertIn('!journal.pages!', src)
+
+    def test_status_projeto_fallback_habilidades_de_raca_para_raca_extras(self) -> None:
+        from qa_assets.status_projeto import _doc_presente_no_compendio
+
+        packs_fake = {
+            "regras-efeitos-extras": {"licantropia"},
+            "raca-extras": {"lamia", "manotauro"},
+        }
+        leitor_fake = lambda p: set(packs_fake.get(p.name, set()))
+        cache: dict[str, set[str]] = {}
+        mod_fake = Path("/fake/t20-extras")
+
+        doc_lamia = {"name": "Lâmia: Habilidades de Raça", "type": "JournalEntry"}
+        doc_outra = {"name": "Sereia: Habilidades de Raça", "type": "JournalEntry"}
+        doc_regra = {"name": "Licantropia", "type": "JournalEntry"}
+
+        self.assertTrue(_doc_presente_no_compendio(doc_lamia, "regras-efeitos-extras", cache, mod_fake, leitor_fn=leitor_fake))
+        self.assertFalse(_doc_presente_no_compendio(doc_outra, "regras-efeitos-extras", cache, mod_fake, leitor_fn=leitor_fake))
+        self.assertTrue(_doc_presente_no_compendio(doc_regra, "regras-efeitos-extras", cache, mod_fake, leitor_fn=leitor_fake))
 
     def test_status_projeto_resolve_python_venv(self) -> None:
         """Regressão: status_projeto.py deve resolver venv/Scripts/python.exe quando a venv existe."""

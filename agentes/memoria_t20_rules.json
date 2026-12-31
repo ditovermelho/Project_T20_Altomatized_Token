@@ -58,10 +58,11 @@
         "total_divindades",
         "deuses_menores",
         "deuses_antigos_mortos",
-        "divindades"
+        "divindades",
+        "total_deuses_menores"
       ],
-      "qtd_fontes": 2,
-      "qtd_deuses_menores": 0,
+      "qtd_fontes": 3,
+      "qtd_deuses_menores": 60,
       "qtd_deuses_antigos_mortos": 0,
       "qtd_divindades": 20
     },
@@ -72,7 +73,7 @@
         "total",
         "poderes"
       ],
-      "qtd_poderes": 971
+      "qtd_poderes": 2339
     },
     "tesouros.json": {
       "caminho": "parasita_aleatorio/data/tesouros.json",
@@ -84,6 +85,8 @@
         "tabela_8_4_equipamentos",
         "tabela_8_5_melhorias",
         "tabela_8_6_tesouro_medio",
+        "regra_fabricacao_pocoes",
+        "catalogo_completo",
         "encantos_armas",
         "armas_especificas",
         "encantos_armaduras",
@@ -91,7 +94,9 @@
         "pocoes",
         "acessorios_menores",
         "acessorios_medios",
-        "acessorios_maiores"
+        "acessorios_maiores",
+        "drops_exclusivos_criaturas",
+        "expansao_suplementos"
       ],
       "qtd_tabela_8_1_nd": 22,
       "qtd_tabela_8_2_riquezas": 13,
@@ -99,6 +104,8 @@
       "qtd_tabela_8_4_equipamentos": 3,
       "qtd_tabela_8_5_melhorias": 4,
       "qtd_tabela_8_6_tesouro_medio": 20,
+      "qtd_regra_fabricacao_pocoes": 8,
+      "qtd_catalogo_completo": 5,
       "qtd_encantos_armas": 29,
       "qtd_armas_especificas": 18,
       "qtd_encantos_armaduras": 26,
@@ -106,7 +113,9 @@
       "qtd_pocoes": 38,
       "qtd_acessorios_menores": 21,
       "qtd_acessorios_medios": 22,
-      "qtd_acessorios_maiores": 22
+      "qtd_acessorios_maiores": 22,
+      "qtd_drops_exclusivos_criaturas": 9,
+      "qtd_expansao_suplementos": 10
     },
     "chaves_efeitos_t20.json": {
       "caminho": "parasita_aleatorio/data/chaves_efeitos_t20.json",
@@ -117,7 +126,7 @@
         "regras_superiores",
         "regras_encantos"
       ],
-      "qtd_chaves": 122,
+      "qtd_chaves": 134,
       "qtd_regras_superiores": 4,
       "qtd_regras_encantos": 3
     }
@@ -2628,86 +2637,21 @@
       "tabelas": []
     },
     {
-      "arquivo": "Dragao-Brasil-233.pdf",
-      "caminho_relativo": "Data_Extract/data/Dragao-Brasil-233.pdf",
-      "total_paginas": 97,
-      "total_toc": 15,
+      "arquivo": "jamboeditora-t20-escudo-jmlwtu_5fd3c79359b99.pdf",
+      "caminho_relativo": "Data_Extract/data/jamboeditora-t20-escudo-jmlwtu_5fd3c79359b99.pdf",
+      "total_paginas": 2,
+      "total_toc": 2,
       "total_tabelas": 0,
       "toc": [
         {
           "nivel": 1,
-          "titulo": "Capa",
+          "titulo": "carlos daniel ferreira 105821 carlosdanielferreira246@gmail.com",
           "pagina_pdf": 1
         },
         {
           "nivel": 1,
-          "titulo": "Editorial",
+          "titulo": "Nomes Aleatórios",
           "pagina_pdf": 2
-        },
-        {
-          "nivel": 1,
-          "titulo": "Sumário",
-          "pagina_pdf": 3
-        },
-        {
-          "nivel": 1,
-          "titulo": "Dicas de Mestre",
-          "pagina_pdf": 4
-        },
-        {
-          "nivel": 1,
-          "titulo": "Tormenta20",
-          "pagina_pdf": 10
-        },
-        {
-          "nivel": 2,
-          "titulo": "Ancestral Ubani",
-          "pagina_pdf": 10
-        },
-        {
-          "nivel": 2,
-          "titulo": "Supremo Tribunal Regreiro",
-          "pagina_pdf": 44
-        },
-        {
-          "nivel": 2,
-          "titulo": "Breves Jornadas",
-          "pagina_pdf": 50
-        },
-        {
-          "nivel": 2,
-          "titulo": "Gazeta do Reinado",
-          "pagina_pdf": 60
-        },
-        {
-          "nivel": 1,
-          "titulo": "3DeT Victory",
-          "pagina_pdf": 62
-        },
-        {
-          "nivel": 1,
-          "titulo": "Daggerheart Compatible",
-          "pagina_pdf": 76
-        },
-        {
-          "nivel": 1,
-          "titulo": "Fabula Ultima MOD",
-          "pagina_pdf": 86
-        },
-        {
-          "nivel": 1,
-          "titulo": "Mural dos Conselheiros",
-          "pagina_pdf": 96
-        },
-        {
-          "nivel": 1,
-          "titulo": "DB 233-p32.pdf",
-          "pagina_pdf": 1
-        },
-        {
-          "nivel": 1,
-          "titulo": "DB 233_p24-25.pdf",
-          "pagina_pdf": 1
         }
       ],
       "tabelas": []

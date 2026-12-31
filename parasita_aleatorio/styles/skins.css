@@ -86,7 +86,8 @@
 }
 
 [data-t20-skin-kind="wallpaper"][data-t20-skin-tone="light"].sheet.actor .window-content,
-[data-t20-skin-kind="wallpaper"][data-t20-skin-tone="light"].application .window-content {
+[data-t20-skin-kind="wallpaper"][data-t20-skin-tone="light"].application .window-content,
+[data-t20-skin-kind="wallpaper"][data-t20-skin-tone="light"].parasita-actor-sheet .window-content {
   background-image:
     linear-gradient(180deg, rgba(246, 242, 234, 0.68), rgba(242, 237, 228, 0.84)),
     var(--t20-skin-bg-image) !important;
@@ -1181,7 +1182,7 @@
   border-radius: 6px;
   overflow: hidden;
   background: rgba(20, 14, 14, 0.68);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--t20-skin-border, rgba(255, 255, 255, 0.2));
 }
 
 .p-bar-fill {
@@ -1710,4 +1711,254 @@
 .parasita-actor-sheet .p-hayd-edit-btn:hover {
   border-color: var(--t20-skin-border);
   color: var(--t20-skin-accent);
+}
+
+/* ============================================================================
+ * Suporte Completo ao Tom Claro ([data-t20-skin-tone="light"]) — WCAG AA
+ * Garante contraste nítido mesmo quando o Foundry VTT v14 está em body.theme-dark
+ * ============================================================================ */
+[data-t20-skin][data-t20-skin-tone="light"],
+body.theme-dark [data-t20-skin][data-t20-skin-tone="light"] {
+  color-scheme: light;
+  /* Variáveis nativas do Foundry v14 */
+  --color-text-primary: var(--t20-skin-text, #1f1914);
+  --color-text-secondary: var(--t20-skin-muted, #594c3f);
+  --color-text-subtle: var(--t20-skin-muted, #594c3f);
+  --color-text-light-primary: var(--t20-skin-text, #1f1914);
+  --color-text-light-highlight: var(--t20-skin-text, #1f1914);
+  --color-text-dark-primary: var(--t20-skin-text, #1f1914);
+  --color-text-dark-secondary: var(--t20-skin-muted, #594c3f);
+  --color-text-dark-3: var(--t20-skin-muted, #594c3f);
+  --color-border-light-primary: var(--t20-skin-border, #a89068);
+  --color-border-light-tertiary: var(--t20-skin-border, #a89068);
+  --input-background-color: color-mix(in srgb, var(--t20-skin-surface, #fbf7ee) 94%, #ffffff);
+  --input-text-color: var(--t20-skin-text, #1f1914);
+  --input-border-color: var(--t20-skin-border, #a89068);
+  --button-background-color: color-mix(in srgb, var(--t20-skin-surface, #fbf7ee) 92%, var(--t20-skin-bg, #f3ede0));
+  --button-text-color: var(--t20-skin-text, #1f1914);
+  --button-border-color: var(--t20-skin-border, #a89068);
+  /* Variáveis do Design System Parasita (evita vazamento do dark mode) */
+  --p-bg-canvas: var(--t20-skin-bg, #f3ede0);
+  --p-bg-surface: var(--t20-skin-surface, #fbf7ee);
+  --p-bg-surface-hover: color-mix(in srgb, var(--t20-skin-accent, #8c1d18) 10%, var(--t20-skin-surface, #fbf7ee));
+  --p-bg-elevated: var(--t20-skin-surface, #fbf7ee);
+  --p-bg-inset: rgba(35, 24, 18, 0.08);
+  --p-text-primary: var(--t20-skin-text, #1f1914);
+  --p-text-secondary: var(--t20-skin-muted, #4a3c32);
+  --p-text-muted: var(--t20-skin-muted, #594c3f);
+  --p-text-elevated: var(--t20-skin-text, #1f1914);
+  --p-border: var(--t20-skin-border, #a89068);
+  --p-border-accent: var(--t20-skin-accent, #8c1d18);
+  --p-gold: #8c6214;
+  --p-gold-soft: rgba(140, 98, 20, 0.22);
+  --p-accent: var(--t20-skin-accent, #8c1d18);
+  --p-accent-contrast: #ffffff;
+  --p-dom-combat: #a61c1c;
+  --p-dom-combat-bg: rgba(166, 28, 28, 0.12);
+  --p-dom-magic: #5b21b6;
+  --p-dom-magic-bg: rgba(91, 33, 182, 0.12);
+  --p-dom-divine: #7a5208;
+  --p-dom-divine-bg: rgba(122, 82, 8, 0.12);
+  --p-dom-nature: #166534;
+  --p-dom-nature-bg: rgba(22, 101, 52, 0.12);
+  --p-danger-bg: rgba(180, 38, 38, 0.14);
+  --p-danger-border: rgba(180, 38, 38, 0.55);
+  --p-warn-bg: rgba(176, 114, 16, 0.16);
+  --p-warn-border: rgba(156, 98, 12, 0.55);
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] .window-content {
+  color-scheme: light;
+  background-color: var(--t20-skin-bg, #f3ede0);
+  color: var(--t20-skin-text, #1f1914) !important;
+}
+
+/* Inputs, Selects, Textareas e <option> com contraste claro nítido */
+[data-t20-skin][data-t20-skin-tone="light"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+[data-t20-skin][data-t20-skin-tone="light"] select,
+[data-t20-skin][data-t20-skin-tone="light"] textarea {
+  color-scheme: light;
+  background: color-mix(in srgb, var(--t20-skin-surface, #fbf7ee) 94%, #ffffff) !important;
+  color: var(--t20-skin-text, #1f1914) !important;
+  border: 1px solid var(--t20-skin-border, #a89068) !important;
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] input::placeholder,
+[data-t20-skin][data-t20-skin-tone="light"] textarea::placeholder {
+  color: var(--t20-skin-muted, #594c3f) !important;
+  opacity: 0.85;
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] select option,
+[data-t20-skin][data-t20-skin-tone="light"] select optgroup {
+  background-color: var(--t20-skin-surface, #fbf7ee) !important;
+  color: var(--t20-skin-text, #1f1914) !important;
+}
+
+/* Botões dentro do conteúdo (preservando primários, ícones de rolagem e steps de barra) */
+[data-t20-skin][data-t20-skin-tone="light"] .window-content button:not(.parasita-btn-primary):not(.primary):not(.p-bar-step):not(.p-item-roll-icon):not(.p-hayd-pericia-btn):not(.p-hayd-edit-btn) {
+  background: color-mix(in srgb, var(--t20-skin-surface, #fbf7ee) 92%, var(--t20-skin-bg, #f3ede0));
+  color: var(--t20-skin-text, #1f1914);
+  border-color: var(--t20-skin-border, #a89068);
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] .window-content button:not(.parasita-btn-primary):not(.primary):not(.p-bar-step):not(.p-item-roll-icon):not(.p-hayd-pericia-btn):not(.p-hayd-edit-btn):hover {
+  background: color-mix(in srgb, var(--t20-skin-accent, #8c1d18) 12%, var(--t20-skin-surface, #fbf7ee));
+  border-color: var(--t20-skin-accent, #8c1d18);
+  color: var(--t20-skin-accent, #8c1d18);
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] .p-skill-filters button.is-active,
+[data-t20-skin][data-t20-skin-tone="light"] .parasita-btn-primary,
+[data-t20-skin][data-t20-skin-tone="light"] button.primary {
+  background: var(--t20-skin-accent, #8c1d18);
+  color: #ffffff;
+  border-color: var(--t20-skin-accent, #8c1d18);
+}
+
+/* Painéis, Cards, Acordeões, Perícias, Abas e Componentes da Ficha Parasita */
+[data-t20-skin][data-t20-skin-tone="light"] .p-panel,
+[data-t20-skin][data-t20-skin-tone="light"] .p-card,
+[data-t20-skin][data-t20-skin-tone="light"] .p-deck-frame,
+[data-t20-skin][data-t20-skin-tone="light"] .parasita-accordion {
+  background: color-mix(in srgb, var(--t20-skin-surface, #fbf7ee) 92%, transparent);
+  color: var(--t20-skin-text, #1f1914);
+  border-color: var(--t20-skin-border, #a89068);
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] .p-panel > summary,
+[data-t20-skin][data-t20-skin-tone="light"] .parasita-accordion > summary {
+  background: color-mix(in srgb, var(--t20-skin-surface, #fbf7ee) 94%, transparent);
+  color: var(--t20-skin-accent, #8c1d18);
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] .p-panel > summary:hover,
+[data-t20-skin][data-t20-skin-tone="light"] .parasita-accordion > summary:hover {
+  background: color-mix(in srgb, var(--t20-skin-accent, #8c1d18) 10%, var(--t20-skin-surface, #fbf7ee));
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] .p-skill-row,
+[data-t20-skin][data-t20-skin-tone="light"] .p-hayd-pericia-btn {
+  background: transparent;
+  color: var(--t20-skin-text, #1f1914);
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] .p-skill-row:nth-child(odd),
+[data-t20-skin][data-t20-skin-tone="light"] .p-hayd-pericia:nth-child(odd) .p-hayd-pericia-btn {
+  background: color-mix(in srgb, var(--t20-skin-bg, #f3ede0) 60%, transparent);
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] .p-skill-row:hover,
+[data-t20-skin][data-t20-skin-tone="light"] .p-hayd-pericia-btn:hover {
+  background: color-mix(in srgb, var(--t20-skin-accent, #8c1d18) 12%, var(--t20-skin-surface, #fbf7ee));
+  border-color: var(--t20-skin-accent, #8c1d18);
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] .p-tab-btn {
+  background: color-mix(in srgb, var(--t20-skin-surface, #fbf7ee) 90%, transparent);
+  color: var(--t20-skin-muted, #594c3f);
+  border-color: var(--t20-skin-border, #a89068);
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] .p-tab-btn.is-active {
+  background: color-mix(in srgb, var(--t20-skin-accent, #8c1d18) 14%, var(--t20-skin-surface, #fbf7ee));
+  color: var(--t20-skin-accent, #8c1d18);
+  border-color: var(--t20-skin-accent, #8c1d18);
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] .p-sheet-topbar {
+  background: color-mix(in srgb, var(--t20-skin-surface, #fbf7ee) 95%, transparent);
+  color: var(--t20-skin-text, #1f1914);
+  border-bottom-color: var(--t20-skin-border, #a89068);
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] .p-hero-pill {
+  background: color-mix(in srgb, var(--t20-skin-surface, #fbf7ee) 86%, var(--t20-skin-accent, #8c1d18) 14%);
+  color: var(--t20-skin-text, #1f1914);
+  border-color: var(--t20-skin-border, #a89068);
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] .p-attr-card,
+[data-t20-skin][data-t20-skin-tone="light"] .p-stat-card,
+[data-t20-skin][data-t20-skin-tone="light"] .p-hayd-atr {
+  background: color-mix(in srgb, var(--t20-skin-surface, #fbf7ee) 94%, transparent);
+  color: var(--t20-skin-text, #1f1914);
+  border-color: var(--t20-skin-border, #a89068);
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] .p-bar-box {
+  background: rgba(28, 22, 18, 0.78);
+  border: 1px solid var(--t20-skin-border, #a89068);
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] .parasita-coin-pill.is-to {
+  background: rgba(180, 122, 16, 0.16);
+  border-color: rgba(140, 92, 12, 0.55);
+  color: #6b4606;
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] .parasita-coin-pill.is-ts {
+  background: rgba(71, 85, 105, 0.14);
+  border-color: rgba(71, 85, 105, 0.45);
+  color: #1e293b;
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] .parasita-coin-pill.is-tc {
+  background: rgba(154, 78, 24, 0.16);
+  border-color: rgba(140, 68, 18, 0.5);
+  color: #6c320c;
+}
+
+/* Tabelas em Tom Claro */
+[data-t20-skin][data-t20-skin-tone="light"] table,
+[data-t20-skin][data-t20-skin-tone="light"] .parasita-table {
+  background: color-mix(in srgb, var(--t20-skin-surface, #fbf7ee) 92%, transparent);
+  color: var(--t20-skin-text, #1f1914);
+  border-color: var(--t20-skin-border, #a89068);
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] table thead th,
+[data-t20-skin][data-t20-skin-tone="light"] .parasita-table thead th {
+  background: color-mix(in srgb, var(--t20-skin-accent, #8c1d18) 12%, var(--t20-skin-surface, #fbf7ee));
+  color: var(--t20-skin-text, #1f1914);
+  border-color: var(--t20-skin-border, #a89068);
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] table tbody tr:nth-child(odd),
+[data-t20-skin][data-t20-skin-tone="light"] .parasita-table tbody tr:nth-child(odd) {
+  background: color-mix(in srgb, var(--t20-skin-bg, #f3ede0) 55%, transparent);
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] table td,
+[data-t20-skin][data-t20-skin-tone="light"] .parasita-table td {
+  color: var(--t20-skin-text, #1f1914);
+  border-color: var(--t20-skin-border, #a89068);
+}
+
+/* Barra de rolagem em Tom Claro */
+[data-t20-skin][data-t20-skin-tone="light"] .window-content,
+[data-t20-skin][data-t20-skin-tone="light"] .parasita-scroll,
+[data-t20-skin][data-t20-skin-tone="light"] .p-hayd-pericias-scroll,
+[data-t20-skin][data-t20-skin-tone="light"] .p-hayd-conteudo {
+  scrollbar-color: color-mix(in srgb, var(--t20-skin-border, #a89068) 78%, var(--t20-skin-accent, #8c1d18)) color-mix(in srgb, var(--t20-skin-bg, #f3ede0) 70%, transparent);
+  scrollbar-width: thin;
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] ::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] ::-webkit-scrollbar-track {
+  background: color-mix(in srgb, var(--t20-skin-bg, #f3ede0) 75%, transparent);
+  border-radius: 999px;
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] ::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--t20-skin-border, #a89068) 78%, var(--t20-skin-accent, #8c1d18));
+  border-radius: 999px;
+}
+
+[data-t20-skin][data-t20-skin-tone="light"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--t20-skin-accent, #8c1d18);
 }

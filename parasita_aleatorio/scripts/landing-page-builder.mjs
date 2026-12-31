@@ -22,7 +22,7 @@ export const MODELOS_CARTAS_LANDING_T20 = [
 
 export const MOLDURAS_OVERLAY_CARTA_T20 = [
   { id: "nenhuma", nome: "Nenhuma (sem moldura extra)", path: "" },
-  { id: "da_ficha", nome: "Herdar Moldura da Ficha do Personagem", path: "" },
+  { id: "herdar_ficha", nome: "Herdar da Ficha do Personagem", path: "" },
   { id: "baralho_t20", nome: "Baralho Oficial T20 (Facetada Ouro & Rubi)", path: `modules/${MODULE_ID}/parasita_aleatorio/assets/landing/moldura/frame_overlay_ouro.svg` },
   { id: "prata_liquida", nome: "Palácio de Prata Líquida (Mercúrio Espelhado)", path: `modules/${MODULE_ID}/parasita_aleatorio/assets/landing/moldura/frame_overlay_prata_liquida.svg` },
   { id: "lorde_misterios", nome: "Lorde dos Mistérios — O Louco (Tarô Ocultista)", path: `modules/${MODULE_ID}/parasita_aleatorio/assets/landing/moldura/frame_overlay_lorde_misterios.svg` },
@@ -62,6 +62,7 @@ export const FORMATOS_CARTA_TCG_T20 = [
 ];
 
 const _ALIAS_OVERLAY_LEGADO = {
+  da_ficha: "herdar_ficha",
   ouro_baralho: "baralho_t20",
   gotico_prata: "gotico_catedral",
   ravenswatch: "corvos_vinhas",
@@ -76,7 +77,7 @@ const _ALIAS_OVERLAY_LEGADO = {
 
 export function resolverMolduraOverlayLanding(molduraId = "nenhuma", actor = null) {
   let id = _ALIAS_OVERLAY_LEGADO[molduraId] || molduraId;
-  if (id === "da_ficha") {
+  if (id === "herdar_ficha" || id === "da_ficha") {
     const molduraAtor = obterMolduraDoAtor(actor);
     id = molduraAtor?.id || "baralho_t20";
   }
@@ -92,7 +93,7 @@ export function resolverConfigCartaAtor(pj, configGlobal = {}, configPorAtor = {
   const cartaImgCustom = override.cartaImgCustom ?? flagAtor.cartaImgCustom ?? configGlobal.cartaImgCustom ?? "";
   const formatoRaw = override.formatoCarta ?? flagAtor.formatoCarta ?? configGlobal.formatoCarta;
   const formatoCarta = formatoRaw || (cartaEstilo === "custom" ? "full_art" : "padrao");
-  const molduraOverlay = override.molduraOverlay ?? flagAtor.molduraOverlay ?? configGlobal.molduraOverlay ?? (formatoCarta === "full_art" ? "da_ficha" : "nenhuma");
+  const molduraOverlay = override.molduraOverlay ?? flagAtor.molduraOverlay ?? configGlobal.molduraOverlay ?? (formatoCarta === "full_art" ? "herdar_ficha" : "nenhuma");
   return {
     formatoCarta,
     cartaEstilo,
@@ -101,6 +102,45 @@ export function resolverConfigCartaAtor(pj, configGlobal = {}, configPorAtor = {
     ocultarToken: Boolean(override.ocultarToken ?? flagAtor.ocultarToken ?? configGlobal.ocultarToken ?? (formatoCarta !== "padrao")),
     ajusteRetrato: override.ajusteRetrato ?? flagAtor.ajusteRetrato ?? configGlobal.ajusteRetrato ?? "medalhao",
   };
+}
+
+const _CAMPOS_MOLDURA_SYNC = ["molduraEstilo", "molduraCarta", "skinFicha"];
+
+/**
+ * Verifica de forma pura se uma atualização de ator (`changes` do hook `updateActor`)
+ * deve disparar a sincronização dinâmica da moldura da carta daquele personagem no Carrossel
+ * da Landing Page (quando o Carrossel estiver em modo `"herdar_ficha"`).
+ *
+ * @param {Record<string, any> | null} configLanding
+ * @param {string} actorId
+ * @param {Record<string, any> | null} changes
+ * @returns {boolean}
+ */
+export function deveSincronizarMolduraCarrossel(configLanding, actorId, changes) {
+  if (!configLanding || typeof configLanding !== "object" || !actorId || !changes || typeof changes !== "object") {
+    return false;
+  }
+  if (
+    configLanding.filtrarPjsAtivo &&
+    Array.isArray(configLanding.pjsSelecionadosIds) &&
+    configLanding.pjsSelecionadosIds.length > 0 &&
+    !configLanding.pjsSelecionadosIds.includes(actorId)
+  ) {
+    return false;
+  }
+  const override = configLanding.configCartasPorAtor?.[actorId]?.molduraOverlay;
+  const modoRaw = override ?? configLanding.molduraOverlayCarta ?? configLanding.molduraOverlay ?? "";
+  const modo = _ALIAS_OVERLAY_LEGADO[modoRaw] || modoRaw;
+  if (modo !== "herdar_ficha") return false;
+
+  const flagsMod = changes?.flags?.[MODULE_ID] || {};
+  return _CAMPOS_MOLDURA_SYNC.some((campo) => {
+    if (Object.prototype.hasOwnProperty.call(flagsMod, campo)) return true;
+    if (Object.prototype.hasOwnProperty.call(flagsMod, `-=${campo}`)) return true;
+    if (Object.prototype.hasOwnProperty.call(changes, `flags.${MODULE_ID}.${campo}`)) return true;
+    if (Object.prototype.hasOwnProperty.call(changes, `flags.${MODULE_ID}.-=${campo}`)) return true;
+    return false;
+  });
 }
 
 export function converterParaRomano(num) {
@@ -159,9 +199,23 @@ export const BOTOES_MENU_LANDING_T20 = [
   { id: "calendario", label: "Calendário", icone: "fas fa-calendar-days", macro: "ParasitaAleatorio.calendario();" },
   { id: "loja", label: "Mercador / Loja", icone: "fas fa-store", macro: "const m = game.actors.find(a => a.flags?.['t20-extras']?.itemPileT20?.modo === 'mercador') || canvas.tokens.controlled[0]?.actor; ParasitaAleatorio.lojaOuPilha(m, game.user.character);" },
   { id: "bau", label: "Baú do Grupo", icone: "fas fa-box-open", macro: "const b = game.actors.find(a => a.flags?.['t20-extras']?.itemPileT20?.modo === 'pilha') || canvas.tokens.controlled[0]?.actor; ParasitaAleatorio.lojaOuPilha(b, game.user.character);" },
-  { id: "campanha", label: "Campanha & Regras", icone: "fas fa-book-open", macro: "ParasitaAleatorio.campanha();" },
+  { id: "campanha", label: "Campanha & Regras", icone: "fas fa-book-open", somenteGM: true, macro: "ParasitaAleatorio.campanha();" },
   { id: "skin", label: "Skin da Ficha", icone: "fas fa-palette", macro: "ParasitaAleatorio.skin(game.user.character || canvas.tokens.controlled[0]?.actor);" },
 ];
+
+/**
+ * Filtra os botões do menu rápido da Landing Page conforme permissão (GM vs Player).
+ * Função pura para testes unitários.
+ *
+ * @param {Array<Record<string, any>>} [botoes=BOTOES_MENU_LANDING_T20]
+ * @param {{ ehGM?: boolean }} [opcoes]
+ * @returns {Array<Record<string, any>>}
+ */
+export function filtrarBotoesMenuLanding(botoes = BOTOES_MENU_LANDING_T20, { ehGM = false } = {}) {
+  const lista = Array.isArray(botoes) ? botoes : [];
+  if (ehGM) return [...lista];
+  return lista.filter((b) => !b?.somenteGM);
+}
 
 export const CATALOGO_COMODOS_MAPA_T20 = [
   { id: "alojamento", nome: "Alojamento / Quartos", largura: 4, altura: 3, corPiso: "#3d2f24", corBorda: "#c99b42", luz: "#ffbe6b", custo: "500 T$" },
@@ -647,57 +701,38 @@ export function obterCaixaArteModeloCarta(cartaEstilo = "baralho_t20", ajusteRet
  * suporta estilo de carta unificado (`baralho_t20`, `rubi_dourado` ou `custom`) e modo de retrato
  * (`medalhao` 1:1 centralizado ou `preencher` 100% da janela de arte da carta).
  */
-export function gerarSpecTilesCartasNoMapa(
-  actors = [],
-  {
-    width = 1920,
-    height = 1080,
-    offsetX = 0,
-    offsetY = 0,
-    indiceInicial = 0,
-    formatoCarta = "",
-    cartaEstilo = "baralho_t20",
-    cartaImgCustom = "",
-    molduraOverlay = "nenhuma",
-    ocultarToken = false,
-    ajusteRetrato = "medalhao",
-    configPorAtor = {},
-    actorIdsFiltro = null,
-  } = {}
-) {
-  const configGlobal = { formatoCarta: formatoCarta || undefined, cartaEstilo, cartaImgCustom, molduraOverlay, ocultarToken, ajusteRetrato };
-  const filtroSet = Array.isArray(actorIdsFiltro) && actorIdsFiltro.length ? new Set(actorIdsFiltro) : null;
-  const pjs = (Array.isArray(actors) ? actors : (actors?.contents || []))
-    .filter((a) => a && a.type === "character" && a.img && !String(a.img).startsWith("data:"))
-    .filter((a) => !filtroSet || filtroSet.has(a.id || a._id));
-  if (!pjs.length) return [];
-
-  const maxVisiveis = Math.min(5, pjs.length);
+function _calcularGeometriaCarrossel({
+  qtdTotal,
+  width = 1920,
+  height = 1080,
+  offsetX = 0,
+  offsetY = 0,
+  exibirBotoesRodape = false,
+}) {
+  const maxVisiveis = Math.min(5, qtdTotal);
   const w = Number(width || 1920);
   const h = Number(height || 1080);
   const ox = Number(offsetX || 0);
   const oy = Number(offsetY || 0);
 
-  // Respeita margem exata de 20% em AMBOS os lados (faixa útil central = 60% da largura, incluindo setas ◀ / ▶)
-  const margemLateral = Math.round(w * 0.20);
+  // Margem de 7% em ambos os lados (86% de largura útil central) para cards grandes (~80% do olho central)
+  const margemLateral = Math.round(w * 0.07);
   const faixaUtilW = Math.max(320, w - margemLateral * 2);
-  const mostrarSetas = pjs.length > 1;
+  const mostrarSetas = qtdTotal > 1;
 
-  // Fatores de escala em cascata (centro em destaque, laterais graduais)
   const centroIdx = Math.floor(maxVisiveis / 2);
   const escalas = Array.from({ length: maxVisiveis }, (_, slot) => {
     const dist = Math.abs(slot - centroIdx);
-    if (maxVisiveis === 5) return dist === 0 ? 1.08 : dist === 1 ? 0.94 : 0.84;
-    if (maxVisiveis === 3) return dist === 0 ? 1.08 : 0.92;
+    if (maxVisiveis === 5) return dist === 0 ? 1.14 : dist === 1 ? 0.96 : 0.85;
+    if (maxVisiveis === 3) return dist === 0 ? 1.14 : 0.94;
     return 1;
   });
   const somaEscalas = escalas.reduce((a, b) => a + b, 0);
-  const fatorGap = 0.09;
-  const fatorSeta = mostrarSetas ? 0.24 : 0;
+  const fatorGap = 0.055;
+  const fatorSeta = mostrarSetas ? 0.18 : 0;
   const qtdGaps = (maxVisiveis - 1) + (mostrarSetas ? 2 : 0);
-  // Largura base calculada para que (cartas + setas + gaps) caibam exatamente dentro dos 60% centrais
   const cardWPorLargura = faixaUtilW / (somaEscalas + qtdGaps * fatorGap + 2 * fatorSeta);
-  const cardWPorAltura = (h * 0.38) * 0.70;
+  const cardWPorAltura = (h * 0.56) * 0.70;
   const cardW = Math.max(72, Math.floor(Math.min(cardWPorLargura, cardWPorAltura)));
   const cardH = Math.round(cardW / 0.70);
   const gap = Math.max(10, Math.round(cardW * fatorGap));
@@ -714,9 +749,70 @@ export function gerarSpecTilesCartasNoMapa(
   const blocoTotalW = cardsTotalW + (mostrarSetas ? 2 * (arrowW + gap) : 0);
   const startBlocoX = Math.round(ox + (w - blocoTotalW) / 2);
   const startCardsX = startBlocoX + (mostrarSetas ? arrowW + gap : 0);
-  // Centraliza o carrossel verticalmente na área acima dos botões do rodapé
-  const faixaUtilH = h * 0.84;
-  const baseCenterY = Math.round(oy + Math.max(20, (faixaUtilH - maxCardH) / 2));
+  const faixaUtilH = exibirBotoesRodape ? h * 0.86 : h;
+  const baseCenterY = Math.round(oy + Math.max(16, (faixaUtilH - maxCardH) / 2));
+
+  return {
+    maxVisiveis,
+    mostrarSetas,
+    gap,
+    arrowW,
+    arrowH,
+    slotDims,
+    maxCardH,
+    cardsTotalW,
+    startBlocoX,
+    startCardsX,
+    baseCenterY,
+  };
+}
+
+export function gerarSpecTilesCartasNoMapa(
+  actors = [],
+  {
+    width = 1920,
+    height = 1080,
+    offsetX = 0,
+    offsetY = 0,
+    indiceInicial = 0,
+    formatoCarta = "",
+    cartaEstilo = "baralho_t20",
+    cartaImgCustom = "",
+    molduraOverlay = "nenhuma",
+    ocultarToken = false,
+    ajusteRetrato = "medalhao",
+    configPorAtor = {},
+    actorIdsFiltro = null,
+    exibirBotoesRodape = false,
+  } = {}
+) {
+  const configGlobal = { formatoCarta: formatoCarta || undefined, cartaEstilo, cartaImgCustom, molduraOverlay, ocultarToken, ajusteRetrato };
+  const filtroSet = Array.isArray(actorIdsFiltro) && actorIdsFiltro.length ? new Set(actorIdsFiltro) : null;
+  const pjs = (Array.isArray(actors) ? actors : (actors?.contents || []))
+    .filter((a) => a && a.type === "character" && a.img && !String(a.img).startsWith("data:"))
+    .filter((a) => !filtroSet || filtroSet.has(a.id || a._id));
+  if (!pjs.length) return [];
+
+  const {
+    maxVisiveis,
+    mostrarSetas,
+    gap,
+    arrowW,
+    arrowH,
+    slotDims,
+    maxCardH,
+    cardsTotalW,
+    startBlocoX,
+    startCardsX,
+    baseCenterY,
+  } = _calcularGeometriaCarrossel({
+    qtdTotal: pjs.length,
+    width,
+    height,
+    offsetX,
+    offsetY,
+    exibirBotoesRodape,
+  });
 
   const tiles = [];
 
@@ -872,6 +968,7 @@ export function gerarSpecRotulosCartasNoMapa(
     cartaEstilo = "baralho_t20",
     configPorAtor = {},
     actorIdsFiltro = null,
+    exibirBotoesRodape = false,
   } = {}
 ) {
   const filtroSet = Array.isArray(actorIdsFiltro) && actorIdsFiltro.length ? new Set(actorIdsFiltro) : null;
@@ -880,35 +977,21 @@ export function gerarSpecRotulosCartasNoMapa(
     .filter((a) => !filtroSet || filtroSet.has(a.id || a._id));
   if (!pjs.length) return [];
 
-  const maxVisiveis = Math.min(5, pjs.length);
-  const w = Number(width || 1920);
-  const h = Number(height || 1080);
-  const ox = Number(offsetX || 0);
-  const oy = Number(offsetY || 0);
-  const margemLateral = Math.round(w * 0.20);
-  const faixaUtilW = Math.max(320, w - margemLateral * 2);
-  const mostrarSetas = pjs.length > 1;
-  const centroIdx = Math.floor(maxVisiveis / 2);
-  const escalas = Array.from({ length: maxVisiveis }, (_, slot) => {
-    const dist = Math.abs(slot - centroIdx);
-    if (maxVisiveis === 5) return dist === 0 ? 1.08 : dist === 1 ? 0.94 : 0.84;
-    if (maxVisiveis === 3) return dist === 0 ? 1.08 : 0.92;
-    return 1;
+  const {
+    maxVisiveis,
+    gap,
+    slotDims,
+    maxCardH,
+    startCardsX,
+    baseCenterY,
+  } = _calcularGeometriaCarrossel({
+    qtdTotal: pjs.length,
+    width,
+    height,
+    offsetX,
+    offsetY,
+    exibirBotoesRodape,
   });
-  const somaEscalas = escalas.reduce((a, b) => a + b, 0);
-  const fatorGap = 0.09;
-  const fatorSeta = mostrarSetas ? 0.24 : 0;
-  const qtdGaps = (maxVisiveis - 1) + (mostrarSetas ? 2 : 0);
-  const cardW = Math.max(72, Math.floor(Math.min(faixaUtilW / (somaEscalas + qtdGaps * fatorGap + 2 * fatorSeta), (h * 0.38) * 0.70)));
-  const cardH = Math.round(cardW / 0.70);
-  const gap = Math.max(10, Math.round(cardW * fatorGap));
-  const arrowW = mostrarSetas ? Math.max(32, Math.round(cardW * fatorSeta)) : 0;
-  const slotDims = escalas.map((escala) => ({ cw: Math.round(cardW * escala), ch: Math.round(cardH * escala) }));
-  const maxCardH = Math.max(...slotDims.map((d) => d.ch));
-  const cardsTotalW = slotDims.reduce((acc, d) => acc + d.cw, 0) + gap * (maxVisiveis - 1);
-  const blocoTotalW = cardsTotalW + (mostrarSetas ? 2 * (arrowW + gap) : 0);
-  const startCardsX = Math.round(ox + (w - blocoTotalW) / 2) + (mostrarSetas ? arrowW + gap : 0);
-  const baseCenterY = Math.round(oy + Math.max(20, (h * 0.84 - maxCardH) / 2));
 
   const modelo = MODELOS_CARTAS_LANDING_T20.find((m) => m.id === cartaEstilo) || MODELOS_CARTAS_LANDING_T20[0];
   const corRomano = modelo.corRomano || "#f5e7c4";
@@ -1051,6 +1134,7 @@ export function calcularRotacaoCarrosselNoMapa(scene, actors = [], delta = 1, co
     ocultarToken: cfg.ocultarTokenCarta,
     ajusteRetrato: cfg.ajusteRetratoCarta,
     configPorAtor: cfg.configCartasPorAtor || {},
+    exibirBotoesRodape: Boolean(cfg.exibirBotoesRodape),
   });
 
   const specsDrawings = gerarSpecRotulosCartasNoMapa(pjs, {
@@ -1058,6 +1142,7 @@ export function calcularRotacaoCarrosselNoMapa(scene, actors = [], delta = 1, co
     indiceInicial: novoOffset,
     cartaEstilo: cfg.cartaEstiloMapa,
     configPorAtor: cfg.configCartasPorAtor || {},
+    exibirBotoesRodape: Boolean(cfg.exibirBotoesRodape),
   });
 
   const novosFrame = new Map();
@@ -1246,6 +1331,10 @@ function _executarAcaoBotaoMapa(botaoId) {
   } else if (botaoId === "calendario") {
     api.calendario?.();
   } else if (botaoId === "campanha") {
+    if (!globalThis.game?.user?.isGM) {
+      globalThis.ui?.notifications?.warn?.("Campanha & Regras é exclusivo do Mestre.");
+      return;
+    }
     api.campanha?.();
   } else if (botaoId === "skin") {
     api.skin?.(atorAlvo);
@@ -1280,12 +1369,14 @@ function _obterCoordenadaCanvasDeEvento(ev) {
 
 /**
  * Resolve qual Tile clicável da Landing Page está sob a coordenada `(x, y)` do canvas
- * (priorizando maior `sort`, ou seja, a camada superior). Função pura para testes unitários.
+ * (priorizando maior `sort`, ou seja, a camada superior). Ignora tiles `hidden: true`
+ * quando `ehGM === false`. Função pura para testes unitários.
  */
-export function resolverTileLandingNaCoordenada(tiles = [], x = 0, y = 0) {
+export function resolverTileLandingNaCoordenada(tiles = [], x = 0, y = 0, { ehGM = true } = {}) {
   const candidatos = (tiles || [])
     .filter((t) => {
       if (!t?.flags?.[MODULE_ID]?.landingPageTile) return false;
+      if (!ehGM && t.hidden) return false;
       const tx = Number(t.x || 0);
       const ty = Number(t.y || 0);
       const tw = Number(t.width || 0);
@@ -1421,60 +1512,193 @@ function _registrarCliquesTilesLandingNoCanvas() {
   }
 }
 
+/**
+ * Processa o clique em uma coordenada `(x, y)` do mapa de Landing Page tanto para GM quanto para Players.
+ * Exportada para testes unitários de interação Player → Socket → GM.
+ */
+export async function processarCliqueTileLanding(scene, tiles, pos, { ehGM = Boolean(globalThis.game?.user?.isGM) } = {}) {
+  if (!scene || !pos) return null;
+  const alvo = resolverTileLandingNaCoordenada(tiles, pos.x, pos.y, { ehGM });
+  if (!alvo) return null;
+  const flag = alvo.flags[MODULE_ID];
+  if (flag.landingPageCardActorId) {
+    const actor = globalThis.game?.actors?.get?.(flag.landingPageCardActorId);
+    if (actor) actor.sheet?.render?.(true);
+    return { acao: "abrirFicha", actorId: flag.landingPageCardActorId };
+  }
+  if (flag.botaoId === "carousel_prev") {
+    await _girarCarrosselNoMapa(scene, -1);
+    return { acao: "carousel_prev", delta: -1 };
+  }
+  if (flag.botaoId === "carousel_next") {
+    await _girarCarrosselNoMapa(scene, 1);
+    return { acao: "carousel_next", delta: 1 };
+  }
+  if (flag.botaoId) {
+    _executarAcaoBotaoMapa(flag.botaoId);
+    return { acao: flag.botaoId };
+  }
+  return null;
+}
+
 function _onPointerUpLandingMap(ev) {
   const scene = globalThis.canvas?.scene;
   if (!scene) return;
   const tiles = (scene.tiles?.contents || []).filter((t) => t.flags?.[MODULE_ID]?.landingPageTile);
   if (!tiles.length) return;
+  const ehGM = Boolean(globalThis.game?.user?.isGM);
   // Permite que o GM edite/mova tiles livremente quando estiver na ferramenta de Tiles
   const ctrlAtivo = globalThis.ui?.controls?.control?.name || globalThis.ui?.controls?.activeControl || "";
-  if (globalThis.game?.user?.isGM && ctrlAtivo === "tiles") return;
+  if (ehGM && ctrlAtivo === "tiles") return;
 
   const pos = _obterCoordenadaCanvasDeEvento(ev);
   if (!pos) return;
-  const alvo = resolverTileLandingNaCoordenada(tiles, pos.x, pos.y);
-  if (!alvo) return;
-  const flag = alvo.flags[MODULE_ID];
-  if (flag.landingPageCardActorId) {
-    const actor = globalThis.game?.actors?.get?.(flag.landingPageCardActorId);
-    if (actor) actor.sheet?.render?.(true);
-    return;
+  processarCliqueTileLanding(scene, tiles, pos, { ehGM });
+}
+
+export async function sincronizarMolduraCartaAtorNaCena(scene, actor, configSalva = null) {
+  if (!scene || !actor?.id || !globalThis.game?.user?.isGM) return false;
+  const tiles = scene.tiles?.contents || (Array.isArray(scene.tiles) ? scene.tiles : []);
+  const frameTile = tiles.find(
+    (t) =>
+      t?.flags?.[MODULE_ID]?.landingPageCardActorId === actor.id &&
+      Number.isInteger(t?.flags?.[MODULE_ID]?.landingPageCardFrameSlot)
+  );
+  const overlayTile = tiles.find(
+    (t) =>
+      t?.flags?.[MODULE_ID]?.landingPageCardActorId === actor.id &&
+      Number.isInteger(t?.flags?.[MODULE_ID]?.landingPageCardOverlaySlot)
+  );
+  if (!frameTile && !overlayTile) return false;
+
+  const cfg = configSalva || lerConfigLandingPage();
+  const cfgAtor = resolverConfigCartaAtor(
+    actor,
+    {
+      formatoCarta: cfg.formatoCartaGlobal,
+      cartaEstilo: cfg.cartaEstiloMapa,
+      cartaImgCustom: cfg.cartaImgCustom,
+      molduraOverlay: cfg.molduraOverlayCarta,
+      ocultarToken: cfg.ocultarTokenCarta,
+      ajusteRetrato: cfg.ajusteRetratoCarta,
+    },
+    cfg.configCartasPorAtor || {}
+  );
+  const novoSrc = cfgAtor.formatoCarta === "extended" ? "" : resolverMolduraOverlayLanding(cfgAtor.molduraOverlay, actor);
+
+  if (overlayTile) {
+    if (!novoSrc) {
+      await scene.deleteEmbeddedDocuments?.("Tile", [overlayTile.id || overlayTile._id]);
+      return true;
+    }
+    if (overlayTile.texture?.src !== novoSrc) {
+      await scene.updateEmbeddedDocuments?.("Tile", [
+        { _id: overlayTile.id || overlayTile._id, "texture.src": novoSrc },
+      ]);
+      return true;
+    }
+    return false;
   }
-  if (flag.botaoId === "carousel_prev") {
-    _girarCarrosselNoMapa(scene, -1);
-    return;
+
+  if (frameTile && novoSrc) {
+    const slot = frameTile.flags[MODULE_ID].landingPageCardFrameSlot;
+    await scene.createEmbeddedDocuments?.("Tile", [
+      {
+        texture: { src: novoSrc, anchorX: 0, anchorY: 0 },
+        x: frameTile.x,
+        y: frameTile.y,
+        width: frameTile.width,
+        height: frameTile.height,
+        sort: Number(frameTile.sort || 10) >= 12 ? 24 : 23,
+        alpha: 1,
+        flags: {
+          [MODULE_ID]: {
+            landingPageTile: true,
+            landingPageCardOverlaySlot: slot,
+            landingPageCardActorId: actor.id,
+            label: actor.name,
+          },
+        },
+      },
+    ]);
+    return true;
   }
-  if (flag.botaoId === "carousel_next") {
-    _girarCarrosselNoMapa(scene, 1);
-    return;
+  return false;
+}
+
+async function _sincronizarMolduraAtorNasCenasLanding(actor, sceneIdPreferida = null) {
+  if (!actor?.id || !globalThis.game?.user?.isGM) return false;
+  const cenasAlvo = new Map();
+  const pref = sceneIdPreferida ? globalThis.game?.scenes?.get?.(sceneIdPreferida) : null;
+  if (pref) cenasAlvo.set(pref.id || "_pref", pref);
+  const ativa = globalThis.canvas?.scene;
+  if (ativa) cenasAlvo.set(ativa.id || "_ativa", ativa);
+  for (const sc of globalThis.game?.scenes?.contents || []) {
+    if (sc?.flags?.[MODULE_ID]?.landingPage) cenasAlvo.set(sc.id, sc);
   }
-  if (flag.botaoId) {
-    _executarAcaoBotaoMapa(flag.botaoId);
+  let mudou = false;
+  for (const sc of cenasAlvo.values()) {
+    if (await sincronizarMolduraCartaAtorNaCena(sc, actor)) mudou = true;
   }
+  return mudou;
+}
+
+let _syncMolduraCarrosselRegistrado = false;
+
+export function registrarSyncMolduraCarrossel() {
+  if (_syncMolduraCarrosselRegistrado) return;
+  _syncMolduraCarrosselRegistrado = true;
+  if (typeof globalThis.Hooks?.on !== "function") return;
+  globalThis.Hooks.on("updateActor", (actor, changes, _opts, userId) => {
+    if (!actor || actor.type !== "character") return;
+    if (globalThis.game?.user?.id && userId && userId !== globalThis.game.user.id) return;
+    const cfg = lerConfigLandingPage();
+    if (!deveSincronizarMolduraCarrossel(cfg, actor.id, changes)) return;
+    if (globalThis.game?.user?.isGM) {
+      _sincronizarMolduraAtorNasCenasLanding(actor).catch(() => {});
+    } else {
+      emitirAcaoParasitaSocket("syncMolduraCarrossel", {
+        actorId: actor.id,
+        sceneId: globalThis.canvas?.scene?.id || null,
+      }).catch(() => {});
+    }
+  });
 }
 
 export function registrarSocketLandingPage() {
   _registrarCliquesTilesLandingNoCanvas();
+  registrarHandlerSocket("syncMolduraCarrossel", async ({ actorId, sceneId }) => {
+    if (!globalThis.game?.user?.isGM || !actorId) return;
+    const actor = globalThis.game.actors?.get?.(actorId);
+    if (!actor) return;
+    await _sincronizarMolduraAtorNasCenasLanding(actor, sceneId);
+  });
   registrarHandlerSocket("girarCarrosselMapa", async ({ sceneId, delta }) => {
     if (!globalThis.game?.user?.isGM) return;
     const scene = globalThis.game.scenes?.get(sceneId) || globalThis.canvas?.scene;
     if (scene) await _girarCarrosselNoMapa(scene, Number(delta || 1));
   });
-  registrarHandlerSocket("posicionarMobiliaBase", async ({ sceneId, tileData }) => {
+  registrarHandlerSocket("posicionarMobiliaBase", async ({ sceneId, tileData }, { userId } = {}) => {
     if (!globalThis.game?.user?.isGM || !tileData) return;
+    const remetente = userId ? globalThis.game?.users?.get?.(userId) : null;
+    if (remetente && !remetente.isGM) return;
     const scene = globalThis.game.scenes?.get(sceneId) || globalThis.canvas?.scene;
     if (scene) await scene.createEmbeddedDocuments("Tile", [tileData]);
   });
-  registrarHandlerSocket("construirComodoBase", async ({ sceneId, spec }) => {
+  registrarHandlerSocket("construirComodoBase", async ({ sceneId, spec }, { userId } = {}) => {
     if (!globalThis.game?.user?.isGM || !spec) return;
+    const remetente = userId ? globalThis.game?.users?.get?.(userId) : null;
+    if (remetente && !remetente.isGM) return;
     const scene = globalThis.game.scenes?.get(sceneId) || globalThis.canvas?.scene;
     if (!scene) return;
     if (spec.tile) await scene.createEmbeddedDocuments("Tile", [spec.tile]);
     if (spec.walls?.length) await scene.createEmbeddedDocuments("Wall", spec.walls);
     if (spec.light) await scene.createEmbeddedDocuments("AmbientLight", [spec.light]);
   });
-  registrarHandlerSocket("demolirComodoBase", async ({ sceneId, comodoBuildId }) => {
+  registrarHandlerSocket("demolirComodoBase", async ({ sceneId, comodoBuildId }, { userId } = {}) => {
     if (!globalThis.game?.user?.isGM || !comodoBuildId) return;
+    const remetente = userId ? globalThis.game?.users?.get?.(userId) : null;
+    if (remetente && !remetente.isGM) return;
     const scene = globalThis.game.scenes?.get(sceneId) || globalThis.canvas?.scene;
     if (scene) await demolirComodoNaCenaBase(scene, comodoBuildId);
   });
@@ -1748,9 +1972,10 @@ export class ParasitaLandingPageApp extends _BaseApp {
       ...m,
       selected: m.id === cfgEditor.cartaEstilo,
     }));
+    const molduraSelecionada = _ALIAS_OVERLAY_LEGADO[cfgEditor.molduraOverlay] || cfgEditor.molduraOverlay;
     const moldurasOverlayOpcoes = MOLDURAS_OVERLAY_CARTA_T20.map((m) => ({
       ...m,
-      selected: m.id === cfgEditor.molduraOverlay,
+      selected: m.id === molduraSelecionada,
     }));
     const formatosCartaOpcoes = FORMATOS_CARTA_TCG_T20.map((f) => ({
       ...f,
@@ -1785,7 +2010,7 @@ export class ParasitaLandingPageApp extends _BaseApp {
       acordeoes: Object.fromEntries(this._acordeoesEstado.entries()),
       indiceAtual: cartas.length ? idx + 1 : 0,
       totalCartas: cartas.length,
-      botoesMenu: BOTOES_MENU_LANDING_T20,
+      botoesMenu: filtrarBotoesMenuLanding(BOTOES_MENU_LANDING_T20, { ehGM: Boolean(globalThis.game?.user?.isGM) }),
       exibirBotoesRodape: this.exibirBotoesRodape,
       ehGM: Boolean(globalThis.game?.user?.isGM),
       cenaAtivaNome: cenaAtiva?.name || "Nenhuma cena ativa",
@@ -1830,7 +2055,7 @@ export class ParasitaLandingPageApp extends _BaseApp {
       const fmt = ev.target.value || "padrao";
       await this._atualizarCampoConfigCarta("formatoCarta", fmt);
       if (fmt === "full_art" && this._obterConfigAtivaEditor().molduraOverlay === "nenhuma") {
-        await this._atualizarCampoConfigCarta("molduraOverlay", "da_ficha");
+        await this._atualizarCampoConfigCarta("molduraOverlay", "herdar_ficha");
       }
       await this._persistirConfig();
       this.render();
@@ -2031,6 +2256,7 @@ export class ParasitaLandingPageApp extends _BaseApp {
               ajusteRetrato: this.ajusteRetratoCarta,
               configPorAtor: this.configCartasPorAtor,
               actorIdsFiltro: filtroPjs,
+              exibirBotoesRodape: Boolean(this.exibirBotoesRodape),
             })
           : [];
       const rotulosCartas =
@@ -2041,6 +2267,7 @@ export class ParasitaLandingPageApp extends _BaseApp {
               cartaEstilo: this.cartaEstiloMapa,
               configPorAtor: this.configCartasPorAtor,
               actorIdsFiltro: filtroPjs,
+              exibirBotoesRodape: Boolean(this.exibirBotoesRodape),
             })
           : [];
       const todos = [...tilesCartas, ...tilesMenu];
@@ -2081,6 +2308,7 @@ export class ParasitaLandingPageApp extends _BaseApp {
             ajusteRetrato: this.ajusteRetratoCarta,
             configPorAtor: this.configCartasPorAtor,
             actorIdsFiltro: filtroPjs,
+            exibirBotoesRodape: Boolean(this.exibirBotoesRodape),
           })
         : [];
     const rotulosCartas =
@@ -2091,6 +2319,7 @@ export class ParasitaLandingPageApp extends _BaseApp {
             cartaEstilo: this.cartaEstiloMapa,
             configPorAtor: this.configCartasPorAtor,
             actorIdsFiltro: filtroPjs,
+            exibirBotoesRodape: Boolean(this.exibirBotoesRodape),
           })
         : [];
     const todos = [...tilesCartas, ...tilesMenu];
@@ -2133,9 +2362,20 @@ export class ParasitaLandingPageApp extends _BaseApp {
   }
 
   static async _onEditarFichaBase(_ev, target) {
-    const base =
+    const ehGM = Boolean(globalThis.game?.user?.isGM);
+    const baseExistente =
       globalThis.game?.actors?.get?.(target?.dataset?.baseId) ||
-      (await ParasitaLandingPageApp._garantirAtorBase());
+      (globalThis.game?.actors?.contents || []).find((a) => a.type === "bases") ||
+      null;
+    if (!ehGM) {
+      if (baseExistente) {
+        baseExistente.sheet?.render?.(true);
+      } else {
+        globalThis.ui?.notifications?.warn?.("Apenas o Mestre pode criar a ficha da Base do Grupo.");
+      }
+      return;
+    }
+    const base = baseExistente || (await ParasitaLandingPageApp._garantirAtorBase());
     if (base) {
       base.sheet?.render?.(true);
       this.render();
@@ -2284,6 +2524,10 @@ export class ParasitaLandingPageApp extends _BaseApp {
   }
 
   static async _onPosicionarMobilia(_ev, target) {
+    if (!globalThis.game?.user?.isGM) {
+      globalThis.ui?.notifications?.warn?.("Apenas o Mestre pode posicionar mobílias no mapa da Base.");
+      return;
+    }
     const scene = globalThis.canvas?.scene;
     const base = (globalThis.game?.actors?.contents || []).find((a) => a.type === "bases");
     const item = base?.items?.get?.(target?.dataset?.itemId);
@@ -2294,6 +2538,10 @@ export class ParasitaLandingPageApp extends _BaseApp {
   }
 
   static async _onPosicionarMobiliaCatalogo(_ev, target) {
+    if (!globalThis.game?.user?.isGM) {
+      globalThis.ui?.notifications?.warn?.("Apenas o Mestre pode posicionar mobílias no mapa da Base.");
+      return;
+    }
     const scene = globalThis.canvas?.scene;
     if (!scene) {
       globalThis.ui?.notifications?.warn?.("Ative uma cena de mapa primeiro.");
@@ -2313,6 +2561,10 @@ export class ParasitaLandingPageApp extends _BaseApp {
   }
 
   static async _onPosicionarMobiliaClique(_ev, target) {
+    if (!globalThis.game?.user?.isGM) {
+      globalThis.ui?.notifications?.warn?.("Apenas o Mestre pode posicionar mobílias no mapa da Base.");
+      return;
+    }
     const scene = globalThis.canvas?.scene;
     const stage = globalThis.canvas?.stage;
     if (!scene || !stage) {
@@ -2345,9 +2597,13 @@ export class ParasitaLandingPageApp extends _BaseApp {
   }
 
   static async _onRemoverMobilia(_ev, target) {
+    if (!globalThis.game?.user?.isGM) {
+      globalThis.ui?.notifications?.warn?.("Apenas o Mestre pode remover mobílias do mapa da Base.");
+      return;
+    }
     const scene = globalThis.canvas?.scene;
     const tileId = target?.dataset?.tileId;
-    if (!scene || !tileId || !globalThis.game?.user?.isGM) return;
+    if (!scene || !tileId) return;
     await scene.deleteEmbeddedDocuments("Tile", [tileId]);
     globalThis.ui?.notifications?.info?.("Mobília removida do mapa.");
     this.render();
@@ -2373,6 +2629,10 @@ export class ParasitaLandingPageApp extends _BaseApp {
   }
 
   static async _onConstruirComodoCentro(_ev, target) {
+    if (!globalThis.game?.user?.isGM) {
+      globalThis.ui?.notifications?.warn?.("Apenas o Mestre pode construir cômodos no mapa da Base.");
+      return;
+    }
     const scene = globalThis.canvas?.scene;
     if (!scene) {
       globalThis.ui?.notifications?.warn?.("Ative uma cena de mapa primeiro.");
@@ -2402,6 +2662,10 @@ export class ParasitaLandingPageApp extends _BaseApp {
   }
 
   static async _onConstruirComodoClique(_ev, target) {
+    if (!globalThis.game?.user?.isGM) {
+      globalThis.ui?.notifications?.warn?.("Apenas o Mestre pode construir cômodos no mapa da Base.");
+      return;
+    }
     const scene = globalThis.canvas?.scene;
     const stage = globalThis.canvas?.stage;
     if (!scene || !stage) {
@@ -2448,6 +2712,10 @@ export class ParasitaLandingPageApp extends _BaseApp {
   }
 
   static async _onDemolirComodo(_ev, target) {
+    if (!globalThis.game?.user?.isGM) {
+      globalThis.ui?.notifications?.warn?.("Apenas o Mestre pode demolir cômodos no mapa da Base.");
+      return;
+    }
     const scene = globalThis.canvas?.scene;
     const buildId = target?.dataset?.buildId;
     if (!scene || !buildId) return;
@@ -2457,6 +2725,10 @@ export class ParasitaLandingPageApp extends _BaseApp {
   }
 
   static _onAbrirFaNexus() {
+    if (!globalThis.game?.user?.isGM) {
+      globalThis.ui?.notifications?.warn?.("Apenas o Mestre pode gerenciar assets externos da Base.");
+      return;
+    }
     const mod = globalThis.game?.modules?.get?.("fa-nexus");
     if (!mod?.active) {
       globalThis.ui?.notifications?.warn?.(
@@ -2504,6 +2776,10 @@ export class ParasitaLandingPageApp extends _BaseApp {
   }
 
   static async _onPosicionarAssetExternoClique() {
+    if (!globalThis.game?.user?.isGM) {
+      globalThis.ui?.notifications?.warn?.("Apenas o Mestre pode posicionar objetos no mapa da Base.");
+      return;
+    }
     const scene = globalThis.canvas?.scene;
     if (!scene) {
       globalThis.ui?.notifications?.warn?.("Abra um mapa ativo no canvas primeiro.");

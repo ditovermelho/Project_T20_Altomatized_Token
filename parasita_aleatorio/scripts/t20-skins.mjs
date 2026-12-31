@@ -11,7 +11,7 @@
 
 
 import { MODULE_ID, escapeHtml } from "./text-utils.mjs";
-import { abrirDialogoParasita } from "./ui-helpers.mjs";
+import { abrirDialogoParasita, obterElementoRaizApp } from "./ui-helpers.mjs";
 import {
   SETTING_SKIN_GLOBAL_T20,
   FLAG_SKIN_FICHA,
@@ -55,14 +55,77 @@ export function obterSkinGlobal() {
   }
 }
 
-function _hexParaRgba(hex, alpha = 0.86) {
+function _hexParaRgb(hex) {
   const clean = String(hex || "#141824").replace("#", "").trim();
   const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean;
   const n = parseInt(full, 16);
-  if (Number.isNaN(n)) return `rgba(20, 24, 36, ${alpha})`;
-  const r = (n >> 16) & 255;
-  const g = (n >> 8) & 255;
-  const b = n & 255;
+  if (Number.isNaN(n)) return { r: 20, g: 24, b: 36 };
+  return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+}
+
+function _rgbParaHex(r, g, b) {
+  const toHex = (v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0");
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+}
+
+function _canalLinear(c255) {
+  const s = Math.max(0, Math.min(255, c255)) / 255;
+  return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+}
+
+/**
+ * Calcula a luminância relativa WCAG 2.1 (0.0 = preto, 1.0 = branco) de uma cor hexadecimal.
+ */
+export function calcularLuminanciaHex(hex) {
+  const { r, g, b } = _hexParaRgb(hex);
+  return 0.2126 * _canalLinear(r) + 0.7152 * _canalLinear(g) + 0.0722 * _canalLinear(b);
+}
+
+/**
+ * Garante que a cor de fundo (`bg`) seja compatível com o tom escolhido (`light` ou `dark`),
+ * preservando a nuance da cor original mas assegurando contraste WCAG AA com o texto.
+ */
+export function garantirFundoCompativelComTom(hex, tone = "dark") {
+  const ehClaro = tone === "light";
+  const base = _hexParaRgb(hex || (ehClaro ? "#f5efe2" : "#141824"));
+  const normalizado = _rgbParaHex(base.r, base.g, base.b);
+  const lum = calcularLuminanciaHex(normalizado);
+
+  if (ehClaro) {
+    if (lum >= 0.45) return normalizado;
+    const papel = { r: 247, g: 243, b: 234 }; // #f7f3ea
+    let peso = 0.86;
+    let res = normalizado;
+    while (peso <= 1) {
+      res = _rgbParaHex(
+        base.r * (1 - peso) + papel.r * peso,
+        base.g * (1 - peso) + papel.g * peso,
+        base.b * (1 - peso) + papel.b * peso
+      );
+      if (calcularLuminanciaHex(res) >= 0.78 || peso >= 0.99) break;
+      peso = Math.min(1, peso + 0.04);
+    }
+    return res;
+  }
+
+  if (lum <= 0.55) return normalizado;
+  const escuro = { r: 20, g: 24, b: 36 }; // #141824
+  let peso = 0.84;
+  let res = normalizado;
+  while (peso <= 1) {
+    res = _rgbParaHex(
+      base.r * (1 - peso) + escuro.r * peso,
+      base.g * (1 - peso) + escuro.g * peso,
+      base.b * (1 - peso) + escuro.b * peso
+    );
+    if (calcularLuminanciaHex(res) <= 0.08 || peso >= 0.99) break;
+    peso = Math.min(1, peso + 0.04);
+  }
+  return res;
+}
+
+function _hexParaRgba(hex, alpha = 0.86) {
+  const { r, g, b } = _hexParaRgb(hex);
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
@@ -74,7 +137,7 @@ export function montarSkinCustomizada(actor = null, cfgOpcional = null) {
   const salvo = cfgOpcional || actor?.flags?.[MODULE_ID]?.[FLAG_SKIN_CUSTOM] || {};
   const paleta = PALETAS_TEORIA_CORES_T20[salvo.paletaId] || PALETAS_TEORIA_CORES_T20.comp_cobalto_ambar;
   const tone = salvo.tone || paleta.tone || "dark";
-  const bg = salvo.bg || paleta.bg;
+  const bg = garantirFundoCompativelComTom(salvo.bg || paleta.bg, tone);
   const accent = salvo.accent || paleta.accent;
   const border = salvo.border || paleta.border;
   const usarRetrato = salvo.usarRetrato !== false;
@@ -339,6 +402,7 @@ export async function abrirSeletorSkinT20(actorOpcional = null) {
     <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;">
       <input type="text" data-skin-busca placeholder="Buscar entre ${todas.length} skins..." style="flex:1;height:30px;padding:0 8px;" />
       <span data-skin-atual-lbl style="font-size:0.78rem;opacity:0.85;white-space:nowrap;">Atual: <strong>${escapeHtml(atual === "herdar" ? "Herdar Global" : obterSkinPorId(atual).nome)}</strong></span>
+      <button type="button" data-abrir-dados-3d title="Configurar Dados 3D (Dice So Nice)" style="width:auto;height:30px;padding:0 10px;white-space:nowrap;cursor:pointer;"><i class="fas fa-dice-d20"></i> Configurar Dados 3D</button>
     </div>
     <div class="p-skin-tabs">
       <button type="button" class="is-active" data-skin-tab="todas">Todas (${todas.length})</button>
@@ -360,7 +424,7 @@ export async function abrirSeletorSkinT20(actorOpcional = null) {
     content: `<div class="p-skin-dialog-body" style="display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;margin-bottom:8px;">${seletorVisualHtml}${customHtml}</div>`,
     rejectClose: false,
     render: (_ev, dialog) => {
-      const root = dialog?.element?.[0] || dialog?.element || _ev?.target?.element;
+      const root = obterElementoRaizApp(dialog?.element) || obterElementoRaizApp(_ev?.target?.element);
       if (!root?.querySelector) return;
       const selSkin = root.querySelector('[name="skinId"]');
       const lblAtual = root.querySelector('[data-skin-atual-lbl]');
@@ -381,7 +445,14 @@ export async function abrirSeletorSkinT20(actorOpcional = null) {
       const btnPicker = root.querySelector('[data-skin-picker]');
       const btnUpload = root.querySelector('[data-skin-upload-btn]');
       const inUpload = root.querySelector('[data-skin-upload-input]');
+      const btnDados3D = root.querySelector('[data-abrir-dados-3d]');
       const det = root.querySelector("details");
+
+      btnDados3D?.addEventListener("click", () => {
+        import("./dice-so-nice-t20.mjs")
+          .then((mod) => mod.abrirConfiguradorDados3D(actorOpcional))
+          .catch(() => {});
+      });
 
       let tabAtiva = "todas";
       const filtrarCards = () => {
@@ -425,6 +496,16 @@ export async function abrirSeletorSkinT20(actorOpcional = null) {
         });
       }
 
+      const selecionarCustomPlayer = () => {
+        if (selSkin) selSkin.value = "custom_player";
+        const cardCustom = cards.find((c) => c.dataset.skinPick === "custom_player");
+        for (const x of cards) x.classList.toggle("is-selected", x === cardCustom);
+        if (lblAtual) {
+          const nomeCustom = cardCustom?.querySelector?.(".p-skin-card-name")?.textContent || "Customizada";
+          lblAtual.innerHTML = `Atual: <strong>${escapeHtml(nomeCustom)}</strong>`;
+        }
+      };
+
       selPal?.addEventListener("change", () => {
         const pal = PALETAS_TEORIA_CORES_T20[selPal.value];
         if (!pal) return;
@@ -432,13 +513,21 @@ export async function abrirSeletorSkinT20(actorOpcional = null) {
         if (inAcc) inAcc.value = pal.accent;
         if (inBdr) inBdr.value = pal.border;
         if (selTone) selTone.value = pal.tone || "dark";
-        if (selSkin) selSkin.value = "custom_player";
+        selecionarCustomPlayer();
+      });
+
+      selTone?.addEventListener("change", () => {
+        const novoTom = selTone.value === "light" ? "light" : "dark";
+        if (inBg) {
+          const bgAjustado = garantirFundoCompativelComTom(inBg.value, novoTom);
+          if (bgAjustado !== inBg.value) inBg.value = bgAjustado;
+        }
+        selecionarCustomPlayer();
       });
 
       for (const ctrl of [inBg, inAcc, inBdr, selTone]) {
-        ctrl?.addEventListener("input", () => {
-          if (selSkin) selSkin.value = "custom_player";
-        });
+        ctrl?.addEventListener("input", selecionarCustomPlayer);
+        ctrl?.addEventListener("change", selecionarCustomPlayer);
       }
 
       const FP = globalThis.foundry?.applications?.apps?.FilePicker?.implementation || globalThis.FilePicker;
@@ -499,7 +588,7 @@ export async function abrirSeletorSkinT20(actorOpcional = null) {
           await actorOpcional.setFlag?.(MODULE_ID, "molduraCarta", molduraAtiva);
           await definirSkinDoAtor(actorOpcional, skinId, customCfg, molduraEstilo);
           const skinEfetiva = obterSkinDoAtor(actorOpcional);
-          const el = actorOpcional.sheet?.element?.[0] || actorOpcional.sheet?.element;
+          const el = obterElementoRaizApp(actorOpcional.sheet?.element);
           if (el) aplicarSkinEmElemento(el, skinEfetiva, actorOpcional);
           actorOpcional.sheet?.render?.(true);
           globalThis.ui?.notifications?.info?.(`Skin e moldura aplicadas em ${actorOpcional.name}: ${skinEfetiva.nome}`);
@@ -525,7 +614,7 @@ function _reaplicarSkinEmJanelasAbertas() {
   ];
   for (const app of janelas) {
     const actor = app?.document?.documentName === "Actor" ? app.document : app?.actor;
-    const el = app?.element?.[0] || app?.element;
+    const el = obterElementoRaizApp(app?.element);
     if (el && actor) aplicarSkinEmElemento(el, obterSkinDoAtor(actor), actor);
   }
 }
@@ -563,7 +652,7 @@ export function registrarHooksSkinsT20(estaAtivoFn = () => true) {
 
   const _aoRenderizarFicha = (app, html) => {
     if (!estaAtivoFn()) return;
-    const el = html instanceof HTMLElement ? html : html?.[0] || app?.element?.[0] || app?.element;
+    const el = obterElementoRaizApp(html) || obterElementoRaizApp(app?.element);
     const actor = app?.document?.documentName === "Actor" ? app.document : app?.actor;
     if (!el || !actor) return;
     aplicarSkinEmElemento(el, obterSkinDoAtor(actor), actor);

@@ -6,6 +6,18 @@
 
 export const PARASITA_ICON_SM = "modules/t20-extras/parasita_aleatorio/assets/parasita_icon_sm.webp";
 
+/**
+ * Resolve o elemento DOM raiz de uma aplicação Foundry (v14 ApplicationV2 ou v1 legado).
+ * Em ApplicationV2 com `tag: "form"`, `app.element` já é um `HTMLFormElement` cujo índice `[0]`
+ * aponta para o primeiro controle interno do formulário — NÃO para o próprio form!
+ */
+export function obterElementoRaizApp(el) {
+  if (!el) return null;
+  if (typeof el.querySelector === "function") return el;
+  if (el[0] && typeof el[0].querySelector === "function") return el[0];
+  return el;
+}
+
 export function escapeHtml(texto) {
   return String(texto ?? "")
     .replace(/&/g, "&amp;")
@@ -28,7 +40,7 @@ function _normalizarPadrao(texto) {
  * entre re-renders do ApplicationV2 (evita que caixas fechadas pelo usuário se reabram ao clicar em botões).
  */
 export function preservarEstadoAcordeoes(app) {
-  const el = app?.element?.[0] || app?.element;
+  const el = obterElementoRaizApp(app?.element);
   if (!el || typeof el.querySelectorAll !== "function") return;
   if (!(app._parasitaAcordeoesEstado instanceof Map)) {
     app._parasitaAcordeoesEstado = new Map();
@@ -60,7 +72,7 @@ export function preservarEstadoAcordeoes(app) {
  */
 export function aplicarIconeParasitaNaJanela(app) {
   preservarEstadoAcordeoes(app);
-  const el = app?.element?.[0] || app?.element;
+  const el = obterElementoRaizApp(app?.element);
   if (!el || typeof el.querySelector !== "function") return;
   const header = el.querySelector(".window-header");
   if (!header) return;

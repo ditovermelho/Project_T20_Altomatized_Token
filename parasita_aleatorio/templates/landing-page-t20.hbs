@@ -24,6 +24,7 @@
       <h3 style="margin:0 0 6px 0;text-align:center;">{{perfil.nome}}</h3>
       <p style="margin:0 0 12px 0;text-align:center;opacity:0.85;">{{perfil.descricao}}</p>
 
+      {{#if ehGM}}
       <details class="parasita-accordion" data-accordion-key="lp-config" style="margin-bottom:10px;background:rgba(16,13,20,0.68);border:1px solid var(--p-border-subtle,#555);border-radius:8px;padding:6px 10px;">
         <summary><i class="fas fa-sliders"></i> Configurar Fundo, Cartas &amp; Personagens da Home</summary>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;padding-top:8px;">
@@ -88,18 +89,14 @@
           </label>
           {{/if}}
         </div>
+        {{#if ehFormatoPadrao}}
         <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px;">
-          {{#if ehFormatoPadrao}}
           <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;cursor:pointer;">
             <input type="checkbox" name="ocultarTokenCarta" {{#if ocultarTokenCarta}}checked{{/if}} />
             Ocultar token/retrato sobre a carta
           </label>
-          {{/if}}
-          <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;cursor:pointer;" title="Desmarque para exibir apenas o Carrossel de Cartas limpo, sem os 7 botões no rodapé">
-            <input type="checkbox" name="exibirBotoesRodape" {{#if exibirBotoesRodape}}checked{{/if}} />
-            Exibir botões de atalho no rodapé da Home
-          </label>
         </div>
+        {{/if}}
         {{#if pjsOpcoes.length}}
         <details class="parasita-accordion" data-accordion-key="lp-pjs" style="margin-top:8px;padding-top:6px;border-top:1px solid rgba(255,255,255,0.12);">
           <summary style="cursor:pointer;font-size:0.82rem;">Personagens exibidos no Carrossel ({{totalCartas}} / {{totalPjsMundo}} selecionado(s))</summary>
@@ -117,6 +114,7 @@
         </details>
         {{/if}}
       </details>
+      {{/if}}
 
       <details class="parasita-accordion" data-accordion-key="lp-preview" open>
         <summary>Pré-visualização do Carrossel no Mapa ({{indiceAtual}}/{{totalCartas}} · até 3 aqui / até 5 no Mapa)</summary>
@@ -147,24 +145,14 @@
         <p class="parasita-muted" style="text-align:center;">Nenhum personagem selecionado para o carrossel.</p>
         {{/if}}
       </details>
-
-      <details class="parasita-accordion" data-accordion-key="lp-menu-home" open>
-        <summary>Menu Rápido da Mesa (mesmos gatilhos dos Tiles MATT)</summary>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;padding-top:8px;">
-          {{#each botoesMenu}}
-          <button type="button" data-action="acaoMenuHome" data-botao-id="{{this.id}}">
-            <i class="{{this.icone}}"></i> {{this.label}}
-          </button>
-          {{/each}}
-        </div>
-      </details>
     </div>
     {{/if}}
 
     {{#if ehBase}}
     <details class="parasita-accordion" data-accordion-key="lp-base-menu" open style="margin-bottom:10px;">
-      <summary>Base &amp; Domínio + Menu Rápido ({{baseNome}})</summary>
+      <summary>Base &amp; Domínio ({{baseNome}})</summary>
       <div style="padding:8px 0;display:flex;flex-direction:column;gap:8px;">
+        {{#if ehGM}}
         <div style="display:flex;flex-wrap:wrap;gap:6px;">
           <button type="button" data-action="editarFichaBase" data-base-id="{{baseId}}" class="parasita-btn-primary">
             <i class="fas fa-pen-to-square"></i> {{#if baseId}}Editar Ficha da Base{{else}}Criar &amp; Editar Ficha da Base{{/if}}
@@ -173,16 +161,21 @@
             <i class="fas fa-chess-rook"></i> Assistente de Base &amp; Domínio
           </button>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:6px;">
-          {{#each botoesMenu}}
-          <button type="button" data-action="acaoMenuHome" data-botao-id="{{this.id}}">
-            <i class="{{this.icone}}"></i> {{this.label}}
-          </button>
-          {{/each}}
-        </div>
+        {{else}}
+          {{#if baseId}}
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" data-action="editarFichaBase" data-base-id="{{baseId}}">
+              <i class="fas fa-chess-rook"></i> Abrir Ficha da Base
+            </button>
+          </div>
+          {{else}}
+          <p class="parasita-muted" style="margin:0 0 6px;">Aguardando o Mestre configurar a Base do Grupo.</p>
+          {{/if}}
+        {{/if}}
       </div>
     </details>
 
+    {{#if ehGM}}
     <details class="parasita-accordion" data-accordion-key="lp-construtor-comodos" open>
       <summary>Construtor de Cômodos no Mapa — Cena Ativa: {{cenaAtivaNome}}</summary>
       <div style="padding:8px 0;">
@@ -244,6 +237,7 @@
         </div>
       </div>
     </details>
+    {{/if}}
 
     <details class="parasita-accordion" data-accordion-key="lp-comodos-construidos" open style="margin-top:10px;">
       <summary>Cômodos Construídos nesta Cena ({{comodosConstruidos.length}})</summary>
@@ -251,14 +245,17 @@
         {{#each comodosConstruidos}}
         <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;border:1px solid var(--p-border-subtle,#444);border-radius:6px;">
           <span><strong>{{this.nome}}</strong> <small style="opacity:0.75;">(x:{{this.x}}, y:{{this.y}})</small></span>
+          {{#if ../ehGM}}
           <button type="button" data-action="demolirComodo" data-build-id="{{this.buildId}}"><i class="fas fa-trash"></i> Demolir</button>
+          {{/if}}
         </div>
         {{else}}
-        <p class="parasita-muted">Nenhum cômodo construído nesta cena ainda. Use os botões acima para erguer sua Base no mapa!</p>
+        <p class="parasita-muted">Nenhum cômodo construído nesta cena ainda.{{#if ehGM}} Use os botões acima para erguer sua Base no mapa!{{/if}}</p>
         {{/each}}
       </div>
     </details>
 
+    {{#if ehGM}}
     <details class="parasita-accordion" data-accordion-key="lp-biblioteca-externa" open style="margin-top:10px;">
       <summary>Biblioteca Externa de Móveis, Pisos &amp; Portas (FA Nexus / 2-Minute Tabletop)</summary>
       <div style="padding:8px 0;display:flex;flex-direction:column;gap:8px;">
@@ -329,6 +326,7 @@
         {{/if}}
       </div>
     </details>
+    {{/if}}
 
     {{#if mobiliasBase.length}}
     <details class="parasita-accordion" data-accordion-key="lp-mobilias-ficha-base" style="margin-top:10px;">

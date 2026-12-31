@@ -49,15 +49,28 @@ import {
   detectarUpgradesAusentesT20,
   importarUpgradesFaltantesParaFilaQA,
 } from "./upgrades-audit.mjs";
+import {
+  aplicarFilaQaEfeitosAutofix,
+  aplicarPatchesFilaEmDoc,
+  carregarFilaQaEfeitosAutofix,
+  criarResolvedorPatchesFilaQa,
+  importarPendentesFilaQaParaPasta,
+  limparDuplicatasPastaQA,
+  reaplicarPastaQANosCompendios,
+} from "./effect-qa-queue.mjs";
 
 export {
   AUTO_CONFIG_EFEITOS_T20,
   CONFIG_ESCOLHA_AO_ADICIONAR,
   SUBPODERES_DISTINCAO_T20,
+  aplicarFilaQaEfeitosAutofix,
+  carregarFilaQaEfeitosAutofix,
   detectarUpgradesAusentesT20,
   importarUpgradesFaltantesParaFilaQA,
+  limparDuplicatasPastaQA,
   montarEfeitosDeEscolha,
   obterConfigEscolhaAoAdicionar,
+  reaplicarPastaQANosCompendios,
   obterConfigSubpoderesDistincao,
   obterReceitaAutoConfig,
   registrarHooksEscolhasItens,
@@ -134,34 +147,51 @@ let _qaEmExecucao = false;
 export async function importarECorrigirEfeitosPacks({
   pastaDestino = "QA — Efeitos Corrigidos",
   apenasAuditar = false,
+  filaCustom = null,
 } = {}) {
   if (!game.user?.isGM) {
     ui.notifications?.warn("Apenas o Mestre pode auditar e corrigir compêndios.");
-    return { totalEncontrados: 0, corrigidos: [] };
+    return { totalEncontrados: 0, corrigidos: [], itensImportados: 0, atoresImportados: 0 };
   }
   if (_qaEmExecucao) {
     ui.notifications?.warn("Manutenção QA já está em execução — aguarde concluir.");
-    return { totalEncontrados: 0, corrigidos: [] };
+    return { totalEncontrados: 0, corrigidos: [], itensImportados: 0, atoresImportados: 0 };
   }
   _qaEmExecucao = true;
   try {
-  const resp = await fetch(`modules/${MODULE_ID}/parasita_aleatorio/data/chaves_efeitos_t20.json`);
-  const chavesJson = resp.ok ? await resp.json() : { chaves: [] };
+  const resp = await fetch(`modules/${MODULE_ID}/parasita_aleatorio/data/chaves_efeitos_t20.json`).catch(() => null);
+  const chavesJson = resp?.ok ? await resp.json() : { chaves: [] };
   const chavesValidas = new Set((chavesJson.chaves || []).map((c) => c.key));
 
-  const packsAlvo = game.packs.filter(
+  const packsAlvo = Array.from(game.packs?.values?.() || game.packs || []).filter(
     (p) => p.metadata?.packageName === MODULE_ID && p.documentName === "Item"
   );
 
-  let pasta = null;
-  if (!apenasAuditar) {
-    pasta =
-      game.folders.find((f) => f.type === "Item" && f.name === pastaDestino) ||
-      (await Folder.create({ name: pastaDestino, type: "Item", color: "#8a2c2c" }));
-  }
+  let pastaItem = null;
+  let pastaActor = null;
+  const garantirPasta = async (tipoDoc) => {
+    if (apenasAuditar) return null;
+    if (tipoDoc === "Actor") {
+      if (!pastaActor) {
+        pastaActor =
+          game.folders.find((f) => f.type === "Actor" && f.name === pastaDestino) ||
+          (await Folder.create({ name: pastaDestino, type: "Actor", color: "#8a2c2c" }));
+      }
+      return pastaActor;
+    }
+    if (!pastaItem) {
+      pastaItem =
+        game.folders.find((f) => f.type === "Item" && f.name === pastaDestino) ||
+        (await Folder.create({ name: pastaDestino, type: "Item", color: "#8a2c2c" }));
+    }
+    return pastaItem;
+  };
 
   const corrigidos = [];
   const chavesCriadas = new Set();
+  let itensImportados = 0;
+  let atoresImportados = 0;
+
   for (const pack of packsAlvo) {
     const docs = await pack.getDocuments();
     for (const doc of docs) {
@@ -204,7 +234,7 @@ export async function importarECorrigirEfeitosPacks({
       if (!temErro) continue;
 
       if (apenasAuditar) {
-        corrigidos.push({ pack: pack.collection, name: doc.name, id: doc.id, status: "erro_detectado" });
+        corrigidos.push({ pack: pack.collection, name: doc.name, id: doc.id, docType: "Item", status: "erro_detectado" });
         continue;
       }
 
@@ -212,16 +242,18 @@ export async function importarECorrigirEfeitosPacks({
       if (chavesCriadas.has(chaveUnica)) continue;
       chavesCriadas.add(chaveUnica);
 
+      const pasta = await garantirPasta("Item");
       const qaOrigem = {
         pack: pack.collection,
         docId: doc.id,
         folderId: doc.folder?.id || doc.folder || null,
         name: doc.name,
+        docType: "Item",
       };
 
       let itemMundo = game.items.find(
         (i) =>
-          i.folder?.id === pasta?.id &&
+          (i.folder?.id || i.folder) === pasta?.id &&
           (i.flags?.[MODULE_ID]?.qaOrigem?.docId === doc.id || i.name === doc.name)
       );
       if (!itemMundo) {
@@ -230,13 +262,14 @@ export async function importarECorrigirEfeitosPacks({
         obj.folder = pasta?.id || null;
         obj.flags = { ...(obj.flags || {}), [MODULE_ID]: { ...(obj.flags?.[MODULE_ID] || {}), qaOrigem } };
         itemMundo = await Item.create(obj);
+        itensImportados += 1;
       } else if (!itemMundo.flags?.[MODULE_ID]?.qaOrigem) {
         await itemMundo.setFlag(MODULE_ID, "qaOrigem", qaOrigem);
       }
 
       const updates = [];
       const resumoItem = [];
-      for (const ef of Array.from(itemMundo.effects?.values() || [])) {
+      for (const ef of Array.from(itemMundo.effects?.values?.() || itemMundo.effects?.contents || [])) {
         const res = sanearChangesEfeito(ef, itemMundo.name);
         if (res.alterado) {
           updates.push({
@@ -255,67 +288,35 @@ export async function importarECorrigirEfeitosPacks({
         pack: pack.collection,
         name: itemMundo.name,
         id: itemMundo.id,
+        docType: "Item",
         efeitosCorrigidos: updates.length,
         detalhes: resumoItem,
       });
     }
   }
 
+  // Também importa para QA — Efeitos Corrigidos (Item e Actor) os documentos pendentes de fila_qa_efeitos_autofix.json
+  const resFilaImport = await importarPendentesFilaQaParaPasta({
+    filaCustom,
+    apenasAuditar,
+    garantirPasta,
+    chavesCriadas,
+    corrigidos,
+  });
+  itensImportados += resFilaImport.itensImportados;
+  atoresImportados += resFilaImport.atoresImportados;
+
   if (!apenasAuditar && corrigidos.length) {
     await ChatMessage.create({
-      content: `<div class="parasita-chat-card"><h4>QA — Efeitos Corrigidos (${corrigidos.length} itens)</h4><p>Importados para a pasta <strong>${pastaDestino}</strong> com efeitos quebrados saneados.</p></div>`,
+      content: `<div class="parasita-chat-card"><h4>Passo 1 — QA — Efeitos Corrigidos (${corrigidos.length} doc(s))</h4><p>Importados para a pasta <strong>${pastaDestino}</strong>: <strong>${itensImportados}</strong> Item(ns) e <strong>${atoresImportados}</strong> Ator(es)/NPC(s). Execute agora o <strong>Passo 2 (Auto-Configurar)</strong>.</p></div>`,
     });
-    ui.notifications?.info(`${corrigidos.length} item(ns) com efeitos quebrados importados e saneados em "${pastaDestino}".`);
+    ui.notifications?.info(`Passo 1 QA concluído: ${itensImportados} item(ns) e ${atoresImportados} ator(es)/NPC(s) importados em "${pastaDestino}".`);
   }
 
-  return { totalEncontrados: corrigidos.length, corrigidos };
+  return { totalEncontrados: corrigidos.length, corrigidos, itensImportados, atoresImportados };
   } finally {
     _qaEmExecucao = false;
   }
-}
-
-/**
- * Remove itens duplicados dentro da pasta `QA — Efeitos Corrigidos` (mantendo a melhor cópia por nome+tipo).
- */
-export async function limparDuplicatasPastaQA({
-  pastaDestino = "QA — Efeitos Corrigidos",
-} = {}) {
-  if (!game.user?.isGM) {
-    ui.notifications?.warn("Apenas o Mestre pode limpar duplicatas da pasta QA.");
-    return { removidos: 0 };
-  }
-  const pasta = game.folders.find((f) => f.type === "Item" && f.name === pastaDestino);
-  if (!pasta) {
-    ui.notifications?.info(`Pasta "${pastaDestino}" não encontrada.`);
-    return { removidos: 0 };
-  }
-  const itens = game.items.filter((i) => i.folder?.id === pasta.id);
-  const grupos = new Map();
-  for (const it of itens) {
-    const chave = `${it.type}::${String(it.name || "").trim().toLowerCase()}`;
-    if (!grupos.has(chave)) grupos.set(chave, []);
-    grupos.get(chave).push(it);
-  }
-  const idsRemover = [];
-  for (const lista of grupos.values()) {
-    if (lista.length <= 1) continue;
-    // Mantém o que tiver mais efeitos ou qaOrigem válido
-    lista.sort((a, b) => {
-      const scoreA = (a.effects?.size || 0) * 10 + (a.flags?.[MODULE_ID]?.qaOrigem?.docId ? 5 : 0);
-      const scoreB = (b.effects?.size || 0) * 10 + (b.flags?.[MODULE_ID]?.qaOrigem?.docId ? 5 : 0);
-      return scoreB - scoreA;
-    });
-    for (let i = 1; i < lista.length; i++) {
-      idsRemover.push(lista[i].id);
-    }
-  }
-  if (idsRemover.length) {
-    await Item.deleteDocuments(idsRemover);
-    ui.notifications?.info(`${idsRemover.length} item(ns) duplicado(s) removido(s) de "${pastaDestino}".`);
-  } else {
-    ui.notifications?.info(`Nenhuma duplicata encontrada em "${pastaDestino}".`);
-  }
-  return { removidos: idsRemover.length };
 }
 
 /**
@@ -605,26 +606,38 @@ export function deduzirEfeitoBaseComodoMobilia(item) {
 
 export async function autoConfigurarPastaQA({
   pastaDestino = "QA — Efeitos Corrigidos",
+  filaCustom = null,
 } = {}) {
   if (!game.user?.isGM) {
     ui.notifications?.warn("Apenas o Mestre pode auto-configurar itens de QA.");
-    return { configurados: [], manuais: [] };
+    return { configurados: [], manuais: [], npcsConfigurados: [] };
   }
   if (_qaEmExecucao) {
     ui.notifications?.warn("Manutenção QA já está em execução — aguarde concluir.");
-    return { configurados: [], manuais: [] };
+    return { configurados: [], manuais: [], npcsConfigurados: [] };
   }
   _qaEmExecucao = true;
   try {
 
-  const pasta = game.folders.find((f) => f.type === "Item" && f.name === pastaDestino);
-  if (!pasta) {
+  const pastaItem = game.folders.find((f) => f.type === "Item" && f.name === pastaDestino);
+  const pastaActor = game.folders.find((f) => f.type === "Actor" && f.name === pastaDestino);
+  if (!pastaItem && !pastaActor) {
     ui.notifications?.warn(`Pasta "${pastaDestino}" não encontrada. Execute o Passo 1 primeiro.`);
-    return { configurados: [], manuais: [] };
+    return { configurados: [], manuais: [], npcsConfigurados: [] };
   }
 
-  const itensPasta = game.items.filter((i) => i.folder?.id === pasta.id);
+  const filaAutofix = filaCustom || (await carregarFilaQaEfeitosAutofix());
+  const obterPatchesDoDoc = criarResolvedorPatchesFilaQa(filaAutofix);
+
+  const itensPasta = pastaItem
+    ? (game.items || []).filter((i) => (i.folder?.id || i.folder) === pastaItem.id)
+    : [];
+  const atoresPasta = pastaActor
+    ? (game.actors || []).filter((a) => (a.folder?.id || a.folder) === pastaActor.id)
+    : [];
+
   const configurados = [];
+  const npcsConfigurados = [];
   const manuais = [];
 
   for (const item of itensPasta) {
@@ -638,13 +651,8 @@ export async function autoConfigurarPastaQA({
       aplicouUpgrades = true;
     }
 
-    if (!receita && !cfgEscolha && !aplicouErrata && !aplicouUpgrades) {
-      manuais.push(item.name);
-      continue;
-    }
-
     if (receita || cfgEscolha) {
-      const idsAntigos = Array.from(item.effects?.values() || []).map((e) => e.id);
+      const idsAntigos = Array.from(item.effects?.values?.() || item.effects?.contents || []).map((e) => e.id);
       if (idsAntigos.length) {
         await item.deleteEmbeddedDocuments("ActiveEffect", idsAntigos);
       }
@@ -664,142 +672,43 @@ export async function autoConfigurarPastaQA({
         await item.setFlag(MODULE_ID, "escolhaAoAdicionar", cfgEscolha);
       }
     }
+
+    // Aplica também patches idempotentes da fila_qa_efeitos_autofix.json no Item da pasta QA (sem tocar no compêndio)
+    const resFila = await aplicarPatchesFilaEmDoc(item, obterPatchesDoDoc(item));
+
+    if (!receita && !cfgEscolha && !aplicouErrata && !aplicouUpgrades && !resFila.efeitosCriados) {
+      manuais.push(item.name);
+      continue;
+    }
+
     const tags = [];
     if (receita) tags.push("efeitos");
+    if (resFila.efeitosCriados) tags.push(`+${resFila.efeitosCriados} efeito(s) autofix`);
     if (cfgEscolha) tags.push("escolha ao adicionar");
     if (aplicouErrata) tags.push("errata oficial");
     if (aplicouUpgrades) tags.push(`upgrades (${diagUp.faltando.join(", ")})`);
     configurados.push(`${item.name} (${tags.join(" + ")})`);
   }
 
-  await ChatMessage.create({
-    content: `<div class="parasita-chat-card"><h4>Auto-Configuração QA Concluída</h4><p><strong>${configurados.length}</strong> item(ns) auto-configurados com fórmulas oficiais T20 v14:</p><p style="font-size:0.85em;">${configurados.join(", ") || "Nenhum"}</p><p><strong>${manuais.length}</strong> item(ns) mantidos apenas saneados (exigem escolha do jogador ou ajuste narrativo).</p></div>`,
-  });
-  ui.notifications?.info(`Auto-configuração concluída: ${configurados.length} configurados, ${manuais.length} para revisão manual.`);
+  for (const actor of atoresPasta) {
+    const resFila = await aplicarPatchesFilaEmDoc(actor, obterPatchesDoDoc(actor));
+    if (resFila.efeitosCriados > 0 || resFila.ativacoesAtualizadas > 0) {
+      const tags = [];
+      if (resFila.efeitosCriados) tags.push(`+${resFila.efeitosCriados} efeito(s)`);
+      if (resFila.ativacoesAtualizadas) tags.push(`+${resFila.ativacoesAtualizadas} ativação(ões) PM`);
+      npcsConfigurados.push(`${actor.name} (${tags.join(" + ")})`);
+    } else {
+      manuais.push(actor.name);
+    }
+  }
 
-  return { configurados, manuais };
+  await ChatMessage.create({
+    content: `<div class="parasita-chat-card"><h4>Passo 2 — Auto-Configuração QA Concluída</h4><p><strong>${configurados.length}</strong> item(ns) e <strong>${npcsConfigurados.length}</strong> ator(es)/NPC(s) configurados na pasta <strong>${pastaDestino}</strong> (sem alterar compêndios).</p><p style="font-size:0.85em;">${[...configurados, ...npcsConfigurados].slice(0, 30).join(", ") || "Nenhum"}</p><p><strong>${manuais.length}</strong> doc(s) mantidos para revisão manual. Revise na pasta QA e clique em <strong>3. Devolver ao Compêndio (Substituir)</strong>.</p></div>`,
+  });
+  ui.notifications?.info(`Passo 2 QA concluído: ${configurados.length} item(ns) e ${npcsConfigurados.length} NPC(s) configurados. Revise e clique em 3. Devolver ao Compêndio.`);
+
+  return { configurados, npcsConfigurados, manuais };
   } finally {
     _qaEmExecucao = false;
   }
-}
-
-/**
- * Passo 3: Devolve todos os itens da pasta `QA — Efeitos Corrigidos` de volta aos seus compêndios
- * originais de `t20-extras`, substituindo os originais no mesmo `_id` e na mesma pasta (preservando `@UUID`).
- */
-export async function reaplicarPastaQANosCompendios({
-  pastaDestino = "QA — Efeitos Corrigidos",
-  removerDaRaiz = true,
-} = {}) {
-  if (!game.user?.isGM) {
-    ui.notifications?.warn("Apenas o Mestre pode gravar de volta nos compêndios.");
-    return { substituidos: [], naoEncontrados: [] };
-  }
-
-  const pasta = game.folders.find((f) => f.type === "Item" && f.name === pastaDestino);
-  if (!pasta) {
-    ui.notifications?.warn(`Pasta "${pastaDestino}" não encontrada.`);
-    return { substituidos: [], naoEncontrados: [] };
-  }
-
-  const itensPasta = game.items.filter((i) => i.folder?.id === pasta.id);
-  if (!itensPasta.length) {
-    ui.notifications?.info(`Nenhum item na pasta "${pastaDestino}".`);
-    return { substituidos: [], naoEncontrados: [] };
-  }
-
-  // Indexa todos os packs de Item do módulo `t20-extras` por nome para fallback se `qaOrigem` não existir
-  const packsModulo = game.packs.filter(
-    (p) => p.metadata?.packageName === MODULE_ID && p.documentName === "Item"
-  );
-  const mapaFallback = new Map();
-  for (const pack of packsModulo) {
-    const idx = await pack.getIndex({ fields: ["folder"] });
-    for (const entry of idx) {
-      if (!mapaFallback.has(entry.name)) {
-        mapaFallback.set(entry.name, {
-          pack: pack.collection,
-          docId: entry._id,
-          folderId: entry.folder || null,
-        });
-      }
-    }
-  }
-
-  // Agrupa itens por compêndio de destino para destrancar/retrancar cada pack uma única vez
-  const porPack = new Map();
-  const naoEncontrados = [];
-
-  for (const item of itensPasta) {
-    const origem = item.flags?.[MODULE_ID]?.qaOrigem || mapaFallback.get(item.name);
-    const docId = origem?.docId || origem?.originalId;
-    if (!origem?.pack || !docId) {
-      naoEncontrados.push(item.name);
-      continue;
-    }
-    if (!porPack.has(origem.pack)) porPack.set(origem.pack, []);
-    porPack.get(origem.pack).push({ item, origem: { ...origem, docId } });
-  }
-
-  const substituidos = [];
-
-  for (const [packCollection, lista] of porPack.entries()) {
-    const pack = game.packs.get(packCollection);
-    if (!pack) {
-      for (const { item } of lista) naoEncontrados.push(item.name);
-      continue;
-    }
-
-    const estavaTrancado = Boolean(pack.locked);
-    try {
-      if (estavaTrancado) {
-        await pack.configure({ locked: false });
-      }
-
-      for (const { item, origem } of lista) {
-        const dados = item.toObject();
-        dados._id = origem.docId;
-        dados.folder = origem.folderId || null;
-        if (dados.flags?.[MODULE_ID]?.qaOrigem) {
-          delete dados.flags[MODULE_ID].qaOrigem;
-        }
-
-        const docExistente = await pack.getDocument(origem.docId);
-        const backupExistente = docExistente ? docExistente.toObject() : null;
-        if (docExistente) {
-          // Substitui mantendo exatamente o mesmo _id e folder (preserva @UUID!)
-          await docExistente.delete();
-        }
-        try {
-          await Item.create(dados, { pack: pack.collection, keepId: true });
-        } catch (errCreate) {
-          if (backupExistente) {
-            await Item.create(backupExistente, { pack: pack.collection, keepId: true }).catch(() => {});
-          }
-          throw errCreate;
-        }
-
-        if (removerDaRaiz) {
-          await item.delete();
-        }
-        substituidos.push({ name: item.name, pack: pack.collection, id: origem.docId });
-      }
-    } finally {
-      if (estavaTrancado) {
-        await pack.configure({ locked: true });
-      }
-    }
-  }
-
-  // Se a pasta ficou vazia e removerDaRaiz=true, remove a pasta vazia também
-  if (removerDaRaiz && !game.items.some((i) => i.folder?.id === pasta.id)) {
-    await pasta.delete();
-  }
-
-  await ChatMessage.create({
-    content: `<div class="parasita-chat-card"><h4>Devolução aos Compêndios Concluída</h4><p><strong>${substituidos.length}</strong> item(ns) substituídos nos seus compêndios originais (mesmo ID e pasta, <code>@UUID</code> preservados).</p>${naoEncontrados.length ? `<p><strong>Não localizados (${naoEncontrados.length}):</strong> ${naoEncontrados.join(", ")}</p>` : ""}</div>`,
-  });
-  ui.notifications?.info(`${substituidos.length} item(ns) devolvidos aos compêndios originais!`);
-
-  return { substituidos, naoEncontrados };
 }

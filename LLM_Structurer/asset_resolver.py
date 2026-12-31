@@ -22,6 +22,53 @@ def slugify(texto: str) -> str:
     return slug or "item_sem_nome"
 
 
+SINONIMOS_FAMILIA_TOKEN: dict[str, tuple[str, ...]] = {
+    "engenhomato": ("engenhoca",),
+    "engenhomatos": ("engenhoca", "engenhocas"),
+    "engenhoca": ("engenhomato",),
+    "engenhocas": ("engenhomatos", "engenhomato"),
+}
+
+_STOPWORDS_FAMILIA = {"de", "da", "do", "das", "dos", "e", "o", "a", "os", "as"}
+
+
+def _chaves_variante_parenteses(limpo: str) -> list[str]:
+    """
+    Para tokens no formato `Familia (Variante)` (ex.: `Ensandecido (Caprino)`,
+    `Engenhômatos (Aranha)`, `Feiticeiro Rubro (Iniciado)`, `Fera-Real (Grifo-Rei)`),
+    gera chaves exatas da variante sem criar fallback genérico da família.
+    """
+    m = re.match(r"^(?P<fam>.+?)\s*\((?P<var>[^()]+)\)\s*$", limpo)
+    if not m:
+        return []
+    fam_raw = m.group("fam").strip()
+    var_raw = m.group("var").strip()
+    fam_k = _chave_token(fam_raw)
+    var_k = _chave_token(var_raw)
+    if not fam_k or not var_k:
+        return []
+
+    chaves: list[str] = [f"{var_k} {fam_k}"]
+
+    # Sinônimos conhecidos de família (ex.: engenhômatos <-> engenhoca)
+    for sin in SINONIMOS_FAMILIA_TOKEN.get(fam_k, ()):
+        chaves.append(f"{var_k} {sin}")
+        chaves.append(f"{sin} {var_k}")
+
+    # Palavra distintiva da família + variante (ex.: Feiticeiro Rubro (Iniciado) -> Iniciado Rubro)
+    fam_pals = [p for p in fam_k.split() if len(p) >= 4 and p not in _STOPWORDS_FAMILIA]
+    if len(fam_pals) >= 2:
+        distintiva = fam_pals[-1]
+        chaves.append(f"{var_k} {distintiva}")
+        chaves.append(f"{distintiva} {var_k}")
+
+    # Variante composta/única entre parênteses (ex.: Fera-Real (Grifo-Rei) -> Grifo-Rei)
+    if "-" in var_raw or len(var_k.split()) >= 2:
+        chaves.append(var_k)
+
+    return chaves
+
+
 def _chave_token(texto: str) -> str:
     """Chave normalizada sem apóstrofos, hífens ou caracteres CP850 para casar tokens oficiais."""
     limpo = (
@@ -59,6 +106,8 @@ def indexar_tokens_existentes(pasta_tokens: Path | None) -> dict[str, str]:
             limpo = re.sub(r"^(?:token\s*[a-z]?\s*[-_]\s*|\d+\s*-\s*)", "", stem_fix, flags=re.IGNORECASE).strip()
             if limpo:
                 indice.setdefault(_chave_token(limpo), url)
+                for ch_var in _chaves_variante_parenteses(limpo):
+                    indice.setdefault(ch_var, url)
 
     # 2. Ilustrações já extraídas em Extraidas dos Livros/ (.webp, .png, .jpg)
     pasta_extraidas = pasta_tokens.parent / "Extraidas dos Livros"

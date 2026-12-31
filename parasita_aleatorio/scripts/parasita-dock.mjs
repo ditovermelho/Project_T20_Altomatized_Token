@@ -265,7 +265,6 @@ export function obterGruposDock({ ehGM = false, recursos = null } = {}) {
 
   const player = [
     { id: "wizard", label: "Assistente T20+ (Ficha do Player em Cena)", icon: "fa-solid fa-user-plus", destaque: true },
-    { id: "landingPage", label: "Landing Page (Home, Carrossel de Cartas & Base Interativa)", icon: "fa-solid fa-compass" },
     { id: "descanso", label: "Descanso (Personagem / Grupo + Itens de Descanso)", icon: "fa-solid fa-campground" },
     { id: "calendario", label: "Calendário de Arton (Dias, Nimb & Feriados)", icon: "fa-solid fa-calendar-days" },
     { id: "montar", label: "Montar / Desmontar Token (+ Regras de Cavalgar T20)", icon: "fa-solid fa-horse" },
@@ -283,10 +282,21 @@ export function obterGruposDock({ ehGM = false, recursos = null } = {}) {
   if (ehGM || rec.temConvocacao) {
     player.push({ id: "convocacoes", label: "Minhas Convocações, Parceiros & Familiares", icon: "fa-solid fa-hat-wizard" });
   }
+  if (!ehGM && rec.lojaAtiva === true) {
+    player.push({ id: "loja", label: "Loja T20", icon: "fa-solid fa-store" });
+  }
+  if (!ehGM && rec.temBauGrupo === true) {
+    player.push({ id: "bauGrupo", label: "Baú do Grupo", icon: "fa-solid fa-box-open" });
+  }
+  if (!ehGM && rec.temBaseGrupo === true) {
+    player.push({ id: "baseDominio", label: "Base & Domínio do Grupo", icon: "fa-solid fa-chess-rook" });
+  }
 
   const gm = ehGM
     ? [
+        { id: "landingPage", label: "Landing Page (Home, Carrossel de Cartas & Base Interativa)", icon: "fa-solid fa-compass" },
         { id: "novaFicha", label: "Nova Ficha T20 (Jogador, Mestre, Ameaça, Base, Perigo)", icon: "fa-solid fa-file-circle-plus" },
+        { id: "observarAssistente", label: "Observar Assistente dos Jogadores (Ao Vivo)", icon: "fa-solid fa-eye" },
         { id: "condicoes", label: "Condições T20 (Chat / Token)", icon: "fa-solid fa-bolt" },
         { id: "hostilidades", label: "Controle de Hostilidades da Cena (Amigável / Neutro / Hostil)", icon: "fa-solid fa-scale-unbalanced" },
         { id: "iniciativa", label: "Iniciar Combate & Iniciativa Única", icon: "fa-solid fa-shield-halved" },
@@ -430,7 +440,12 @@ export function renderizarDockParasita(acoes = {}) {
       : globalThis.game?.user?.character ||
         Array.from(globalThis.game?.actors || []).find((a) => a.type === "character" && a.isOwner) ||
         null;
-  const recursos = detectarRecursosDoPersonagem(atorJogadorAtivo);
+  const recursosPersonagem = detectarRecursosDoPersonagem(atorJogadorAtivo);
+  const recursosGrupo =
+    typeof acoes?._obterRecursosGrupo === "function"
+      ? acoes._obterRecursosGrupo(atorJogadorAtivo) || {}
+      : {};
+  const recursos = { ...recursosPersonagem, ...recursosGrupo };
   const { player, gm } = obterGruposDock({ ehGM, recursos });
   const tokensCena = globalThis.canvas?.tokens?.placeables || [];
   const monksTokenBarAtivo = Boolean(globalThis.game?.modules?.get?.("monks-tokenbar")?.active);

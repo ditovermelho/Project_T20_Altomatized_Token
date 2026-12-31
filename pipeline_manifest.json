@@ -1166,18 +1166,18 @@
         "segmentacao": "concluido",
         "estruturacao": "concluido",
         "validacao": "concluido",
-        "assets": "pendente",
-        "importacao": "pendente"
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     },
     {
       "id": "bestiario_criaturas_lote_03",
-      "titulo": "Bestiário de Arton — Criaturas Lote 03 (Javali → Príncipe Centauro, p. 97-135)",
+      "titulo": "Bestiário de Arton — Criaturas Lote 03 (Javali → Poltergeist, p. 97-134)",
       "extracao": {
         "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
         "livro": "Bestiário de Arton",
         "inicio": 97,
-        "fim": 135,
+        "fim": 134,
         "offset": 4,
         "categoria": "Criaturas Lote 03",
         "bruto": "database/bruto/bruto_bestiario_criaturas_lote_03.jsonl"
@@ -1203,21 +1203,21 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
         "assets": "pendente",
-        "importacao": "pendente"
+        "importacao": "concluido"
       }
     },
     {
       "id": "bestiario_criaturas_lote_04",
-      "titulo": "Bestiário de Arton — Criaturas Lote 04 (Protetor das Matas → Zumbis Monstruosos, p. 136-174)",
+      "titulo": "Bestiário de Arton — Criaturas Lote 04 (Príncipe Centauro → Zumbis Monstruosos, p. 135-174)",
       "extracao": {
         "pdf": "Data_Extract/data/T20-Bestiario-de-Arton-v1.1.pdf",
         "livro": "Bestiário de Arton",
-        "inicio": 136,
+        "inicio": 135,
         "fim": 174,
         "offset": 4,
         "categoria": "Criaturas Lote 04",
@@ -1244,12 +1244,12 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
         "assets": "pendente",
-        "importacao": "pendente"
+        "importacao": "concluido"
       }
     },
     {
@@ -1265,7 +1265,7 @@
         "bruto": "database/bruto/bruto_bestiario_parceiros.jsonl"
       },
       "segmentacao": {
-        "modo": "blocos",
+        "modo": "parceiros",
         "separar_regras": false,
         "inicio_itens": null,
         "categoria_itens": "Parceiros",
@@ -1285,12 +1285,12 @@
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
         "assets": "pendente",
-        "importacao": "pendente"
+        "importacao": "concluido"
       },
       "observacao": "Auditado 1-a-1 contra Parceiros-Extras: 0/26 presentes no módulo; todos os 26 faltam extrair."
     },
@@ -1595,23 +1595,33 @@
         "bruto": "database/bruto/bruto_deuses_menores_deuses_menores_de_arton.jsonl"
       },
       "segmentacao": {
-        "modo": "blocos",
-        "separar_regras": false,
+        "modo": "deuses_menores",
+        "separar_regras": true,
         "inicio_itens": null,
         "categoria_itens": "Deuses Menores de Arton",
-        "saida_itens": "database/extraido/extraido_deuses_menores_deuses_menores_de_arton.jsonl",
-        "saida_regras": null
+        "saida_itens": "database/extraido/extraido_deuses_menores_poderes.jsonl",
+        "saida_regras": "database/extraido/extraido_deuses_menores_regras.jsonl"
       },
       "estruturacao": [
         {
-          "entrada": "database/extraido/extraido_deuses_menores_deuses_menores_de_arton.jsonl",
-          "caso": "convocacoes-extras",
-          "tipo_padrao": "npc",
+          "entrada": "database/extraido/extraido_deuses_menores_poderes.jsonl",
+          "caso": "poderes-extras",
+          "tipo_padrao": "poder",
+          "subtipo": "concedido",
+          "pack": "poderes-extras",
+          "pasta_mundo": "Guia de Deuses Menores / Poderes Concedidos",
+          "saida_foundry": "foundrymodule/foundry_deuses_menores_poderes.json",
+          "fila_imagens": "image_queue/fila_imagens_deuses_menores_poderes.json"
+        },
+        {
+          "entrada": "database/extraido/extraido_deuses_menores_regras.jsonl",
+          "caso": "JournalEntry",
+          "tipo_padrao": "JournalEntry",
           "subtipo": "",
-          "pack": "convocacoes-extras",
-          "pasta_mundo": "Ameaças / Deuses Menores de Arton",
-          "saida_foundry": "foundrymodule/foundry_deuses_menores_deuses_menores_de_arton.json",
-          "fila_imagens": "image_queue/fila_imagens_deuses_menores_deuses_menores_de_arton.json"
+          "pack": "regras-efeitos-extras",
+          "pasta_mundo": "Guia de Deuses Menores",
+          "saida_foundry": "foundrymodule/foundry_deuses_menores_regras.json",
+          "fila_imagens": null
         }
       ],
       "status": {
@@ -1620,7 +1630,7 @@
         "estruturacao": "concluido",
         "validacao": "concluido",
         "assets": "concluido",
-        "importacao": "concluido"
+        "importacao": "pendente"
       }
     },
     {
@@ -1743,7 +1753,7 @@
         "estruturacao": "concluido",
         "validacao": "concluido",
         "assets": "concluido",
-        "importacao": "concluido"
+        "importacao": "nao_aplicavel"
       }
     },
     {
@@ -1784,7 +1794,7 @@
         "estruturacao": "concluido",
         "validacao": "concluido",
         "assets": "concluido",
-        "importacao": "concluido"
+        "importacao": "nao_aplicavel"
       }
     },
     {

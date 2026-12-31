@@ -33,6 +33,7 @@ export function obterIntegracoesAtivas() {
   const ativo = (id) => Boolean(globalThis.game?.modules?.get?.(id)?.active);
   return {
     fxmaster: ativo("fxmaster"),
+    diceSoNice: ativo("dice-so-nice"),
     monksTokenBar: ativo("monks-tokenbar"),
     monksActiveTiles: ativo("monks-active-tiles"),
     monksTileActionRegistrada: _tileActionRegistrada,

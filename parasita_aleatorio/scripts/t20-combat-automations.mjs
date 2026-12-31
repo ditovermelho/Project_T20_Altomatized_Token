@@ -299,3 +299,311 @@ export function vincularInputsDpr(bindFn) {
   ];
   for (const [k, parse] of campos) bindFn(`[name="${k}"]`, k, parse);
 }
+
+const ESCADA_DADOS_T20 = Object.freeze([
+  "1d3", "1d4", "1d6", "1d8", "1d10", "1d12",
+  "2d6", "3d6", "4d6", "4d8", "4d10", "4d12",
+]);
+
+const PASSOS_TAMANHO_BRIGA = Object.freeze({
+  min: -1,
+  minusculo: -1,
+  minuscula: -1,
+  peq: 0,
+  pequeno: 0,
+  pequena: 0,
+  med: 0,
+  medio: 0,
+  media: 0,
+  gra: 1,
+  grande: 1,
+  eno: 1,
+  enorme: 1,
+  col: 2,
+  colossal: 2,
+});
+
+function _normalizarCodigoTamanho(tamanho) {
+  const t = _norm(tamanho || "med");
+  if (t === "min" || t.startsWith("minuscul")) return "min";
+  if (t === "peq" || t.startsWith("pequen")) return "peq";
+  if (t === "gra" || t === "grande") return "gra";
+  if (t === "eno" || t === "enorme") return "eno";
+  if (t === "col" || t === "colossal") return "col";
+  return "med";
+}
+
+function _listarItensAtor(actor) {
+  if (!actor) return [];
+  if (Array.isArray(actor.items?.contents)) return actor.items.contents;
+  if (Array.isArray(actor.items)) return actor.items;
+  if (actor.items && typeof actor.items[Symbol.iterator] === "function") return Array.from(actor.items);
+  return [];
+}
+
+/**
+ * Calcula o nível efetivo do poder Briga (Lutador — T20 p. 75/82),
+ * considerando:
+ *  - Lutador: nível na classe Lutador.
+ *  - Duplo Feérico (Atlas de Arton): trava no nível 1 (não escala).
+ *  - Alma Livre (Heróis de Arton p. 82) e Diferentão (Ameaças de Arton p. 185): max(1, nível total - 4).
+ *  - Fallback: 1.
+ */
+export function calcularNivelEfetivoBriga(actor) {
+  if (!actor) return 0;
+  const lista = _listarItensAtor(actor);
+  const poderBriga = lista.find((it) => it?.type === "poder" && _norm(it.name) === "briga");
+  if (!poderBriga) return 0;
+
+  let nivelLutador = 0;
+  let nivelTotal = 0;
+  for (const it of lista) {
+    if (it?.type !== "classe") continue;
+    const nv = Math.max(0, Math.floor(Number(it.system?.niveis || 0)));
+    nivelTotal += nv;
+    if (_norm(it.name) === "lutador") {
+      nivelLutador += nv;
+    }
+  }
+  if (nivelLutador > 0) return nivelLutador;
+
+  const temEscalavelOutraClasse = lista.some((it) => {
+    if (it?.type !== "poder") return false;
+    const n = _norm(it.name);
+    return (
+      n === "alma livre" ||
+      n.startsWith("alma livre ") ||
+      n === "diferentao" ||
+      n.startsWith("diferentao ")
+    );
+  });
+
+  const fonteBriga = _norm(
+    poderBriga.system?.fonte ||
+      poderBriga.system?.origem ||
+      poderBriga.flags?.[MODULE_ID]?.origemPoder ||
+      ""
+  );
+  const brigaDeDuploFeerico = fonteBriga.includes("duplo feerico");
+  const temOrigemDuploFeerico =
+    _norm(actor.system?.detalhes?.origem || "").includes("duplo feerico") ||
+    lista.some((it) => {
+      const n = _norm(it?.name || "");
+      return n === "duplo feerico" || n.startsWith("duplo feerico ");
+    });
+
+  if (brigaDeDuploFeerico || (temOrigemDuploFeerico && !temEscalavelOutraClasse)) {
+    return 1;
+  }
+
+  if (temEscalavelOutraClasse) {
+    return Math.max(1, nivelTotal - 4);
+  }
+
+  return 1;
+}
+
+/**
+ * Calcula o dado de dano do Ataque Desarmado com Briga (T20 p. 75/82),
+ * aplicando a progressão por nível efetivo e o ajuste de passos por tamanho.
+ */
+export function calcularDanoBrigaT20({ nivelEfetivo = 1, tamanho = "med" } = {}) {
+  const nv = Math.max(1, Math.floor(Number(nivelEfetivo || 1)));
+  let dadoBase = "1d6";
+  if (nv >= 17) dadoBase = "2d6";
+  else if (nv >= 13) dadoBase = "1d12";
+  else if (nv >= 9) dadoBase = "1d10";
+  else if (nv >= 5) dadoBase = "1d8";
+
+  const tamCod = _normalizarCodigoTamanho(tamanho);
+  const passosTamanho = PASSOS_TAMANHO_BRIGA[tamCod] ?? 0;
+  const idxBase = ESCADA_DADOS_T20.indexOf(dadoBase);
+  const idxFinal = Math.max(0, Math.min(ESCADA_DADOS_T20.length - 1, idxBase + passosTamanho));
+  const dado = ESCADA_DADOS_T20[idxFinal];
+
+  return { dado, nivelEfetivo: nv, tamanho: tamCod, passosTamanho };
+}
+
+/**
+ * Monta o objeto de Item `arma` ("Ataque Desarmado") configurado para `tormenta20` v1.6.7
+ * conforme as regras oficiais do poder Briga.
+ */
+export function montarItemAtaqueDesarmadoBriga(actor) {
+  const nivelCalculado = calcularNivelEfetivoBriga(actor);
+  const nivelEfetivo = Math.max(1, nivelCalculado);
+  const tamanhoAtor = actor?.system?.tracos?.tamanho || "med";
+  const { dado, tamanho, passosTamanho } = calcularDanoBrigaT20({
+    nivelEfetivo,
+    tamanho: tamanhoAtor,
+  });
+
+  const ajusteTexto =
+    passosTamanho !== 0
+      ? ` (ajuste de tamanho ${tamanho.toUpperCase()}: ${passosTamanho > 0 ? `+${passosTamanho}` : passosTamanho} passo${Math.abs(passosTamanho) > 1 ? "s" : ""})`
+      : ` (tamanho ${tamanho.toUpperCase()})`;
+
+  return {
+    name: "Ataque Desarmado",
+    type: "arma",
+    img: "icons/skills/melee/unarmed-punch-fist.webp",
+    system: {
+      description: {
+        value: `<p><strong>Briga (Lutador)</strong> — Seus ataques desarmados causam dano letal ou não letal sem penalidades (T20 p. 75/82).</p><p><strong>Nível efetivo:</strong> ${nivelEfetivo} · <strong>Dano:</strong> ${dado}${ajusteTexto}.</p>`,
+        chat: "",
+        unidentified: "",
+      },
+      proficiencia: "simples",
+      proposito: "corpo-a-corpo",
+      empunhadura: "leve",
+      espacos: 0,
+      preco: 0,
+      qtd: 1,
+      equipado: true,
+      equipado2: { slot: 0, type: "hand" },
+      criticoM: 20,
+      criticoX: 2,
+      alcance: "",
+      rolls: [
+        {
+          name: "Ataque",
+          key: "ataque0",
+          type: "ataque",
+          parts: [
+            ["1d20", "", ""],
+            ["luta", "", ""],
+            ["0", "", ""],
+          ],
+          versatil: "",
+        },
+        {
+          name: "Dano",
+          key: "dano1",
+          type: "dano",
+          parts: [
+            [dado, "impacto", ""],
+            ["@for", "impacto", ""],
+          ],
+          versatil: "",
+        },
+      ],
+    },
+    flags: {
+      [MODULE_ID]: {
+        ataqueDesarmadoBriga: true,
+        nivelEfetivoBriga: nivelEfetivo,
+        dadoBriga: dado,
+      },
+    },
+  };
+}
+
+const _locksBriga = new Map();
+
+async function _executarSincronizarAtaqueDesarmadoBriga(actor) {
+  if (!actor) return { ok: false, motivo: "Ator inválido." };
+  const nivelEfetivo = calcularNivelEfetivoBriga(actor);
+  if (nivelEfetivo <= 0) {
+    return { ok: false, motivo: "Ator não possui Briga." };
+  }
+
+  const itemObj = montarItemAtaqueDesarmadoBriga(actor);
+  const { dadoBriga, nivelEfetivoBriga } = itemObj.flags[MODULE_ID];
+  const lista = _listarItensAtor(actor);
+  const existentes = lista.filter(
+    (it) =>
+      it?.flags?.[MODULE_ID]?.ataqueDesarmadoBriga === true ||
+      (it?.type === "arma" && _norm(it.name) === "ataque desarmado")
+  );
+
+  if (existentes.length > 0) {
+    const existente =
+      existentes.find((it) => it?.flags?.[MODULE_ID]?.ataqueDesarmadoBriga === true) || existentes[0];
+
+    // Remove excedentes caso existam duplicatas criadas anteriormente
+    if (existentes.length > 1) {
+      const excedentes = existentes.filter((it) => it !== existente);
+      const idsRemover = excedentes.map((it) => it.id || it._id).filter(Boolean);
+      if (idsRemover.length > 0 && typeof actor.deleteEmbeddedDocuments === "function") {
+        await actor.deleteEmbeddedDocuments("Item", idsRemover);
+      } else {
+        for (const exc of excedentes) {
+          if (typeof exc?.delete === "function") await exc.delete();
+        }
+      }
+    }
+
+    const flagAtual = existente.flags?.[MODULE_ID] || {};
+    const rollDanoAtual = Array.isArray(existente.system?.rolls)
+      ? existente.system.rolls.find((r) => r?.type === "dano")
+      : null;
+    const dadoAtual = rollDanoAtual?.parts?.[0]?.[0] || flagAtual.dadoBriga || "";
+    const nivelAtual = Number(flagAtual.nivelEfetivoBriga || 0);
+
+    if (
+      flagAtual.ataqueDesarmadoBriga === true &&
+      dadoAtual === dadoBriga &&
+      nivelAtual === nivelEfetivoBriga
+    ) {
+      return {
+        ok: true,
+        acao: "inalterado",
+        item: existente,
+        dado: dadoBriga,
+        nivelEfetivo: nivelEfetivoBriga,
+      };
+    }
+
+    const patch = {
+      "system.description.value": itemObj.system.description.value,
+      "system.rolls": itemObj.system.rolls,
+      [`flags.${MODULE_ID}.ataqueDesarmadoBriga`]: true,
+      [`flags.${MODULE_ID}.nivelEfetivoBriga`]: nivelEfetivoBriga,
+      [`flags.${MODULE_ID}.dadoBriga`]: dadoBriga,
+    };
+    if (typeof existente.update === "function") {
+      await existente.update(patch);
+    } else if (typeof actor.updateEmbeddedDocuments === "function") {
+      await actor.updateEmbeddedDocuments("Item", [{ _id: existente.id || existente._id, ...patch }]);
+    }
+    return {
+      ok: true,
+      acao: "atualizado",
+      item: existente,
+      dado: dadoBriga,
+      nivelEfetivo: nivelEfetivoBriga,
+    };
+  }
+
+  const criados =
+    typeof actor.createEmbeddedDocuments === "function"
+      ? await actor.createEmbeddedDocuments("Item", [itemObj])
+      : [];
+  return {
+    ok: true,
+    acao: "criado",
+    item: criados?.[0] || itemObj,
+    dado: dadoBriga,
+    nivelEfetivo: nivelEfetivoBriga,
+  };
+}
+
+/**
+ * Cria ou atualiza (sem duplicar) o item "Ataque Desarmado" na ficha do ator
+ * quando este possui o poder Briga. Serializa chamadas concorrentes por ator.
+ */
+export async function sincronizarAtaqueDesarmadoBriga(actor) {
+  if (!actor) return { ok: false, motivo: "Ator inválido." };
+  const chave = actor.id || actor._id || actor;
+  const anterior = _locksBriga.get(chave) || Promise.resolve();
+  const tarefa = anterior
+    .catch(() => {})
+    .then(() => _executarSincronizarAtaqueDesarmadoBriga(actor));
+  _locksBriga.set(chave, tarefa);
+  try {
+    return await tarefa;
+  } finally {
+    if (_locksBriga.get(chave) === tarefa) {
+      _locksBriga.delete(chave);
+    }
+  }
+}

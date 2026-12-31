@@ -149,9 +149,11 @@ import {
   aplicarDanoComResistenciaT20,
   aplicarVenenoNaArmaT20,
   calcularDanoEsperadoT20,
+  calcularNivelEfetivoBriga,
   consumirMunicaoT20,
   converterMagiaEmEngenhocaT20,
   montarAtaqueComEscudoT20,
+  sincronizarAtaqueDesarmadoBriga,
 } from "./t20-combat-automations.mjs";
 import {
   CATALOGO_SKINS_T20,
@@ -165,6 +167,12 @@ import {
   registrarHooksSkinsT20,
 } from "./t20-skins.mjs";
 import {
+  SETTING_SYNC_DADOS_SKIN,
+  abrirConfiguradorDados3D,
+  aplicarDados3DPorSkin,
+  registrarIntegracaoDiceSoNice,
+} from "./dice-so-nice-t20.mjs";
+import {
   CONFIG_LANDING_PAGE_PADRAO,
   PERFIS_LANDING_PAGE_T20,
   ParasitaLandingPageApp,
@@ -175,7 +183,14 @@ import {
   montarSpecCenaLandingPage,
   posicionarMobiliaNaCenaBase,
   registrarSocketLandingPage,
+  registrarSyncMolduraCarrossel,
 } from "./landing-page-builder.mjs";
+import {
+  SETTING_GRUPOS_JOGADORES,
+  SETTING_LOJA_ATIVA,
+  obterEstadoLojaAtiva,
+  obterRecursosGrupoParaJogador,
+} from "./party-groups.mjs";
 import {
   abrirFichaSimplificadaT20,
   gerarLogAuditoriaFichaT20,
@@ -190,7 +205,10 @@ import {
   prepararContextoFichaParasita,
   registrarFichaParasitaT20,
 } from "./parasita-actor-sheet.mjs";
+import { abrirConfiguradorFichaParasita } from "./sheet-config-app.mjs";
 import { ParasitaWizardApp } from "./wizard-app.mjs";
+import { abrirObservadorAssistente, registrarSocketWizardMonitor } from "./wizard-monitor.mjs";
+import { abrirDialogoParasita, escapeHtml } from "./ui-helpers.mjs";
 
 const SETTING_ATIVO = "parasitaAtivo";
 
@@ -351,6 +369,63 @@ export function abrirGolpePessoal(actorOpcional = null) {
   return app;
 }
 
+export async function abrirPreviewEngenhocaT20(magiaDoc) {
+  if (!estaAtivo()) {
+    ui.notifications.warn("ParasitaAleatório está desativado em Configurações do Jogo (Game Settings).");
+    return null;
+  }
+  if (!magiaDoc || magiaDoc.type !== "magia") return null;
+  if (!magiaDoc.isOwner && !game.user?.isGM) {
+    ui.notifications.warn("Você não tem permissão para converter esta magia em Engenhoca.");
+    return null;
+  }
+  const eng = converterMagiaEmEngenhocaT20(magiaDoc);
+  if (!eng) return null;
+  const meta = eng.flags?.[MODULE_ID] || {};
+  const podeCriarNoAtor = Boolean(magiaDoc.parent && typeof magiaDoc.parent.createEmbeddedDocuments === "function");
+  const content = `
+    <div class="parasita-engenhoca-preview">
+      <p><strong>${escapeHtml(eng.name)}</strong></p>
+      <ul>
+        <li><strong>Círculo:</strong> ${meta.circulo ?? 1}º</li>
+        <li><strong>Ativação:</strong> Ofício (Engenhoqueiro) <strong>CD ${meta.cdBase ?? 16}</strong> (+5 por uso adicional no dia)</li>
+        <li><strong>Custo de Fabricação:</strong> T$ ${meta.precoFabricacao ?? 100} (1 espaço, 0 PM)</li>
+      </ul>
+      <p class="parasita-muted">${podeCriarNoAtor ? `Será adicionada à ficha de ${escapeHtml(magiaDoc.parent.name)}.` : "Será criada na aba Itens do Mundo."}</p>
+    </div>
+  `;
+  return abrirDialogoParasita({
+    tipo: "wait",
+    classes: ["parasita-engenhoca-dialog"],
+    title: `Engenhoca T20 — ${magiaDoc.name}`,
+    width: 480,
+    content,
+    buttons: [
+      {
+        action: "criar",
+        label: "Criar Engenhoca",
+        icon: "fa-solid fa-gears",
+        default: true,
+        callback: async () => {
+          if (podeCriarNoAtor) {
+            await magiaDoc.parent.createEmbeddedDocuments("Item", [eng]);
+            ui.notifications.info(`Engenhoca "${eng.name}" criada em ${magiaDoc.parent.name}.`);
+          } else if (globalThis.Item?.create) {
+            await Item.create(eng);
+            ui.notifications.info(`Engenhoca "${eng.name}" criada no Mundo.`);
+          }
+          return eng;
+        },
+      },
+      {
+        action: "fechar",
+        label: "Fechar",
+        icon: "fa-solid fa-times",
+      },
+    ],
+  });
+}
+
 export function abrirFerramentasCampanha(options = {}) {
   if (!estaAtivo()) {
     ui.notifications.warn("ParasitaAleatório está desativado em Configurações do Jogo (Game Settings).");
@@ -509,10 +584,65 @@ Hooks.once("init", () => {
     onChange: () => aoMudarSkinGlobal(),
   });
 
+  game.settings.register(MODULE_ID, SETTING_SYNC_DADOS_SKIN, {
+    name: "Sincronizar Dados 3D (Dice So Nice) com a Skin da Ficha",
+    hint: "Quando ativado e o módulo Dice So Nice estiver ativo, atualiza automaticamente as cores, material e textura dos seus dados 3D sempre que a Skin da Ficha do seu personagem mudar.",
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: false,
+  });
+
+  const _obterRecursosGrupoDock = (actorAlvo = null) => {
+    const ator =
+      actorAlvo ||
+      game.user?.character ||
+      canvas?.tokens?.controlled?.[0]?.actor ||
+      game.actors?.find((a) => a.type === "character" && a.isOwner) ||
+      null;
+    let grupos = [];
+    let lojaAtiva = false;
+    try {
+      grupos = game.settings.get(MODULE_ID, SETTING_GRUPOS_JOGADORES) || [];
+    } catch {
+      grupos = [];
+    }
+    try {
+      lojaAtiva = Boolean(obterEstadoLojaAtiva());
+    } catch {
+      try {
+        lojaAtiva = Boolean(game.settings.get(MODULE_ID, SETTING_LOJA_ATIVA));
+      } catch {
+        lojaAtiva = false;
+      }
+    }
+    return obterRecursosGrupoParaJogador(ator, { grupos, lojaAtiva });
+  };
+
   const _acoesDock = {
+    _obterRecursosGrupo: _obterRecursosGrupoDock,
     wizard: () => abrirParasita(),
     landingPage: () => abrirLandingPageT20(),
     skin: () => abrirSeletorSkinT20(game.user?.character || null),
+    loja: () => {
+      const lojaAtor =
+        game.actors?.find((a) => a.flags?.[MODULE_ID]?.itemPileT20?.modo === "mercador") ||
+        game.actors?.find((a) => a.flags?.[MODULE_ID]?.itemPileT20?.ativo) ||
+        null;
+      abrirItemPileT20(lojaAtor, game.user?.character || null);
+    },
+    bauGrupo: () => {
+      const rec = _obterRecursosGrupoDock();
+      const bau = rec?.bauActorId ? game.actors?.get(rec.bauActorId) : null;
+      if (bau) abrirItemPileT20(bau, game.user?.character || null);
+      else ui.notifications.warn("Nenhum Baú do Grupo configurado para o seu grupo.");
+    },
+    baseDominio: () => {
+      const rec = _obterRecursosGrupoDock();
+      const base = rec?.baseActorId ? game.actors?.get(rec.baseActorId) : null;
+      if (base) abrirAssistenteBaseDominio(base);
+      else ui.notifications.warn("Nenhuma Base & Domínio configurada para o seu grupo.");
+    },
     lojaOuPilha: () => {
       const sel = canvas?.tokens?.controlled?.[0]?.actor;
       const pilha = sel || game.actors?.find((a) => a.flags?.[MODULE_ID]?.itemPileT20?.ativo);
@@ -535,6 +665,7 @@ Hooks.once("init", () => {
       else ui.notifications.warn("Nenhuma cena ativa encontrada.");
     },
     novaFicha: () => abrirNovaFicha(),
+    observarAssistente: () => abrirObservadorAssistente(),
     encontros: () => abrirEncontros("ameacas"),
     campanha: () => abrirFerramentasCampanha(),
   };
@@ -557,6 +688,25 @@ Hooks.once("init", () => {
     config: false,
     type: Object,
     default: ESTADO_DOCK_PADRAO,
+  });
+
+  game.settings.register(MODULE_ID, SETTING_GRUPOS_JOGADORES, {
+    name: "Grupos de Jogadores (Baú & Base do Grupo)",
+    scope: "world",
+    config: false,
+    type: Array,
+    default: [],
+    onChange: () => atualizarDock(),
+  });
+
+  game.settings.register(MODULE_ID, SETTING_LOJA_ATIVA, {
+    name: "Loja Ativa na Campanha (Exibir Loja no Dock dos Jogadores)",
+    hint: "Quando ativado, os jogadores visualizam o botão da Loja T20 no Dock flutuante.",
+    scope: "world",
+    config: true,
+    type: Boolean,
+    default: false,
+    onChange: () => atualizarDock(),
   });
 
   let _dockTimer = null;
@@ -598,6 +748,7 @@ Hooks.once("init", () => {
     });
     registrarSocketItemPilesT20();
     registrarSocketLandingPage();
+    registrarSocketWizardMonitor();
     inicializarSocketParasita();
   });
   Hooks.on("canvasReady", _agendarAtualizacaoDock);
@@ -612,14 +763,53 @@ Hooks.once("init", () => {
   Hooks.on("userConnected", _agendarAtualizacaoDock);
 
   // Ao pegar o poder "Golpe Pessoal" em uma ficha de personagem, abre o Construtor de Golpe Pessoal automaticamente
+  // Ao pegar "Briga" (ou adicionar classe Lutador / subir nível com Briga), sincroniza o item "Ataque Desarmado" com debounce por ator
+  const _timersBriga = new Map();
+  const _agendarSincronizarBriga = (actor) => {
+    if (!actor) return;
+    const chave = actor.id || actor._id || actor;
+    clearTimeout(_timersBriga.get(chave));
+    _timersBriga.set(
+      chave,
+      setTimeout(() => {
+        _timersBriga.delete(chave);
+        sincronizarAtaqueDesarmadoBriga(actor).catch(() => {});
+      }, 120)
+    );
+  };
+
   Hooks.on("createItem", (item, _opts, userId) => {
     if (!estaAtivo()) return;
     if (game.user?.id && userId && userId !== game.user.id) return;
+    if (item?.flags?.[MODULE_ID]?.ataqueDesarmadoBriga === true) return;
     const actor = item?.parent;
     if (!actor || actor.documentName !== "Actor" || actor.type !== "character") return;
     const nomeNorm = String(item.name || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
     if (item.type === "poder" && nomeNorm === "golpe pessoal") {
       abrirGolpePessoal(actor);
+    }
+    if (
+      (item.type === "poder" &&
+        (nomeNorm === "briga" ||
+          nomeNorm === "alma livre" ||
+          nomeNorm.startsWith("alma livre ") ||
+          nomeNorm === "diferentao" ||
+          nomeNorm.startsWith("diferentao "))) ||
+      (item.type === "classe" && (nomeNorm === "lutador" || calcularNivelEfetivoBriga(actor) > 0))
+    ) {
+      _agendarSincronizarBriga(actor);
+    }
+  });
+
+  Hooks.on("updateItem", (item, changes, _opts, userId) => {
+    if (!estaAtivo()) return;
+    if (game.user?.id && userId && userId !== game.user.id) return;
+    if (item?.flags?.[MODULE_ID]?.ataqueDesarmadoBriga === true) return;
+    if (item?.type !== "classe" || changes?.system?.niveis === undefined) return;
+    const actor = item?.parent;
+    if (!actor || actor.documentName !== "Actor" || actor.type !== "character") return;
+    if (calcularNivelEfetivoBriga(actor) > 0) {
+      _agendarSincronizarBriga(actor);
     }
   });
 
@@ -638,6 +828,8 @@ Hooks.once("init", () => {
   registrarHooksVisaoT20(estaAtivo);
   registrarHooksAurasEDanoContinuo(estaAtivo);
   registrarHooksSkinsT20(estaAtivo);
+  registrarIntegracaoDiceSoNice(estaAtivo);
+  registrarSyncMolduraCarrossel();
   registrarFichaParasitaT20();
   carregarErratasT20().catch(() => {});
 
@@ -722,12 +914,16 @@ Hooks.once("init", () => {
       converterMagiaEmEngenhocaT20,
       calcularDanoEsperadoT20,
       aplicarDanoComResistenciaT20,
+      sincronizarAtaqueDesarmadoBriga,
       // Skins de Fichas & Chat T20
       CATALOGO_SKINS_T20,
       abrirSeletorSkinT20,
       definirSkinDoAtor,
       obterSkinDoAtor,
       aplicarSkinEmElemento,
+      // Dice So Nice (Dados 3D sincronizados com a Skin)
+      abrirConfiguradorDados3D,
+      aplicarDados3DPorSkin,
       // Landing Page + Carrossel de Cartas + Base Interativa
       PERFIS_LANDING_PAGE_T20,
       abrirLandingPageT20,
@@ -741,6 +937,8 @@ Hooks.once("init", () => {
       gerarStatblockSimplificadoHTML,
       abrirFichaSimplificadaT20,
       abrirImportadorFichasDeNimb,
+      abrirObservadorAssistente,
+      abrirConfiguradorFichaParasita,
     };
   }
 
@@ -792,12 +990,17 @@ Hooks.once("init", () => {
     converterEngenhoca: converterMagiaEmEngenhocaT20,
     calcularDano: calcularDanoEsperadoT20,
     aplicarDanoRD: aplicarDanoComResistenciaT20,
+    sincronizarAtaqueDesarmadoBriga,
     skin: abrirSeletorSkinT20,
     definirSkinAtor: definirSkinDoAtor,
+    dados3d: abrirConfiguradorDados3D,
+    sincronizarDadosSkin: aplicarDados3DPorSkin,
     landingPage: abrirLandingPageT20,
     importarNimb: abrirImportadorFichasDeNimb,
     fichaSimplificada: abrirFichaSimplificadaT20,
     auditoriaFicha: gerarLogAuditoriaFichaT20,
+    observarAssistente: abrirObservadorAssistente,
+    configFicha: abrirConfiguradorFichaParasita,
   };
 });
 
@@ -821,39 +1024,53 @@ function _adicionarBotaoV1(buttons, cssClass, label, onclick, icon = "fas fa-wan
   });
 }
 
-// Foundry VTT v13 / v14 (ApplicationV2) — Fichas de Ator (Personagem -> Wizard; Ameaça/NPC -> Inspetor GM + Tesouro)
+// Foundry VTT v13 / v14 (ApplicationV2) — Fichas de Ator (Personagem -> Wizard; Ameaça/NPC -> Inspetor GM + Tesouro; Simple -> Loja/Baú)
 Hooks.on("getHeaderControlsActorSheetV2", (sheet, controls) => {
   if (!estaAtivo()) return;
   const actor = sheet?.document;
   if (!actor) return;
-  if (actor.type === "character") {
-    if (!actor.isOwner && !game.user.isGM) return;
+  const podeEditar = Boolean(actor.isOwner || game.user.isGM);
+  if (actor.type === "character" && podeEditar) {
     _adicionarControleV2(controls, "parasita-wizard", "ParasitaAleatório", () => abrirParasita(actor));
-    _adicionarControleV2(controls, "parasita-skin-ator", "Skin da Ficha", () => abrirSeletorSkinT20(actor), "fa-solid fa-palette");
-  } else if (actor.type === "bases") {
-    if (!actor.isOwner && !game.user.isGM) return;
+  } else if (actor.type === "bases" && podeEditar) {
     _adicionarControleV2(controls, "parasita-base-dominio", "Parasita (Base & Domínio)", () => abrirAssistenteBaseDominio(actor), "fa-solid fa-chess-rook");
-  } else if (game.user.isGM) {
+  } else if (actor.type === "simple" && podeEditar) {
+    _adicionarControleV2(controls, "parasita-item-pile", "Loja / Baú", () => abrirItemPileT20(actor, game.user?.character || null), "fa-solid fa-store");
+  }
+  if (game.user.isGM && !["character", "bases"].includes(actor.type)) {
     _adicionarControleV2(controls, "parasita-validar-ator", "Parasita (Validar)", () => abrirInspetorParasita(actor), "fa-solid fa-shield-halved");
     if (["npc", "simple"].includes(actor.type)) {
       _adicionarControleV2(controls, "parasita-tesouro-ator", "Parasita (Tesouro)", () => abrirRoladorTesouros(actor), "fa-solid fa-coins");
     }
   }
+  if (["character", "npc", "bases"].includes(actor.type) && podeEditar) {
+    _adicionarControleV2(controls, "parasita-skin-ator", "Skin da Ficha", () => abrirSeletorSkinT20(actor), "fa-solid fa-palette");
+  }
+  if (actor.type === "character" && podeEditar) {
+    _adicionarControleV2(controls, "parasita-dados-3d", "Dados 3D", () => abrirConfiguradorDados3D(actor), "fa-solid fa-dice-d20");
+  }
 });
 
-// Fallback V1 para Fichas de Ator (Personagem e Ameaças/NPCs) — cada botão precisa de `class` única no V1!
+// Fallback V1 para Fichas de Ator (Personagem, Bases, Simple e Ameaças/NPCs) — cada botão precisa de `class` única no V1!
 Hooks.on("getActorSheetHeaderButtons", (sheet, buttons) => {
   if (!estaAtivo()) return;
   const actor = sheet?.actor || sheet?.document;
   if (!actor) return;
-  if (actor.type === "character") {
-    if (!actor.isOwner && !game.user.isGM) return;
+  const podeEditar = Boolean(actor.isOwner || game.user.isGM);
+  if (actor.type === "character" && podeEditar) {
     _adicionarBotaoV1(buttons, "parasita-btn-wizard", "ParasitaAleatório", () => abrirParasita(actor));
-    _adicionarBotaoV1(buttons, "parasita-btn-skin-ator", "Skin", () => abrirSeletorSkinT20(actor), "fas fa-palette");
-  } else if (actor.type === "bases") {
-    if (!actor.isOwner && !game.user.isGM) return;
+  } else if (actor.type === "bases" && podeEditar) {
     _adicionarBotaoV1(buttons, "parasita-btn-base-dominio", "Base & Domínio", () => abrirAssistenteBaseDominio(actor), "fas fa-chess-rook");
-  } else if (game.user.isGM) {
+  } else if (actor.type === "simple" && podeEditar) {
+    _adicionarBotaoV1(buttons, "parasita-btn-item-pile", "Loja / Baú", () => abrirItemPileT20(actor, game.user?.character || null), "fas fa-store");
+  }
+  if (["character", "npc", "bases"].includes(actor.type) && podeEditar) {
+    _adicionarBotaoV1(buttons, "parasita-btn-skin-ator", "Skin", () => abrirSeletorSkinT20(actor), "fas fa-palette");
+  }
+  if (actor.type === "character" && podeEditar) {
+    _adicionarBotaoV1(buttons, "parasita-btn-dados-3d", "Dados 3D", () => abrirConfiguradorDados3D(actor), "fas fa-dice-d20");
+  }
+  if (game.user.isGM && !["character", "bases"].includes(actor.type)) {
     _adicionarBotaoV1(buttons, "parasita-btn-validar-ator", "Parasita (Validar)", () => abrirInspetorParasita(actor), "fas fa-shield-halved");
     if (["npc", "simple"].includes(actor.type)) {
       _adicionarBotaoV1(buttons, "parasita-btn-tesouro-ator", "Tesouro", () => abrirRoladorTesouros(actor), "fas fa-coins");
@@ -862,11 +1079,18 @@ Hooks.on("getActorSheetHeaderButtons", (sheet, buttons) => {
 });
 
 // Itens / Poderes / Magias / Armas / Equipamentos / Consumíveis (V2 e V1)
-// GM: acesso completo | Player dono de arma/equipamento: acesso à aba Superiores & Encantos
+// GM: acesso completo | Player dono de arma/equipamento: acesso à aba Superiores & Encantos | Magia: Engenhoca
 Hooks.on("getHeaderControlsItemSheetV2", (sheet, controls) => {
   if (!estaAtivo()) return;
   const doc = sheet?.document;
   if (!doc) return;
+  const indErr = obterIndiceErratasSincrono();
+  if (indErr && verificarErrataNoDocumento(doc, indErr).temPendente) {
+    _adicionarControleV2(controls, "parasita-errata-item", "! Errata T20", () => abrirDialogoErrataItem(doc), "fa-solid fa-exclamation");
+  }
+  if (doc.type === "magia" && (doc.isOwner || game.user.isGM)) {
+    _adicionarControleV2(controls, "parasita-engenhoca", "Engenhoca", () => abrirPreviewEngenhocaT20(doc), "fa-solid fa-gears");
+  }
   if (game.user.isGM) {
     _adicionarControleV2(controls, "parasita-validar-item", "Parasita (Efeitos/Validar)", () => abrirInspetorParasita(doc), "fa-solid fa-bolt");
   } else if (["arma", "equipamento"].includes(doc.type) && doc.isOwner) {
@@ -888,6 +1112,9 @@ Hooks.on("getItemSheetHeaderButtons", (sheet, buttons) => {
   if (indErr && verificarErrataNoDocumento(doc, indErr).temPendente) {
     _adicionarBotaoV1(buttons, "parasita-btn-errata-item", "! Errata", () => abrirDialogoErrataItem(doc), "fas fa-exclamation");
   }
+  if (doc.type === "magia" && (doc.isOwner || game.user.isGM)) {
+    _adicionarBotaoV1(buttons, "parasita-btn-engenhoca", "Engenhoca", () => abrirPreviewEngenhocaT20(doc), "fas fa-gears");
+  }
   if (game.user.isGM) {
     _adicionarBotaoV1(buttons, "parasita-btn-validar-item", "Parasita", () => abrirInspetorParasita(doc), "fas fa-bolt");
   } else if (["arma", "equipamento"].includes(doc.type) && doc.isOwner) {
@@ -901,7 +1128,7 @@ Hooks.on("getItemSheetHeaderButtons", (sheet, buttons) => {
   }
 });
 
-// ActiveEffectConfig, Cenas (SceneConfig) & Diários (Foundry v14 ApplicationV2 + V1 fallback)
+// ActiveEffectConfig, Cenas (SceneConfig), Tabelas (RollTableConfig) & Diários (Foundry v14 ApplicationV2 + V1 fallback)
 Hooks.on("getHeaderControlsActiveEffectConfig", (sheet, controls) => {
   if (!estaAtivo() || !game.user.isGM) return;
   const doc = sheet?.document;
@@ -914,6 +1141,13 @@ Hooks.on("getHeaderControlsSceneConfig", (sheet, controls) => {
   const doc = sheet?.document;
   if (!doc) return;
   _adicionarControleV2(controls, "parasita-cena", "Parasita (Mapa/Grid T20)", () => abrirAssistenteCena(doc), "fa-solid fa-map");
+});
+
+Hooks.on("getHeaderControlsRollTableConfig", (sheet, controls) => {
+  if (!estaAtivo() || !game.user.isGM) return;
+  const doc = sheet?.document;
+  if (!doc) return;
+  _adicionarControleV2(controls, "parasita-rolltable", "Parasita (Tesouros/Tabelas)", () => abrirRoladorTesouros(), "fa-solid fa-dice-d20");
 });
 
 Hooks.on("getHeaderControlsJournalEntrySheet", (sheet, controls) => {
@@ -936,16 +1170,25 @@ Hooks.on("getHeaderControlsApplicationV2", (app, controls) => {
   const doc = app?.document;
   if (!doc) return;
   if (doc.documentName === "Actor") {
-    if (doc.type === "character" && (doc.isOwner || game.user.isGM)) {
+    const podeEditar = Boolean(doc.isOwner || game.user.isGM);
+    if (doc.type === "character" && podeEditar) {
       _adicionarControleV2(controls, "parasita-wizard", "ParasitaAleatório", () => abrirParasita(doc));
-      _adicionarControleV2(controls, "parasita-skin-ator", "Skin da Ficha", () => abrirSeletorSkinT20(doc), "fa-solid fa-palette");
-    } else if (doc.type === "bases" && (doc.isOwner || game.user.isGM)) {
+    } else if (doc.type === "bases" && podeEditar) {
       _adicionarControleV2(controls, "parasita-base-dominio", "Parasita (Base & Domínio)", () => abrirAssistenteBaseDominio(doc), "fa-solid fa-chess-rook");
-    } else if (game.user.isGM) {
+    } else if (doc.type === "simple" && podeEditar) {
+      _adicionarControleV2(controls, "parasita-item-pile", "Loja / Baú", () => abrirItemPileT20(doc, game.user?.character || null), "fa-solid fa-store");
+    }
+    if (game.user.isGM && !["character", "bases"].includes(doc.type)) {
       _adicionarControleV2(controls, "parasita-validar-ator", "Parasita (Validar)", () => abrirInspetorParasita(doc), "fa-solid fa-shield-halved");
       if (["npc", "simple"].includes(doc.type)) {
         _adicionarControleV2(controls, "parasita-tesouro-ator", "Parasita (Tesouro)", () => abrirRoladorTesouros(doc), "fa-solid fa-coins");
       }
+    }
+    if (["character", "npc", "bases"].includes(doc.type) && podeEditar) {
+      _adicionarControleV2(controls, "parasita-skin-ator", "Skin da Ficha", () => abrirSeletorSkinT20(doc), "fa-solid fa-palette");
+    }
+    if (doc.type === "character" && podeEditar) {
+      _adicionarControleV2(controls, "parasita-dados-3d", "Dados 3D", () => abrirConfiguradorDados3D(doc), "fa-solid fa-dice-d20");
     }
     return;
   }
@@ -953,6 +1196,9 @@ Hooks.on("getHeaderControlsApplicationV2", (app, controls) => {
     const indErr = obterIndiceErratasSincrono();
     if (indErr && verificarErrataNoDocumento(doc, indErr).temPendente) {
       _adicionarControleV2(controls, "parasita-errata-item", "! Errata T20", () => abrirDialogoErrataItem(doc), "fa-solid fa-exclamation");
+    }
+    if (doc.type === "magia" && (doc.isOwner || game.user.isGM)) {
+      _adicionarControleV2(controls, "parasita-engenhoca", "Engenhoca", () => abrirPreviewEngenhocaT20(doc), "fa-solid fa-gears");
     }
   }
   if (game.user.isGM) {
@@ -964,6 +1210,8 @@ Hooks.on("getHeaderControlsApplicationV2", (app, controls) => {
       _adicionarControleV2(controls, "parasita-validar-item", "Parasita (Efeitos/Validar)", () => abrirInspetorParasita(doc), "fa-solid fa-bolt");
     } else if (doc.documentName === "JournalEntry") {
       _adicionarControleV2(controls, "parasita-journal", "Parasita (Links/Validar)", () => abrirInspetorParasita(doc), "fa-solid fa-link");
+    } else if (doc.documentName === "RollTable") {
+      _adicionarControleV2(controls, "parasita-rolltable", "Parasita (Tesouros/Tabelas)", () => abrirRoladorTesouros(), "fa-solid fa-dice-d20");
     }
   } else if (doc.documentName === "Item" && ["arma", "equipamento"].includes(doc.type) && doc.isOwner) {
     _adicionarControleV2(

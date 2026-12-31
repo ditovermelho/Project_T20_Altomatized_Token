@@ -17,7 +17,8 @@ _RX_CABECALHO_AMEACA = re.compile(
     r"(?:ND\s+(?P<nd>[0-9/]+|S\+?|-|—|–)\s*\n+)?"
     r"(?P<tipo>(?:Animal|Construto|Esp[íi]rito|Humanoide|Monstro|Morto-?vivo)"
     r"(?:\s*\([^)\n]+\))?\s+"
-    r"(?:Min[úu]scul[oa]|Pequen[oa]|M[ée]di[oa]|Grande|Enorme|Colossal))\s+"
+    r"(?:Min[úu]scul[oa]|Pequen[oa]|M[ée]di[oa]|Grande|Enorme|Colossal)"
+    r"(?:\s*\([^)\n]+\))?)\s+"
     r"(?=Iniciativa\s+[+-–—]?\d+|Defesa\s+\d+|Defesa\s+[—–-])",
 )
 
@@ -133,7 +134,11 @@ def segmentar_ameacas(
         rx_habilidade_inline = re.compile(
             r"^[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç'’\-]+(?:\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç'’\-]+){1,3}\s+(?:O|A|Os|As|Quando|Sempre|Se|Enquanto|Cada)\b"
         )
-        rx_legenda_dup = re.compile(r"\b([A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç]{3,})\s+\1\b", re.IGNORECASE)
+        rx_legenda_dup = re.compile(
+            r"\b([A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç]{3,})\s+\1\b|"
+            r"\b([A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç'’\-]{2,}(?:\s+[A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç'’\-]{2,}){1,3})\s+\2\b",
+            re.IGNORECASE,
+        )
         frases_lore = [
             fr.strip()
             for fr in re.split(r"(?<=[.!?])\s+", lore_limpo)
@@ -183,8 +188,21 @@ def segmentar_ameacas(
         if len(palavras) >= 2 and len(palavras) % 2 == 0 and palavras[: len(palavras) // 2] == palavras[len(palavras) // 2 :]:
             nome = " ".join(palavras[: len(palavras) // 2])
 
+        # Corrige kerning quebrado em títulos (ex.: "M ago" -> "Mago"), preservando artigos isolados A/O/E
+        nome = re.sub(
+            r"\b([A-ZÁÉÍÓÚÂÊÔÃÕÇ])\s+([a-záéíóúâêôãõç]{3,})\b",
+            lambda mk: (mk.group(1) + mk.group(2)) if mk.group(1) not in ("A", "O", "E") else mk.group(0),
+            nome,
+        )
+
+        _SIGLAS_E_ROMANOS = {
+            "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X",
+            "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX",
+            "ND", "PM", "PV", "CD", "RD",
+        }
+
         def _fix_caps_palavra(w: str) -> str:
-            if w in {"I", "II", "III", "IV", "V", "VI", "ND", "PM", "PV", "CD", "RD"}:
+            if w.upper() in _SIGLAS_E_ROMANOS and w.isupper():
                 return w
             if "-" in w:
                 return "-".join(_fix_caps_palavra(p) for p in w.split("-"))

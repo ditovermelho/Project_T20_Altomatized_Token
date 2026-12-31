@@ -23,6 +23,8 @@ from slicing import (
     _mesclar_fragmentos_mesmo_item,
 )
 from segmentador_ameacas import _norm_titulo_ameaca, exportar_destaques_ameacas, segmentar_ameacas
+from segmentador_deuses_menores import segmentar_deuses_menores
+from segmentador_parceiros import segmentar_parceiros
 from text_cleaning import REGEX_ENTRADA_PONTO, eh_titulo_secao_valido, sanitizar_categoria_arquivo
 
 SUBROTULOS_PADRAO = {
@@ -515,7 +517,7 @@ def _carregar_secao_manifesto(secao_id: str, manifest_path: Path = DEFAULT_MANIF
     livro_padrao = str(dados.get("livro_padrao", "Herois de Arton")).strip() or "Herois de Arton"
     for sec in dados.get("secoes", []):
         if str(sec.get("id", "")).strip() == secao_id.strip():
-            return livro_padrao, sec
+            return str(sec.get("extracao", {}).get("livro") or livro_padrao).strip(), sec
     raise ValueError(f"Seção '{secao_id}' não encontrada em {manifest_path}.")
 
 
@@ -542,7 +544,7 @@ def main() -> None:
     parser.add_argument(
         "--modo",
         type=str,
-        choices=["itens", "titulos", "blocos", "ameacas"],
+        choices=["itens", "titulos", "blocos", "ameacas", "parceiros", "deuses_menores"],
         default=None,
         help="Estratégia genérica de segmentação aplicada ao bruto",
     )
@@ -635,6 +637,14 @@ def main() -> None:
         segmentados = segmentar_titulos(corpo, marcadores, categoria, args.livro)
     elif args.modo == "ameacas":
         segmentados = segmentar_ameacas(registros_brutos, categoria, args.livro)
+        if args.titulos:
+            segmentados = filtrar_por_titulos(segmentados, args.titulos)
+    elif args.modo == "parceiros":
+        segmentados = segmentar_parceiros(registros_brutos, categoria, args.livro)
+        if args.titulos:
+            segmentados = filtrar_por_titulos(segmentados, args.titulos)
+    elif args.modo == "deuses_menores":
+        segmentados, regras_segmentadas = segmentar_deuses_menores(registros_brutos, categoria, args.livro)
         if args.titulos:
             segmentados = filtrar_por_titulos(segmentados, args.titulos)
     else:

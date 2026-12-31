@@ -585,7 +585,22 @@ function _matchPasta(entry, pastaPai, pasta) {
 
 export function resolverOpcoesGrupoRaca(grupo, poderesIdx) {
   if (!grupo || !Array.isArray(poderesIdx)) return [];
-  const apenasPoderes = poderesIdx.filter((p) => p.type === "poder");
+  const excluidos = new Set();
+  if (Array.isArray(grupo.excluir)) {
+    for (const nome of grupo.excluir) {
+      const norm = normalizarNome(nome);
+      if (norm) excluidos.add(norm);
+    }
+  }
+  for (const cabecalho of [grupo.poder_lista, grupo.pasta]) {
+    const norm = normalizarNome(cabecalho || "");
+    if (norm) excluidos.add(norm);
+  }
+  const apenasPoderes = poderesIdx.filter((p) => {
+    if (p.type !== "poder") return false;
+    const pNorm = p.norm || normalizarNome(p.name);
+    return !excluidos.has(pNorm);
+  });
 
   // 1. Tentativa por pasta (ex.: Golem / Chassi, Duende / Natureza, Vampiro / Bênçãos Vampíricas)
   if (grupo.pasta) {
@@ -595,15 +610,15 @@ export function resolverOpcoesGrupoRaca(grupo, poderesIdx) {
 
   // 2. Tentativa por lista explícita (opcoes_fallback), priorizando itens na pasta_pai ou subtipo da raça
   if (Array.isArray(grupo.opcoes_fallback) && grupo.opcoes_fallback.length) {
-    const alvos = new Set(grupo.opcoes_fallback.map((n) => normalizarNome(n)));
+    const alvos = new Set(grupo.opcoes_fallback.map((n) => normalizarNome(n)).filter((n) => n && !excluidos.has(n)));
     const paiNorm = normalizarNome(grupo.pasta_pai || "");
     const encontrados = [];
     const vistos = new Set();
     for (const alvoNorm of alvos) {
-      const candidatos = apenasPoderes.filter((p) => p.norm === alvoNorm);
+      const candidatos = apenasPoderes.filter((p) => (p.norm || normalizarNome(p.name)) === alvoNorm);
       if (!candidatos.length) continue;
       const preferido =
-        candidatos.find((p) => (p.folderPath || []).includes(paiNorm) || p.subtipoPoder.includes(paiNorm)) ||
+        candidatos.find((p) => (p.folderPath || []).includes(paiNorm) || (p.subtipoPoder || "").includes(paiNorm)) ||
         candidatos[0];
       if (!vistos.has(preferido.uuid)) {
         vistos.add(preferido.uuid);
@@ -616,7 +631,7 @@ export function resolverOpcoesGrupoRaca(grupo, poderesIdx) {
   // 3. Tentativa por prefixo no nome (ex.: "Chassi")
   if (grupo.prefixo_nome) {
     const pref = normalizarNome(grupo.prefixo_nome);
-    const porPref = apenasPoderes.filter((p) => p.norm.startsWith(`${pref} `));
+    const porPref = apenasPoderes.filter((p) => (p.norm || normalizarNome(p.name)).startsWith(`${pref} `));
     if (porPref.length) return porPref;
   }
 

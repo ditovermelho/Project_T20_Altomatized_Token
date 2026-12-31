@@ -1,0 +1,344 @@
+<div class="parasita-container">
+  {{#if ehGM}}
+    <div class="p-log-gm-bar">
+      <span>
+        <i class="fa-solid {{#if edicaoLogLiberada}}fa-lock-open{{else}}fa-lock{{/if}}"></i>
+        <strong>Edição de Log pelo Jogador:</strong>
+        {{#if edicaoLogLiberada}}Liberada{{else}}Bloqueada{{/if}}
+      </span>
+      <button type="button" data-action="alternarLiberacaoEdicaoLog">
+        {{#if edicaoLogLiberada}}
+          <i class="fa-solid fa-lock"></i> Bloquear Edição de Log do Jogador
+        {{else}}
+          <i class="fa-solid fa-lock-open"></i> Liberar Edição de Log para o Jogador
+        {{/if}}
+      </button>
+    </div>
+  {{else}}
+    {{#unless podeEditarLog}}
+      <div class="p-log-locked-banner">
+        <i class="fa-solid fa-lock"></i>
+        <span>Edição de log bloqueada pelo Mestre — modo somente leitura.</span>
+      </div>
+    {{/unless}}
+  {{/if}}
+
+  <div class="parasita-scroll">
+    {{#if pendenciasNivel1.length}}
+      {{#if podeEditarLog}}
+        <details class="parasita-accordion" data-accordion-key="cfg-pendencias" open>
+          <summary>
+            <span class="parasita-accordion-title">Pendências de Nível 1 ({{pendenciasNivel1.length}})</span>
+          </summary>
+          <div class="parasita-accordion-body">
+            <p class="parasita-hint" style="margin-top:0;">
+              Opções de Nível 1 ainda não escolhidas nesta ficha. As opções já consideram seus atributos e perícias atuais.
+            </p>
+            {{#each pendenciasNivel1}}
+              <div class="p-cfg-pending-card" data-pendencia-id="{{this.id}}" style="padding:0.55rem; margin-bottom:0.55rem; border:1px solid var(--p-border, rgba(255,255,255,0.15)); border-radius:6px;">
+                <div style="margin-bottom:0.35rem;">
+                  <strong>{{this.campo}}</strong>
+                  <small class="parasita-muted" style="display:block;">{{this.descricao}}</small>
+                </div>
+                {{#if ../podeEditar}}
+                  <div style="display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center;">
+                    <input type="text" class="parasita-search" data-filter-target="#cfg-pendencia-{{this.id}}" placeholder="Pesquisar opção..." style="flex:1 1 160px;" />
+                    <select id="cfg-pendencia-{{this.id}}" name="pendencia_{{this.id}}" data-pendencia-select="{{this.id}}" style="flex:2 1 220px;">
+                      {{#each this.opcoes}}
+                        <option value="{{this.valor}}" data-escolha-nome="{{this.name}}">{{this.label}}</option>
+                      {{/each}}
+                    </select>
+                    <button type="button" class="parasita-btn-primary" data-action="aplicarPendenciaConfig" data-pendencia-id="{{this.id}}" data-pendencia-campo="{{this.campo}}">
+                      <i class="fa-solid fa-check"></i> Aplicar Escolha
+                    </button>
+                  </div>
+                {{/if}}
+              </div>
+            {{/each}}
+          </div>
+        </details>
+      {{/if}}
+    {{/if}}
+
+    {{#if secoesEdicaoLog.length}}
+      <details class="parasita-accordion" data-accordion-key="cfg-editor-log">
+        <summary>
+          <span class="parasita-accordion-title">Editor Completo do Log da Ficha ({{secoesEdicaoLog.length}} seção(ões))</span>
+        </summary>
+        <div class="parasita-accordion-body">
+          <p class="parasita-hint" style="margin-top:0;">
+            Pesquise e clique diretamente em uma opção válida (respeitando estritamente as regras e pré-requisitos do Tormenta20) para substituir a escolha atual.
+          </p>
+          {{#each secoesEdicaoLog}}
+            <details class="parasita-accordion" data-accordion-key="cfg-log-{{this.id}}">
+              <summary>
+                <span class="parasita-accordion-title">
+                  <i class="{{this.icone}}"></i> {{this.titulo}} ({{this.entradas.length}})
+                </span>
+              </summary>
+              <div class="parasita-accordion-body">
+                {{#each this.entradas}}
+                  <div class="p-log-swap-row" data-item-atual-id="{{this.itemAtualId}}">
+                    <div class="p-log-current">
+                      <span class="p-log-badge">{{this.badge}}</span>
+                      <strong class="p-log-current-name">{{this.itemAtualNome}}</strong>
+                    </div>
+                    <div class="p-log-picker">
+                      {{#if ../../podeEditar}}
+                        <input type="search" class="p-log-search" placeholder="Filtrar opções válidas..." />
+                        <div class="p-log-options-list">
+                          {{#each this.opcoesValidas}}
+                            <button
+                              type="button"
+                              class="p-log-option-btn"
+                              data-action="trocarItemLogConfig"
+                              data-item-atual-id="{{../itemAtualId}}"
+                              data-item-atual-nome="{{../itemAtualNome}}"
+                              data-novo-uuid="{{this.uuid}}"
+                              data-novo-nome="{{this.nome}}"
+                              data-secao-label="{{../../titulo}}"
+                              data-fonte="{{../fonte}}"
+                              data-nivel="{{../nivel}}"
+                            >
+                              <span class="p-log-opt-name">{{this.nome}}</span>
+                              {{#if this.subtitulo}}
+                                <small class="p-log-opt-sub">{{this.subtitulo}}</small>
+                              {{/if}}
+                            </button>
+                          {{/each}}
+                        </div>
+                      {{else}}
+                        <small class="parasita-muted">Somente leitura (bloqueado pelo Mestre).</small>
+                      {{/if}}
+                    </div>
+                  </div>
+                {{/each}}
+              </div>
+            </details>
+          {{/each}}
+        </div>
+      </details>
+    {{/if}}
+
+    <details class="parasita-accordion" data-accordion-key="identidade" open>
+      <summary>
+        <span class="parasita-accordion-title">Identidade, Criatura &amp; Recursos</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        <div class="parasita-grid-2">
+          <div class="form-group">
+            <label>Nome do Personagem</label>
+            <input type="text" data-cfg-field="name" value="{{nome}}" {{#unless podeEditar}}disabled{{/unless}} />
+          </div>
+          <div class="form-group">
+            <label>Raça</label>
+            <input type="text" data-cfg-field="system.detalhes.raca" value="{{raca}}" {{#unless podeEditar}}disabled{{/unless}} />
+          </div>
+          <div class="form-group">
+            <label>Tipo de Criatura</label>
+            <select data-cfg-field="system.detalhes.tipo" {{#unless podeEditar}}disabled{{/unless}}>
+              {{#each tiposCriaturaOpcoes}}
+                <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+              {{/each}}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tamanho</label>
+            <select data-cfg-field="system.tracos.tamanho" {{#unless podeEditar}}disabled{{/unless}}>
+              {{#each tamanhosOpcoes}}
+                <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+              {{/each}}
+            </select>
+          </div>
+        </div>
+
+        <div class="parasita-grid-2" style="margin-top:0.6rem;">
+          <div class="form-group">
+            <label>PV (Atual / Máx / Temp)</label>
+            <div style="display:flex; gap:0.35rem;">
+              <input type="number" data-cfg-field="system.attributes.pv.value" value="{{pvAtual}}" title="PV Atual" {{#unless podeEditar}}disabled{{/unless}} />
+              <input type="number" data-cfg-field="system.attributes.pv.max" value="{{pvMax}}" title="PV Máximo" {{#unless podeEditar}}disabled{{/unless}} />
+              <input type="number" data-cfg-field="system.attributes.pv.temp" value="{{pvTemp}}" title="PV Temporário" {{#unless podeEditar}}disabled{{/unless}} />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>PM (Atual / Máx / Temp)</label>
+            <div style="display:flex; gap:0.35rem;">
+              <input type="number" data-cfg-field="system.attributes.pm.value" value="{{pmAtual}}" title="PM Atual" {{#unless podeEditar}}disabled{{/unless}} />
+              <input type="number" data-cfg-field="system.attributes.pm.max" value="{{pmMax}}" title="PM Máximo" {{#unless podeEditar}}disabled{{/unless}} />
+              <input type="number" data-cfg-field="system.attributes.pm.temp" value="{{pmTemp}}" title="PM Temporário" {{#unless podeEditar}}disabled{{/unless}} />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Defesa (Atributo / Outros)</label>
+            <div style="display:flex; gap:0.35rem;">
+              <select data-cfg-field="system.attributes.defesa.atributo" {{#unless podeEditar}}disabled{{/unless}}>
+                {{#each defesaAtributoOpcoes}}
+                  <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                {{/each}}
+              </select>
+              <input type="number" data-cfg-field="system.attributes.defesa.outros" value="{{defesaOutros}}" title="Outros bônus na Defesa" {{#unless podeEditar}}disabled{{/unless}} />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Dinheiro (TO / T$ / TC)</label>
+            <div style="display:flex; gap:0.35rem;">
+              <input type="number" data-cfg-field="system.dinheiro.to" value="{{dinheiro.to}}" title="Tibares de Ouro" {{#unless podeEditar}}disabled{{/unless}} />
+              <input type="number" data-cfg-field="system.dinheiro.tp" value="{{dinheiro.tp}}" title="Tibares de Prata (T$)" {{#unless podeEditar}}disabled{{/unless}} />
+              <input type="number" data-cfg-field="system.dinheiro.tc" value="{{dinheiro.tc}}" title="Tibares de Cobre" {{#unless podeEditar}}disabled{{/unless}} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="parasita-accordion" data-accordion-key="atributos" open>
+      <summary>
+        <span class="parasita-accordion-title">Raio-X de Atributos (Base vs Racial)</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        <p class="parasita-hint" style="margin-top:0;">
+          Visualize a origem de cada valor (rolado vs pontos) e se o bônus racial é <strong>Fixo da Raça</strong> ou <strong>Escolhido pelo Player</strong>.
+        </p>
+        <table style="width:100%; border-collapse:collapse;">
+          <thead>
+            <tr>
+              <th style="text-align:left; padding:4px;">Atributo</th>
+              <th style="width:68px; text-align:center; padding:4px;">Base</th>
+              <th style="width:68px; text-align:center; padding:4px;">Racial</th>
+              <th style="width:54px; text-align:center; padding:4px;">Outros</th>
+              <th style="width:54px; text-align:center; padding:4px;">Total</th>
+              <th style="text-align:left; padding:4px;">Origem Base</th>
+              <th style="text-align:left; padding:4px;">Origem Racial</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each atributos}}
+              <tr>
+                <td style="padding:4px;"><strong>{{label}}</strong> <small class="parasita-muted">{{nome}}</small></td>
+                <td style="padding:4px;">
+                  <input type="number" data-cfg-field="system.atributos.{{key}}.base" value="{{base}}" style="width:60px; text-align:center;" {{#unless ../podeEditar}}disabled{{/unless}} />
+                </td>
+                <td style="padding:4px;">
+                  <input type="number" data-cfg-field="system.atributos.{{key}}.racial" value="{{racial}}" style="width:60px; text-align:center;" {{#unless ../podeEditar}}disabled{{/unless}} />
+                </td>
+                <td style="padding:4px; text-align:center;">{{outros}}</td>
+                <td style="padding:4px; text-align:center;"><strong>{{total}}</strong></td>
+                <td style="padding:4px; white-space:normal; line-height:1.3; vertical-align:middle;"><small>{{origemBase}}</small></td>
+                <td style="padding:4px; white-space:normal; line-height:1.3; vertical-align:middle;">
+                  <span class="parasita-badge p-cfg-origin-tag" data-racial-tipo="{{racialTipo}}" style="display:inline-block; white-space:normal; line-height:1.3;">{{origemRacial}}</span>
+                </td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="parasita-accordion" data-accordion-key="pericias">
+      <summary>
+        <span class="parasita-accordion-title">Perícias &amp; Origem do Treinamento ({{pericias.length}})</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        {{#if podeEditar}}
+          <div style="display:flex; gap:0.4rem; margin-bottom:0.6rem; align-items:center;">
+            <input type="text" name="novoOficioConfigNome" placeholder="Novo Ofício (ex.: Alquimista, Ferreiro...)" style="flex:1;" />
+            <button type="button" data-action="adicionarOficioConfig">
+              <i class="fa-solid fa-plus"></i> Adicionar Ofício
+            </button>
+          </div>
+        {{/if}}
+
+        <table style="width:100%; border-collapse:collapse;">
+          <thead>
+            <tr>
+              <th style="width:42px; text-align:center; padding:4px;">Tr.</th>
+              <th style="text-align:left; padding:4px;">Perícia</th>
+              <th style="width:76px; text-align:center; padding:4px;">Atrib.</th>
+              <th style="width:68px; text-align:center; padding:4px;">Outros</th>
+              <th style="width:52px; text-align:center; padding:4px;">Total</th>
+              <th style="text-align:left; padding:4px;">Origem Treino</th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each pericias}}
+              <tr>
+                <td style="padding:3px; text-align:center;">
+                  <input type="checkbox" data-cfg-field="system.pericias.{{sigla}}.treinado" {{#if treinado}}checked{{/if}} {{#unless ../podeEditar}}disabled{{/unless}} />
+                </td>
+                <td style="padding:3px;">{{nome}}</td>
+                <td style="padding:3px;">
+                  <select data-cfg-field="system.pericias.{{sigla}}.atributo" {{#unless ../podeEditar}}disabled{{/unless}}>
+                    {{#each atributoOpcoes}}
+                      <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                  </select>
+                </td>
+                <td style="padding:3px;">
+                  <input type="number" data-cfg-field="system.pericias.{{sigla}}.outros" value="{{outros}}" style="width:58px; text-align:center;" {{#unless ../podeEditar}}disabled{{/unless}} />
+                </td>
+                <td style="padding:3px; text-align:center;"><strong>{{total}}</strong></td>
+                <td style="padding:3px;"><small class="parasita-muted">{{origemTreino}}</small></td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="parasita-accordion" data-accordion-key="historico">
+      <summary>
+        <span class="parasita-accordion-title">Histórico &amp; Log do Parasita</span>
+      </summary>
+      <div class="parasita-accordion-body">
+        {{#if historicoResumo.possuiHistorico}}
+          <p style="margin:0 0 0.45rem;">
+            <strong>Criação Nv 1:</strong>
+            Raça {{historicoResumo.criacao.raca}} · Origem {{historicoResumo.criacao.origem}} · Divindade {{historicoResumo.criacao.divindade}}
+            ({{historicoResumo.criacao.itensCriadosQtd}} item(ns), {{historicoResumo.criacao.periciasMarcadasQtd}} perícia(s) marcada(s))
+          </p>
+          {{#if historicoResumo.criacao.linhagem}}
+            <p style="margin:0 0 0.35rem;"><strong>Linhagem:</strong> {{historicoResumo.criacao.linhagem}}</p>
+          {{/if}}
+          {{#if historicoResumo.criacao.almaLivre}}
+            <p style="margin:0 0 0.35rem;"><strong>Alma Livre:</strong> {{historicoResumo.criacao.almaLivre}}</p>
+          {{/if}}
+          {{#if historicoResumo.criacao.faixaEtaria}}
+            <p style="margin:0 0 0.35rem;"><strong>Faixa Etária:</strong> {{historicoResumo.criacao.faixaEtaria}}</p>
+          {{/if}}
+
+          {{#if historicoResumo.subidas.length}}
+            <h4 style="margin:0.6rem 0 0.3rem;">Subidas de Nível</h4>
+            <ul style="margin:0; padding-left:1.2rem;">
+              {{#each historicoResumo.subidas}}
+                <li>
+                  <strong>{{classe}}</strong> (Nv {{nivelDe}} → {{nivelPara}}, Personagem Nv {{nivelPersonagem}})
+                  {{#if poderes.length}} — Poderes: {{#each poderes}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}{{/if}}
+                </li>
+              {{/each}}
+            </ul>
+          {{/if}}
+
+          {{#if historicoResumo.poderesRastreados.length}}
+            <h4 style="margin:0.6rem 0 0.3rem;">Poderes Rastreados por Origem ({{historicoResumo.poderesRastreados.length}})</h4>
+            <ul style="margin:0; padding-left:1.2rem;">
+              {{#each historicoResumo.poderesRastreados}}
+                <li><strong>{{nome}}</strong> — {{fonteLabel}} (Nv {{nivel}})</li>
+              {{/each}}
+            </ul>
+          {{/if}}
+        {{else}}
+          <p class="parasita-muted" style="margin:0;">Nenhum histórico do Parasita registrado nesta ficha ainda.</p>
+        {{/if}}
+      </div>
+    </details>
+  </div>
+
+  <footer class="parasita-footer" style="display:flex; justify-content:flex-end; gap:0.5rem; padding-top:0.5rem;">
+    {{#if podeEditar}}
+      <button type="button" class="parasita-btn-primary" data-action="salvarConfigFicha">
+        <i class="fa-solid fa-floppy-disk"></i> Salvar Configurações
+      </button>
+    {{/if}}
+  </footer>
+</div>

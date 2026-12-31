@@ -76,8 +76,13 @@ def sanitizar_descricao_visual_npc(nome: str, tipo_vis: str, desc_vis_sug: str) 
     sug = re.sub(r"\s+", " ", sug).strip()
     if len(sug) < 25:
         return fallback[:220]
-    # Rejeita legendas duplicadas (palavra repetida adjacente ou frase espelhada)
-    if re.search(r"\b([A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç]{3,})\s+\1\b", sug, re.IGNORECASE):
+    # Rejeita legendas duplicadas (1 palavra ou frase multi-palavra espelhada)
+    if re.search(
+        r"\b([A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç]{3,})\s+\1\b|"
+        r"\b([A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç'’\-]{2,}(?:\s+[A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç'’\-]{2,}){1,3})\s+\2\b",
+        sug,
+        re.IGNORECASE,
+    ):
         return fallback[:220]
     # Rejeita fragmentos de habilidades/regras (ex.: "Empatia Selvagem O grifo-rei pode usar Adestramento...")
     if re.match(
@@ -110,11 +115,25 @@ def _parse_int_t20(txt: str) -> int:
 
 
 def _limpar_texto_statblock(texto: str) -> str:
-    """Remove legendas duplicadas de arte e deshifeniza quebras de linha do PDF."""
+    """Remove legendas duplicadas de arte (1 ou multi-palavra) e deshifeniza quebras de linha do PDF."""
     limpo = re.sub(
         r"\b([A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-zà-ÿ]+)\s+\1\s+(de|da|do|das|dos)\s+([A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-zà-ÿ]+)\s+\2\s+\3\b",
         "",
         texto,
+    )
+    # Sombra tipográfica palavra-a-palavra: "Pileus Pileus colosso colosso", "Piratas Piratas condenados condenados"
+    limpo = re.sub(
+        r"\b([A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç'’\-]{2,})\s+\1\s+([A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç'’\-]{3,})\s+\2\b",
+        "",
+        limpo,
+        flags=re.IGNORECASE,
+    )
+    # Sombra tipográfica frase-a-frase: "Falsa vidente Falsa vidente", "Couatl das trevas Couatl das trevas"
+    limpo = re.sub(
+        r"\b([A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç'’\-]{2,}(?:\s+[A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç'’\-]{2,}){1,3})\s+\1\b",
+        "",
+        limpo,
+        flags=re.IGNORECASE,
     )
     limpo = re.sub(
         r"(?m)^\s*([A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç'’\- ]{2,40}?)\s+\1\s*$",
@@ -310,34 +329,16 @@ def preencher_statblock_npc_cpu(doc_foundry: dict[str, Any], texto_limpo: str) -
         attrs["defesa"]["base"] = defesa_pdf - des_val
         attrs["defesa"]["value"] = defesa_pdf
 
-    # Perícias extras da linha "Perícias ..."
-    mapa_per = {
-        "acrobacia": "acro", "adestramento": "ades", "atletismo": "atle", "atuacao": "atua",
-        "cavalgar": "cava", "conhecimento": "conh", "cura": "cura", "diplomacia": "dipl",
-        "enganacao": "enga", "furtividade": "furt", "guerra": "guer", "intimidacao": "inti",
-        "intuicao": "intu", "investigacao": "inve", "jogatina": "joga", "ladinagem": "ladi",
-        "luta": "luta", "misticismo": "mist", "nobreza": "nobr", "pilotagem": "pilo",
-        "pontaria": "pont", "religiao": "reli", "sobrevivencia": "sobr",
-    }
-    m_pers = re.search(r"Per[íi]cias\s+([^\n]+)", texto_limpo)
-    if m_pers:
-        p_norm = unicodedata.normalize("NFKD", m_pers.group(1)).encode("ascii", "ignore").decode("ascii").lower()
-        for nm_p, cod_p in mapa_per.items():
-            mp = re.search(rf"\b{nm_p}\s+([+\-\u2013\u2014\u2212]?\d+)", p_norm)
-            if mp and cod_p in pers:
-                pers[cod_p]["outros"] = _parse_int_t20(mp.group(1))
-                pers[cod_p]["treinado"] = True
-
-    # Tipo, Subtipo (raca) e Tamanho
+    # Tipo, Subtipo (raca) e Tamanho — aceita (subtipo) antes OU depois do tamanho (ex.: "Espírito Médio (salamandra)")
     m_tam = re.search(
-        r"(?m)^(Animal|Construto|Esp[íi]rito|Humanoide|Monstro|Morto-?vivo)(?:\s*\(([^)\n]+)\))?\s+(Min[úu]scul[oa]|Pequen[oa]|M[ée]di[oa]|Grande|Enorme|Colossal)",
+        r"(?m)^(Animal|Construto|Esp[íi]rito|Humanoide|Monstro|Morto-?vivo)(?:\s*\(([^)\n]+)\))?\s+(Min[úu]scul[oa]|Pequen[oa]|M[ée]di[oa]|Grande|Enorme|Colossal)(?:\s*\(([^)\n]+)\))?",
         texto_limpo,
     )
     if m_tam:
         tipo_raw = unicodedata.normalize("NFKD", m_tam.group(1)).encode("ascii", "ignore").decode("ascii").lower()
         mapa_tipo = {"animal": "ani", "construto": "con", "espirito": "esp", "humanoide": "hum", "monstro": "mon", "morto-vivo": "mor", "mortovivo": "mor"}
         det["tipo"] = mapa_tipo.get(tipo_raw, "mon")
-        det["raca"] = (m_tam.group(2) or "").strip()
+        det["raca"] = (m_tam.group(2) or m_tam.group(4) or "").strip()
         mapa_tam = {
             "minusculo": "min", "minuscula": "min", "pequeno": "peq", "pequena": "peq",
             "medio": "med", "media": "med", "grande": "gra", "enorme": "eno", "colossal": "col",
@@ -356,13 +357,33 @@ def preencher_statblock_npc_cpu(doc_foundry: dict[str, Any], texto_limpo: str) -
 
     # Deshifeniza, remove legendas repetidas e desfaz quebras de linha artificiais do PDF
     texto_sanitizado = _limpar_texto_statblock(texto_limpo)
-    texto_unwrapped = re.sub(r"([,(a-zà-ÿ0-9;])\n+(?=[a-zà-ÿ0-9(T])", r"\1 ", texto_sanitizado)
+    texto_unwrapped = re.sub(r"([,(a-zà-ÿ0-9;])\n+(?=[A-Za-zÀ-ÿ0-9(T])", r"\1 ", texto_sanitizado)
     texto_unwrapped = re.sub(r"\s{2,}", " ", texto_unwrapped)
 
-    # Equipamento e Tesouro completo (usa texto_unwrapped para não cortar tesouros multi-linha; para antes de Parceiro/Familiar/Montaria)
+    # Perícias extras da linha "Perícias ..." (multilinha sobre texto_unwrapped, até Equipamento/Tesouro)
+    mapa_per = {
+        "acrobacia": "acro", "adestramento": "ades", "atletismo": "atle", "atuacao": "atua",
+        "cavalgar": "cava", "conhecimento": "conh", "cura": "cura", "diplomacia": "dipl",
+        "enganacao": "enga", "furtividade": "furt", "guerra": "guer", "intimidacao": "inti",
+        "intuicao": "intu", "investigacao": "inve", "jogatina": "joga", "ladinagem": "ladi",
+        "luta": "luta", "misticismo": "mist", "nobreza": "nobr", "pilotagem": "pilo",
+        "pontaria": "pont", "religiao": "reli", "sobrevivencia": "sobr",
+    }
+    m_pers = re.search(r"\bPer[íi]cias\s+([^\n]+?)(?=\s*(?:Equipamento|Tesouro)\b|\n|$)", texto_unwrapped)
+    if m_pers:
+        p_norm = unicodedata.normalize("NFKD", m_pers.group(1)).encode("ascii", "ignore").decode("ascii").lower()
+        for nm_p, cod_p in mapa_per.items():
+            mp = re.search(rf"\b{nm_p}\s+([+\-\u2013\u2014\u2212]?\d+)", p_norm)
+            if mp and cod_p in pers:
+                pers[cod_p]["outros"] = _parse_int_t20(mp.group(1))
+                pers[cod_p]["treinado"] = True
+
+    # Equipamento e Tesouro completo (usa texto_unwrapped e deshifeniza nomes próprios como Allihan-na -> Allihanna)
     m_eq = re.search(r"Equipamento\s+([^\n]+?)(?=\s*Tesouro\b|\n|$)", texto_unwrapped)
     if m_eq:
-        det["equipamento"] = m_eq.group(1).strip(" .")
+        eq_limpo = re.sub(r"([A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç])-\s+([a-záéíóúâêôãõç])", r"\1\2", m_eq.group(1))
+        eq_limpo = re.sub(r"\bAllihan-na\b", "Allihanna", eq_limpo)
+        det["equipamento"] = eq_limpo.strip(" .")
 
     m_tes = re.search(r"\bTesouro\s+([^\n]+)", texto_unwrapped)
     if m_tes:
@@ -380,8 +401,52 @@ def preencher_statblock_npc_cpu(doc_foundry: dict[str, Any], texto_limpo: str) -
     nomes_exist: set[str] = set()
     fim_ataques_pos = 0
 
+    # Sub-bullets de ataques por forma (ex.: Lobisomens: "Corpo a Corpo Conforme sua forma... • Humanoide. Machado... • Híbrida. ... • Lobo. ...")
+    m_formas = re.search(
+        r"Corpo a Corpo\s+Conforme\s+sua\s+forma[^•]*?((?:•\s*[A-ZÁÉÍÓÚÂÊÔÃÕÇ][^•]+?\([^)]+\)[^•]*?\.\s*)+)",
+        texto_unwrapped,
+        re.IGNORECASE,
+    )
+    if m_formas:
+        fim_ataques_pos = max(fim_ataques_pos, m_formas.end())
+        bloco_formas = m_formas.group(1).strip()
+        det["ataquescac"] = f"Conforme sua forma: {bloco_formas}"
+        for m_bul in re.finditer(
+            r"•\s*(?P<forma>[A-ZÁÉÍÓÚÂÊÔÃÕÇ][A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç'’\- ]{1,24}?)\.\s*(?P<linha>[^•]+?)\.(?=\s|$)",
+            bloco_formas,
+        ):
+            forma = m_bul.group("forma").strip()
+            linha_f = m_bul.group("linha").strip()
+            partes_f = re.split(r"(?<=\))\s*(?:,|(?:\s+(?:e|ou)\s+))\s*(?=[A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç])", linha_f)
+            for parte in partes_f:
+                parte = parte.strip(" .;")
+                m_pf = re.match(r"^(?P<nome>[^+–—−-]+?)\s+(?P<bonus>[+\-–—−]\d+)\s*\((?P<dano>[^)]+)\)", parte)
+                if not m_pf:
+                    continue
+                nome_base = re.sub(r"\s+", " ", m_pf.group("nome")).strip().capitalize()
+                nome_arma = f"{nome_base} ({forma})"
+                if not nome_base or slugify(nome_arma) in nomes_exist:
+                    continue
+                nomes_exist.add(slugify(nome_arma))
+                items.append(
+                    {
+                        "name": nome_arma,
+                        "type": "arma",
+                        "img": "icons/svg/sword.svg",
+                        "system": {
+                            "description": {"value": f"<p>Corpo a Corpo ({forma}): {parte}.</p>", "chat": "", "unidentified": ""},
+                            "ataque": _parse_int_t20(m_pf.group("bonus")),
+                            "dano": m_pf.group("dano").split(",")[0].strip(),
+                            "tipo": "natural",
+                        },
+                        "effects": [],
+                    }
+                )
+
     # Extrai ataques (Corpo a Corpo / À Distância) em itens `arma` separados + resumo em detalhes
     for rotulo_atk, campo_det in (("Corpo a Corpo", "ataquescac"), ("À Distância", "ataquesad")):
+        if rotulo_atk == "Corpo a Corpo" and m_formas:
+            continue
         m_atk = re.search(rf"{rotulo_atk}\s+((?:[^.\n]+?\([^)]+\)[^.\n]*))(?:\.|\n|$)", texto_unwrapped)
         if not m_atk:
             continue

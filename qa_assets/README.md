@@ -22,12 +22,13 @@ python .\qa_assets\validar_foundry.py --arquivo .\foundrymodule\foundry_exemplo.
 python .\qa_assets\validar_foundry.py --todos
 ```
 
-### 2. `effect_autofix.py` & `upgrades_t20.py`
-- `effect_autofix.py`: Auto-geração de `ActiveEffects` Foundry v14 (`type: "base"`, `system.changes[]`), detecção de ativações com gasto de PM (`detectar_ativacao_pm_na_descricao`) e detecção de ícones genéricos do módulo (`detectar_icone_generico`).
+### 2. `effect_autofix.py`, `gerar_fila_qa_efeitos.py` & `upgrades_t20.py`
+- `effect_autofix.py`: Auto-geração de `ActiveEffects` Foundry v14 (`type: "base"`, `system.changes[]`) — incluindo bônus passivos, temporários e condicionais `onuse` (`flags.tormenta20.onuse`), RD geral/elemental, imunidades (`ic`), deslocamento/voo, detecção e preenchimento de ativações com gasto de PM e execução (`detectar_ativacao_poder`, `auto_preencher_ativacao_poder`) e detecção de ícones genéricos do módulo (`detectar_icone_generico`).
+- `gerar_fila_qa_efeitos.py`: Gera a fila enxuta de patches de `ActiveEffects` v14 (`parasita_aleatorio/data/fila_qa_efeitos_autofix.json`) em memória a partir de um snapshot somente-leitura dos compêndios de `t20-extras`, aplicando `effect_autofix.py` sobre cópias dos documentos.
 - `upgrades_t20.py`: Detector e aplicador determinístico de **Materiais Especiais**, **Melhorias** e **Encantos** oficiais do sistema `tormenta20` v1.6.7 (`system.upgrades` + `enableAutoUpgrades: true`). Acionado automaticamente no `LLM_Structurer/structurer.py` e no `validar_foundry.py` (com proteção contra falsos positivos em itens mundanos e acessórios).
 
 ### 3. `auditar_lote.py` & Auditores Permanentes do Módulo/Mundo (`.mjs`)
-- `auditar_lote.py`: Auditor local do **Estágio 5** (equivalente local do `pipeline-inspector`): valida duplicatas, PV/Defesa/ND, vazamento de template `Aucharai`/`abissal`, ataques fundidos, `<p>` quebrados, glifos `e`, caminhos físicos de imagens e formato estrito de 3 chaves da fila de imagens.
+- `auditar_lote.py`: Auditor local determinístico do **Estágio 5**: valida duplicatas, PV/Defesa/ND, vazamento de template `Aucharai`/`abissal`, ataques fundidos, `<p>` quebrados, glifos `e`, caminhos físicos de imagens e formato estrito de 3 chaves da fila de imagens.
   - Flags CLI: `--secao <id>` (audita a seção do manifesto) ou `--arquivo <caminho>` (audita um `foundry_*.json` específico).
 - `auditar_imagens_modulo.mjs`: Auditor somente-leitura de todas as imagens do `t20-extras` (`Tokens/`, `Icones/`, `Extraidas dos Livros/`, `Simbolos deuses/`) cruzadas contra os compêndios (usadas, órfãs, referências quebradas e repetições). Acionável também via `status_projeto.py --auditar-imagens`.
 - `auditar_mundo.mjs`: Inspetor somente-leitura da raiz do mundo Foundry (`--mundo teste --comparar-foundry`) para detectar fantasmas, vazamentos reais de template `abissal`/`aucharai`, tesouros truncados e tokens repetidos antes de subir aos compêndios. Acionável via `status_projeto.py --auditar-mundo`.
@@ -58,7 +59,7 @@ Ferramenta unificada de **checagem, saúde e atualização de andamento do proje
 - `--checar-compendios --atualizar-manifesto`: cruza (somente-leitura) os JSONs de `foundrymodule/` com os compêndios reais do `t20-extras` e atualiza `status.importacao` e `status.assets` em `pipeline_manifest.json`.
 - `--limpar-importados`: remove arquivos intermediários/JSONs apenas de seções já marcadas como `importacao: "concluido"`.
 - `--sync-assets --livro "<Livro>"`: copia `.webp` prontos para `Extraidas dos Livros/<Livro>/` e `Icones/` no módulo `t20-extras`.
-- `--testes`: roda `validar_foundry.py --todos`, `qa_assets/tests/` (**24 testes Python**) e `npm test` (**89+ testes JS**).
+- `--testes`: roda `validar_foundry.py --todos`, `qa_assets/tests/` (**46 testes Python**) e `npm test` (**203 testes JS**).
 - `--auditar-imagens` / `--auditar-mundo` / `--auditar-efeitos`: aciona respectivamente `auditar_imagens_modulo.mjs`, `auditar_mundo.mjs` e `auditar_efeitos_packs.mjs`.
 
 ```powershell
