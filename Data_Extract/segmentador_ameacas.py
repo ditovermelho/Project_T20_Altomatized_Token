@@ -12,9 +12,18 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
+_ND_TOKEN = r"(?:[0-9/]+\*?|[Ss]\+?\*?|-|—|–)"
+_RX_ND_LINHA = re.compile(r"^ND\s+", re.IGNORECASE)
+_PREP_TITULO = {
+    "a", "as", "o", "os", "e", "de", "da", "do", "das", "dos",
+    "em", "na", "no", "nas", "nos", "com", "sem", "por", "para",
+}
+
 _RX_CABECALHO_AMEACA = re.compile(
-    r"(?m)^(?:ND\s+(?:[0-9/]+|S\+?|-|—|–)\s+)?(?P<nome>(?!Tesouro\b|For\s|Per[íi]cias\b|Equipamento\b|e\s*$)[A-ZÁÉÍÓÚÂÊÔÃÕÇ][^\n]{1,75})\n+"
-    r"(?:ND\s+(?P<nd>[0-9/]+|S\+?|-|—|–)\s*\n+)?"
+    rf"(?m)^(?:ND\s+{_ND_TOKEN}\s+)?"
+    r"(?P<nome>(?!Tesouro\b|For\s|Per[íi]cias\b|Equipamento\b|e\s*$)"
+    r"(?:[A-ZÁÉÍÓÚÂÊÔÃÕÇ][^\n]{1,75}|[a-záéíóúâêôãõç][^\n.!?]{1,50}(?=\n+ND\s+)))\n+"
+    rf"(?:ND\s+(?P<nd>{_ND_TOKEN})\s*\n+)?"
     r"(?P<tipo>(?:Animal|Construto|Esp[íi]rito|Humanoide|Monstro|Morto-?vivo)"
     r"(?:\s*\([^)\n]+\))?\s+"
     r"(?:Min[úu]scul[oa]|Pequen[oa]|M[ée]di[oa]|Grande|Enorme|Colossal)"
@@ -32,6 +41,36 @@ _CABECALHOS_SECAO_IGNORAR = {
 
 def _norm_titulo_ameaca(txt: str) -> str:
     return unicodedata.normalize("NFKD", txt).encode("ascii", "ignore").decode("ascii").lower().strip()
+
+
+def _recuar_titulo_antes_nd(
+    texto_total: str,
+    ini: int,
+    pag_atual: int,
+    pag_fn: Any,
+    stopwords: set[str],
+) -> str:
+    """Recua na mesma página antes de um `ND ...` para recuperar o título real da ameaça."""
+    janela_ini = max(0, ini - 600)
+    cursor = ini
+    for ln in reversed(texto_total[janela_ini:ini].splitlines()):
+        cursor -= len(ln) + 1
+        if pag_atual and pag_fn(max(0, cursor)) != pag_atual:
+            break
+        cand = re.sub(r"\s+", " ", ln).strip(" \t.,;:—–-")
+        if not cand or len(cand) < 2 or len(cand) > 75:
+            continue
+        if _RX_ND_LINHA.match(cand):
+            continue
+        if ln.strip().endswith((".", "!", "?")):
+            continue
+        if cand.startswith(("Tesouro ", "For ", "Perícias ", "Equipamento ")):
+            continue
+        norm = _norm_titulo_ameaca(cand)
+        if norm in stopwords or norm in _CABECALHOS_SECAO_IGNORAR:
+            continue
+        return cand
+    return ""
 
 
 def segmentar_ameacas(
@@ -55,7 +94,7 @@ def segmentar_ameacas(
                 dnome = str(dst.get("nome") or "").strip()
                 dtxt = str(dst.get("texto_limpo") or dst.get("texto") or "").strip()
                 if dtxt and ("Pontos de Vida" in dtxt or "Iniciativa" in dtxt):
-                    m_nd_fim = re.match(r"^(?P<n>.+?)\s+(ND\s+(?:[0-9/]+|S\+?|-|—|–))$", dnome)
+                    m_nd_fim = re.match(rf"^(?P<n>.+?)\s+(ND\s+{_ND_TOKEN})$", dnome)
                     if m_nd_fim:
                         cab = f"{m_nd_fim.group('n').strip()}\n\n{m_nd_fim.group(2).strip()}"
                     else:
@@ -106,16 +145,16 @@ def segmentar_ameacas(
                     if not resto.startswith("("):
                         fim_tes = idx_c + 1
                         break
-            m_nd_pos = re.match(r"(?:\s*\n+[^\n]{0,80})?\s*\n+ND\s+([0-9/]+|S\+?)\b", trecho[fim_tes:])
+            m_nd_pos = re.match(r"(?:\s*\n+[^\n]{0,80})?\s*\n+ND\s+([0-9/]+\*?|[Ss]\+?\*?)(?=\s|$)", trecho[fim_tes:])
             if m_nd_pos:
                 trecho = trecho[:fim_tes].strip() + f"\nND {m_nd_pos.group(1)}"
             else:
                 trecho = trecho[:fim_tes].strip()
 
-        nome = re.sub(r"\s+", " ", m.group("nome")).strip(" \t.:—-")
-        m_nd_nome = re.search(r"\s+(ND\s+(?:[0-9/]+|S\+?))$", nome)
+        nome = re.sub(r"\s+", " ", m.group("nome")).strip(" \t.,;:—–-")
+        m_nd_nome = re.search(r"\s+(ND\s+(?:[0-9/]+\*?|[Ss]\+?\*?))$", nome)
         if m_nd_nome:
-            nome = nome[: m_nd_nome.start()].strip(" \t.:—-")
+            nome = nome[: m_nd_nome.start()].strip(" \t.,;:—–-")
             if not re.search(r"(?m)^ND\s+", trecho):
                 trecho = f"{nome}\n\n{m_nd_nome.group(1)}\n\n" + trecho[len(m.group("nome")) :].lstrip()
 
@@ -155,8 +194,13 @@ def segmentar_ameacas(
             "que", "para", "com", "por", "uma", "como", "mais", "mas", "entre", "sobre",
             "quando", "onde", "pelo", "pela", "dos", "das", "nos", "nas", "aos", "seu", "sua",
         }
+        if _RX_ND_LINHA.match(nome):
+            nome = _recuar_titulo_antes_nd(texto_total, ini, _pag_de_pos(ini), _pag_de_pos, _STOPWORDS_TITULO)
+            if not nome or _RX_ND_LINHA.match(nome):
+                continue
+
         antes_linhas = [
-            ln.strip(" \t.:—-")
+            ln.strip(" \t.,;:—–-")
             for ln in texto_total[max(0, ini - 120):ini].strip().splitlines()
             if ln.strip()
             and ln.strip()[0].isupper()
@@ -211,19 +255,25 @@ def segmentar_ameacas(
             return w
 
         nome = " ".join(_fix_caps_palavra(w) for w in nome.split())
+        if nome and nome == nome.lower():
+            nome = " ".join(
+                (p.capitalize() if idx == 0 or p not in _PREP_TITULO else p)
+                for idx, p in enumerate(nome.split())
+            )
+        nome = nome.strip(" \t.,;:—–-")
 
         pag = _pag_de_pos(ini)
         chave = _norm_titulo_ameaca(nome)
-        if not nome or len(nome) < 2 or chave in vistos or chave in _CABECALHOS_SECAO_IGNORAR:
+        if not nome or len(nome) < 2 or _RX_ND_LINHA.match(nome) or chave in vistos or chave in _CABECALHOS_SECAO_IGNORAR:
             continue
         vistos.add(chave)
 
         trecho_limpo = re.sub(r"\.\s+e\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])", ".\n", trecho)
         trecho_limpo = re.sub(r"\s+e\s*$", "", trecho_limpo, flags=re.MULTILINE).strip()
 
-        if not re.search(r"(?m)^ND\s+([0-9/]+|S\+?)\b", trecho_limpo) and i + 1 < len(matches):
+        if not re.search(r"(?m)^ND\s+([0-9/]+\*?|[Ss]\+?\*?)(?=\s|$)", trecho_limpo) and i + 1 < len(matches):
             prox_ini = texto_total[matches[i + 1].start() : matches[i + 1].start() + 30]
-            m_nd_prox = re.match(r"^ND\s+([0-9/]+|S\+?)\s+", prox_ini)
+            m_nd_prox = re.match(r"^ND\s+([0-9/]+\*?|[Ss]\+?\*?)\s+", prox_ini)
             if m_nd_prox:
                 trecho_limpo = f"{trecho_limpo}\nND {m_nd_prox.group(1)}"
 

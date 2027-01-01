@@ -442,6 +442,132 @@ class TestPipelineRegressoes(unittest.TestCase):
             self.assertEqual(len(lotes), 1)
             self.assertEqual([s["nome"] for s in lotes[0]["subsecoes"]], ["Nova Seção"])
 
+    def test_nd_s_e_s_mais_case_insensitive_normalizado_maiusculo(self) -> None:
+        """Regressão: ND s e ND s+ minúsculos (ex.: Benthos e Beluhga no Guia de NPCs) devem normalizar para 'S' e 'S+'."""
+        doc_s = _mock_template_aucharai()
+        doc_s["name"] = "Benthos"
+        stat_s = (
+            "ND s\n\nMonstro (dragão, deus menor) Colossal\n"
+            "Iniciativa +24, Percepção +31 Defesa 66 Pontos de Vida 3.200\n"
+            "Deslocamento 12m (8q)\nFor 19, Des 2, Con 12, Int 7, Sab 9, Car 11\nTesouro Triplo."
+        )
+        preencher_statblock_npc_cpu(doc_s, stat_s)
+        self.assertEqual(doc_s["system"]["detalhes"]["nd"], "S")
+        self.assertEqual(doc_s["system"]["attributes"]["nd"], "S")
+
+        # Também cobre ND s+ em linha isolada após os primeiros 400 chars (como Beluhga em 2 colunas)
+        doc_s_plus = _mock_template_aucharai()
+        doc_s_plus["name"] = "Urazyel"
+        stat_s_plus = (
+            "Urazyel\n\nMonstro Colossal\nIniciativa +20, Percepção +30 Defesa 65 Pontos de Vida 3.000\n"
+            + ("Texto descritivo de habilidade longa para ultrapassar quatrocentos caracteres. " * 8)
+            + "\n\nND s+\n\nFor 18, Des 4, Con 14, Int 12, Sab 12, Car 14\nTesouro Triplo."
+        )
+        preencher_statblock_npc_cpu(doc_s_plus, stat_s_plus)
+        self.assertEqual(doc_s_plus["system"]["detalhes"]["nd"], "S+")
+        self.assertEqual(doc_s_plus["system"]["attributes"]["nd"], "S+")
+
+        # Também cobre ND com asterisco de nota de rodapé (ex.: Barba Branca 'ND 10*')
+        doc_ast = _mock_template_aucharai()
+        doc_ast["name"] = "Barba Branca"
+        stat_ast = (
+            "Barba Branca\n\nND 10*\n\nHumanoide (anão) Médio\n"
+            "Iniciativa +10, Percepção +12 Defesa 35 Pontos de Vida 380\n"
+            "Deslocamento 6m (4q)\nFor 4, Des 2, Con 5, Int 2, Sab 3, Car 4\nTesouro Padrão."
+        )
+        preencher_statblock_npc_cpu(doc_ast, stat_ast)
+        self.assertEqual(doc_ast["system"]["detalhes"]["nd"], "10")
+        self.assertEqual(doc_ast["system"]["attributes"]["nd"], "10")
+
+    def test_ataques_acerto_automatico_sem_bonus_numerico(self) -> None:
+        """Regressão: ataques Corpo a Corpo e À Distância com 'acerto automático' sem +X (Guarda-costas de elite)."""
+        doc = _mock_template_aucharai()
+        doc["name"] = "Guarda-costas de elite"
+        statblock = (
+            "ND –\n\nGuarda-costas de elite\n\nHumanoide (humano) Médio\n"
+            "Iniciativa +12, Percepção +15, percepção às cegas Defesa 50, Fort –, Ref –, Von –\n"
+            "Pontos de Vida 1 Deslocamento 6m (4q)\n"
+            "Corpo a Corpo Espada bastarda (1d12+25, acerto automático). "
+            "À Distância Besta pesada (1d12+20, acerto automático). "
+            "Sacrifício Fanático (Reação) Quando o guarda-costas de elite é afetado por um efeito de área, protege um aliado.\n"
+            "For 5, Des 1, Con 4, Int 1, Sab 2, Car –1\n"
+            "Perícias Intimidação +12.\nTesouro Nenhum."
+        )
+        preencher_statblock_npc_cpu(doc, statblock)
+
+        armas = {it["name"]: it for it in doc["items"] if it["type"] == "arma"}
+        self.assertIn("Espada bastarda", armas)
+        self.assertIn("Besta pesada", armas)
+        self.assertEqual(armas["Espada bastarda"]["system"]["dano"], "1d12+25")
+        self.assertEqual(armas["Espada bastarda"]["system"]["ataque"], 0)
+        self.assertIn("acerto automático", armas["Espada bastarda"]["system"]["description"]["value"].lower())
+        self.assertEqual(armas["Besta pesada"]["system"]["dano"], "1d12+20")
+        self.assertEqual(armas["Besta pesada"]["system"]["ataque"], 0)
+        self.assertIn("acerto automático", armas["Besta pesada"]["system"]["description"]["value"].lower())
+
+    def test_segmentar_ameacas_rejeita_nd_como_nome_e_limpa_virgula_final(self) -> None:
+        """Regressão Guia de NPCs lote 02: título minúsculo antes de ND 11, ND 17*, recuo antes de ND e vírgula final."""
+        brutos = [
+            {
+                "pagina": 31,
+                "texto_limpo": (
+                    "Lisandra de Allihanna\n\n"
+                    "Druida lendária de Galrasia.\n\n"
+                    "Lisandra,\n\n"
+                    "ND S\n\n"
+                    "Humanoide (dahllan) Média\n"
+                    "Iniciativa +19, Percepção +22 Defesa 58 Pontos de Vida 1.400\n"
+                    "Tesouro Nenhum."
+                ),
+                "destaques": [],
+            },
+            {
+                "pagina": 48,
+                "texto_limpo": (
+                    "senhor porrada\n\n"
+                    "Guilda do Macaco, Legado do Ódio\n\n"
+                    "Quem precisa de deuses franzinos quando você pode resolver seus problemas com… PORRADA?\n\n"
+                    "senhor porrada\n\n"
+                    "ND 11\n\n"
+                    "Humanoide (meio-orc) Médio\n"
+                    "Iniciativa +9, Percepção +11 Defesa 41 Pontos de Vida 650\n"
+                    "Tesouro Padrão."
+                ),
+                "destaques": [],
+            },
+            {
+                "pagina": 52,
+                "texto_limpo": (
+                    "Sirrannamena, A rainha barda\n\n"
+                    "Uma das primeiras heroínas humanas.\n\n"
+                    "Sirrannamena\n\n"
+                    "ND 17*\n\n"
+                    "Humanoide (humana) Média\n"
+                    "Iniciativa +17, Percepção +19 Defesa 50 Pontos de Vida 450\n"
+                    "Tesouro Padrão."
+                ),
+                "destaques": [],
+            },
+            {
+                "pagina": 58,
+                "texto_limpo": (
+                    "Guardião de Valkaria\n\n"
+                    "Parágrafo longo de lore que ultrapassa setenta e cinco caracteres e termina com ponto final antes do bloco de estatísticas.\n\n"
+                    "ND 14\n\n"
+                    "Humanoide (humano) Médio\n"
+                    "Iniciativa +12, Percepção +14 Defesa 44 Pontos de Vida 520\n"
+                    "Tesouro Padrão."
+                ),
+                "destaques": [],
+            },
+        ]
+        segs = segmentar_ameacas(brutos, "Lendas de Arton", "Guia de NPCs")
+        nomes = [s["nome"] for s in segs]
+        self.assertEqual(nomes, ["Lisandra", "Senhor Porrada", "Sirrannamena", "Guardião de Valkaria"])
+        self.assertTrue(all(not n.upper().startswith("ND ") for n in nomes))
+        self.assertIn("ND 11", segs[1]["texto_limpo"])
+        self.assertIn("ND 17*", segs[2]["texto_limpo"])
+
 
 if __name__ == "__main__":
     unittest.main()

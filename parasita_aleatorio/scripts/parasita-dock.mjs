@@ -14,6 +14,45 @@ import { detectarGatilhoTransformacao } from "./token-transform.mjs";
 
 export const SETTING_EXIBIR_DOCK = "exibirDockParasita";
 export const SETTING_DOCK_ESTADO = "parasitaDockEstado";
+export const SETTING_MENU_PLAYERS_CONFIG = "menuPlayersConfig";
+
+export const MENU_PLAYERS_CONFIG_PADRAO = {
+  descanso: true,
+  montar: true,
+  calendario: true,
+  condicoes: false,
+  regrasRapidas: false,
+};
+
+export function lerMenuPlayersConfig(overrideOpcional = null) {
+  if (overrideOpcional && typeof overrideOpcional === "object") {
+    return { ...MENU_PLAYERS_CONFIG_PADRAO, ...overrideOpcional };
+  }
+  try {
+    const salvo = globalThis.game?.settings?.get?.(MODULE_ID, SETTING_MENU_PLAYERS_CONFIG);
+    if (salvo && typeof salvo === "object") {
+      return { ...MENU_PLAYERS_CONFIG_PADRAO, ...salvo };
+    }
+  } catch {
+    // Fallback para defaults quando settings ainda não foram registradas
+  }
+  return { ...MENU_PLAYERS_CONFIG_PADRAO };
+}
+
+export async function salvarMenuPlayersConfig(novoConfig = {}) {
+  if (!globalThis.game?.user?.isGM) return false;
+  const normalizado = {
+    descanso: Boolean(novoConfig.descanso),
+    montar: Boolean(novoConfig.montar),
+    calendario: Boolean(novoConfig.calendario),
+    condicoes: Boolean(novoConfig.condicoes),
+    regrasRapidas: Boolean(novoConfig.regrasRapidas),
+  };
+  if (typeof globalThis.game?.settings?.set === "function") {
+    await globalThis.game.settings.set(MODULE_ID, SETTING_MENU_PLAYERS_CONFIG, normalizado);
+  }
+  return normalizado;
+}
 
 export const ESTADO_DOCK_PADRAO = {
   left: 110,
@@ -252,59 +291,67 @@ export function detectarRecursosDoPersonagem(actor) {
 
 /**
  * Retorna os botões do Dock separados nos grupos `player` e `gm`.
- * Para jogadores (!ehGM), exibe apenas ferramentas às quais o personagem tem acesso real.
+ * - Menu Players: `wizard` fixo + itens configuráveis pelo GM (`menuPlayersConfig`) + condicionais automáticos.
+ * - Menu GM: 6 botões principais enxutos sem duplicação de telas (`landingPage` exclusiva de GM).
  * Função pura para cobertura de testes unitários.
  */
-export function obterGruposDock({ ehGM = false, recursos = null } = {}) {
-  const rec = recursos || {
-    estaSangrandoOuConfuso: ehGM,
-    temGolpePessoal: ehGM,
-    temTransformacao: ehGM,
-    temConvocacao: ehGM,
-  };
+export function obterGruposDock({ ehGM = false, recursos = null, menuPlayersConfig = null } = {}) {
+  const rec = recursos || {};
+  const cfg = lerMenuPlayersConfig(menuPlayersConfig);
 
   const player = [
-    { id: "wizard", label: "Assistente T20+ (Ficha do Player em Cena)", icon: "fa-solid fa-user-plus", destaque: true },
-    { id: "descanso", label: "Descanso (Personagem / Grupo + Itens de Descanso)", icon: "fa-solid fa-campground" },
-    { id: "calendario", label: "Calendário de Arton (Dias, Nimb & Feriados)", icon: "fa-solid fa-calendar-days" },
-    { id: "montar", label: "Montar / Desmontar Token (+ Regras de Cavalgar T20)", icon: "fa-solid fa-horse" },
+    { id: "wizard", label: "Ficha / Assistente T20+", icon: "fa-solid fa-user-plus", destaque: true },
   ];
 
-  if (ehGM || rec.estaSangrandoOuConfuso || rec.sangrandoOuConfuso) {
+  if (cfg.descanso) {
+    player.push({ id: "descanso", label: "Descanso (Personagem / Grupo + Itens de Descanso)", icon: "fa-solid fa-campground" });
+  }
+  if (cfg.calendario) {
+    player.push({ id: "calendario", label: "Calendário de Arton (Dias, Nimb & Feriados)", icon: "fa-solid fa-calendar-days" });
+  }
+  if (cfg.montar) {
+    player.push({ id: "montar", label: "Montar / Desmontar Token (+ Regras de Cavalgar T20)", icon: "fa-solid fa-horse" });
+  }
+  if (cfg.condicoes) {
+    player.push({ id: "condicoes", label: "Condições T20 (Chat / Token)", icon: "fa-solid fa-bolt" });
+  }
+  if (cfg.regrasRapidas) {
+    player.push({ id: "regrasRapidas", label: "Regras Rápidas T20", icon: "fa-solid fa-book-open" });
+  }
+
+  // Condicionais automáticos de condição/poder do personagem
+  if (rec.estaSangrandoOuConfuso || rec.sangrandoOuConfuso) {
     player.push({ id: "turnos", label: "Sangrando & Confuso (Dono do Token)", icon: "fa-solid fa-droplet" });
   }
-  if (ehGM || rec.temTransformacao) {
+  if (rec.temTransformacao) {
     player.push({ id: "transformacao", label: "Forma Selvagem / Transformação de Token", icon: "fa-solid fa-paw" });
   }
-  if (ehGM || rec.temGolpePessoal) {
+  if (rec.temGolpePessoal) {
     player.push({ id: "golpePessoal", label: "Construtor de Golpe Pessoal (T20)", icon: "fa-solid fa-burst" });
   }
-  if (ehGM || rec.temConvocacao) {
+  if (rec.temConvocacao) {
     player.push({ id: "convocacoes", label: "Minhas Convocações, Parceiros & Familiares", icon: "fa-solid fa-hat-wizard" });
   }
+
+  // Condicionais de campanha/grupo
   if (!ehGM && rec.lojaAtiva === true) {
     player.push({ id: "loja", label: "Loja T20", icon: "fa-solid fa-store" });
   }
-  if (!ehGM && rec.temBauGrupo === true) {
-    player.push({ id: "bauGrupo", label: "Baú do Grupo", icon: "fa-solid fa-box-open" });
+  if (!ehGM && (rec.temBauGrupo === true || rec.temTrocaDisponivel === true)) {
+    player.push({ id: "bauGrupo", label: "Baú & Troca do Grupo", icon: "fa-solid fa-box-open" });
   }
-  if (!ehGM && rec.temBaseGrupo === true) {
+  if (rec.temBaseGrupo === true) {
     player.push({ id: "baseDominio", label: "Base & Domínio do Grupo", icon: "fa-solid fa-chess-rook" });
   }
 
   const gm = ehGM
     ? [
-        { id: "landingPage", label: "Landing Page (Home, Carrossel de Cartas & Base Interativa)", icon: "fa-solid fa-compass" },
-        { id: "novaFicha", label: "Nova Ficha T20 (Jogador, Mestre, Ameaça, Base, Perigo)", icon: "fa-solid fa-file-circle-plus" },
-        { id: "observarAssistente", label: "Observar Assistente dos Jogadores (Ao Vivo)", icon: "fa-solid fa-eye" },
-        { id: "condicoes", label: "Condições T20 (Chat / Token)", icon: "fa-solid fa-bolt" },
-        { id: "hostilidades", label: "Controle de Hostilidades da Cena (Amigável / Neutro / Hostil)", icon: "fa-solid fa-scale-unbalanced" },
-        { id: "iniciativa", label: "Iniciar Combate & Iniciativa Única", icon: "fa-solid fa-shield-halved" },
-        { id: "encontros", label: "Encontros Aleatórios, NPCs, Aliados & Familiares", icon: "fa-solid fa-dragon" },
-        { id: "tesouro", label: "Rolador de Tesouros T20", icon: "fa-solid fa-coins" },
-        { id: "lojaOuPilha", label: "Loja / Mercador / Baú Interativo T20", icon: "fa-solid fa-store" },
-        { id: "cena", label: "Assistente de Mapa / Cena T20", icon: "fa-solid fa-map" },
-        { id: "campanha", label: "Regras & Ferramentas T20 (Ameaças, Masmorra, Culinária, Escudo, Deuses)", icon: "fa-solid fa-book-open" },
+        { id: "landingPage", label: "Landing Page (Home & Carrossel)", icon: "fa-solid fa-compass" },
+        { id: "novaFicha", label: "Criar Nova Ficha T20", icon: "fa-solid fa-file-circle-plus" },
+        { id: "iniciativa", label: "Iniciativa & Combate", icon: "fa-solid fa-swords" },
+        { id: "encontros", label: "Encontros Aleatórios", icon: "fa-solid fa-dice-d20" },
+        { id: "cena", label: "Cenas Config (Assistente de Mapa)", icon: "fa-solid fa-map" },
+        { id: "campanha", label: "Escudo do Mestre", icon: "fa-solid fa-shield-halved" },
       ]
     : [];
 
@@ -314,8 +361,8 @@ export function obterGruposDock({ ehGM = false, recursos = null } = {}) {
 /**
  * Mantido por retrocompatibilidade: retorna lista achatada de todos os botões visíveis.
  */
-export function obterBotoesDock({ ehGM = false, recursos = null } = {}) {
-  const { player, gm } = obterGruposDock({ ehGM, recursos });
+export function obterBotoesDock({ ehGM = false, recursos = null, menuPlayersConfig = null } = {}) {
+  const { player, gm } = obterGruposDock({ ehGM, recursos, menuPlayersConfig });
   return [...player, ...gm];
 }
 
@@ -446,7 +493,8 @@ export function renderizarDockParasita(acoes = {}) {
       ? acoes._obterRecursosGrupo(atorJogadorAtivo) || {}
       : {};
   const recursos = { ...recursosPersonagem, ...recursosGrupo };
-  const { player, gm } = obterGruposDock({ ehGM, recursos });
+  const menuPlayersConfig = lerMenuPlayersConfig();
+  const { player, gm } = obterGruposDock({ ehGM, recursos, menuPlayersConfig });
   const tokensCena = globalThis.canvas?.tokens?.placeables || [];
   const monksTokenBarAtivo = Boolean(globalThis.game?.modules?.get?.("monks-tokenbar")?.active);
   const { aliados, ameacas } = coletarTokensAtivosDock({

@@ -64,8 +64,10 @@ import {
 } from "./quick-insert-journals.mjs";
 import {
   ESTADO_DOCK_PADRAO,
+  MENU_PLAYERS_CONFIG_PADRAO,
   SETTING_DOCK_ESTADO,
   SETTING_EXIBIR_DOCK,
+  SETTING_MENU_PLAYERS_CONFIG,
   renderizarDockParasita,
 } from "./parasita-dock.mjs";
 import {
@@ -616,7 +618,19 @@ Hooks.once("init", () => {
         lojaAtiva = false;
       }
     }
-    return obterRecursosGrupoParaJogador(ator, { grupos, lojaAtiva });
+    const recursosGrupo = obterRecursosGrupoParaJogador(ator, { grupos, lojaAtiva });
+    const tokensCena = canvas?.tokens?.placeables || [];
+    const temTrocaDisponivel = Boolean(
+      ator &&
+        tokensCena.some(
+          (t) =>
+            !t?.document?.hidden &&
+            t?.actor?.type === "character" &&
+            t.actor.id &&
+            t.actor.id !== ator.id
+        )
+    );
+    return { ...recursosGrupo, temTrocaDisponivel };
   };
 
   const _acoesDock = {
@@ -634,8 +648,13 @@ Hooks.once("init", () => {
     bauGrupo: () => {
       const rec = _obterRecursosGrupoDock();
       const bau = rec?.bauActorId ? game.actors?.get(rec.bauActorId) : null;
-      if (bau) abrirItemPileT20(bau, game.user?.character || null);
-      else ui.notifications.warn("Nenhum Baú do Grupo configurado para o seu grupo.");
+      if (bau) {
+        abrirItemPileT20(bau, game.user?.character || null);
+      } else if (rec?.temTrocaDisponivel) {
+        abrirItemPileT20(null, game.user?.character || null);
+      } else {
+        ui.notifications.warn("Nenhum Baú do Grupo ou parceiro de troca disponível na cena.");
+      }
     },
     baseDominio: () => {
       const rec = _obterRecursosGrupoDock();
@@ -650,6 +669,7 @@ Hooks.once("init", () => {
     },
     importarNimb: () => abrirImportadorFichasDeNimb(),
     condicoes: () => abrirUtilitarios("condicoes"),
+    regrasRapidas: () => abrirFerramentasCampanha({ aba: "regras" }),
     descanso: () => abrirUtilitarios("descanso"),
     turnos: () => abrirUtilitarios("turnos"),
     calendario: () => abrirCalendarioArton(),
@@ -667,7 +687,7 @@ Hooks.once("init", () => {
     novaFicha: () => abrirNovaFicha(),
     observarAssistente: () => abrirObservadorAssistente(),
     encontros: () => abrirEncontros("ameacas"),
-    campanha: () => abrirFerramentasCampanha(),
+    campanha: () => abrirFerramentasCampanha({ aba: "ferramentas" }),
   };
 
   const atualizarDock = () => renderizarDockParasita(_acoesDock);
@@ -706,6 +726,16 @@ Hooks.once("init", () => {
     config: true,
     type: Boolean,
     default: false,
+    onChange: () => atualizarDock(),
+  });
+
+  game.settings.register(MODULE_ID, SETTING_MENU_PLAYERS_CONFIG, {
+    name: "Configuração do Menu dos Jogadores (Dock)",
+    hint: "Define quais botões opcionais aparecem no Menu Players do Dock flutuante (controlado pelo GM no Escudo do Mestre).",
+    scope: "world",
+    config: false,
+    type: Object,
+    default: MENU_PLAYERS_CONFIG_PADRAO,
     onChange: () => atualizarDock(),
   });
 

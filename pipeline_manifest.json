@@ -1048,42 +1048,124 @@
       }
     },
     {
-      "id": "guia_npcs_completo",
-      "titulo": "Guia de NPCs — Guia de NPCs",
+      "id": "guia_npcs_lendas_lote_01",
+      "titulo": "Guia de NPCs — Lendas de Arton (Lote 01: Beluhga a Lady Ayleth Karst)",
       "extracao": {
-        "pdf": "Data_Extract/data/jamboeditora-t20-guia-de-npcs-1.1.pdf",
+        "pdf": "Data_Extract/data/T20-Guia-de-NPCs-v1.1.pdf",
         "livro": "Guia de NPCs",
-        "inicio": 1,
-        "fim": 25,
-        "offset": 0,
-        "categoria": "Guia de NPCs",
-        "bruto": "database/bruto/bruto_guia_npcs_completo.jsonl"
+        "inicio": 4,
+        "fim": 30,
+        "offset": 2,
+        "categoria": "Lendas de Arton (Lote 01)",
+        "bruto": "database/bruto/bruto_guia_npcs_lendas_lote_01.jsonl"
       },
       "segmentacao": {
-        "modo": "blocos",
+        "modo": "ameacas",
         "separar_regras": false,
         "inicio_itens": null,
-        "categoria_itens": "Guia de NPCs",
-        "saida_itens": "database/extraido/extraido_guia_npcs_completo.jsonl",
+        "categoria_itens": "Lendas de Arton",
+        "saida_itens": "database/extraido/extraido_guia_npcs_lendas_lote_01.jsonl",
         "saida_regras": null
       },
       "estruturacao": [
         {
-          "entrada": "database/extraido/extraido_guia_npcs_completo.jsonl",
-          "caso": "convocacoes-extras",
+          "entrada": "database/extraido/extraido_guia_npcs_lendas_lote_01.jsonl",
+          "caso": "ameacas-extras",
           "tipo_padrao": "npc",
           "subtipo": "",
-          "pack": "convocacoes-extras",
-          "pasta_mundo": "NPCs / Guia de NPCs",
-          "saida_foundry": "foundrymodule/foundry_guia_npcs_completo.json",
-          "fila_imagens": "image_queue/fila_imagens_guia_npcs_completo.json"
+          "pack": "ameacas-extras",
+          "pasta_mundo": "Guia de NPCs / Lendas de Arton",
+          "saida_foundry": "foundrymodule/foundry_guia_npcs_lendas_lote_01.json",
+          "fila_imagens": "image_queue/fila_imagens_guia_npcs_lendas_lote_01.json"
         }
       ],
       "status": {
-        "extracao": "pendente",
-        "segmentacao": "pendente",
-        "estruturacao": "pendente",
-        "validacao": "pendente",
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "guia_npcs_lendas_lote_02",
+      "titulo": "Guia de NPCs — Lendas de Arton (Lote 02: Lisandra a Goblin do Cantinho)",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Guia-de-NPCs-v1.1.pdf",
+        "livro": "Guia de NPCs",
+        "inicio": 31,
+        "fim": 65,
+        "offset": 2,
+        "categoria": "Lendas de Arton (Lote 02)",
+        "bruto": "database/bruto/bruto_guia_npcs_lendas_lote_02.jsonl"
+      },
+      "segmentacao": {
+        "modo": "ameacas",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Lendas de Arton",
+        "saida_itens": "database/extraido/extraido_guia_npcs_lendas_lote_02.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_guia_npcs_lendas_lote_02.jsonl",
+          "caso": "ameacas-extras",
+          "tipo_padrao": "npc",
+          "subtipo": "",
+          "pack": "ameacas-extras",
+          "pasta_mundo": "Guia de NPCs / Lendas de Arton",
+          "saida_foundry": "foundrymodule/foundry_guia_npcs_lendas_lote_02.json",
+          "fila_imagens": "image_queue/fila_imagens_guia_npcs_lendas_lote_02.json"
+        }
+      ],
+      "status": {
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
+        "assets": "pendente",
+        "importacao": "pendente"
+      }
+    },
+    {
+      "id": "guia_npcs_povo_de_arton",
+      "titulo": "Guia de NPCs — Povo de Arton (A Plebe, Templo, Lei, Crime, Corte e Mercenários)",
+      "extracao": {
+        "pdf": "Data_Extract/data/T20-Guia-de-NPCs-v1.1.pdf",
+        "livro": "Guia de NPCs",
+        "inicio": 66,
+        "fim": 79,
+        "offset": 2,
+        "categoria": "Povo de Arton",
+        "bruto": "database/bruto/bruto_guia_npcs_povo_de_arton.jsonl"
+      },
+      "segmentacao": {
+        "modo": "ameacas",
+        "separar_regras": false,
+        "inicio_itens": null,
+        "categoria_itens": "Povo de Arton",
+        "saida_itens": "database/extraido/extraido_guia_npcs_povo_de_arton.jsonl",
+        "saida_regras": null
+      },
+      "estruturacao": [
+        {
+          "entrada": "database/extraido/extraido_guia_npcs_povo_de_arton.jsonl",
+          "caso": "ameacas-extras",
+          "tipo_padrao": "npc",
+          "subtipo": "",
+          "pack": "ameacas-extras",
+          "pasta_mundo": "Guia de NPCs / Povo de Arton",
+          "saida_foundry": "foundrymodule/foundry_guia_npcs_povo_de_arton.json",
+          "fila_imagens": "image_queue/fila_imagens_guia_npcs_povo_de_arton.json"
+        }
+      ],
+      "status": {
+        "extracao": "concluido",
+        "segmentacao": "concluido",
+        "estruturacao": "concluido",
+        "validacao": "concluido",
         "assets": "pendente",
         "importacao": "pendente"
       }
@@ -1630,7 +1712,7 @@
         "estruturacao": "concluido",
         "validacao": "concluido",
         "assets": "concluido",
-        "importacao": "pendente"
+        "importacao": "concluido"
       }
     },
     {
@@ -2736,8 +2818,8 @@
         "segmentacao": "concluido",
         "estruturacao": "concluido",
         "validacao": "concluido",
-        "assets": "pendente",
-        "importacao": "pendente"
+        "assets": "concluido",
+        "importacao": "concluido"
       }
     }
   ]

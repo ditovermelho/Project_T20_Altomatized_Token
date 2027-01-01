@@ -9,16 +9,38 @@
  */
 
 import { MODULE_ID, escapeHtml } from "./text-utils.mjs";
-import { aplicarIconeParasitaNaJanela, obterElementoRaizApp } from "./ui-helpers.mjs";
+import { aplicarIconeParasitaNaJanela } from "./ui-helpers.mjs";
 import {
-  atualizarGrupoJogadores,
-  criarGrupoJogadores,
-  definirEstadoLojaAtiva,
-  lerGruposJogadores,
-  obterEstadoLojaAtiva,
-  removerGrupoJogadores,
-  salvarGruposJogadores,
-} from "./party-groups.mjs";
+  ABAS_ESCUDO_MESTRE,
+  normalizarAbaEscudo,
+  onAbrirAtalhoFerramenta,
+  onAplicarCondicaoTokenEscudo,
+  onEnviarCondicaoEscudo,
+  onSalvarMenuPlayersConfig,
+  prepararContextoCondicoesEscudo,
+  prepararContextoMenuPlayers,
+} from "./campaign-escudo-ui.mjs";
+import {
+  criarEstadoGrupoVazio,
+  onAlternarLojaCampanha,
+  onCancelarEdicaoGrupo,
+  onEditarGrupoJogadores,
+  onExcluirGrupoJogadores,
+  onSalvarGrupoJogadores,
+  prepararContextoGruposCampanha,
+  resetarGrupoForm,
+} from "./campaign-groups-ui.mjs";
+import {
+  onAbrirMapaPeregrinacoes,
+  onAbrirMutagenista,
+  onAbrirRitualLich,
+  onAplicarDadivaSitio,
+  onEnviarSitioChat,
+  onRolarDesafioDivino,
+  onSalvarStatusDivinoAtor,
+  prepararContextoPeregrinosEDivino,
+  resolverAtorPJ,
+} from "./campaign-divine-ui.mjs";
 import {
   autoConfigurarPastaQA,
   importarECorrigirEfeitosPacks,
@@ -34,12 +56,7 @@ import {
 import { lerRegrasOpcionais } from "./regras-opcionais.mjs";
 import {
   INGREDIENTES_MONSTRUOSOS_T20,
-  TABELA_DESAFIOS_DIVINOS_T20,
-  abrirMenuMutagenista,
-  abrirMenuRitualLich,
-  calcularBeneficiosStatusDivino,
   construirEfeitosIngredientesMonstruosos,
-  resolverDesafioDivino,
 } from "./special-menus.mjs";
 import {
   CATALOGO_DOENCAS_VENENOS,
@@ -86,6 +103,7 @@ import {
 } from "./campaign-calculators.mjs";
 
 export {
+  ABAS_ESCUDO_MESTRE,
   REGRAS_T20_ESCUDO,
   calcularExtracaoRecurso,
   calcularParametrosAmeaca,
@@ -97,6 +115,7 @@ export {
   converterNdNumerico,
   gerarItemInteligente,
   montarDadosAtorAmeaca,
+  normalizarAbaEscudo,
   rolarMaldicao,
   rolarTracosPersonagem,
 };
@@ -107,8 +126,8 @@ export class ParasitaCampanhaApp extends _BaseApp {
     classes: ["parasita-aleatorio", "parasita-campanha-tools"],
     tag: "section",
     window: {
-      title: "ParasitaAleatório — Regras & Ferramentas T20",
-      icon: "fas fa-book-open",
+      title: "ParasitaAleatório — Escudo do Mestre",
+      icon: "fas fa-shield-halved",
       resizable: true,
     },
     position: { width: 820, height: 680 },
@@ -141,18 +160,22 @@ export class ParasitaCampanhaApp extends _BaseApp {
       ativarChefeFinal: ParasitaCampanhaApp.onAtivarChefeFinal,
       rolarCriticoOp: ParasitaCampanhaApp.onRolarCriticoOp,
       rolarFalhaOp: ParasitaCampanhaApp.onRolarFalhaOp,
-      abrirMutagenista: ParasitaCampanhaApp.onAbrirMutagenista,
-      abrirRitualLich: ParasitaCampanhaApp.onAbrirRitualLich,
-      abrirMapaPeregrinacoes: ParasitaCampanhaApp.onAbrirMapaPeregrinacoes,
-      enviarSitioChat: ParasitaCampanhaApp.onEnviarSitioChat,
-      aplicarDadivaSitio: ParasitaCampanhaApp.onAplicarDadivaSitio,
-      rolarDesafioDivino: ParasitaCampanhaApp.onRolarDesafioDivino,
-      salvarStatusDivinoAtor: ParasitaCampanhaApp.onSalvarStatusDivinoAtor,
-      alternarLojaCampanha: ParasitaCampanhaApp.onAlternarLojaCampanha,
-      salvarGrupoJogadores: ParasitaCampanhaApp.onSalvarGrupoJogadores,
-      editarGrupoJogadores: ParasitaCampanhaApp.onEditarGrupoJogadores,
-      cancelarEdicaoGrupo: ParasitaCampanhaApp.onCancelarEdicaoGrupo,
-      excluirGrupoJogadores: ParasitaCampanhaApp.onExcluirGrupoJogadores,
+      abrirMutagenista: onAbrirMutagenista,
+      abrirRitualLich: onAbrirRitualLich,
+      abrirMapaPeregrinacoes: onAbrirMapaPeregrinacoes,
+      enviarSitioChat: onEnviarSitioChat,
+      aplicarDadivaSitio: onAplicarDadivaSitio,
+      rolarDesafioDivino: onRolarDesafioDivino,
+      salvarStatusDivinoAtor: onSalvarStatusDivinoAtor,
+      alternarLojaCampanha: onAlternarLojaCampanha,
+      salvarGrupoJogadores: onSalvarGrupoJogadores,
+      editarGrupoJogadores: onEditarGrupoJogadores,
+      cancelarEdicaoGrupo: onCancelarEdicaoGrupo,
+      excluirGrupoJogadores: onExcluirGrupoJogadores,
+      salvarMenuPlayersConfig: onSalvarMenuPlayersConfig,
+      abrirAtalhoFerramenta: onAbrirAtalhoFerramenta,
+      enviarCondicaoEscudo: onEnviarCondicaoEscudo,
+      aplicarCondicaoTokenEscudo: onAplicarCondicaoTokenEscudo,
     },
   };
 
@@ -166,7 +189,7 @@ export class ParasitaCampanhaApp extends _BaseApp {
   constructor(options = {}) {
     super(options);
     this.estado = {
-      aba: options.aba || "ameaca",
+      aba: normalizarAbaEscudo(options.aba || "ferramentas"),
       // Ameaça
       ameacaNome: "Nova Ameaça T20",
       ameacaPapel: "solo",
@@ -211,23 +234,16 @@ export class ParasitaCampanhaApp extends _BaseApp {
       ultimoItemInteligente: null,
       ultimaMaldicao: null,
       categoriaMaldicao: "armas",
-      // Referência
+      // Referência & Filtros
       filtroRef: "",
+      filtroCondicoes: "",
       peregrinoDeus: "Todos",
       statusDivinoSel: 1,
       ultimoDesafioDivino: null,
       ultimoTraco: null,
       removerQaAposDevolver: true,
       // Grupos de Jogadores (GM)
-      grupoEditando: {
-        id: "",
-        nome: "",
-        membrosIds: [],
-        bauAtivo: false,
-        bauActorId: "",
-        baseAtiva: false,
-        baseActorId: "",
-      },
+      grupoEditando: criarEstadoGrupoVazio(),
     };
   }
 
@@ -279,49 +295,12 @@ export class ParasitaCampanhaApp extends _BaseApp {
     ];
 
     const regrasOp = lerRegrasOpcionais();
-    const todosAtoresMundo = globalThis.game?.actors?.contents || [];
-    const gruposRaw = lerGruposJogadores();
-    const mapaAtoresPorId = new Map(todosAtoresMundo.map((a) => [a.id, a]));
-    const grupoForm = this.estado.grupoEditando || {
-      id: "",
-      nome: "",
-      membrosIds: [],
-      bauAtivo: false,
-      bauActorId: "",
-      baseAtiva: false,
-      baseActorId: "",
-    };
-    const membrosFormSet = new Set(Array.isArray(grupoForm.membrosIds) ? grupoForm.membrosIds : []);
-    const gruposJogadores = gruposRaw.map((g) => ({
-      ...g,
-      membrosNomes: g.membrosIds
-        .map((id) => mapaAtoresPorId.get(id)?.name || id)
-        .join(", ") || "Nenhum personagem",
-      bauNome: g.bauAtivo && g.bauActorId ? (mapaAtoresPorId.get(g.bauActorId)?.name || g.bauActorId) : "—",
-      baseNome: g.baseAtiva && g.baseActorId ? (mapaAtoresPorId.get(g.baseActorId)?.name || g.baseActorId) : "—",
-    }));
-    const pjsGrupoOpcoes = todosAtoresMundo
-      .filter((a) => a.type === "character")
-      .map((a) => ({ id: a.id, name: a.name, checked: membrosFormSet.has(a.id) }))
-      .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-    const bausGrupoOpcoes = todosAtoresMundo
-      .filter((a) => a.type === "simple")
-      .map((a) => ({ id: a.id, name: a.name, selected: a.id === grupoForm.bauActorId }))
-      .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
-    const basesGrupoOpcoes = todosAtoresMundo
-      .filter((a) => a.type === "bases")
-      .map((a) => ({ id: a.id, name: a.name, selected: a.id === grupoForm.baseActorId }))
-      .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
 
     return {
       ehGM: Boolean(game.user?.isGM),
-      lojaAtivaCampanha: obterEstadoLojaAtiva(),
-      gruposJogadores,
-      grupoForm,
-      editandoGrupo: Boolean(grupoForm.id),
-      pjsGrupoOpcoes,
-      bausGrupoOpcoes,
-      basesGrupoOpcoes,
+      ...prepararContextoGruposCampanha(this.estado),
+      ...prepararContextoMenuPlayers(),
+      ...prepararContextoCondicoesEscudo(this.estado),
       estado: this.estado,
       ...prepararContextoDpr(this.estado),
       regrasOp,
@@ -330,12 +309,12 @@ export class ParasitaCampanhaApp extends _BaseApp {
       regraCulinariaAtiva: Boolean(regrasOp.culinariaAvancada),
       regraObjetivosAtiva: Boolean(regrasOp.objetivosHeroicos),
       regraPapeisAtiva: Boolean(regrasOp.papeisNoGrupo),
+      abaFerramentas: this.estado.aba === "ferramentas",
+      abaRegras: this.estado.aba === "regras",
+      abaDeuses: this.estado.aba === "deuses",
+      abaDistincoes: this.estado.aba === "distincoes",
       abaAmeaca: this.estado.aba === "ameaca",
-      abaCampanha: this.estado.aba === "campanha",
       abaCrafting: this.estado.aba === "crafting",
-      abaEscudo: this.estado.aba === "escudo",
-      abaReferencia: this.estado.aba === "referencia",
-      abaCore: this.estado.aba === "core",
       regraCriticosAtiva: Boolean(regrasOp.efeitosCriticos || regrasOp.falhasCriticas),
       fabCalc: calcularFabricacaoT20({
         precoItem: this.estado.fabPreco,
@@ -412,26 +391,7 @@ export class ParasitaCampanhaApp extends _BaseApp {
       totalDistincoes: (catCamp.distincoes || []).length,
       atorDistincoesNome: atorAlvo?.name || "",
       contagemDistincoesAtor,
-      peregrinosResumo: catPereg.resumo_regras || {},
-      peregrinosDeuses: (catPereg.deuses || []).map((d) => ({
-        nome: d,
-        selected: d === this.estado.peregrinoDeus,
-      })),
-      peregrinosTotal: (catPereg.sitios || []).length,
-      peregrinosSitios: (catPereg.sitios || []).filter((s) => {
-        if (this.estado.peregrinoDeus !== "Todos" && s.deus !== this.estado.peregrinoDeus) return false;
-        const q = String(this.estado.filtroRef || "").trim().toLowerCase();
-        if (!q) return true;
-        return `${s.numero} ${s.deus} ${s.nome} ${s.tipo} ${s.descricao}`.toLowerCase().includes(q);
-      }),
-      statusDivinoCalc: calcularBeneficiosStatusDivino(
-        this.estado.statusDivinoSel,
-        atorAlvo?.system?.attributes?.nivel?.value ?? null
-      ),
-      tabelaDesafiosDivinos: TABELA_DESAFIOS_DIVINOS_T20.map((d) => ({
-        ...d,
-        efeito: d.efeito.replace("{cdSuplicas}", String(20 + Number(this.estado.statusDivinoSel || 1) * 2)),
-      })),
+      ...prepararContextoPeregrinosEDivino(this.estado, catPereg, atorAlvo),
     };
   }
 
@@ -524,6 +484,14 @@ export class ParasitaCampanhaApp extends _BaseApp {
       });
     }
 
+    const filtroCondEl = this.element?.querySelector('[name="filtroCondicoes"]');
+    if (filtroCondEl) {
+      filtroCondEl.addEventListener("input", () => {
+        this.estado.filtroCondicoes = filtroCondEl.value;
+        this.render();
+      });
+    }
+
     const filtroEl = this.element?.querySelector('[name="filtroRef"]');
     if (filtroEl) {
       filtroEl.addEventListener("input", () => {
@@ -534,7 +502,7 @@ export class ParasitaCampanhaApp extends _BaseApp {
   }
 
   static onTrocarAba(event, target) {
-    this.estado.aba = target.dataset.aba || "ameaca";
+    this.estado.aba = normalizarAbaEscudo(target.dataset.aba);
     this.render();
   }
 
@@ -727,16 +695,7 @@ export class ParasitaCampanhaApp extends _BaseApp {
     await importarUpgradesFaltantesParaFilaQA("QA — Efeitos Corrigidos");
   }
 
-  static _resolverAtorPJ() {
-    const tokAtor = globalThis.canvas?.tokens?.controlled?.[0]?.actor;
-    if (tokAtor && tokAtor.type === "character") return tokAtor;
-    if (globalThis.game?.user?.character) return globalThis.game.user.character;
-    const todos = globalThis.game?.actors?.contents || [];
-    if (globalThis.game?.user?.isGM) {
-      return todos.find((a) => a.type === "character") || tokAtor || null;
-    }
-    return todos.find((a) => a.type === "character" && a.isOwner) || tokAtor || null;
-  }
+  static _resolverAtorPJ = resolverAtorPJ;
 
   static _resolverAtorNPC() {
     const tokAtor = globalThis.canvas?.tokens?.controlled?.[0]?.actor;
@@ -834,181 +793,25 @@ export class ParasitaCampanhaApp extends _BaseApp {
     this.render();
   }
 
-  static async onAbrirMutagenista() {
-    await abrirMenuMutagenista();
-  }
-
-  static async onAbrirRitualLich() {
-    await abrirMenuRitualLich();
-  }
-
-  static async onAbrirMapaPeregrinacoes() {
-    const cat = await carregarCatalogoPeregrinos();
-    const src = cat.mapa_img || `modules/${MODULE_ID}/img/Extraidas%20dos%20Livros/Dragao%20Brasil%20234/mapa_peregrinacoes_db234.webp`;
-    const Popout = globalThis.foundry?.applications?.apps?.ImagePopout || globalThis.ImagePopout;
-    if (Popout) {
-      new Popout({
-        src,
-        window: { title: "Mapa Numerado de Peregrinações — 60 Sítios Sagrados (DB 234)" },
-      }).render(true);
-    } else {
-      window.open(src, "_blank");
-    }
-  }
-
-  static async onEnviarSitioChat(_event, target) {
-    const num = Number(target?.dataset?.numero || 0);
-    const cat = await carregarCatalogoPeregrinos();
-    const sitio = (cat.sitios || []).find((s) => s.numero === num);
-    if (!sitio) return;
-    await ChatMessage.create({
-      content: `<div class="parasita-chat-card"><h4>🙏 #${sitio.numero} — ${escapeHtml(sitio.nome)} (${escapeHtml(sitio.deus)})</h4><p><em>${escapeHtml(sitio.tipo)} · DB #234</em></p><p>${escapeHtml(sitio.descricao)}</p></div>`,
-    });
-    ui.notifications?.info?.(`Sítio #${sitio.numero} (${sitio.nome}) enviado ao chat.`);
-  }
-
-  static async onAplicarDadivaSitio(_event, target) {
-    const num = Number(target?.dataset?.numero || 0);
-    const cat = await carregarCatalogoPeregrinos();
-    const sitio = (cat.sitios || []).find((s) => s.numero === num);
-    if (!sitio) return;
-    const ator = ParasitaCampanhaApp._resolverAtorPJ();
-    if (!ator) {
-      ui.notifications?.warn?.("Nenhum personagem de jogador encontrado no Mundo para aplicar a Dádiva Divina.");
-      return;
-    }
-    await ator.createEmbeddedDocuments("ActiveEffect", [
-      {
-        name: `Dádiva (#${sitio.numero}): ${sitio.nome} (${sitio.deus})`,
-        type: "base",
-        img: "icons/svg/angel.svg",
-        disabled: false,
-        transfer: false,
-        description: `<p><strong>${escapeHtml(sitio.nome)} (${escapeHtml(sitio.deus)}, DB #234):</strong> ${escapeHtml(sitio.dadiva || sitio.descricao)}</p>`,
-        system: { changes: [] },
-        flags: { [MODULE_ID]: { sitioPeregrinacao: sitio.numero, deus: sitio.deus } },
-      },
-    ]);
-    ui.notifications?.info?.(`Dádiva de "${sitio.nome}" aplicada em ${ator.name}!`);
-  }
-
-  static async onRolarDesafioDivino() {
-    const status = Math.max(1, Math.min(5, Number(this.estado.statusDivinoSel || 1)));
-    const roll = await new Roll("1d10").evaluate();
-    const res = resolverDesafioDivino(roll.total, status);
-    this.estado.ultimoDesafioDivino = res;
-    await ChatMessage.create({
-      content: `<div class="parasita-chat-card"><h4>⚡ Desafio Divino — ${escapeHtml(res.nome)}</h4><p><strong>Rolagem:</strong> 1d10 (${res.d10}) + Status Divino (${res.statusDivino}) = <strong>${res.total}</strong> (faixa ${res.faixa})</p><p>${escapeHtml(res.efeito)}</p></div>`,
-    });
-    this.render();
-  }
-
-  static async onSalvarStatusDivinoAtor() {
-    const ator = ParasitaCampanhaApp._resolverAtorPJ();
-    if (!ator) {
-      ui.notifications?.warn?.("Nenhum personagem de jogador encontrado no Mundo para salvar o Status Divino.");
-      return;
-    }
-    const status = Math.max(1, Math.min(5, Number(this.estado.statusDivinoSel || 1)));
-    await ator.setFlag(MODULE_ID, "statusDivino", status);
-    ui.notifications?.info?.(`Status Divino ${status} salvo na ficha de ${ator.name} (máx. ${status * 2} Dádivas).`);
-  }
-
-  static async onAlternarLojaCampanha() {
-    if (!globalThis.game?.user?.isGM) return;
-    const proximo = !obterEstadoLojaAtiva();
-    await definirEstadoLojaAtiva(proximo);
-    globalThis.ui?.notifications?.info?.(
-      proximo ? "Loja da campanha ATIVADA para os jogadores." : "Loja da campanha DESATIVADA."
-    );
-    this.render();
-  }
-
-  static _resetarGrupoForm(app) {
-    app.estado.grupoEditando = {
-      id: "",
-      nome: "",
-      membrosIds: [],
-      bauAtivo: false,
-      bauActorId: "",
-      baseAtiva: false,
-      baseActorId: "",
-    };
-  }
-
-  static async onSalvarGrupoJogadores() {
-    if (!globalThis.game?.user?.isGM) return;
-    const root = obterElementoRaizApp(this.element);
-    const nome = String(root?.querySelector?.('[name="grupoNome"]')?.value || "").trim();
-    const membrosIds = Array.from(root?.querySelectorAll?.('input[name="grupoMembroId"]:checked') || [])
-      .map((el) => String(el.value || "").trim())
-      .filter(Boolean);
-    const bauAtivo = Boolean(root?.querySelector?.('[name="grupoBauAtivo"]')?.checked);
-    const bauActorId = String(root?.querySelector?.('[name="grupoBauActorId"]')?.value || "").trim();
-    const baseAtiva = Boolean(root?.querySelector?.('[name="grupoBaseAtiva"]')?.checked);
-    const baseActorId = String(root?.querySelector?.('[name="grupoBaseActorId"]')?.value || "").trim();
-
-    if (!nome) {
-      globalThis.ui?.notifications?.warn?.("Informe um nome para o Grupo de Jogadores.");
-      return;
-    }
-
-    const atuais = lerGruposJogadores();
-    const idEdicao = String(this.estado.grupoEditando?.id || "").trim();
-    const atualizados = idEdicao
-      ? atualizarGrupoJogadores(atuais, idEdicao, { nome, membrosIds, bauAtivo, bauActorId, baseAtiva, baseActorId })
-      : criarGrupoJogadores(atuais, { nome, membrosIds, bauAtivo, bauActorId, baseAtiva, baseActorId });
-
-    await salvarGruposJogadores(atualizados);
-    ParasitaCampanhaApp._resetarGrupoForm(this);
-    globalThis.ui?.notifications?.info?.(
-      idEdicao ? `Grupo "${nome}" atualizado!` : `Grupo "${nome}" criado!`
-    );
-    this.render();
-  }
-
-  static onEditarGrupoJogadores(_ev, target) {
-    if (!globalThis.game?.user?.isGM) return;
-    const id = String(target?.dataset?.grupoId || "").trim();
-    const grupo = lerGruposJogadores().find((g) => g.id === id);
-    if (!grupo) return;
-    this.estado.grupoEditando = {
-      id: grupo.id,
-      nome: grupo.nome,
-      membrosIds: [...grupo.membrosIds],
-      bauAtivo: Boolean(grupo.bauAtivo),
-      bauActorId: grupo.bauActorId || "",
-      baseAtiva: Boolean(grupo.baseAtiva),
-      baseActorId: grupo.baseActorId || "",
-    };
-    this.render();
-  }
-
-  static onCancelarEdicaoGrupo() {
-    ParasitaCampanhaApp._resetarGrupoForm(this);
-    this.render();
-  }
-
-  static async onExcluirGrupoJogadores(_ev, target) {
-    if (!globalThis.game?.user?.isGM) return;
-    const id = String(target?.dataset?.grupoId || "").trim();
-    if (!id) return;
-    const atuais = lerGruposJogadores();
-    const alvo = atuais.find((g) => g.id === id);
-    const restantes = removerGrupoJogadores(atuais, id);
-    await salvarGruposJogadores(restantes);
-    if (this.estado.grupoEditando?.id === id) {
-      ParasitaCampanhaApp._resetarGrupoForm(this);
-    }
-    globalThis.ui?.notifications?.info?.(`Grupo "${alvo?.nome || id}" removido.`);
-    this.render();
-  }
+  static onAbrirMutagenista = onAbrirMutagenista;
+  static onAbrirRitualLich = onAbrirRitualLich;
+  static onAbrirMapaPeregrinacoes = onAbrirMapaPeregrinacoes;
+  static onEnviarSitioChat = onEnviarSitioChat;
+  static onAplicarDadivaSitio = onAplicarDadivaSitio;
+  static onRolarDesafioDivino = onRolarDesafioDivino;
+  static onSalvarStatusDivinoAtor = onSalvarStatusDivinoAtor;
+  static onAlternarLojaCampanha = onAlternarLojaCampanha;
+  static _resetarGrupoForm = resetarGrupoForm;
+  static onSalvarGrupoJogadores = onSalvarGrupoJogadores;
+  static onEditarGrupoJogadores = onEditarGrupoJogadores;
+  static onCancelarEdicaoGrupo = onCancelarEdicaoGrupo;
+  static onExcluirGrupoJogadores = onExcluirGrupoJogadores;
 }
 
 export function abrirFerramentasCampanha(options = {}) {
   const existente = foundry.applications.instances.get("parasita-campanha-tools");
   if (existente) {
-    if (options.aba) existente.estado.aba = options.aba;
+    if (options.aba) existente.estado.aba = normalizarAbaEscudo(options.aba);
     existente.render(true);
     return existente;
   }

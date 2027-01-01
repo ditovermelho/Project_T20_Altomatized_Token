@@ -3503,3 +3503,137 @@ body.theme-light .parasita-aleatorio .p-log-option-btn:hover:not(:disabled),
   line-height: 1.4;
   margin-bottom: 4px;
 }
+
+
+/* ============================================================================
+ * Loja Especializada, Player Lojista & Troca 2-Way (item-pile-t20.hbs)
+ * ============================================================================ */
+
+.parasita-item-pile .p-shop-tabs,
+.parasita-item-pile .p-shop-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0;
+}
+
+.parasita-item-pile .p-shop-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--p-radius-sm, 4px);
+  border: 1px solid var(--p-border);
+  background: var(--p-bg-surface);
+  color: var(--p-text-primary);
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: background var(--p-transition), border-color var(--p-transition);
+}
+
+.parasita-item-pile .p-shop-tab-btn:hover {
+  border-color: var(--p-gold, #d9a441);
+  background: var(--p-bg-surface-hover);
+}
+
+.parasita-item-pile .p-shop-tab-btn.is-active {
+  background: var(--p-accent);
+  border-color: var(--p-gold-soft);
+  color: var(--p-accent-contrast);
+  font-weight: 700;
+}
+
+.parasita-item-pile .p-shop-divider {
+  border: 0;
+  border-top: 1px solid var(--p-border);
+  margin: 8px 0;
+}
+
+.parasita-item-pile .p-gm-inline-form {
+  padding: 8px;
+  border-radius: var(--p-radius-sm, 4px);
+  background: var(--p-bg-inset);
+  border: 1px solid var(--p-border);
+}
+
+.parasita-item-pile .parasita-grid-4 {
+  display: grid;
+  grid-template-columns: minmax(120px, 1.4fr) minmax(96px, 0.9fr) 78px auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.parasita-item-pile .p-pl-capacity-bar-wrap {
+  padding: 6px 8px;
+  border-radius: var(--p-radius-sm, 4px);
+  background: var(--p-bg-inset);
+  border: 1px solid var(--p-border);
+  margin-bottom: 6px;
+}
+
+.parasita-item-pile .p-pl-capacity-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.parasita-item-pile .p-pl-capacity-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--p-gold, #d9a441), var(--p-accent, #9a1e22));
+  transition: width 160ms ease;
+}
+
+.parasita-item-pile .p-trade-alert-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--p-dom-combat, #d94343);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.parasita-item-pile .p-trade-pending-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  border-radius: var(--p-radius-sm, 6px);
+  border: 1px solid var(--p-warn-border, rgba(217, 164, 65, 0.55));
+  border-left: 3px solid var(--p-gold, #d9a441);
+  background: var(--p-warn-bg, rgba(217, 164, 65, 0.14));
+}
+
+.parasita-item-pile .p-trade-proposal-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--p-radius-sm, 4px);
+  background: var(--p-bg-surface);
+  border: 1px solid var(--p-border);
+}
+
+.parasita-item-pile .p-trade-proposal-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.parasita-item-pile .p-trade-proposal-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}

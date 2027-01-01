@@ -237,10 +237,13 @@ def preencher_statblock_npc_cpu(doc_foundry: dict[str, Any], texto_limpo: str) -
                 p_obj["bonus"] = []
 
     # 2. PREENCHIMENTO DETERMINÍSTICO A PARTIR DO STATBLOCK
-    m_nd = re.search(r"\bND\s+([0-9/]+|S\+?)(?=\s|$)", texto_limpo[:400]) or re.search(r"(?m)^ND\s+([0-9/]+|S\+?)\b", texto_limpo)
+    m_nd = re.search(r"\bND\s+([0-9/]+|S\+?)(?=[*\s]|$)", texto_limpo[:400], re.IGNORECASE) or re.search(
+        r"(?m)^ND\s+([0-9/]+|S\+?)(?=[*\s]|$)", texto_limpo, re.IGNORECASE
+    )
     if m_nd:
-        det["nd"] = m_nd.group(1).strip()
-        attrs["nd"] = m_nd.group(1).strip()
+        nd_val = m_nd.group(1).strip().upper()
+        det["nd"] = nd_val
+        attrs["nd"] = nd_val
 
     m_pv = re.search(r"Pontos\s+de\s+Vida\s+([\d.]+)", texto_limpo, re.IGNORECASE)
     if m_pv:
@@ -456,22 +459,37 @@ def preencher_statblock_npc_cpu(doc_foundry: dict[str, Any], texto_limpo: str) -
         partes_atk = re.split(r"(?<=\))\s*(?:,|(?:\s+e\s+))\s*(?=[A-Za-zÁÉÍÓÚÂÊÔÃÕÇáéíóúâêôãõç])", linha_atk)
         for parte in partes_atk:
             parte = parte.strip(" .;")
-            m_p = re.match(r"^(?P<nome>[^+–—-]+?)\s+(?P<bonus>[+-]\d+)\s*\((?P<dano>[^)]+)\)", parte)
+            m_p = re.match(r"^(?P<nome>[^+–—−-]+?)\s+(?P<bonus>[+\-–—−]\d+)\s*\((?P<dano>[^)]+)\)", parte)
+            acerto_auto = False
             if not m_p:
-                continue
+                m_auto = re.match(
+                    r"^(?P<nome>[^(\n]+?)\s*\((?P<dano>[^)]*acerto\s+autom[áa]tico[^)]*)\)",
+                    parte,
+                    re.IGNORECASE,
+                )
+                if not m_auto:
+                    continue
+                m_p = m_auto
+                acerto_auto = True
             nome_arma = re.sub(r"\s+", " ", m_p.group("nome")).strip().capitalize()
             if not nome_arma or slugify(nome_arma) in nomes_exist:
                 continue
             nomes_exist.add(slugify(nome_arma))
+            dano_principal = m_p.group("dano").split(",")[0].strip()
+            desc_arma = (
+                f"<p>{rotulo_atk}: {parte}. <em>Acerto automático (não requer teste de ataque).</em></p>"
+                if acerto_auto
+                else f"<p>{rotulo_atk}: {parte}.</p>"
+            )
             items.append(
                 {
                     "name": nome_arma,
                     "type": "arma",
                     "img": "icons/svg/sword.svg",
                     "system": {
-                        "description": {"value": f"<p>{rotulo_atk}: {parte}.</p>", "chat": "", "unidentified": ""},
-                        "ataque": _parse_int_t20(m_p.group("bonus")),
-                        "dano": m_p.group("dano").split(",")[0].strip(),
+                        "description": {"value": desc_arma, "chat": "", "unidentified": ""},
+                        "ataque": 0 if acerto_auto else _parse_int_t20(m_p.group("bonus")),
+                        "dano": dano_principal,
                         "tipo": "natural",
                     },
                     "effects": [],

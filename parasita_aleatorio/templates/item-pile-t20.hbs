@@ -2,24 +2,44 @@
   <header class="parasita-header">
     <div class="parasita-row-between">
       <strong style="font-family:var(--p-font-display); font-size:1.05em;">
-        {{#if ehMercador}}Mercador / Loja T20{{else}}Pilha de Loot / Baú{{/if}}: {{alvoNome}}
+        {{#if modoBauTroca}}
+          Baú do Grupo &amp; Trocas T20
+        {{else}}
+          {{#if ehMercador}}Loja Especializada T20{{else}}Pilha de Loot / Baú{{/if}}: {{alvoNome}}
+        {{/if}}
       </strong>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-        {{#if ehGM}}
-          <button type="button" data-action="alternarLojaCampanha" class="{{#if lojaAtiva}}primary{{/if}}" title="Ativar ou desativar a Loja para os jogadores">
-            <i class="fa-solid {{#if lojaAtiva}}fa-store{{else}}fa-store-slash{{/if}}"></i>
-            Loja: {{#if lojaAtiva}}Ativa{{else}}Desativada{{/if}}
-          </button>
-        {{else}}
-          <span class="parasita-badge">Loja: {{#if lojaAtiva}}Ativa{{else}}Fechada{{/if}}</span>
+        {{#if mostrarSecaoLoja}}
+          {{#if ehGM}}
+            <button type="button" data-action="alternarLojaCampanha" class="{{#if lojaAtiva}}primary{{/if}}" title="Ativar ou desativar a Loja para os jogadores">
+              <i class="fa-solid {{#if lojaAtiva}}fa-store{{else}}fa-store-slash{{/if}}"></i>
+              Loja: {{#if lojaAtiva}}Ativa{{else}}Desativada{{/if}}
+            </button>
+          {{else}}
+            <span class="parasita-badge">Loja: {{#if lojaAtiva}}Ativa{{else}}Fechada{{/if}}</span>
+          {{/if}}
         {{/if}}
         <span class="parasita-badge">{{compradorNome}} — {{carteira.to}} TO · {{carteira.ts}} T$ · {{carteira.tc}} TC</span>
       </div>
     </div>
 
+    {{#if modoBauTroca}}
+    <nav class="p-shop-tabs" role="tablist">
+      <button type="button" class="p-shop-tab-btn {{#if ehAbaBau}}is-active{{/if}}" data-action="trocarAbaPrincipal" data-aba="bau">
+        <i class="fa-solid fa-box-open"></i> Baú do Grupo
+      </button>
+      <button type="button" class="p-shop-tab-btn {{#if ehAbaTroca}}is-active{{/if}}" data-action="trocarAbaPrincipal" data-aba="troca">
+        <i class="fa-solid fa-handshake"></i> Troca entre Jogadores
+        {{#if qtdTrocasPendentes}}
+          <span class="p-trade-alert-pill">{{qtdTrocasPendentes}}</span>
+        {{/if}}
+      </button>
+    </nav>
+    {{/if}}
+
     <div class="parasita-grid-2">
       <div class="form-group">
-        <label>Ficha de Baú / Mercador (Mundo)</label>
+        <label>{{#if modoBauTroca}}Ficha do Baú{{else}}Ficha de Loja / Mercador{{/if}} (Mundo)</label>
         <div class="parasita-row-gap">
           <select name="alvoActorId" class="parasita-flex-1">
             <option value="">-- Selecione uma Ficha --</option>
@@ -48,6 +68,11 @@
   </header>
 
   <div class="parasita-scroll">
+    {{!-- ===================================================================== --}}
+    {{!-- SEÇÃO LOJA ESPECIALIZADA (Função Especial)                            --}}
+    {{!-- ===================================================================== --}}
+    {{#if mostrarSecaoLoja}}
+
     {{!-- Cartão do Vendedor (.p-shop-vendor-card) --}}
     {{#if ehMercador}}
     <section class="p-shop-vendor-card">
@@ -60,9 +85,15 @@
         <div class="parasita-row-between" style="gap:6px;flex-wrap:wrap;">
           <strong class="p-shop-vendor-name">{{alvoNome}}</strong>
           <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            {{#if especialidadeAtual.oficio}}
+              <span class="parasita-badge"><i class="fa-solid fa-hammer"></i> {{especialidadeAtual.oficio}}</span>
+            {{/if}}
             <span class="parasita-badge">{{comunidadeAtual.nome}}</span>
             {{#if cfg.ehPadrao}}
               <span class="parasita-badge"><i class="fa-solid fa-star"></i> Lojista Padrão</span>
+            {{/if}}
+            {{#if cfg.playerLojista.ativo}}
+              <span class="parasita-badge"><i class="fa-solid fa-user-tie"></i> Player Lojista (Rank {{cfg.playerLojista.rankBau}})</span>
             {{/if}}
           </div>
         </div>
@@ -86,69 +117,447 @@
     </section>
     {{/if}}
 
-    {{!-- Configurações do GM para a Loja --}}
-    {{#if ehGM}}
-    <div class="parasita-subpanel p-shop-gm-panel" style="margin-bottom:8px;">
+    {{!-- Sub-abas da Loja Especializada --}}
+    <nav class="p-shop-subtabs" role="tablist">
+      {{#if ehPlayerLojistaAtual}}
+        <button type="button" class="p-shop-tab-btn {{#if ehSubMinhaLoja}}is-active{{/if}}" data-action="trocarSubAbaLoja" data-subaba="minha_loja">
+          <i class="fa-solid fa-shop"></i> Gerenciar Minha Loja
+        </button>
+      {{else}}
+        <button type="button" class="p-shop-tab-btn {{#if ehSubEstoque}}is-active{{/if}}" data-action="trocarSubAbaLoja" data-subaba="estoque">
+          <i class="fa-solid fa-store"></i> Estoque ({{itensAlvo.length}})
+        </button>
+        <button type="button" class="p-shop-tab-btn {{#if ehSubServicos}}is-active{{/if}}" data-action="trocarSubAbaLoja" data-subaba="servicos">
+          <i class="fa-solid fa-bell-concierge"></i> Serviços ({{servicosLoja.length}})
+        </button>
+        <button type="button" class="p-shop-tab-btn {{#if ehSubAnimais}}is-active{{/if}}" data-action="trocarSubAbaLoja" data-subaba="animais">
+          <i class="fa-solid fa-horse"></i> Animais &amp; Mercenários ({{animaisMercenariosLoja.length}})
+        </button>
+        {{#if mostrarSecaoRoubo}}
+          <button type="button" class="p-shop-tab-btn {{#if ehSubRoubo}}is-active{{/if}}" data-action="trocarSubAbaLoja" data-subaba="roubo">
+            <i class="fa-solid fa-mask"></i> Roubo
+          </button>
+        {{/if}}
+      {{/if}}
+      {{#if ehGM}}
+        <button type="button" class="p-shop-tab-btn {{#if ehSubGestaoGM}}is-active{{/if}}" data-action="trocarSubAbaLoja" data-subaba="gestao_gm">
+          <i class="fa-solid fa-sliders"></i> Gestão GM &amp; Estoque
+        </button>
+      {{/if}}
+    </nav>
+
+    {{!-- SUB-ABA: GERENCIAR MINHA LOJA (PLAYER LOJISTA) --}}
+    {{#if ehSubMinhaLoja}}
+      {{#if ehPlayerLojistaAtual}}
+      <section class="parasita-subpanel p-pl-panel">
+        <div class="parasita-row-between" style="margin-bottom:6px;gap:6px;flex-wrap:wrap;">
+          <strong><i class="fa-solid fa-shop"></i> Minha Loja — Baú Rank {{cfg.playerLojista.rankBau}}</strong>
+          <button type="button" data-action="sacarSaldoLojaPlayer" class="primary" {{#unless temMoedasAlvo}}disabled{{/unless}}>
+            <i class="fa-solid fa-hand-holding-dollar"></i> Sacar Saldo ({{carteiraAlvo.to}} TO · {{carteiraAlvo.ts}} T$ · {{carteiraAlvo.tc}} TC)
+          </button>
+        </div>
+        <div class="p-pl-capacity-bar-wrap">
+          <div class="parasita-row-between" style="font-size:0.82rem;margin-bottom:3px;">
+            <span>Capacidade do Baú da Loja</span>
+            <strong>{{espacosUsadosBauLoja}} / {{capacidadeBauLoja}} espaços ({{pctBauLoja}}%)</strong>
+          </div>
+          <div class="p-pl-capacity-track">
+            <div class="p-pl-capacity-fill" style="width:{{pctBauLoja}}%;"></div>
+          </div>
+        </div>
+
+        <p style="margin:8px 0 4px;"><strong>Itens à Venda no Baú da Loja ({{itensAlvo.length}})</strong></p>
+        <div class="parasita-list p-shop-items-list">
+          {{#each itensAlvo}}
+            <div class="p-shop-item-row">
+              <div class="p-shop-item-main">
+                <img src="{{this.img}}" width="28" height="28" alt="{{this.name}}" />
+                <div class="p-shop-item-meta">
+                  <strong>{{this.name}}</strong>
+                  <small class="parasita-muted">×{{this.qtd}} · {{this.espacos}} esp.</small>
+                </div>
+              </div>
+              <div class="p-shop-item-actions">
+                <input type="number" name="plPrecoAtual" value="{{this.precoBase}}" min="0" step="0.5" style="width:68px;" title="Preço em T$" />
+                <button type="button" data-action="atualizarPrecoBauLojaPlayer" data-item-id="{{this.id}}" title="Atualizar preço">T$</button>
+                <button type="button" data-action="retirarBauLojaPlayer" data-item-id="{{this.id}}">Retirar</button>
+              </div>
+            </div>
+          {{else}}
+            <p class="parasita-muted">Seu Baú da Loja está vazio. Adicione itens do seu inventário abaixo.</p>
+          {{/each}}
+        </div>
+
+        <p style="margin:10px 0 4px;"><strong>Meu Inventário ({{itensJogador.length}}) — Mover para o Baú da Loja</strong></p>
+        <div class="parasita-list p-shop-items-list">
+          {{#each itensJogador}}
+            <div class="p-shop-item-row">
+              <div class="p-shop-item-main">
+                <img src="{{this.img}}" width="28" height="28" alt="{{this.name}}" />
+                <div class="p-shop-item-meta">
+                  <span>{{this.name}}</span>
+                  <small class="parasita-muted">×{{this.qtd}} · {{this.espacos}} esp.</small>
+                </div>
+              </div>
+              <div class="p-shop-item-actions">
+                <input type="number" name="plPrecoVenda" value="{{this.precoBase}}" min="0" step="0.5" style="width:68px;" title="Preço de venda em T$" />
+                <button type="button" data-action="depositarBauLojaPlayer" data-item-id="{{this.id}}" class="primary">Colocar à Venda</button>
+              </div>
+            </div>
+          {{else}}
+            <p class="parasita-muted">Nenhum item disponível no seu inventário.</p>
+          {{/each}}
+        </div>
+      </section>
+      {{/if}}
+    {{/if}}
+
+    {{!-- SUB-ABA: SERVIÇOS --}}
+    {{#if ehSubServicos}}
+    <section class="parasita-subpanel">
       <div class="parasita-row-between" style="margin-bottom:6px;gap:6px;flex-wrap:wrap;">
-        <strong>Configuração de Mercador ({{alvoNome}})</strong>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" data-action="ativarModoMercador" {{#unless temAlvo}}disabled{{/unless}}>
-            <i class="fa-solid fa-store"></i> Ativar Modo Loja
+        <strong><i class="fa-solid fa-bell-concierge"></i> Serviços Disponíveis</strong>
+        {{#if ehGM}}
+          <button type="button" data-action="carregarPresetsServicos" {{#unless temAlvo}}disabled{{/unless}}>
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Carregar Presets T20
           </button>
-          <button type="button" data-action="alternarAtivoMercador" {{#unless temAlvo}}disabled{{/unless}}>
-            <i class="fa-solid {{#if mercadorAtivo}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i>
-            {{#if mercadorAtivo}}Desativar Mercador{{else}}Ativar Mercador{{/if}}
-          </button>
-        </div>
+        {{/if}}
       </div>
-      <div class="parasita-grid-3">
-        <div class="form-group">
-          <label>Comunidade / Região (T20 p. 271)</label>
-          <select name="cfgComunidade">
-            {{#each comunidadesOpcoes}}
-              <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.nome}}</option>
-            {{/each}}
+      <div class="parasita-list p-shop-items-list">
+        {{#each servicosLoja}}
+          <div class="p-shop-item-row">
+            <div class="p-shop-item-main">
+              <div class="p-shop-item-meta">
+                <strong>{{this.nome}}</strong>
+                <small class="parasita-muted">{{this.descricao}}{{#if this.adicionaItem}} · Gera comprovante na ficha{{/if}}</small>
+              </div>
+            </div>
+            <div class="p-shop-item-actions">
+              <span class="p-shop-price">T$ {{this.precoTS}}</span>
+              {{#if ../podeInteragirLoja}}
+                <button type="button" data-action="contratarServico" data-servico-id="{{this.id}}" class="primary">Contratar</button>
+              {{/if}}
+              {{#if ../ehGM}}
+                <button type="button" data-action="removerServicoLoja" data-servico-id="{{this.id}}" title="Remover serviço"><i class="fa-solid fa-trash"></i></button>
+              {{/if}}
+            </div>
+          </div>
+        {{else}}
+          <p class="parasita-muted">Nenhum serviço cadastrado nesta loja.</p>
+        {{/each}}
+      </div>
+
+      {{#if ehGM}}
+      <div class="p-gm-inline-form" style="margin-top:8px;">
+        <strong>Adicionar Serviço Customizado (GM)</strong>
+        <div class="parasita-grid-3" style="margin-top:4px;">
+          <input type="text" name="srvNovoNome" placeholder="Nome do serviço..." />
+          <select name="srvNovoCategoria">
+            <option value="hospedagem">Hospedagem</option>
+            <option value="conserto">Conserto</option>
+            <option value="transporte">Transporte</option>
+            <option value="cura">Cura</option>
+            <option value="outros">Outros</option>
           </select>
+          <input type="number" name="srvNovoPreco" value="10" min="0" step="0.5" placeholder="Preço T$" />
         </div>
-        <div class="form-group">
-          <label>Multiplicador Compra</label>
-          <input type="number" name="cfgMultCompra" value="{{cfg.multiplicadorCompra}}" min="0.1" step="0.1" />
-        </div>
-        <div class="form-group">
-          <label>Multiplicador Venda</label>
-          <input type="number" name="cfgMultVenda" value="{{cfg.multiplicadorVenda}}" min="0" step="0.1" />
+        <div class="parasita-row-gap" style="margin-top:4px;">
+          <input type="text" name="srvNovoDesc" placeholder="Descrição breve..." class="parasita-flex-1" />
+          <label class="parasita-check" style="white-space:nowrap;">
+            <input type="checkbox" name="srvNovoAdicionaItem" />
+            <span>Comprovante na ficha</span>
+          </label>
+          <button type="button" data-action="adicionarServicoLoja" class="primary">Adicionar</button>
         </div>
       </div>
-      <div class="parasita-grid-2" style="margin-top:6px;">
-        <label class="parasita-check">
-          <input type="checkbox" name="cfgMercadorAtivo" {{#if cfg.ativo}}checked{{/if}} />
-          <span>Mercador ativo</span>
-        </label>
-        <label class="parasita-check">
-          <input type="checkbox" name="cfgEhPadrao" {{#if cfg.ehPadrao}}checked{{/if}} />
-          <span>Lojista Padrão</span>
-        </label>
-        <label class="parasita-check">
-          <input type="checkbox" name="cfgRevelarSaldo" {{#if cfg.revelarSaldo}}checked{{/if}} />
-          <span>Revelar Saldo aos Players</span>
-        </label>
-        <label class="parasita-check">
-          <input type="checkbox" name="cfgEstoqueInfinito" {{#if cfg.estoqueInfinito}}checked{{/if}} />
-          <span>Estoque infinito</span>
-        </label>
+      {{/if}}
+    </section>
+    {{/if}}
+
+    {{!-- SUB-ABA: ANIMAIS & MERCENÁRIOS --}}
+    {{#if ehSubAnimais}}
+    <section class="parasita-subpanel">
+      <div class="parasita-row-between" style="margin-bottom:6px;gap:6px;flex-wrap:wrap;">
+        <strong><i class="fa-solid fa-horse"></i> Animais, Montarias &amp; Mercenários</strong>
+        {{#if ehGM}}
+          <button type="button" data-action="carregarPresetsAnimais" {{#unless temAlvo}}disabled{{/unless}}>
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Carregar Presets T20
+          </button>
+        {{/if}}
       </div>
-      <div style="display:flex; justify-content:flex-end; gap:6px; flex-wrap:wrap; margin-top:6px;">
-        <button type="button" data-action="aplicarRegrasComunidadeLoja" {{#unless temAlvo}}disabled{{/unless}}>
-          <i class="fa-solid fa-dice"></i> Aplicar Regras &amp; Rolar Caixa da Região
-        </button>
-        <button type="button" data-action="salvarConfigLoja" class="primary" {{#unless temAlvo}}disabled{{/unless}}>
-          <i class="fa-solid fa-floppy-disk"></i> Salvar Config. Loja
-        </button>
+      <div class="parasita-list p-shop-items-list">
+        {{#each animaisMercenariosLoja}}
+          <div class="p-shop-item-row">
+            <div class="p-shop-item-main">
+              <div class="p-shop-item-meta">
+                <strong>{{this.nome}}</strong> <small class="parasita-badge">{{this.categoria}}</small>
+                <small class="parasita-muted">{{this.bonusResumo}}</small>
+              </div>
+            </div>
+            <div class="p-shop-item-actions">
+              <span class="p-shop-price">T$ {{this.precoTS}}</span>
+              {{#if ../podeInteragirLoja}}
+                <button type="button" data-action="comprarAnimalMercenario" data-entrada-id="{{this.id}}" class="primary">Adquirir</button>
+              {{/if}}
+              {{#if ../ehGM}}
+                <button type="button" data-action="removerAnimalMercenarioLoja" data-entrada-id="{{this.id}}" title="Remover"><i class="fa-solid fa-trash"></i></button>
+              {{/if}}
+            </div>
+          </div>
+        {{else}}
+          <p class="parasita-muted">Nenhum animal, montaria ou mercenário disponível nesta loja.</p>
+        {{/each}}
       </div>
-    </div>
+
+      {{#if ehGM}}
+      <div class="p-gm-inline-form" style="margin-top:8px;">
+        <strong>Adicionar Animal / Mercenário (GM)</strong>
+        <div class="parasita-grid-3" style="margin-top:4px;">
+          <input type="text" name="aniNovoNome" placeholder="Ex.: Grifo, Escudeiro..." />
+          <select name="aniNovoCategoria">
+            <option value="montarias">Montaria</option>
+            <option value="animais">Animal / Parceiro</option>
+            <option value="mercenarios">Mercenário</option>
+          </select>
+          <input type="number" name="aniNovoPreco" value="150" min="0" step="1" placeholder="Preço T$" />
+        </div>
+        <div class="parasita-row-gap" style="margin-top:4px;">
+          <input type="text" name="aniNovoBonus" placeholder="Bônus T20 (ex.: Parceiro Combatente Iniciante: +2 ataque)" class="parasita-flex-1" />
+          <button type="button" data-action="adicionarAnimalMercenarioLoja" class="primary">Adicionar</button>
+        </div>
+      </div>
+      {{/if}}
+    </section>
+    {{/if}}
+
+    {{!-- SUB-ABA: ROUBO (Somente se Ladinagem treinada + Loja ativa) --}}
+    {{#if ehSubRoubo}}
+      {{#if mostrarSecaoRoubo}}
+      <section class="parasita-subpanel">
+        <strong><i class="fa-solid fa-mask"></i> Tentar Furtar (Ladinagem Treinada)</strong>
+        <p class="parasita-muted" style="margin:4px 0 8px;">Rola teste de Ladinagem no chat e tenta surrupiar 1 unidade do item selecionado de {{alvoNome}}.</p>
+        <div class="parasita-list p-shop-items-list">
+          {{#each itensAlvo}}
+            <div class="p-shop-item-row">
+              <div class="p-shop-item-main">
+                <img src="{{this.img}}" width="28" height="28" alt="{{this.name}}" />
+                <div class="p-shop-item-meta">
+                  <strong>{{this.name}}</strong>
+                  <small class="parasita-muted">×{{this.qtd}} · {{this.precoCompraLabel}}</small>
+                </div>
+              </div>
+              <div class="p-shop-item-actions">
+                <button type="button" data-action="furtarItem" data-item-id="{{this.id}}">
+                  <i class="fa-solid fa-mask"></i> Furtar
+                </button>
+              </div>
+            </div>
+          {{else}}
+            <p class="parasita-muted">Nenhum item disponível no estoque para furtar.</p>
+          {{/each}}
+        </div>
+      </section>
+      {{/if}}
+    {{/if}}
+
+    {{!-- SUB-ABA: GESTÃO GM, ESPECIALIDADE, ESTOQUE DIRETO & PLAYER LOJISTA --}}
+    {{#if ehGM}}
+      {{#if ehSubGestaoGM}}
+      <div class="parasita-subpanel p-shop-gm-panel" style="margin-bottom:8px;">
+        <div class="parasita-row-between" style="margin-bottom:6px;gap:6px;flex-wrap:wrap;">
+          <strong>Configuração Rápida de Loja Especializada ({{alvoNome}})</strong>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" data-action="ativarModoMercador" {{#unless temAlvo}}disabled{{/unless}}>
+              <i class="fa-solid fa-store"></i> Ativar Modo Loja
+            </button>
+            <button type="button" data-action="alternarAtivoMercador" {{#unless temAlvo}}disabled{{/unless}}>
+              <i class="fa-solid {{#if mercadorAtivo}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i>
+              {{#if mercadorAtivo}}Desativar Mercador{{else}}Ativar Mercador{{/if}}
+            </button>
+          </div>
+        </div>
+
+        <div class="parasita-grid-2">
+          <div class="form-group">
+            <label>Especialidade / Ofício T20</label>
+            <select name="cfgTipoLoja">
+              {{#each especialidadesOpcoes}}
+                <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.rotulo}}</option>
+              {{/each}}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Nome do Lojista</label>
+            <input type="text" name="cfgNomeLojista" value="{{cfg.nomeLojista}}" placeholder="Ex.: Seu Zé, Joana, João..." />
+          </div>
+        </div>
+        <div class="parasita-row-between" style="margin-top:4px;gap:6px;flex-wrap:wrap;">
+          <label class="parasita-check">
+            <input type="checkbox" name="cfgUsarPrefixoOficio" {{#if cfg.usarPrefixoOficio}}checked{{/if}} />
+            <span>Usar prefixo do Ofício (Prévia: <strong>{{previewNomeLoja}}</strong>)</span>
+          </label>
+          <button type="button" data-action="aplicarEspecialidadeLoja" class="primary" {{#unless temAlvo}}disabled{{/unless}}>
+            <i class="fa-solid fa-tag"></i> Aplicar Nome &amp; Especialidade
+          </button>
+        </div>
+
+        <hr class="p-shop-divider" />
+
+        {{!-- Popular Estoque em 1 Clique por Especialidade + Subdivisão --}}
+        <div class="parasita-grid-3">
+          <div class="form-group">
+            <label>Subdivisão para Popular</label>
+            <select name="cfgSubdivisaoPopular">
+              {{#each subdivisoesEspecialidade}}
+                <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+              {{/each}}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Qtd por Item</label>
+            <input type="number" name="cfgQtdPopular" value="3" min="1" max="99" />
+          </div>
+          <div class="form-group" style="display:flex;align-items:flex-end;">
+            <button type="button" data-action="popularEstoqueEspecialidade" style="width:100%;" {{#unless temAlvo}}disabled{{/unless}}>
+              <i class="fa-solid fa-boxes-stacked"></i> Popular Estoque
+            </button>
+          </div>
+        </div>
+
+        <hr class="p-shop-divider" />
+
+        {{!-- Inclusão Direta de Itens pelo GM (Busca nos Compêndios + Item Rápido) --}}
+        <div class="p-gm-inline-form">
+          <strong>Inclusão Direta no Estoque (Compêndios &amp; Mundo)</strong>
+          <div class="parasita-row-gap" style="margin-top:4px;">
+            <input type="search" name="buscaCatalogoGM" value="{{buscaCatalogoGM}}" placeholder="Buscar arma, poção, catalisador, veneno..." class="parasita-flex-1" />
+            <button type="button" data-action="buscarCatalogoGM" {{#unless temAlvo}}disabled{{/unless}}>
+              <i class="fa-solid fa-magnifying-glass"></i> Buscar
+            </button>
+          </div>
+          {{#if resultadosCatalogoGM.length}}
+          <div class="parasita-list p-shop-items-list" style="max-height:150px;overflow-y:auto;margin-top:6px;">
+            {{#each resultadosCatalogoGM}}
+              <div class="p-shop-item-row p-gm-stock-row">
+                <div class="p-shop-item-main">
+                  <img src="{{this.img}}" width="24" height="24" alt="{{this.name}}" />
+                  <div class="p-shop-item-meta">
+                    <strong>{{this.name}}</strong>
+                    <small class="parasita-muted">{{this.type}} · {{this.fonte}}</small>
+                  </div>
+                </div>
+                <div class="p-shop-item-actions">
+                  <input type="number" name="gmAddQtd" value="1" min="1" style="width:48px;" title="Qtd" />
+                  <input type="number" name="gmAddPreco" value="{{this.preco}}" min="0" step="0.5" style="width:64px;" title="Preço T$" />
+                  <button type="button" data-action="adicionarItemCatalogoGM" data-uuid="{{this.uuid}}" class="primary">+ Estoque</button>
+                </div>
+              </div>
+            {{/each}}
+          </div>
+          {{/if}}
+
+          <div class="parasita-grid-4" style="margin-top:8px;">
+            <input type="text" name="gmRapidoNome" placeholder="Criar item rápido..." />
+            <select name="gmRapidoTipo">
+              <option value="equipamento">Equipamento</option>
+              <option value="arma">Arma</option>
+              <option value="consumivel">Consumível</option>
+              <option value="tesouro">Tesouro</option>
+            </select>
+            <input type="number" name="gmRapidoPreco" value="10" min="0" step="0.5" placeholder="T$" />
+            <div class="parasita-row-gap">
+              <input type="number" name="gmRapidoQtd" value="1" min="1" style="width:52px;" title="Qtd" />
+              <button type="button" data-action="criarItemRapidoEstoqueGM" {{#unless temAlvo}}disabled{{/unless}}>Criar</button>
+            </div>
+          </div>
+        </div>
+
+        <hr class="p-shop-divider" />
+
+        {{!-- Regras de Comunidade & Multiplicadores --}}
+        <div class="parasita-grid-3">
+          <div class="form-group">
+            <label>Comunidade / Região (T20 p. 271)</label>
+            <select name="cfgComunidade">
+              {{#each comunidadesOpcoes}}
+                <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.nome}}</option>
+              {{/each}}
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Multiplicador Compra</label>
+            <input type="number" name="cfgMultCompra" value="{{cfg.multiplicadorCompra}}" min="0.1" step="0.1" />
+          </div>
+          <div class="form-group">
+            <label>Multiplicador Venda</label>
+            <input type="number" name="cfgMultVenda" value="{{cfg.multiplicadorVenda}}" min="0" step="0.1" />
+          </div>
+        </div>
+        <div class="parasita-grid-2" style="margin-top:6px;">
+          <label class="parasita-check">
+            <input type="checkbox" name="cfgMercadorAtivo" {{#if cfg.ativo}}checked{{/if}} />
+            <span>Mercador ativo</span>
+          </label>
+          <label class="parasita-check">
+            <input type="checkbox" name="cfgEhPadrao" {{#if cfg.ehPadrao}}checked{{/if}} />
+            <span>Lojista Padrão</span>
+          </label>
+          <label class="parasita-check">
+            <input type="checkbox" name="cfgRevelarSaldo" {{#if cfg.revelarSaldo}}checked{{/if}} />
+            <span>Revelar Saldo aos Players</span>
+          </label>
+          <label class="parasita-check">
+            <input type="checkbox" name="cfgEstoqueInfinito" {{#if cfg.estoqueInfinito}}checked{{/if}} />
+            <span>Estoque infinito</span>
+          </label>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:6px; flex-wrap:wrap; margin-top:6px;">
+          <button type="button" data-action="aplicarRegrasComunidadeLoja" {{#unless temAlvo}}disabled{{/unless}}>
+            <i class="fa-solid fa-dice"></i> Aplicar Regras &amp; Rolar Caixa da Região
+          </button>
+          <button type="button" data-action="salvarConfigLoja" class="primary" {{#unless temAlvo}}disabled{{/unless}}>
+            <i class="fa-solid fa-floppy-disk"></i> Salvar Config. Loja
+          </button>
+        </div>
+
+        <hr class="p-shop-divider" />
+
+        {{!-- Configuração do Modo Player Lojista + Ranks 1-5 do Baú da Loja --}}
+        <div class="p-gm-inline-form">
+          <strong><i class="fa-solid fa-user-tie"></i> Modo Player Lojista &amp; Baú da Loja (Ranks 1–5)</strong>
+          <div class="parasita-grid-3" style="margin-top:4px;">
+            <label class="parasita-check">
+              <input type="checkbox" name="cfgPLAtivo" {{#if cfg.playerLojista.ativo}}checked{{/if}} />
+              <span>Liberar para Jogador</span>
+            </label>
+            <select name="cfgPLActorId">
+              <option value="">-- Personagem Lojista --</option>
+              {{#each todosPJsMundo}}
+                <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.name}}</option>
+              {{/each}}
+            </select>
+            <select name="cfgPLRankBau">
+              {{#each ranksBauOpcoes}}
+                <option value="{{this.rank}}" {{#if this.selected}}selected{{/if}}>{{this.label}}</option>
+              {{/each}}
+            </select>
+          </div>
+          <div class="parasita-row-between" style="margin-top:6px;gap:6px;">
+            <label style="font-size:0.82rem;display:flex;align-items:center;gap:6px;">
+              <span>Capacidade Personalizada (Rank 5):</span>
+              <input type="number" name="cfgPLCapacidadeCustom" value="{{cfg.playerLojista.capacidadeCustom}}" min="1" placeholder="2000" style="width:90px;" />
+            </label>
+            <button type="button" data-action="salvarConfigPlayerLojista" class="primary" {{#unless temAlvo}}disabled{{/unless}}>
+              <i class="fa-solid fa-floppy-disk"></i> Salvar Player Lojista
+            </button>
+          </div>
+        </div>
+      </div>
+      {{/if}}
     {{/if}}
 
     {{!-- 1. Caixa Contraível: Estoque da Loja & Venda (inicialmente CONTRAÍDO) --}}
+    {{#if ehSubEstoque}}
     <details class="parasita-accordion" data-accordion-key="loja_estoque">
       <summary>
         <span class="parasita-accordion-title"><i class="fa-solid fa-store"></i> Estoque da Loja &amp; Negociação</span>
@@ -183,6 +592,9 @@
                     <button type="button" data-action="furtarItem" data-item-id="{{this.id}}" title="Tentar furtar este item usando Ladinagem">
                       <i class="fa-solid fa-mask"></i> Furtar
                     </button>
+                  {{/if}}
+                  {{#if ../ehGM}}
+                    <button type="button" data-action="removerItemEstoqueGM" data-item-id="{{this.id}}" title="Remover item do estoque"><i class="fa-solid fa-trash"></i></button>
                   {{/if}}
                 </div>
               </div>
@@ -221,8 +633,13 @@
         {{/if}}
       </div>
     </details>
+    {{/if}}
+    {{/if}}
 
-    {{!-- 2. Pilha de Loot / Baú (inicialmente CONTRAÍDO) --}}
+    {{!-- ===================================================================== --}}
+    {{!-- 2. Pilha de Loot / Baú do Grupo (inicialmente CONTRAÍDO)              --}}
+    {{!-- ===================================================================== --}}
+    {{#if mostrarSecaoBau}}
     {{#if temBauGrupo}}
     <details class="parasita-accordion" data-accordion-key="pilha_bau" style="margin-top:8px;">
       <summary>
@@ -295,43 +712,111 @@
       </div>
     </details>
     {{/if}}
+    {{/if}}
 
-    {{!-- 3. Troca / Inventário do Grupo (inicialmente CONTRAÍDO) --}}
+    {{!-- ===================================================================== --}}
+    {{!-- 3. Troca entre Jogadores — Consentimento Mútuo 2-Way                  --}}
+    {{!-- ===================================================================== --}}
+    {{#if mostrarSecaoTroca}}
     <details class="parasita-accordion" data-accordion-key="troca_grupo" style="margin-top:8px;">
       <summary>
-        <span class="parasita-accordion-title"><i class="fa-solid fa-handshake"></i> Troca / Inventário do Grupo</span>
-        <span class="parasita-accordion-count">{{outrosPJs.length}} aliado(s)</span>
+        <span class="parasita-accordion-title"><i class="fa-solid fa-handshake"></i> Troca entre Jogadores (Consentimento Mútuo)</span>
+        <span class="parasita-accordion-count">
+          {{#if qtdTrocasPendentes}}{{qtdTrocasPendentes}} pendente(s) · {{/if}}{{outrosPJs.length}} aliado(s)
+        </span>
       </summary>
       <div class="parasita-accordion-body">
+        {{!-- Propostas Pendentes (2-Way) --}}
+        {{#if trocasPendentes.length}}
+        <div class="p-trade-pending-box">
+          <strong><i class="fa-solid fa-bell"></i> Propostas de Troca Pendentes ({{trocasPendentes.length}})</strong>
+          {{#each trocasPendentes}}
+            <div class="p-trade-proposal-card">
+              <div class="p-trade-proposal-info">
+                <div><strong>{{this.origemNome}}</strong> ⇄ <strong>{{this.destinoNome}}</strong></div>
+                <small>
+                  <strong>Oferece:</strong>
+                  {{#if this.oferta.itemNome}}{{this.oferta.qtd}}× {{this.oferta.itemNome}}{{/if}}
+                  {{#if this.oferta.moedasTS}} + T$ {{this.oferta.moedasTS}}{{/if}}
+                  {{#unless this.oferta.itemNome}}{{#unless this.oferta.moedasTS}}Nada{{/unless}}{{/unless}}
+                </small>
+                <small>
+                  <strong>Pede:</strong>
+                  {{#if this.pedido.itemNome}}{{this.pedido.qtd}}× {{this.pedido.itemNome}}{{/if}}
+                  {{#if this.pedido.moedasTS}} + T$ {{this.pedido.moedasTS}}{{/if}}
+                  {{#unless this.pedido.itemNome}}{{#unless this.pedido.moedasTS}}Presente / Sem contrapartida{{/unless}}{{/unless}}
+                </small>
+                <small class="parasita-muted">
+                  Aceite: {{this.origemNome}} {{#if this.aceiteOrigem}}✓{{else}}⏳{{/if}} · {{this.destinoNome}} {{#if this.aceiteDestino}}✓{{else}}⏳{{/if}}
+                </small>
+              </div>
+              <div class="p-trade-proposal-actions">
+                {{#if this.podeAceitar}}
+                  <button type="button" data-action="aceitarTroca2Way" data-proposta-id="{{this.id}}" class="primary">
+                    <i class="fa-solid fa-check"></i> Aceitar &amp; Concluir
+                  </button>
+                {{/if}}
+                {{#if this.podeCancelar}}
+                  <button type="button" data-action="recusarTroca2Way" data-proposta-id="{{this.id}}">
+                    <i class="fa-solid fa-xmark"></i> {{#if this.ehRemetente}}Cancelar{{else}}Recusar{{/if}}
+                  </button>
+                {{/if}}
+              </div>
+            </div>
+          {{/each}}
+        </div>
+        {{/if}}
+
+        {{!-- Nova Proposta 2-Way --}}
         <div class="parasita-grid-2" style="padding:4px 0;">
-          <label class="form-group" style="font-size:0.84rem;">
+          <label class="form-group parasita-span-2" style="font-size:0.84rem;">
             Destinatário (PJ na Cena Atual):
             <select name="trocaDestinoId">
               {{#each outrosPJs}}
-                <option value="{{this.id}}">{{this.name}}</option>
+                <option value="{{this.id}}" {{#if this.selected}}selected{{/if}}>{{this.name}}</option>
               {{else}}
                 <option value="">Nenhum outro PJ ativo na cena atual</option>
               {{/each}}
             </select>
           </label>
+
           <label class="form-group" style="font-size:0.84rem;">
-            Moedas em T$ (opcional, aceita 0.5):
-            <input type="number" name="trocaMoedasTS" min="0" step="0.5" value="0" />
-          </label>
-          <label class="form-group parasita-span-2" style="font-size:0.84rem;">
-            Item do Inventário de {{compradorNome}} (opcional):
+            Você Oferece (Item de {{compradorNome}}):
             <select name="trocaItemId">
-              <option value="">— Apenas moedas —</option>
+              <option value="">— Nenhum item —</option>
               {{#each itensJogador}}
                 <option value="{{this.id}}">{{this.name}} (×{{this.qtd}})</option>
               {{/each}}
             </select>
           </label>
-          <div class="parasita-span-2" style="display:flex;justify-content:flex-end;">
-            <button type="button" data-action="executarTrocaUI" class="primary"><i class="fa-solid fa-right-left"></i> Enviar Troca</button>
+          <label class="form-group" style="font-size:0.84rem;">
+            Você Oferece (Moedas T$):
+            <input type="number" name="trocaMoedasTS" min="0" step="0.5" value="0" />
+          </label>
+
+          <label class="form-group" style="font-size:0.84rem;">
+            Você Pede em Troca (Item do Destinatário, opcional):
+            <select name="trocaPedidoItemId">
+              <option value="">— Nenhum item —</option>
+              {{#each itensDestinoTroca}}
+                <option value="{{this.id}}">{{this.name}} (×{{this.qtd}})</option>
+              {{/each}}
+            </select>
+          </label>
+          <label class="form-group" style="font-size:0.84rem;">
+            Você Pede em Troca (Moedas T$, opcional):
+            <input type="number" name="trocaPedidoMoedasTS" min="0" step="0.5" value="0" />
+          </label>
+
+          <div class="parasita-span-2" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <small class="parasita-muted"><i class="fa-solid fa-shield-halved"></i> A transferência só ocorre após aceite mútuo.</small>
+            <button type="button" data-action="proporTroca2Way" class="primary">
+              <i class="fa-solid fa-paper-plane"></i> Propor Troca
+            </button>
           </div>
         </div>
       </div>
     </details>
+    {{/if}}
   </div>
 </div>
